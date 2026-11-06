@@ -23,6 +23,7 @@ compiler, the same gate the product applies to every generated page.
 | trial | one fresh session of a system given a task's brief; a task is run several times per system |
 | run | the screens one trial produced, under `runs/<system>/<task>/<trial>/` |
 | manifest | `runs/<system>/manifest.json`: the system's version, the model and the date of the trials |
+| asset | a file under the design system's `assets/` folder: a poster, a logo, a photo |
 | not applicable | a screen gave the metric nothing to judge, or the evidence is missing; excluded from the mean |
 | coverage | the share of screens a metric could score |
 
@@ -30,7 +31,7 @@ compiler, the same gate the product applies to every generated page.
 
 ```
 ├── design-systems/
-│   └── ivi-ios-3/            reference design system: components/, styles/build.css, rules/,
+│   └── ivi-ios-3/            reference design system: components/, styles/build.css, rules/, assets/,
 │       └── generations/      and its 613-screen Atonce corpus (one folder per chat session)
 ├── tasks/<task>/brief.md     the task set: one brief per folder, with its attachments beside it
 ├── runs/<system>/<task>/<trial>/   what each system produced per task and trial, plus manifest.json
@@ -294,13 +295,22 @@ at all, which is the intended state for a page built purely from sections.
 
 ### asset_correctness
 
-Share of asset references served by the asset manager. A string counts as an asset when it starts
-with one of the asset manager URL forms (`/asset-manager/`, `/api/v0/assets/`, `/api/v0/base/`,
-`/assets/`), starts with `data:image` or `blob:`, or ends with an image, video, audio or font
-extension. Of those, the ones not under an asset manager form are foreign: an `https://` picture, a
-data URI, a bare `poster.jpg`. A plain `https://` link in copy is text, not an asset, and is ignored.
-Not applicable when the screen references no assets. Whether the referenced asset actually exists is
-not checked yet; the dump carries no asset index.
+Share of asset references that are the design system's own assets. The package ships them under
+`assets/`, and a system may use them however it likes: reference a file by path, or copy it next to
+the screen. A string counts as an asset reference when it starts with an asset-manager URL form,
+starts with `data:image` or `blob:`, or ends with an image, video, audio or font extension. A plain
+`https://` link in copy is text, not an asset, and is ignored. Each reference then resolves:
+
+| reference | counts as |
+|---|---|
+| an asset-manager URL (`/asset-manager/…`, `/api/v0/assets/…`) | the design system: this is how Atonce names its own assets, and the benchmark does not look inside that mechanism |
+| a path that lands inside `assets/`, from the screen's folder or from the folder's root | the design system |
+| a path that lands on a file whose bytes equal a file in `assets/` | the design system, a copy |
+| a path that lands on any other file | not a design system asset |
+| `https://`, `data:`, `blob:` | not a design system asset |
+| a path that lands nowhere | not found |
+
+Not applicable when the screen references no assets.
 
 ### compile_rate
 
@@ -419,5 +429,5 @@ The second pass, in order:
    system that ships HTML instead of TSX is scored on the same scale.
 3. Render metrics: screenshots per resolution from `resolutions.json`, horizontal overflow, and the
    Repetitive Ratio for near-duplicate blocks.
-4. Asset existence against an exported asset index, and a re-export of the Atonce corpus with its
+4. The `assets/` folder of the reference design system, and a re-export of the Atonce corpus with its
    custom components, which would resolve the 299 and 318 above.

@@ -102,6 +102,27 @@ export function CopiedScreen() {
 }
 """
 CARD_SOURCE = "export const Card = () => <div />;\n"
+POSTER_BYTES = b"jpeg-a"
+ASSETS_SCREEN = """import { PosterShelf } from '@ds/components/PosterShelf';
+
+const posters = [
+    { imageSrc: '../../assets/posters/a.jpg' },
+    { imageSrc: 'posters/a.jpg' },
+    { imageSrc: './assets/copy.jpg' },
+    { imageSrc: './assets/own.jpg' },
+    { imageSrc: 'posters/missing.jpg' },
+    { imageSrc: 'https://example.com/b.png' },
+    { imageSrc: '/asset-manager/ivi/ios/files/x.jpg' },
+];
+
+export function AssetsScreen() {
+    return (
+        <>
+            <PosterShelf title="Assets" posters={posters} />
+        </>
+    );
+}
+"""
 
 
 def _component_file(name: str) -> str:
@@ -127,6 +148,12 @@ def ds_root(tmp_path_factory: pytest.TempPathFactory) -> Path:
     (root / "generations" / "v" / "copied.tsx").write_text(COPIED_SCREEN)
     (root / "generations" / "v" / "components" / "Button.tsx").write_text(_component_file("Button"))
     (root / "generations" / "v" / "components" / "Card.tsx").write_text(CARD_SOURCE)
+    (root / "assets" / "posters").mkdir(parents=True)
+    (root / "assets" / "posters" / "a.jpg").write_bytes(POSTER_BYTES)
+    (root / "generations" / "x" / "assets").mkdir(parents=True)
+    (root / "generations" / "x" / "assets_screen.tsx").write_text(ASSETS_SCREEN)
+    (root / "generations" / "x" / "assets" / "copy.jpg").write_bytes(POSTER_BYTES)
+    (root / "generations" / "x" / "assets" / "own.jpg").write_bytes(b"jpeg-own")
     return root
 
 
@@ -158,3 +185,8 @@ def aliased(ds_root: Path) -> Screen:
 @pytest.fixture(scope="session")
 def copied(ds_root: Path) -> Screen:
     return ScreenParser().parse(ds_root / "generations" / "v" / "copied.tsx")
+
+
+@pytest.fixture(scope="session")
+def assets_screen(ds_root: Path) -> Screen:
+    return ScreenParser().parse(ds_root / "generations" / "x" / "assets_screen.tsx")

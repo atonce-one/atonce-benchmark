@@ -53,7 +53,17 @@ def test_assets_must_come_from_the_asset_manager(good: Screen, bad: Screen, ds: 
     assert AssetCorrectnessScorer().score_screen(good, ds).value == 1.0
     score = AssetCorrectnessScorer().score_screen(bad, ds)
     assert score.value == 0.0
-    assert score.details == ["not served by the asset manager: https://example.com/a.png"]
+    assert score.details == ["not a design system asset: https://example.com/a.png"]
+
+
+def test_an_asset_is_a_file_of_the_design_system_by_path_or_by_content(assets_screen: Screen, ds: DesignSystem):
+    score = AssetCorrectnessScorer().score_screen(assets_screen, ds)
+    assert score.value == 4 / 7
+    assert score.details == [
+        "not a design system asset: ./assets/own.jpg",
+        "not a design system asset: https://example.com/b.png",
+        "not found: posters/missing.jpg",
+    ]
 
 
 def test_a_custom_component_without_exported_source_is_not_applicable(good: Screen, bad: Screen, ds: DesignSystem):

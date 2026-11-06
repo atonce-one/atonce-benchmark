@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 COMPONENTS_DIR = "components"
+ASSETS_DIR = "assets"
 COMPILED_CSS_PATH = "styles/build.css"
 TSX_SUFFIX = ".tsx"
 ROLE_SECTION = "section"
@@ -22,6 +23,7 @@ class DesignSystem:
     roles: dict[str, str]
     css_classes: frozenset[str]
     component_hashes: dict[str, str]
+    asset_hashes: dict[str, str]
 
     @classmethod
     def load(cls, root: Path) -> "DesignSystem":
@@ -29,11 +31,22 @@ class DesignSystem:
         roles = {path.stem: _role(path.read_text()) for path in components}
         css = root / COMPILED_CSS_PATH
         classes = frozenset(_css_classes(css.read_text())) if css.exists() else frozenset()
-        return cls(root, roles, classes, {sha256_of(path): path.stem for path in components})
+        assets = sorted(path for path in (root / ASSETS_DIR).rglob("*") if path.is_file())
+        return cls(
+            root,
+            roles,
+            classes,
+            {sha256_of(path): path.stem for path in components},
+            {sha256_of(path): path.relative_to(root / ASSETS_DIR).as_posix() for path in assets},
+        )
 
     @property
     def components_dir(self) -> Path:
         return self.root / COMPONENTS_DIR
+
+    @property
+    def assets_dir(self) -> Path:
+        return self.root / ASSETS_DIR
 
     def has_component(self, name: str) -> bool:
         return name in self.roles
