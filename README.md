@@ -19,6 +19,10 @@ compiler, the same gate the product applies to every generated page.
 | metric | one quantity per screen, in `[0, 1]`, identified by a snake_case id such as `component_reuse` |
 | scorer | the class that computes one metric; one module per metric, named after it |
 | score | a metric's value for one screen plus the details that explain it |
+| task | one brief a person gives to every system, as `tasks/<task>/brief.md`, with a category and any attachments |
+| trial | one fresh session of a system given a task's brief; a task is run several times per system |
+| run | the screens one trial produced, under `runs/<system>/<task>/<trial>/` |
+| manifest | `runs/<system>/manifest.json`: the system's version, the model and the date of the trials |
 | not applicable | a screen gave the metric nothing to judge, or the evidence is missing; excluded from the mean |
 | coverage | the share of screens a metric could score |
 
@@ -28,10 +32,13 @@ compiler, the same gate the product applies to every generated page.
 ├── design-systems/
 │   └── ivi-ios-3/            reference design system: components/, styles/build.css, rules/,
 │       └── generations/      and its 613-screen Atonce corpus (one folder per chat session)
+├── tasks/<task>/brief.md     the task set: one brief per folder, with its attachments beside it
+├── runs/<system>/<task>/<trial>/   what each system produced per task and trial, plus manifest.json
 ├── benchmark/                the Python package
 │   ├── catalog.py            DesignSystem: component roles, compiled CSS class set
 │   ├── screen.py             Screen: tree-sitter parse of one TSX file
 │   ├── resolve.py            where each import lands: react, design system, custom component, missing, outside
+│   ├── tasks.py              Task and Manifest: the task set and a run's manifest
 │   ├── scorers/              one module per metric, named after it; SCORERS in __init__.py is the registry
 │   ├── report.py             per-screen reports, aggregation, Markdown table
 │   └── cli.py                `python -m benchmark score ...`
@@ -48,7 +55,7 @@ compiler, the same gate the product applies to every generated page.
 ```sh
 make test                            # ruff, ruff format --check, pyright, pytest
 make score                           # score the Atonce corpus, print the report table
-make score SYSTEM=claude-design SCREENS=<folder with that system's screens>
+make score SYSTEM=figma-make SCREENS=runs/figma-make TASKS=tasks   # score a system's trials per task
 ```
 
 Both run in the `benchmark` container from `docker-compose.yml`. CI runs the same four checks on
@@ -61,7 +68,49 @@ uv run python -m benchmark score --ds design-systems/ivi-ios-3 \
 
 `--ds` is any folder with `components/*.tsx` and `styles/build.css`. `--screens` is any folder; every
 `*.tsx` under it is a screen, except files inside a `components/` folder, which are custom components
-the screens import.
+the screens import. With `--tasks` the screens folder is read as `<task>/<trial>/*.tsx`, see "Tasks and
+trials".
+
+## Tasks and trials
+
+A task is a folder under `tasks/` with a `brief.md`:
+
+```
+---
+category: flow
+---
+Design a subscription cancellation flow focused on retaining the person, 5 to 6 screens: …
+```
+
+The body is the prompt, in English, exactly as a person types it into a system. The front matter names
+the category:
+
+| category | what the brief asks for |
+|---|---|
+| refill | one of the design system's own pages with different content and assets, and nothing new |
+| screen | one screen |
+| flow | several related screens |
+
+An image file next to `brief.md` is an attachment: the person attaches it to the prompt. That is how
+a brief says "use this screenshot as a picture" or "use this screenshot as the base of the design".
+The task set holds 22 briefs taken from real requests to Atonce, de-branded; six refills, six screens,
+ten flows.
+
+A trial is one fresh session of one system given the brief and its attachments, with no edits after
+the first answer. Its screens go under `runs/<system>/<task>/<trial>/`, custom components in a
+`components/` folder beside them, and `runs/<system>/manifest.json` records the system's `version`,
+the `model` and the `date` of the trials, with optional `notes`, because none of that can be
+recovered later.
+
+```sh
+uv run python -m benchmark score --ds design-systems/ivi-ios-3 \
+    --screens runs/figma-make --tasks tasks --system figma-make --out outputs
+```
+
+With `--tasks`, a metric's mean is taken per trial, then per task, then over tasks, so a task with
+ten screens weighs the same as a task with one. Coverage and the scored and n/a counts stay per
+screen. The report gains a table with one row per task and lists the tasks the system has no runs
+for. A run folder that names no task is an error.
 
 ### How an import is resolved
 
