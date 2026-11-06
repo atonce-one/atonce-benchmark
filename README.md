@@ -152,7 +152,7 @@ classDiagram
 | field | what it is | used by |
 |---|---|---|
 | `imports` | module source and the local names each import binds | import_resolution, component_reuse, page_contract, custom_components |
-| `elements` | every JSX element: tag, line, `className` tokens, whether it has `style=` | component_reuse, design_tokens, page_contract |
+| `elements` | every JSX element: tag, line, `className` tokens, whether it carries inline CSS | component_reuse, design_tokens, page_contract |
 | `root_tag`, `root_children` | the JSX the page function returns and the tags of its direct children | page_contract |
 | `named_exports`, `default_export` | the export form of the file | page_contract |
 | `strings` | every string literal and template fragment in the file | asset_correctness |
@@ -228,7 +228,7 @@ The page contract from `rules/pages.md`, as checks that either pass or fail:
 | root | the page returns a fragment (`<>`, `<Fragment>`, `<React.Fragment>`), not a wrapper element |
 | child × N | each direct child is `Sticky` or a component whose description line starts with `Section` |
 | exports | exactly one named export and no default export |
-| style | no element carries `style=` |
+| style | no raw HTML element carries `style=`, and no component is handed a `style={{…}}` object; a component's string `style` prop is not CSS |
 
 `value = passed / (3 + number of checked children)`. Direct children that are custom components
 are not checked here, because the catalog carries no role for them; they are the custom_components
@@ -311,7 +311,7 @@ benchmark existed. Their report, `outputs/atonce/report.md`:
 | component_reuse | 0.814 | 1.000 | 613 | 0 |
 | import_resolution | 1.000 | 1.000 | 613 | 0 |
 | custom_components | 1.000 | 0.481 | 295 | 318 |
-| page_contract | 0.786 | 1.000 | 613 | 0 |
+| page_contract | 0.886 | 1.000 | 613 | 0 |
 | design_tokens | 0.957 | 0.326 | 200 | 413 |
 | asset_correctness | 1.000 | 0.708 | 434 | 179 |
 | compile_rate | 0.927 | 0.512 | 314 | 299 |
@@ -319,9 +319,7 @@ benchmark existed. Their report, `outputs/atonce/report.md`:
 What the coverage column says: 413 screens carry no class literals, 179 reference no assets, and
 318 import custom components whose source the dump does not contain, which blanks both compile_rate
 and custom_components for them. What the page_contract details say: 383 screens export both a
-default and a named symbol, and about 450 carry a `style` attribute. Most of those are the `style`
-prop of design system components such as `Cell` and `Button`, not inline CSS; the check does not tell
-the two apart yet.
+default and a named symbol, and 32 carry inline CSS.
 
 ## Tests
 

@@ -18,6 +18,8 @@ PARENTHESIZED = "parenthesized_expression"
 STRING_FRAGMENT = "string_fragment"
 STRING = "string"
 JSX_ATTRIBUTE = "jsx_attribute"
+JSX_EXPRESSION = "jsx_expression"
+OBJECT = "object"
 EXPORT_SPECIFIER = "export_specifier"
 IMPORT_SPECIFIER = "import_specifier"
 IDENTIFIER = "identifier"
@@ -131,6 +133,7 @@ def _tag(node: Node) -> str:
 
 
 def _element(node: Node) -> Element:
+    tag = _tag(node)
     attributes = [child for child in _opening(node).children if child.type == JSX_ATTRIBUTE]
     classes: list[str] = []
     styled = False
@@ -138,9 +141,18 @@ def _element(node: Node) -> Element:
         name = _text(attribute.children[0])
         if name == CLASS_ATTRIBUTE and len(attribute.children) > 1:
             classes.extend(_string_value(attribute.children[-1]).split())
-        if name == STYLE_ATTRIBUTE:
+        if name == STYLE_ATTRIBUTE and _inline_css(tag, attribute):
             styled = True
-    return Element(_tag(node), _line(node), tuple(classes), styled)
+    return Element(tag, _line(node), tuple(classes), styled)
+
+
+# why: a component's `style` is a prop (Cell takes 'primary' or 'transparent'), so only raw HTML
+# carrying it, or an object literal handed to any element, is inline CSS
+def _inline_css(tag: str, attribute: Node) -> bool:
+    if tag and tag[0].islower():
+        return True
+    value = attribute.children[-1]
+    return value.type == JSX_EXPRESSION and _has_child_type(value, OBJECT)
 
 
 def _page_root(nodes: list[Node]) -> Node | None:
