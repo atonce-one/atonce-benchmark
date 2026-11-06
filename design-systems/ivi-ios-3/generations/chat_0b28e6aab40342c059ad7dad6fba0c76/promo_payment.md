@@ -1,0 +1,1 @@
+Promo flow screen 3 of 5: pay 1 ₽ for the first month with a saved card, SBP or a new card (validated card form). The method list uses CellGroup/Cell with a switch as the selection marker, because CandidatePaymentMethodPicker was not found in this run.

@@ -1,0 +1,1 @@
+Home feed with category chips, a referral promo card (Invite friends → ./referral_landing), one feed title card and the five-tab bar. Artwork reuses managed URLs from the home example and SubscriptionPromoCard gallery; semantic search returned no extra assets.

@@ -1,0 +1,1 @@
+Screen 3 of 4: status bar pinned at the top and one recap card for The Quiet Hour S1E4 (41:48–42:18), with Jump back in and Skip recap, both of which resume playback.

@@ -1,0 +1,1 @@
+Reminders and favourite teams setup for ivi live sports: toggleable team crests (letter crests, since the asset library has no club logos) and four reminder switches that save on tap.

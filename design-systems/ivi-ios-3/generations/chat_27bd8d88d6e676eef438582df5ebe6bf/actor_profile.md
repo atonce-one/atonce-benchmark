@@ -1,0 +1,1 @@
+Actor profile: pinned Navbar with back, a hero with portrait, name, role, short bio, a Follow/Following toggle and 3 key stats, and a pinned TabBarApp.

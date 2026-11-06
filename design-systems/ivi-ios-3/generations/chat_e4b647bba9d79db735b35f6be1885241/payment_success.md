@@ -1,0 +1,1 @@
+Step 4 of the rental flow: payment processing (spinner, aria-busy) that switches to a success state with Watch now and Go to Purchases buttons; the exported default shows the success state.

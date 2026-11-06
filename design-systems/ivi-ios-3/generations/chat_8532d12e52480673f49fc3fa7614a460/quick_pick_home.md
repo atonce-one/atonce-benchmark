@@ -1,0 +1,1 @@
+Home feed with a 'Can't decide? Pick by mood' PromoCard that starts the quick-pick flow (links to ./quick_pick_mood). No cozy living-room artwork exists in Asset Manager, so the entry card uses the atmospheric subscription-hero-glow image.

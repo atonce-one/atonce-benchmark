@@ -1,0 +1,1 @@
+Track detail bottom sheet for 'Dreams' (Fleetwood Mac): cover heading, three 'Open in music app' rows (no leading logos — the library has no Apple Music/Spotify/Yandex Music logos), and an 'Add all to playlist' button that switches to a disabled 'Added to playlist'.

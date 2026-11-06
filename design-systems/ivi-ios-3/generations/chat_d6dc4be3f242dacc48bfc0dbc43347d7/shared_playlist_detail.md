@@ -1,0 +1,1 @@
+Shared playlist detail (screen 3 of 5): Navbar with Activity, compact shared header with Add titles, three titles with who added them and reactions, a 'Watch together' button, and TabBarApp with English items (Home, Search, Audio, My Stuff, Sign in). Note: TabBarApp currently ignores the deprecated items labels.

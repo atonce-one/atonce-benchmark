@@ -1,0 +1,1 @@
+Audio description settings: master switch, language chip row (default variant, no icons, single choice), and three supported titles.

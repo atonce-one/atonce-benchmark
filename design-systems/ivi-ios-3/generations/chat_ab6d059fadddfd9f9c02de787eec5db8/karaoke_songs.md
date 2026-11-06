@@ -1,0 +1,1 @@
+Songs of the musical Starlight Avenue with difficulty badges; tapping a row selects the song and opens karaoke_player.

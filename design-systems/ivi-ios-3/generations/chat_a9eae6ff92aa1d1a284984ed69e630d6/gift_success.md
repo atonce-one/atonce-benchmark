@@ -1,0 +1,1 @@
+Gift purchase step 5: success screen with a full-bleed gift card preview, a share link with a Copy icon, and a Send now button.

@@ -1,0 +1,1 @@
+Quiz question 3 of 5: blurred Dune still, 15-second countdown starting at 0:12, four single-choice options with correct/wrong reveal ("Not quite — it's Dune") and Next to quiz_feedback.

@@ -1,0 +1,1 @@
+Retention offer (step 5 of 5): poster-fan hero, a 50% off for 3 months promo card with the primary accept button, a short list of benefits the user keeps, and a tertiary 'Cancel anyway' button.

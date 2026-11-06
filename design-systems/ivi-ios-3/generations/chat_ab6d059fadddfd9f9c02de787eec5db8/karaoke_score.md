@@ -1,0 +1,1 @@
+Karaoke score screen: Navbar with close (to karaoke_title), score card for Neon Heart with Share → "Link copied", Sing again (to karaoke_player) and Next song. Cover uses the closest available neon-toned poster; no exact pink neon heart still exists.

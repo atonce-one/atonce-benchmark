@@ -1,0 +1,1 @@
+Home feed with a referral promo card under the category chips that leads to ./referral_landing; one continue-watching shelf and one feed card.

@@ -1,0 +1,1 @@
+Review detail: reviewer and film header, star rating, full editorial review, like action, a comment thread and a pinned comment field.

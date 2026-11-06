@@ -1,0 +1,1 @@
+Onboarding step 4: a calm "Building your feed" loading state with a softly pulsing poster fan, three progress steps and aria-busy.

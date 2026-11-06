@@ -1,0 +1,1 @@
+Series detail as a mobile bento grid: hero with Watch/Continue CTA, seasons & next episode, synopsis, cast, ratings, trailer, facts, actions and similar series tiles sharing one gap and radius.

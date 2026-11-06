@@ -1,0 +1,48 @@
+{
+  "system": "atonce",
+  "screens": 613,
+  "metrics": {
+    "component_reuse": {
+      "mean": 0.8144544721723658,
+      "coverage": 1.0,
+      "scored": 613,
+      "not_applicable": 0
+    },
+    "import_resolution": {
+      "mean": 1.0,
+      "coverage": 1.0,
+      "scored": 613,
+      "not_applicable": 0
+    },
+    "custom_components": {
+      "mean": 1.0,
+      "coverage": 0.4812398042414356,
+      "scored": 295,
+      "not_applicable": 318
+    },
+    "page_contract": {
+      "mean": 0.7859910090784255,
+      "coverage": 1.0,
+      "scored": 613,
+      "not_applicable": 0
+    },
+    "design_tokens": {
+      "mean": 0.9567478597972625,
+      "coverage": 0.3262642740619902,
+      "scored": 200,
+      "not_applicable": 413
+    },
+    "asset_correctness": {
+      "mean": 1.0,
+      "coverage": 0.7079934747145188,
+      "scored": 434,
+      "not_applicable": 179
+    },
+    "compile_rate": {
+      "mean": 0.9267515923566879,
+      "coverage": 0.5122349102773246,
+      "scored": 314,
+      "not_applicable": 299
+    }
+  }
+}

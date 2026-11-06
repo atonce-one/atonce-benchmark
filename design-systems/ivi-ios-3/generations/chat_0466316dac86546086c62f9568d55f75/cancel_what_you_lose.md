@@ -1,0 +1,1 @@
+Step 2 of the cancellation flow: shows what the user loses (recommendations, downloads, no ads, days left, upcoming premieres) with Keep subscription as the primary action.

@@ -1,0 +1,1 @@
+Smart suggestion: one smart reminder card with Watch/Snooze, pinned Navbar and TabBarApp passing English items (Home, Search, Audio, My Stuff, Sign in); Home active.

@@ -1,0 +1,1 @@
+Player with the applied subtitle style (large, default font, semi plate, yellow) anchored to the bottom of the frame above the volume button and progress bar, and an AD badge under the title.

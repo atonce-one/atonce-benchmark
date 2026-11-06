@@ -1,0 +1,1 @@
+Kids profile creation step 5: a success screen with the new avatar, a summary of the 4 settings, and Start watching / Edit settings buttons. No fox avatar image was found in Asset Manager, so the avatar shows the letter M.

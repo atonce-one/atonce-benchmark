@@ -1,0 +1,1 @@
+Profile with a festive 'Gift a subscription' promo tile (entry to gift_choose_plan, navigation host-handled), All plans and Promo code tiles; TabBarApp gets English items (Home, Search, Audio, My Stuff, Profile), Profile active.

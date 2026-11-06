@@ -1,0 +1,1 @@
+Paused player dimmed behind a Quality & speed bottom sheet: a quality list with Auto checked and speed chips with 1× selected.

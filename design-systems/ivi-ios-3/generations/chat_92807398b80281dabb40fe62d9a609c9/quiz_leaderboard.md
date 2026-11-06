@@ -1,0 +1,1 @@
+Friends leaderboard for the daily movie quiz: one 'This week' CellGroup with three avatar rows, Navbar back to quiz_results, TabBarApp with Home active.

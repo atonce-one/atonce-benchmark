@@ -1,0 +1,1 @@
+Crypto payment step 2 of 6: choose coin and network (monogram badges in the selectable lists), summary with real coin logos, exact crypto amount, network fee, ruble equivalent and a live rate-lock countdown.

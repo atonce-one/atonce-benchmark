@@ -1,0 +1,1 @@
+Step 6 of 6 (cancel branch): neutral result state confirming the cancellation, with the access end date, a soft come-back message, Keep watching (host callback) and Renew subscription (goes to my_subscription). Known issue: the result-state icon is partly clipped under the pinned Navbar.

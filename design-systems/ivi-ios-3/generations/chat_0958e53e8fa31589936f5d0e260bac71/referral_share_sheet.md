@@ -1,0 +1,1 @@
+Referral share sheet: close + title navbar, messenger tiles (letter avatars; no messenger icon assets exist in Asset Manager) in a 2x2 grid, contacts CellGroup with two selected rows, one primary Send 2 invites button to ./referral_tracker.

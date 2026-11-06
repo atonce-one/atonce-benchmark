@@ -1,0 +1,1 @@
+ivi Sports hub: live-now match cards, sport filter chips and upcoming fixtures by day with reminder bells; pinned top bar shows only the status bar (no back button) on this root tab.

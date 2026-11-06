@@ -1,0 +1,1 @@
+Kids profile creation step 4 of 5: exit PIN, optional daily screen-time limit and bedtime lock; Save and continue leads to kids_profile_success.

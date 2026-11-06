@@ -1,0 +1,92 @@
+{
+  "resolutions": [
+    {
+      "id": "iphone",
+      "enabled": true,
+      "width": 393,
+      "height": 852,
+      "appearance": "iphone",
+      "name": "iPhone"
+    },
+    {
+      "id": "iphone-plus",
+      "enabled": true,
+      "width": 430,
+      "height": 932,
+      "appearance": "iphone",
+      "name": "iPhone Plus"
+    },
+    {
+      "id": "iphone-pro",
+      "enabled": true,
+      "width": 402,
+      "height": 874,
+      "appearance": "iphone",
+      "name": "iPhone Pro"
+    },
+    {
+      "id": "iphone-pro-max",
+      "enabled": true,
+      "width": 440,
+      "height": 956,
+      "appearance": "iphone",
+      "name": "iPhone Pro Max"
+    },
+    {
+      "id": "iphone-se",
+      "enabled": false,
+      "width": 375,
+      "height": 667,
+      "appearance": "iphone",
+      "name": "iPhone SE"
+    },
+    {
+      "id": "android",
+      "enabled": true,
+      "width": 412,
+      "height": 917,
+      "appearance": "android",
+      "name": "Android"
+    },
+    {
+      "id": "ipad-mini",
+      "enabled": true,
+      "width": 744,
+      "height": 1133,
+      "appearance": "iphone",
+      "name": "iPad Mini"
+    },
+    {
+      "id": "ipad-pro-11",
+      "enabled": true,
+      "width": 834,
+      "height": 1194,
+      "appearance": "iphone",
+      "name": "iPad Pro 11\""
+    },
+    {
+      "id": "ipad-pro-12",
+      "enabled": true,
+      "width": 1024,
+      "height": 1366,
+      "appearance": "iphone",
+      "name": "iPad Pro 12.9\""
+    },
+    {
+      "id": "android-expanded",
+      "enabled": true,
+      "width": 1280,
+      "height": 800,
+      "appearance": "android",
+      "name": "Android Expanded"
+    },
+    {
+      "id": "desktop",
+      "enabled": true,
+      "width": 1440,
+      "height": 1024,
+      "appearance": "desktop",
+      "name": "Desktop"
+    }
+  ]
+}

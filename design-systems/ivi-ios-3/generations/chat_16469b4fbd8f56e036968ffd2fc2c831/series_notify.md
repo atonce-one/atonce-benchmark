@@ -1,0 +1,1 @@
+Series page (Breaking Bad) with a notify toggle for new episodes; when on, a Notification settings row links to notification_settings. Reuses the series example artwork, since the asset search had no Breaking Bad images.

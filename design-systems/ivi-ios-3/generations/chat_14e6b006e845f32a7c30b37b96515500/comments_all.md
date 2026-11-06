@@ -1,0 +1,1 @@
+All comments for Shōgun S1E5: pinned Navbar, 'Only up to my progress' switch (on hides Ep. 7/8 spoiler threads), threads with reactions and expandable replies.

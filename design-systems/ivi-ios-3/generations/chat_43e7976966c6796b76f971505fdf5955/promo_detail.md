@@ -1,0 +1,1 @@
+Nova Bank promo details: hero with bank logo, offer terms, 3 steps, FAQ accordions and a Get the card CTA that navigates to bank_handoff. No dedicated Nova Bank logo exists in assets; the Nu Bank logo stands in.

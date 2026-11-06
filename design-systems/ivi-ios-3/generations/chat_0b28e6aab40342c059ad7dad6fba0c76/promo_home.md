@@ -1,0 +1,1 @@
+Home feed with the 'First month for 1 ₽' ivi promo card above the fold, feed chips, one trending shelf and the tab bar; tapping the card goes to promo_offer. Posters reuse catalogue images from the home exemplar.

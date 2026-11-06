@@ -1,0 +1,1 @@
+Referral invite screen: read-only link field with copy, code row with Copy button, share tiles (Messages, Telegram, WhatsApp, Contacts as letter avatars because there are no messenger icon assets), one Share link button.

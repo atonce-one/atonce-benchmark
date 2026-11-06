@@ -1,0 +1,677 @@
+/* Manually maintained source of truth for all ivi visual tokens. ivi has one dark theme: values
+   are flat, there is no [data-theme] layer. Component-specific tokens are named after their
+   component and are used only inside it. */
+@theme {
+  --color-*: initial;
+  --spacing-*: initial;
+  --radius-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+  --font-weight-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+  --breakpoint-*: initial;
+  --container-*: initial;
+  --leading-*: initial;
+  --tracking-*: initial;
+
+  --font-sans: iviSansBase, system-ui, -apple-system, sans-serif;
+
+  /* Only these three weights exist in iviSansBase; anything else is synthesized. */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  --breakpoint-compact: 360px;
+  --breakpoint-tablet: 600px;
+
+  /* ── Surfaces ── */
+  --color-surface-base-page: #000000;
+  --color-surface-base-fullscreen: #000000;
+  --color-surface-base-modal: #131315;
+  --color-surface-base-plate: rgba(255, 255, 255, 0.08);
+  --color-surface-base-elevated: rgba(255, 255, 255, 0.12);
+  --color-surface-base-selected: rgba(255, 255, 255, 0.16);
+  --color-surface-base-weak-plate: #141414;
+  --color-surface-base-weak-elevated: #1f1f1f;
+  --color-surface-base-weak-selected: #292929;
+  --color-surface-brand-primary: #f30745;
+  --color-surface-brand-soft: #ff6e94;
+  --color-surface-brand-pale: #ffb3c7;
+  --color-surface-brand-subtle: #ffdbe5;
+  --color-surface-brand-dark: #9e0b32;
+  --color-surface-brand-transparent: rgba(243, 7, 69, 0.32);
+  --color-surface-brand-hover: #f81652;
+  --color-surface-player-primary: #1f1f1f;
+  --color-surface-player-secondary: #333333;
+  --color-surface-success-primary: #00bf4c;
+  --color-surface-success-soft: #bff1d2;
+  --color-surface-success-transparent24: rgba(0, 191, 76, 0.24);
+  --color-surface-success-transparent12: rgba(0, 191, 76, 0.12);
+  --color-surface-error-primary: #ff542e;
+  --color-surface-error-soft: #ffbaab;
+  --color-surface-error-transparent24: rgba(255, 84, 46, 0.24);
+  --color-surface-error-transparent12: rgba(255, 84, 46, 0.12);
+  --color-surface-info-primary: #00a5ff;
+  --color-surface-kids-primary: #a869f0;
+  --color-surface-kids-transparent24: rgba(168, 105, 240, 0.24);
+  --color-surface-kids-transparent12: rgba(168, 105, 240, 0.12);
+  --color-surface-promo-primary: #ffb100;
+  --color-surface-promo-transparent24: rgba(255, 177, 0, 0.24);
+  --color-surface-promo-transparent12: rgba(255, 177, 0, 0.12);
+
+  /* ── Text ── */
+  --color-text-base-primary: #ffffff;
+  --color-text-base-primary-strong: rgba(255, 255, 255, 0.88);
+  --color-text-base-secondary: rgba(255, 255, 255, 0.72);
+  --color-text-base-tertiary: rgba(255, 255, 255, 0.56);
+  --color-text-inverse-primary: #000000;
+  --color-text-inverse-secondary: #1f1f1f;
+  --color-text-inverse-tertiary: #141414;
+  --color-text-inverse-transparent24: rgba(0, 0, 0, 0.24);
+  --color-text-brand-primary: #f30745;
+  --color-text-brand-soft: #ffb3c7;
+  --color-text-brand-subtle: #ff6e94;
+  --color-text-brand-strong: #9e0b32;
+  --color-text-success-primary: #00bf4c;
+  --color-text-success-soft: #bff1d2;
+  --color-text-success-subtle: #6fe39a;
+  --color-text-success-strong: #052d14;
+  --color-text-error-primary: #ff542e;
+  --color-text-error-soft: #ffbaab;
+  --color-text-error-subtle: #ff8469;
+  --color-text-error-strong: #b33012;
+  --color-text-info-primary: #00a5ff;
+  --color-text-kids-primary: #a869f0;
+  --color-text-promo-primary: #ffb100;
+
+  /* ── Icons ── */
+  --color-icon-base-primary: #ffffff;
+  --color-icon-base-primary-strong: rgba(255, 255, 255, 0.88);
+  --color-icon-base-secondary: rgba(255, 255, 255, 0.72);
+  --color-icon-base-tertiary: rgba(255, 255, 255, 0.56);
+
+  /* ── Borders ── */
+  --color-border-base-primary: #141414;
+  --color-border-base-secondary: #1f1f1f;
+  --color-border-inverse-primary: #ffffff;
+  --color-border-brand-primary: #f30745;
+  --color-border-brand-subtle: #ff6e94;
+  --color-border-overlay-primary: rgba(255, 255, 255, 0.32);
+  --color-border-overlay-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-overlay-medium: rgba(255, 255, 255, 0.16);
+  --color-border-overlay-strong: rgba(255, 255, 255, 0.72);
+  --color-border-success-primary: #00bf4c;
+  --color-border-success-soft: #6fe39a;
+  --color-border-error-primary: #ff542e;
+  --color-border-error-soft: #ff8469;
+  --color-border-info-primary: #00a5ff;
+  --color-border-promo-primary: #ffb100;
+
+  /* ── Scrims ── */
+  --color-scrim-base-strong: rgba(0, 0, 0, 0.92);
+  --color-scrim-base-soft: rgba(0, 0, 0, 0.80);
+  --color-surface-overlay-black24: rgba(0, 0, 0, 0.24);
+
+  /* ── Domain: badge ── */
+  --color-badge-beirut: var(--color-surface-success-primary);
+  --color-badge-madrid: var(--color-surface-brand-primary);
+  --color-badge-hanoi: var(--color-surface-error-primary);
+  --color-badge-alexandria: var(--color-surface-info-primary);
+  --color-badge-york: var(--color-surface-kids-primary);
+  --color-badge-rome: var(--color-surface-promo-primary);
+  --color-badge-dublin: #7A7A7A;
+  --color-badge-osaka: rgba(0, 0, 0, 0.48);
+  --color-badge-shendi: #21d468;
+
+  /* ── Domain: avatar ── */
+  --color-avatar-overlay-bg: rgba(0, 0, 0, 0.72);
+  --color-avatar-name-badge-bg: var(--color-surface-base-weak-elevated);
+  --color-avatar-name-badge-text: var(--color-text-base-secondary);
+
+  /* ── Domain: button ── */
+  --color-button-kioshi-bg: var(--color-surface-brand-primary);
+  --color-button-kioshi-hover: var(--color-surface-brand-hover);
+  --color-button-makoto-bg: var(--color-surface-base-plate);
+  --color-button-makoto-hover: var(--color-surface-base-elevated);
+  --color-button-honoto-bg: rgba(255, 255, 255, 0.48);
+  --color-button-honoto-hover: rgba(255, 255, 255, 0.56);
+  --color-button-ran-border: var(--color-border-overlay-primary);
+  --color-button-ran-border-hover: rgba(255, 255, 255, 0.48);
+  --color-button-badge-kioshi: var(--color-surface-brand-soft);
+  --color-button-badge-secondary: rgba(255, 255, 255, 0.48);
+  --color-button-bulb-color: var(--color-surface-brand-primary);
+  --color-button-primary-pressed: #df063f;
+  --color-button-player-pressed: #181818;
+  --color-button-legacy-white24: rgba(255, 255, 255, 0.24);
+  --color-button-legacy-white88: rgba(255, 255, 255, 0.88);
+  --color-button-legacy-white: #ffffff;
+  --color-button-legacy-brand12: rgba(243, 7, 69, 0.12);
+
+  /* ── Domain: subscription ── */
+  --color-subscription-badge-linus-bg: var(--color-surface-brand-primary);
+  --color-subscription-badge-azom-bg: #ffffff;
+  --color-subscription-badge-gwyn-bg: rgba(20, 20, 20, 0.56);
+
+  /* ── Domain: rating ── */
+  --color-rating-hadus: var(--color-surface-success-primary);
+  --color-rating-jenel: #7e798f;
+  --color-rating-pharaun: #ff6600;
+  --color-rating-hadnin: #f5c518;
+
+  /* ── Domain: blockheader ── */
+  --color-blockheader-text-primary: var(--color-text-base-primary);
+  --color-blockheader-text-secondary: var(--color-text-base-tertiary);
+
+  /* ── Domain: tabbar ── */
+  --color-tabbar-text-active: var(--color-text-base-primary);
+  --color-tabbar-text-inactive: rgba(255, 255, 255, 0.48);
+  --color-tabbar-gradient-start: var(--color-surface-base-page);
+
+  /* ── Domain: series ── */
+  --color-series-text-secondary: var(--color-text-base-tertiary);
+
+  /* ── Domain: simpletile ── */
+  --color-simpletile-bg-idle: var(--color-surface-base-plate);
+  --color-simpletile-bg-idle-hover: var(--color-surface-base-elevated);
+  --color-simpletile-bg-selected: var(--color-surface-base-selected);
+  --color-simpletile-bg-selected-hover: rgba(255, 255, 255, 0.20);
+
+  /* ── Spacing: the 4px grid. 0.5 is the 2px hairline step. ── */
+  --spacing-0: 0px;
+  --spacing-px: 1px;
+  --spacing-0_5: 2px;
+  --spacing-1: 4px;
+  --spacing-1_5: 6px;
+  --spacing-2: 8px;
+  --spacing-2_5: 10px;
+  --spacing-3: 12px;
+  --spacing-3_5: 14px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-7: 28px;
+  --spacing-8: 32px;
+  --spacing-9: 36px;
+  --spacing-10: 40px;
+  --spacing-11: 44px;
+  --spacing-12: 48px;
+  --spacing-14: 56px;
+  --spacing-16: 64px;
+  --spacing-18: 72px;
+  --spacing-20: 80px;
+
+  /* ── Spacing: chrome ── */
+  --spacing-status-bar: 54px;
+  --spacing-tabbar: 48px;
+  --spacing-tabbar-gradient: 118px;
+  --spacing-tabbar-safe-area: 35px;
+
+  /* ── Radii: three steps; circles use rounded-full. ── */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --radius-button-24: 6px;
+  --radius-button-32: 8px;
+  --radius-button-64: 20px;
+
+  /* ── Typography: size + line height. Weight is separate (font-regular / medium / bold). ── */
+  --text-hero: 88px;
+  --text-hero--line-height: 88px;
+  --text-display: 56px;
+  --text-display--line-height: 56px;
+  --text-title-xl: 40px;
+  --text-title-xl--line-height: 44px;
+  --text-title-l: 32px;
+  --text-title-l--line-height: 36px;
+  --text-title-m: 28px;
+  --text-title-m--line-height: 32px;
+  --text-title-s: 24px;
+  --text-title-s--line-height: 28px;
+  --text-subtitle: 20px;
+  --text-subtitle--line-height: 24px;
+  --text-body-l: 17px;
+  --text-body-l--line-height: 22px;
+  --text-body: 15px;
+  --text-body--line-height: 20px;
+  --text-body-relaxed: 15px;
+  --text-body-relaxed--line-height: 22px;
+  --text-callout: 14px;
+  --text-callout--line-height: 18px;
+  --text-caption: 13px;
+  --text-caption--line-height: 16px;
+  --text-footnote: 12px;
+  --text-footnote--line-height: 16px;
+  --text-label: 11px;
+  --text-label--line-height: 14px;
+  --text-micro: 10px;
+  --text-micro--line-height: 12px;
+  --text-nano: 9px;
+  --text-nano--line-height: 11px;
+
+  /* ── Elevation ── */
+  --shadow-avatar-name-badge: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-button-bulb: 0 2px 8px rgba(243, 7, 69, 0.72);
+  --shadow-button-promo: 0 4px 16px rgba(243, 7, 69, 0.32);
+  --shadow-button-promo-hover: 0 4px 20px rgba(243, 7, 69, 0.48);
+
+  /* ── Blur ── */
+  --blur-button-light: 6px;
+  --blur-button-strong: 16px;
+  --blur-tabbar-soft: 8px;
+  --blur-tabbar-strong: 24px;
+
+  /* ══ Base: status bar, map background, preview labels ══ */
+  /* ── Domain: status bar (iOS chrome mock geometry) ── */
+  --spacing-status-bar-compact-inset: 35px;
+  --spacing-status-bar-row: 22px;
+  --spacing-status-bar-icon: 13px;
+  --spacing-status-bar-levels-gap: 7px;
+  --spacing-status-bar-time-offset: 1.5px;
+
+  /* ── Domain: map background (MapLibre placeholder and error overlay) ── */
+  --color-map-background-surface: #e9ecef;
+  --color-map-background-error-surface: rgba(233, 236, 239, 0.92);
+  --color-map-background-error-text: #5c5f62;
+  --leading-map-background-error: 1.4;
+
+  /* ── Preview labels: ivi previews set 14/16 or leave line-height at `normal` ── */
+  --leading-preview-label: 16px;
+  --leading-normal: normal;
+
+  /* ══ Media: avatars, awards, medallions, reviews ══ */
+  /* AvatarGroup: opaque composites of the base plates over the host surface, so overlapping
+     circles never show through each other. */
+  --color-avatar-group-ring-page: var(--color-surface-base-page);
+  --color-avatar-group-ring-plate: var(--color-surface-base-weak-plate);
+  --color-avatar-group-fill-page: var(--color-surface-base-weak-selected);
+  --color-avatar-group-fill-plate: #3a3a3a;
+  --color-avatar-group-fill-pressed-page: var(--color-surface-base-weak-elevated);
+  --color-avatar-group-fill-pressed-plate: #303030;
+  --spacing-avatar-group-overlap: 9px;
+
+  /* Avatar: sizes off the 4px grid tokens, per-size corner radii, name badge geometry. */
+  --spacing-avatar-88: 88px;
+  --spacing-avatar-124: 124px;
+  --spacing-avatar-152: 152px;
+  --spacing-avatar-badge: calc(100% - 8px);
+  --radius-avatar-6: 6px;
+  --radius-avatar-8: 8px;
+  --radius-avatar-20: 20px;
+  --radius-avatar-24: 24px;
+  --radius-avatar-32: 32px;
+  --radius-avatar-badge: 10px;
+
+  /* AvatarPillar: column widths for the 44 / 56 / 72 images; the selection ring is 4px outside a 16px frame. */
+  --spacing-avatar-pillar-small: 76px;
+  --spacing-avatar-pillar-medium: 88px;
+  --spacing-avatar-pillar-large: 104px;
+  --radius-avatar-pillar-ring: 20px;
+
+  /* Awards: award-name tint per medal finish. */
+  --color-awards-gold: #ffd700;
+  --color-awards-silver: #c0c0c0;
+
+  /* Medallion: 82px column of the wide (cobra/zion) caption, 62px compact (falcon/hefty) column,
+     8px compact corners, 9px zion laurel, frosted plate blur. */
+  --spacing-medallion-wide: 82px;
+  --spacing-medallion-compact: 62px;
+  --spacing-medallion-laurel: 9px;
+  --radius-medallion-compact: 8px;
+  --blur-medallion: 32px;
+
+  /* UserReview: card widths per type, minimum heights, decorative quote mark. */
+  --spacing-user-review-quote: 299px;
+  --spacing-user-review-comment: 256px;
+  --spacing-user-review-critique: 423px;
+  --spacing-user-review-min: 176px;
+  --spacing-user-review-quote-min: 160px;
+  --spacing-user-review-quotes: 88px;
+
+  /* RecommendationFeedback: artwork ratio and the reaction button column. */
+  --aspect-recommendation-feedback: 392 / 221;
+  --spacing-recommendation-feedback-action: 100px;
+
+  /* ══ Cards: posters, tiles, promo ══ */
+  /* PosterApp: the vertical app poster and its top-10 rank. */
+  --spacing-poster-app: 109px;
+  --spacing-poster-app-min: 90px;
+  --spacing-poster-rank-fade: 120px;
+  --spacing-poster-rank-digit: 76.14px;
+  --spacing-poster-ranked-image: 93.44%;
+  --aspect-poster: 1 / 1.54;
+  --aspect-poster-ranked: 258.67 / 563.18;
+  --text-poster-rank: 72px;
+  --text-poster-rank--line-height: 80px;
+
+  /* SlimPosterBlock: card geometry per layout type. */
+  --spacing-poster-slim: 152px;
+  --spacing-poster-slim-h: 232px;
+  --spacing-poster-teaser-h: 263px;
+  --spacing-poster-collection: 504px;
+  --spacing-poster-collection-h: 180px;
+  --spacing-poster-mini-promo: 284px;
+  --spacing-poster-mini-promo-h: 136px;
+  --spacing-poster-plate: 264px;
+  --spacing-poster-plate-thumb: 60px;
+  --spacing-poster-plate-thumb-h: 90px;
+  --spacing-poster-horizontal: 168px;
+  --spacing-poster-horizontal-h: 96px;
+  --spacing-poster-episode-h: 86px;
+  --spacing-poster-thumb-band: 37%;
+  --spacing-poster-audio: 163px;
+  --spacing-poster-stack: min(259px, calc(100vw - 24px));
+  --spacing-poster-stack-art: 195px;
+  --spacing-poster-stack-card: 91.398%;
+  --spacing-poster-stack-step: 4.303%;
+  --spacing-poster-stack-step-2: 8.602%;
+  --radius-poster-alt: 8px;
+  --color-poster-overlay: rgba(0, 0, 0, 0.72);
+  --shadow-poster-stack: -4px 4px 12px rgba(0, 0, 0, 0.25);
+  --blur-poster-stack: 20.968px;
+  --blur-poster-ambient: 50px;
+  --animate-poster-shimmer: poster-shimmer 1.5s infinite;
+
+  @keyframes poster-shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* PosterShelf */
+  --spacing-poster-shelf-heading: 237px;
+  --spacing-poster-shelf-see-all: 143px;
+
+  /* FixedSlimPosterBlock / PosterUprightBlock: person cards. */
+  --spacing-fixed-slim-poster-alra: 104px;
+  --spacing-fixed-slim-poster-compact: 73px;
+  --spacing-fixed-slim-poster-line-compact: 11px;
+  --spacing-poster-upright: 104px;
+
+  /* BroadPosterBlock */
+  --spacing-broad-poster: 104px;
+  --spacing-broad-poster-image: 68px;
+
+  /* Tile */
+  --spacing-tile: 152px;
+  --spacing-tile-compact-h: 108px;
+  --spacing-tile-regular-h: 120px;
+  --spacing-tile-tornor-h: 88px;
+  --spacing-tile-content-h: 60px;
+  --shadow-tile-notification: 0 2px 8px var(--color-surface-brand-primary);
+
+  /* SimpleTile: the feed category chip has its own selected fill. */
+  --color-simpletile-feed-bg-selected: var(--color-border-overlay-primary);
+
+  /* BrickTile */
+  --spacing-brick-tile: 328px;
+  --spacing-brick-tile-amlofe: 208px;
+  --spacing-brick-tile-elnasa-h: 104px;
+  --spacing-brick-tile-phine-h: 120px;
+  --spacing-brick-tile-grysho-h: 136px;
+  --spacing-brick-tile-zati-h: 160px;
+  --spacing-brick-tile-amlofe-h: 108px;
+
+  /* CategoryTabs: the ambient artwork behind the feed chips. */
+  --spacing-category-tabs-ambient-h: 220px;
+  --spacing-category-tabs-ambient-offset: 54px;
+  --blur-category-tabs-ambient: 120px;
+  --shadow-category-tabs-selected: inset 0 0 0 1px var(--color-border-overlay-strong);
+
+  /* PromoCard / PromoSlider */
+  --spacing-promo-card-min-h: 438px;
+  --spacing-promo-card-min-h-compact: 380px;
+  --spacing-promo-card-scrim: 35%;
+  --spacing-promo-card-logo: 216px;
+  --spacing-promo-card-logo-h: 100px;
+  --spacing-promo-card-logo-max-h: 140px;
+  --aspect-promo-card-slider: 0.893;
+  --spacing-promo-slider-item: calc(100vw - 48px);
+  --spacing-promo-slider-item-max: 344px;
+
+  /* ══ Subscription ══ */
+  /* SubscriptionCard */
+  --color-subscription-card-unavailable-bg: rgba(20, 20, 20, 0.32);
+  --spacing-subscription-card-posters: 176px;
+  --shadow-subscription-card-bulb-active: 0 2px 8px rgba(0, 191, 76, 0.72);
+  --shadow-subscription-card-bulb-inactive: 0 2px 8px rgba(243, 7, 69, 0.72);
+
+  /* SubscriptionHero: the poster fan is laid out in shares of the 392×320 artwork frame. */
+  --spacing-subscription-hero-gallery: 440px;
+  --spacing-subscription-hero-fade: 58px;
+  --spacing-subscription-hero-glow-x: 13.64%;
+  --spacing-subscription-hero-glow-y: 37.31%;
+  --spacing-subscription-hero-glow-w: 127.28%;
+  --spacing-subscription-hero-glow-h: 174.33%;
+  --spacing-subscription-hero-far-w: 29.592%;
+  --spacing-subscription-hero-far-h: 57.813%;
+  --spacing-subscription-hero-far-top: 25.56%;
+  --spacing-subscription-hero-far-left: 1.66%;
+  --spacing-subscription-hero-far-right: 1.65%;
+  --spacing-subscription-hero-near-w: 35.46%;
+  --spacing-subscription-hero-near-h: 68.75%;
+  --spacing-subscription-hero-near-top: 16.43%;
+  --spacing-subscription-hero-near-left: 11.41%;
+  --spacing-subscription-hero-near-right: 11.22%;
+  --spacing-subscription-hero-center-w: 53.061%;
+  --spacing-subscription-hero-center-left: 23.47%;
+  /* figmaFan exports include their frame, so the image overflows its poster slot. */
+  --spacing-subscription-hero-near-crop-x: 25.9%;
+  --spacing-subscription-hero-near-crop-y: 12.73%;
+  --spacing-subscription-hero-near-crop-w: 151.8%;
+  --spacing-subscription-hero-near-crop-h: 132.73%;
+  --spacing-subscription-hero-center-crop-x: 23.08%;
+  --spacing-subscription-hero-center-crop-y: 12.5%;
+  --spacing-subscription-hero-center-crop-w: 146.16%;
+  --spacing-subscription-hero-center-crop-h: 130%;
+
+  /* SubscriptionPack */
+  --spacing-subscription-pack: 160px;
+  --spacing-subscription-pack-min: 140px;
+  --spacing-subscription-pack-min-h: 106px;
+  --spacing-subscription-pack-glow-w: 180px;
+  --spacing-subscription-pack-glow-h: 60px;
+  --radius-subscription-pack-glow: 50%;
+  --blur-subscription-pack-glow: 20px;
+  --leading-subscription-pack-price: 24px;
+  --color-subscription-pack-ring-selected: rgba(255, 255, 255, 0.2);
+  --color-subscription-pack-tone-success: var(--color-badge-beirut);
+  --color-subscription-pack-tone-billing: var(--color-badge-hanoi);
+  --color-subscription-pack-tone-frozen: var(--color-badge-alexandria);
+
+  /* SubscriptionPlanPicker */
+  --spacing-subscription-plan-picker-preview: 392px;
+
+  /* SubscriptionPromoCard */
+  --spacing-subscription-promo-card: 270px;
+  --spacing-subscription-promo-card-media: 233px;
+  --spacing-subscription-promo-card-image-h: 190px;
+
+  /* ProfileFooter */
+  --color-profile-footer-hover-bg: rgba(243, 7, 69, 0.08);
+
+  /* ProfileMenu */
+  --spacing-profile-menu-tile: 105px;
+
+  /* StorageUsageBar */
+  --radius-storage-usage-bar: 2px;
+  --shadow-storage-usage-bar-ivi: 0 2px 16px rgba(243, 7, 69, 0.32);
+  --spacing-storage-usage-bar-preview: 392px;
+
+  /* ══ Navigation ══ */
+  /* SearchPromptCard: fixed 208×108 card with a 12px backdrop blur. */
+  --spacing-search-prompt-card-w: 208px;
+  --spacing-search-prompt-card-h: 108px;
+  --blur-search-prompt-card: 12px;
+
+  /* QuickActionPlank: Figma widths per artwork type; the raster image overhangs the top edge. */
+  --spacing-quick-action-plank-min-h: 96px;
+  --spacing-quick-action-plank-empty: 179px;
+  --spacing-quick-action-plank-vector: 193px;
+  --spacing-quick-action-plank-raster: 392px;
+  --spacing-quick-action-plank-raster-inset: 136px;
+  --spacing-quick-action-plank-image: 120px;
+
+  /* QuickActionGrid: below this container width the grid collapses to one column. */
+  --container-quick-action-grid-narrow: 300px;
+  --spacing-quick-action-grid-preview-narrow: 280px;
+
+  /* SearchPanel: heading column width, the chrome it clears in viewport placement (status bar 54
+     + bottom chrome 154) and the phone-width preview stages. */
+  --spacing-search-panel-heading: 328px;
+  --spacing-search-panel-viewport-inset: 208px;
+  --spacing-search-panel-preview: 392px;
+  --spacing-search-panel-preview-narrow: 320px;
+
+  /* BlockHeader: the large (zylros) thumbnail, the arrow box matching a 17/22 header line and the
+     preview column. */
+  --spacing-block-header-thumbnail-l: 52px;
+  --spacing-block-header-arrow-body-l: 22px;
+  --spacing-block-header-preview: 480px;
+
+  /* ScrollableTabs: bottom inset that centres the small edge arrow on the tab label. */
+  --spacing-scrollable-tabs-arrow-s-bottom: 18px;
+
+  /* Navbar: height of the compact bar, the account row and an icon-only bar button. */
+  --spacing-navbar-row: 52px;
+  /* Navbar preview labels are 14px on a 16px line. */
+  --leading-navbar-preview-label: 16px;
+
+  /* TabBarApp: backdrop height (bar + safe area + fade), the 10px label on a 16px line, the home
+     indicator, the mini-player blur and cover radius, the near-transparent surface that gives the
+     blur layers their own backdrop, and the preview stages. */
+  --spacing-tabbar-backdrop: calc(var(--spacing-tabbar) + var(--spacing-tabbar-safe-area) + var(--spacing-tabbar-gradient));
+  --spacing-tabbar-wide-item: 80px;
+  --spacing-tabbar-home-indicator: 144px;
+  --spacing-tabbar-home-indicator-compact: 134px;
+  --spacing-tabbar-home-indicator-h: 5px;
+  --spacing-tabbar-indicator-only: 34px;
+  --spacing-tabbar-preview: 392px;
+  --spacing-tabbar-preview-narrow: 320px;
+  --leading-tabbar-label: 16px;
+  --leading-tabbar-preview-label: 20px;
+  --blur-tabbar-player: 28px;
+  --radius-tabbar-player-cover: calc(var(--radius-lg) / 2);
+  --color-tabbar-blur-surface: rgba(0, 0, 0, 0.001);
+
+  /* ══ Controls: button, badges, fields, cells ══ */
+  /* ── Domain: button ── */
+  --spacing-button-46: 46px;
+  --spacing-button-bulb-offset: 5px;
+  --spacing-button-badge-small-x: 5px;
+  --spacing-button-preview-label: 160px;
+  --color-button-success-hover: color-mix(in srgb, var(--color-surface-success-primary), var(--color-text-base-primary) 8%);
+  --color-button-success-pressed: color-mix(in srgb, var(--color-surface-success-primary), var(--color-surface-base-page) 12%);
+
+  /* ── Domain: badge (TextBadge) ── */
+  --radius-badge: 10px;
+  --radius-badge-promo: 8px;
+  --spacing-badge-icon: 9px;
+  --blur-badge-promo: 12px;
+  --shadow-badge-beirut: 0 4px 12px color-mix(in srgb, var(--color-badge-beirut) 40%, transparent);
+  --shadow-badge-madrid: 0 4px 12px color-mix(in srgb, var(--color-badge-madrid) 40%, transparent);
+  --shadow-badge-hanoi: 0 4px 12px color-mix(in srgb, var(--color-badge-hanoi) 40%, transparent);
+  --shadow-badge-alexandria: 0 4px 12px color-mix(in srgb, var(--color-badge-alexandria) 40%, transparent);
+  --shadow-badge-york: 0 4px 12px color-mix(in srgb, var(--color-badge-york) 40%, transparent);
+
+  /* ── Domain: subscription badge (artwork boxes are shares of the badge) ── */
+  --spacing-subscription-badge-shutu: 22px;
+  --spacing-subscription-badge-zellu: 18px;
+  --radius-subscription-badge: 17%;
+  --spacing-subscription-badge-ivi-w: 54%;
+  --spacing-subscription-badge-amediateka-w: 72%;
+  --spacing-subscription-badge-paramount-w: 71%;
+  --spacing-subscription-badge-paramount-h: 63%;
+  --spacing-subscription-badge-start-h: 44%;
+  --spacing-subscription-badge-ruble-w: 38%;
+  --spacing-subscription-badge-ruble-h: 46%;
+  --spacing-subscription-badge-tv-w: 63%;
+  --spacing-subscription-badge-tv-h: 56%;
+  --spacing-subscription-badge-pull-w: 44%;
+  --spacing-subscription-badge-pull-h: 38%;
+  --spacing-subscription-badge-pull-inset: 28%;
+  --spacing-subscription-badge-kinopoisk-top: 15%;
+  --spacing-subscription-badge-kinopoisk-left: 30%;
+  --spacing-subscription-badge-kinopoisk-icon: 70%;
+
+  /* ── Domain: rating plate ── */
+  --radius-rating-plate-s: 8px;
+  --color-rating-plate-jenel: var(--color-badge-dublin);
+
+  /* ── Domain: input ── */
+  --color-input-search-placeholder: color-mix(in srgb, var(--color-text-base-primary) 48%, transparent);
+
+  /* ── Domain: text area ── */
+  --radius-text-area: 24px;
+  --spacing-text-area-max: 240px;
+
+  /* ── Domain: slider button ── */
+  --color-slider-button-track: color-mix(in srgb, var(--color-surface-brand-dark) 72%, transparent);
+  --color-slider-button-fill: color-mix(in srgb, var(--color-surface-brand-primary) 64%, transparent);
+  --radius-slider-button-fill: 14px;
+  --spacing-slider-button-arrow: 19px;
+
+  /* ── Domain: cell ── */
+  --spacing-cell-text-block: 34px;
+  --spacing-cell-bank-card-slot: 68px;
+
+  /* ── Domain: cell group ── */
+  --radius-cell-group-subscription: 24px;
+
+  /* ── Domain: countries ── */
+  --spacing-countries-tile: 120px;
+
+  /* ── Domain: card actions ── */
+  --spacing-card-actions-docked-x: 18px;
+  --radius-card-actions-large: 20px;
+
+  /* ══ Player, series, shorts ══ */
+  /* Series: card geometry of the trailer/series/horizontal layouts and the wide Gak/Kis/feed cards. */
+  --color-series-poster-scrim: rgba(0, 0, 0, 0.72);
+  --spacing-series-card: 176px;
+  --spacing-series-progress-overlay: 86px;
+  --spacing-series-gak-width: 328px;
+  --spacing-series-gak-height: 184px;
+  --spacing-series-gak-overlay: 88px;
+  --spacing-series-kis-width: 237px;
+  --spacing-series-kis-height: 133px;
+  --spacing-series-kis-overlay-top: 39.85%;
+  --spacing-series-feed: min(259px, calc(100vw - 24px));
+  --leading-series-overlay-date: 24px;
+
+  /* SeriesMetadataAndCta */
+  --spacing-series-metadata-title-art: 60px;
+  --tracking-series-metadata-overline: 2px;
+
+  /* SeriesDownloadHeader: selected season chip on the download screen. */
+  --color-series-download-season-selected: rgba(255, 255, 255, 0.32);
+
+  /* EpisodeDownloadList: 16:9 still of a row. */
+  --spacing-episode-download-still-width: 119px;
+  --spacing-episode-download-still-height: 67px;
+
+  /* Player: inline trailer frame radius; the feed progress bar is inset 16px on both sides. */
+  --radius-player: 20px;
+  --spacing-player-feed-progress: calc(100% - 32px);
+
+  /* PlayerAndActions: feed overlay copy sits above the progress bar and left of the action column. */
+  --spacing-player-feed-logo: 140px;
+  --spacing-player-feed-info-bottom: 34px;
+  --spacing-player-feed-info-right: 108px;
+
+  /* ShortsFeed: scrims cover a share of the slide; the copy clears the tab bar and the home indicator. */
+  --spacing-shorts-scrim-top: 28%;
+  --spacing-shorts-scrim-bottom: 62%;
+  --spacing-shorts-content-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  --spacing-shorts-preview: 375px;
+
+  /* FeedPostCard: blurred artwork glow behind the plate variant. */
+  --blur-feed-post-ambient: 36px;
+}

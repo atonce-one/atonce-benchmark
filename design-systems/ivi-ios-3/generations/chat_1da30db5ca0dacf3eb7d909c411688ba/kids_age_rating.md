@@ -1,0 +1,1 @@
+Kids profile step 3 of 5: pick the maximum age rating (0+, 6+, 12+). Uses single-select rating cards with example posters, and Continue goes to kids_parental_controls.

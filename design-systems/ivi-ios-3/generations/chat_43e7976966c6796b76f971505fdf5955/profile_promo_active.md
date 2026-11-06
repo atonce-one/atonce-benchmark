@@ -1,0 +1,1 @@
+Profile (4 of 4) after the bank promo is activated: same chrome, header and settings list as profile_bank_promo; the subscription block shows the 'Bank promo active' badge with the '6 months free until 12 June 2026' note. The partner bank banner is not shown.

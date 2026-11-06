@@ -1,0 +1,1 @@
+Home feed of the film diary: a sticky large-title Activity navbar, a Popular this week poster shelf, a From friends list of watched, rated and reviewed activity cards with half-star ratings and likes, and the sticky tab bar.

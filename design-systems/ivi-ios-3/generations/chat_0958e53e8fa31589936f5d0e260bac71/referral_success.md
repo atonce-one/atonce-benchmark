@@ -1,0 +1,1 @@
+Referral flow step 6: reward earned — gift icon, headline, friend sentence, updated subscription end date cell and one Keep watching button.

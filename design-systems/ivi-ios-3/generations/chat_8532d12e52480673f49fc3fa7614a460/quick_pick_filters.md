@@ -1,0 +1,1 @@
+Quick pick step 2 of 2: two single-choice filter groups (time available, company) and a Show picks button leading to the results.

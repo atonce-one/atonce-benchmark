@@ -1,0 +1,1 @@
+Notifications inbox (screen 3 of 4): All/Unread chips, an unread counter, four series alerts with posters and unread dots that link to series_notify or push_episode_player, and the tab bar pinned to the bottom. The Asset Manager had no posters for The Last of Us, Dark or Fargo, so the rows use series that do have posters.

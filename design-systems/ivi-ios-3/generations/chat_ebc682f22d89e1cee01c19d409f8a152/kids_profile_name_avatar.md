@@ -1,0 +1,1 @@
+Kids profile creation step 2 of 5: large preview of the chosen character, a 'Child's name' input with an error after clearing, an 8-character avatar grid, and a pinned Continue button. No character avatar images exist in Asset Manager (only cartoon posters), so the avatars use letter avatars.

@@ -1,0 +1,1 @@
+Gift flow step 3: pinned Navbar "Recipient" and one recipient form (name, Email/Phone contact with validation, plain personal message input with no send button, Now/Choose date delivery, Continue disabled until valid).

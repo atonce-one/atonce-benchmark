@@ -1,0 +1,1 @@
+Step 3 of the movie checkout: the purchase is confirmed, the rental is active for 30 days, a receipt is shown and the user can start watching.

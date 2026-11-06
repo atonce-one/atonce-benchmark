@@ -1,0 +1,1 @@
+Your year on ivi — story card 1 of 6: 1 248 hours watched; progress bar fixed to 6 equal segments with the first active.

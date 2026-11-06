@@ -1,0 +1,1 @@
+Checkout success: overline and confirmation line follow the ?plan= query parameter (basic | standard | premium, default standard).

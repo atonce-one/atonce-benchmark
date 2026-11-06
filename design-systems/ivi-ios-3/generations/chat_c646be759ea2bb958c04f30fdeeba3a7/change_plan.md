@@ -1,0 +1,1 @@
+Change plan: compare Monthly, Annual and Premium 4K plans in a rail, switch with the picker's single continue button, and see the selected plan's included features.

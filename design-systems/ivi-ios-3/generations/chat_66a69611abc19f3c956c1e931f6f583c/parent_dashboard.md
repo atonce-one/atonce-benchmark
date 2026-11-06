@@ -1,0 +1,1 @@
+Parental control dashboard: kids profiles with today's watch time vs. limit and age rating, plus shortcuts to the weekly report and restrictions.

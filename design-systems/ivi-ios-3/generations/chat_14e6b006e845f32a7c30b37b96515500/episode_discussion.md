@@ -1,0 +1,1 @@
+Shōgun S1E5 episode page: series player at 62%, metadata with Continue watching, and a 3-comment spoiler-safe discussion preview (episode 7 comment hidden until tapped) linking to comments_all.

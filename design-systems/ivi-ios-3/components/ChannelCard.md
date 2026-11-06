@@ -1,0 +1,1 @@
+One TV-channel card: logo plate, name, program and a short note.

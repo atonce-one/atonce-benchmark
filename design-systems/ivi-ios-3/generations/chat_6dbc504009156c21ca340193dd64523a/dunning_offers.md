@@ -1,0 +1,1 @@
+Dunning step 4: keep the user with a cheaper plan (SubscriptionPlanPicker) or split the 399 ₽ payment into 4 parts, plus a retry fallback.

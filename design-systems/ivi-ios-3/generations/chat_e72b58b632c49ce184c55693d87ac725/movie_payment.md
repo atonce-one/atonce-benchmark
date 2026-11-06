@@ -1,0 +1,1 @@
+Step 2 of the movie checkout: order summary, payment method choice, promo code and pinned Pay 199 ₽ button.

@@ -1,0 +1,44 @@
+@import "./styles/build.css";
+
+@font-face {
+  font-family: "iviSansBase";
+  src:
+    url("/asset-manager/ivi/ios/files/fonts/iviSansBase-Regular.woff2") format("woff2"),
+    url("/asset-manager/ivi/ios/files/fonts/iviSansBase-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "iviSansBase";
+  src: url("/asset-manager/ivi/ios/files/fonts/iviSansBase-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "iviSansBase";
+  src: url("/asset-manager/ivi/ios/files/fonts/iviSansBase-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  background: var(--color-surface-base-page);
+  color: var(--color-text-base-primary);
+  font-family: var(--font-sans);
+  /* Preflight sets 1.5; ivi layouts are drawn against the browser's normal line box. */
+  line-height: normal;
+}
+
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,1 @@
+Home · Continue watching: one row of wide episode cards with progress, remaining time and the device each title was last watched on (TV, iPad, iPhone).

@@ -1,0 +1,1 @@
+Family hub: seats summary with AvatarGroup, member list with Owner badge, Manage/Remove actions and an Invite a member row (letter-initial avatars).

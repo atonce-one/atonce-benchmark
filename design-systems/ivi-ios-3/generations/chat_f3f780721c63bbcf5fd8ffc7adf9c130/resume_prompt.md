@@ -1,0 +1,1 @@
+Resume sheet: continue a title from 32:14 started on Living Room TV, or start over. Uses a Last of Us extras still as the episode frame because no dedicated episode still was found.

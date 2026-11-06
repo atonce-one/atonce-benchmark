@@ -1,0 +1,1 @@
+Bottom tab bar. Labels are the Russian app names.

@@ -1,0 +1,1 @@
+Home feed with the 'Daily movie quiz' PromoCard banner (Play now → quiz_question) and a 'Popular this week' poster shelf.

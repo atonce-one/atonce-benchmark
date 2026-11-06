@@ -1,0 +1,1 @@
+Referral tracker: summary of 28 days earned with an Invite more action, and a Friends list of four invited friends with their status badges.

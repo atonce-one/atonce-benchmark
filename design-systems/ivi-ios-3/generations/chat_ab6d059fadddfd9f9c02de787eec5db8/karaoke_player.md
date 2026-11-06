@@ -1,0 +1,1 @@
+Karaoke player for 'Neon Heart' (song 3 of 14) with synced lyrics overlay, mic level toggle and Songs/Finish actions; stage still is the closest available library image, no dedicated Starlight Avenue still exists.

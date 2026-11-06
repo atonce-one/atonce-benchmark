@@ -1,0 +1,1 @@
+Shared playlist screen 2: sticky back navbar, hero header with cover, both avatars and status, an in-flow empty message (tertiary icon and caption), and one Add titles button calling onAddTitles.

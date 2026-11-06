@@ -1,0 +1,1 @@
+Connect to TV: pinned Navbar and one 'Nearby devices' CellGroup with three Smart TV rows; tapping an Available row starts pairing and moves the pairing states along.

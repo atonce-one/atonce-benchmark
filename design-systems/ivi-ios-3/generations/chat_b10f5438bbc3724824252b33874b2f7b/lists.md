@@ -1,0 +1,1 @@
+Lists: the user's ranked lists. The featured 'Best of 2026' list is shown as a numbered 3-column poster grid, with other lists below as poster shelves.

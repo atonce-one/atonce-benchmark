@@ -1,0 +1,1 @@
+Profile page for the film diary: avatar header, stats, four favourite films, the user's ratings and recent activity. The DS has no stock user photo, so the avatar uses the photo from the actor example.

@@ -1,0 +1,1 @@
+Diary: viewing history grouped by month, with day, poster, title, year, half-star ratings, rewatch badges and like hearts.

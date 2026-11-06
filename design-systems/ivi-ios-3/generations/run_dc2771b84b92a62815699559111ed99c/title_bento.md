@@ -1,0 +1,1 @@
+Title detail page: the standard PlayerAndActions on top as on the series page, then a two-column bento grid (gap-2, rounded-lg, plate surface, p-4) with title and Watch, ratings, synopsis, cast, trailers, facts, languages, actions and similar titles. CandidateBentoGrid/Tile were not available, so the grid is built from token-only layout markup.

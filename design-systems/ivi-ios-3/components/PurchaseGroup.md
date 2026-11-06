@@ -1,0 +1,1 @@
+A buy or rent heading over two quality-and-price cards.

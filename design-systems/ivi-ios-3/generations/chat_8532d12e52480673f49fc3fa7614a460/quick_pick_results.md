@@ -1,0 +1,1 @@
+Screen 4 of 4 of the 'What to watch tonight?' quick pick: a pinned Navbar and a swipeable stack of cozy titles with Not now, Watch and Shuffle actions.

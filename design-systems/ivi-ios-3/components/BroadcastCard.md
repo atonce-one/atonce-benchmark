@@ -1,0 +1,1 @@
+One live-broadcast card: still, badge, title and episode line.

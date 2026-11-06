@@ -1,0 +1,1 @@
+Cancel subscription, step 4 of 5: pick one reason from a single-choice list, then Continue to the retention offer or keep the subscription.

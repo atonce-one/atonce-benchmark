@@ -1,0 +1,1 @@
+Promo flow screen 4/5: subscription active until 14 July, renewal plate with Manage subscription, pinned Start watching button to promo_home.

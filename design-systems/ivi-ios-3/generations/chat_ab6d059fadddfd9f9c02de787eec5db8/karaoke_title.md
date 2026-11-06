@@ -1,0 +1,1 @@
+Title page of the musical 'Starlight Avenue' with a Sing along toggle that switches the CTA to karaoke mode and a Songs row leading to karaoke_songs. No exact key-art asset exists; a performer poster from Asset Manager is used.

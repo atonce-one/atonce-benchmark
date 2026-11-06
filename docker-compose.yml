@@ -1,0 +1,12 @@
+services:
+  benchmark:
+    build: .
+    volumes:
+      - .:/app
+      - venv:/app/.venv
+      - node_modules:/app/node_modules
+    command: ["uv", "run", "pytest"]
+
+volumes:
+  venv:
+  node_modules:

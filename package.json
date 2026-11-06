@@ -1,0 +1,10 @@
+{
+  "name": "atonce-evals",
+  "private": true,
+  "dependencies": {
+    "@types/react": "^19.2.15",
+    "@types/react-dom": "^19.2.3",
+    "csstype": "^3.2.3",
+    "typescript": "~5.8.3"
+  }
+}

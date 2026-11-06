@@ -1,0 +1,1 @@
+TV remote: a pinned Navbar with the connected TV name, and a remote section with a flex-laid-out touchpad (arrows around the OK ring, hint at the bottom), Back (left arrow)/Home, play/pause, ±10 s seek and volume with mute.

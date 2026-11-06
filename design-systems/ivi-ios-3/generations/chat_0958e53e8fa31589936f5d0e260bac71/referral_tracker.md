@@ -1,0 +1,1 @@
+Referral tracker: a summary of free days earned and a list of invited friends with status badges, plus an Invite more button.

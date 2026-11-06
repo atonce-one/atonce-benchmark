@@ -1,0 +1,1 @@
+Review detail: film row, author with half-star rating, full multi-paragraph review, like button, comments thread and a sticky reply field. No dedicated film-poster asset found in Asset Manager; reuses the DS catalogue poster path from the series screen.

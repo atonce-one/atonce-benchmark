@@ -1,0 +1,1 @@
+Live match page: opaque status bar pushing content down, live 16:9 Player with football poster (no progress), score header, Events/Lineups tabs with a team switch.

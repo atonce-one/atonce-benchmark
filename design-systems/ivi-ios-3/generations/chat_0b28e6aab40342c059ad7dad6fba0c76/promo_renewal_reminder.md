@@ -1,0 +1,1 @@
+Lock screen with one ivi push notification 3 days before the 399 ₽ renewal. It opens expanded, so the full body and the Manage subscription link show right away. Tap opens the app, the link routes to subscription management, and the chevron or a long press expands/collapses. The wallpaper (search-background.jpeg) is drawn through the notification section's wallpaperSrc.

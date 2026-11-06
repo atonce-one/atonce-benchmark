@@ -1,0 +1,160 @@
+from pathlib import Path
+
+import pytest
+
+from benchmark.catalog import DesignSystem
+from benchmark.screen import Screen, ScreenParser
+
+COMPONENTS = {
+    "Navbar": (
+        "Section, top of the screen only.",
+        "type Props = { title?: string };\nexport const Navbar = ({ title }: Props) => <header>{title}</header>;\n",
+    ),
+    "Sticky": (
+        "Part, not a section. Pins chrome.",
+        "import type { ReactNode } from 'react';\ntype Props = { side?: 'top' | 'bottom'; children?: ReactNode };\n"
+        "export const Sticky = ({ children }: Props) => <div>{children}</div>;\n",
+    ),
+    "PosterShelf": (
+        "Section. A shelf of posters.",
+        "type Props = { title?: string; posters?: { imageSrc: string }[] };\n"
+        "export const PosterShelf = ({ title }: Props) => <section>{title}</section>;\n",
+    ),
+    "Button": (
+        "Part, not a section. A wide button.",
+        "type Props = { label: string };\nexport const Button = ({ label }: Props) => <button>{label}</button>;\n",
+    ),
+}
+BUILD_CSS = ".flex{display:flex}.mt-2{margin-top:.5rem}.hover\\:bg-x:hover{opacity:.5}\n"
+GOOD_SCREEN = """import { useState } from 'react';
+import { Navbar } from '@ds/components/Navbar';
+import { PosterShelf } from '@ds/components/PosterShelf';
+import { Sticky } from '@ds/components/Sticky';
+
+export function GoodScreen() {
+    const [count] = useState(0);
+    return (
+        <>
+            <Sticky side="top">
+                <Navbar title="Hi" />
+            </Sticky>
+            <PosterShelf title={`Items ${count}`} posters={[{ imageSrc: '/asset-manager/ivi/ios/files/a.jpg' }]} />
+        </>
+    );
+}
+"""
+BAD_SCREEN = """import { Button } from '@ds/components/Button';
+import { Missing } from '@ds/components/Missing';
+import { Card } from './components/Card';
+import clsx from 'clsx';
+
+function BadScreen() {
+    return (
+        <div className="flex mt-2 p-[13px]" style={{ padding: 4 }}>
+            <Button label="x" />
+            <Card />
+            <Missing />
+            <img src="https://example.com/a.png" className={clsx('flex')} />
+        </div>
+    );
+}
+
+export default BadScreen;
+export { BadScreen };
+"""
+ROOT_SCREEN = """import { Navbar } from './components/Navbar';
+import { PosterShelf } from './components/PosterShelf';
+import { Sticky } from './components/Sticky';
+
+export function RootScreen() {
+    return (
+        <>
+            <Sticky side="top">
+                <Navbar title="Root" />
+            </Sticky>
+            <PosterShelf title="Shelf" />
+        </>
+    );
+}
+"""
+ALIASED_SCREEN = """import { PosterShelf } from '@/components/PosterShelf';
+
+export function AliasedScreen() {
+    return (
+        <>
+            <PosterShelf title="Aliased" />
+        </>
+    );
+}
+"""
+COPIED_SCREEN = """import { Button } from './components/Button';
+import { Card } from './components/Card';
+import { PosterShelf } from '@ds/components/PosterShelf';
+
+export function CopiedScreen() {
+    return (
+        <>
+            <PosterShelf title="Copied" />
+            <Card />
+            <Button label="x" />
+        </>
+    );
+}
+"""
+CARD_SOURCE = "export const Card = () => <div />;\n"
+
+
+def _component_file(name: str) -> str:
+    description, source = COMPONENTS[name]
+    return f"/**\n * {description}\n */\n{source}"
+
+
+@pytest.fixture(scope="session")
+def ds_root(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    root = tmp_path_factory.mktemp("ds")
+    (root / "components").mkdir()
+    for name in COMPONENTS:
+        (root / "components" / f"{name}.tsx").write_text(_component_file(name))
+    (root / "styles").mkdir()
+    (root / "styles" / "build.css").write_text(BUILD_CSS)
+    (root / "generations" / "u").mkdir(parents=True)
+    (root / "generations" / "u" / "good.tsx").write_text(GOOD_SCREEN)
+    (root / "generations" / "u" / "bad.tsx").write_text(BAD_SCREEN)
+    (root / "root.tsx").write_text(ROOT_SCREEN)
+    (root / "generations" / "w").mkdir()
+    (root / "generations" / "w" / "aliased.tsx").write_text(ALIASED_SCREEN)
+    (root / "generations" / "v" / "components").mkdir(parents=True)
+    (root / "generations" / "v" / "copied.tsx").write_text(COPIED_SCREEN)
+    (root / "generations" / "v" / "components" / "Button.tsx").write_text(_component_file("Button"))
+    (root / "generations" / "v" / "components" / "Card.tsx").write_text(CARD_SOURCE)
+    return root
+
+
+@pytest.fixture(scope="session")
+def ds(ds_root: Path) -> DesignSystem:
+    return DesignSystem.load(ds_root)
+
+
+@pytest.fixture(scope="session")
+def good(ds_root: Path) -> Screen:
+    return ScreenParser().parse(ds_root / "generations" / "u" / "good.tsx")
+
+
+@pytest.fixture(scope="session")
+def bad(ds_root: Path) -> Screen:
+    return ScreenParser().parse(ds_root / "generations" / "u" / "bad.tsx")
+
+
+@pytest.fixture(scope="session")
+def root_screen(ds_root: Path) -> Screen:
+    return ScreenParser().parse(ds_root / "root.tsx")
+
+
+@pytest.fixture(scope="session")
+def aliased(ds_root: Path) -> Screen:
+    return ScreenParser().parse(ds_root / "generations" / "w" / "aliased.tsx")
+
+
+@pytest.fixture(scope="session")
+def copied(ds_root: Path) -> Screen:
+    return ScreenParser().parse(ds_root / "generations" / "v" / "copied.tsx")

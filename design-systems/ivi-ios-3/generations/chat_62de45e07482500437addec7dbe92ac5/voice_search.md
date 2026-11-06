@@ -1,0 +1,1 @@
+Voice search listening state: pinned navbar with close, Listening… caption, recognised text with a pending last word, animated waveform and a round mic stop button.

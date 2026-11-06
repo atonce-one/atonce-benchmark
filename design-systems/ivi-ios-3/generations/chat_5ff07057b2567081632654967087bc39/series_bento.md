@@ -1,0 +1,1 @@
+Breaking Bad series detail as a bento grid: hero card with the player/Watch button kept unchanged; the other tiles were tidied up with even p-4 padding, matching headers, square rating and trailer tiles, a 2×2 facts grid and an actions row.

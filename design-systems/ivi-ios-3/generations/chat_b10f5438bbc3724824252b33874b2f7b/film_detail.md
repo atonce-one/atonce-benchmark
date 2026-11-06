@@ -1,0 +1,1 @@
+Film page for a Letterboxd-style diary: backdrop hero, poster with title facts, Log/Watchlist/Like actions, rating histogram, cast and top reviews. No dedicated poster or cast headshot assets exist, so the film still and the shared avatar preview stand in.

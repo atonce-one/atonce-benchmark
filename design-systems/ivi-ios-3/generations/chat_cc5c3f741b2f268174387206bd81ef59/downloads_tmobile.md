@@ -1,0 +1,1 @@
+Downloads screen with a T-Mobile magenta promo plate (Section backgroundColor), in-progress downloads (Series with progress), series-grouped downloads with expiry status, and the storage bar. Candidate banner/progress components were unavailable, so they are composed from existing DS components.

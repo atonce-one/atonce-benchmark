@@ -1,0 +1,1 @@
+New this week: filter chips, a feed of four trailer cards each showing its own title's still (videoSrc=""), with Watch / Add to list / Unmute, a fullscreen state per title, and a Coming Friday shelf with reminders.

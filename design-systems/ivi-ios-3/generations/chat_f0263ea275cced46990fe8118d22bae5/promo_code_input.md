@@ -1,0 +1,1 @@
+Promo code input screen: one Input with camera scan affordance (fills demo code IVI2026) and inline error caption for invalid codes, plus one primary Apply button, disabled while empty. Valid code navigates to promo_success via hash change.

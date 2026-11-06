@@ -1,0 +1,1 @@
+Sync conflict sheet: pick which device keeps playing and which progress point is saved, then Confirm. No title still was found in Asset Manager, so the header has no image.

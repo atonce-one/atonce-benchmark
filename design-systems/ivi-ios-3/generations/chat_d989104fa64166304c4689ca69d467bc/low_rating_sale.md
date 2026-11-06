@@ -1,0 +1,1 @@
+Распродажа провалов: закреплённый Navbar, Widget с ценой набора, CategoryTabs с фильтром по рейтингу (useState/useMemo) и сетка SimilarContent с бейджами «★ рейтинг · −скидка».

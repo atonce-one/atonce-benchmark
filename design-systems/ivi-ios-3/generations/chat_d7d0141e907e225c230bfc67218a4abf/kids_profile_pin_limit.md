@@ -1,0 +1,1 @@
+Kids profile creation, step 4 of 5: a 4-digit parental PIN to exit the kids profile, an optional daily screen-time limit and a pinned Create profile button.

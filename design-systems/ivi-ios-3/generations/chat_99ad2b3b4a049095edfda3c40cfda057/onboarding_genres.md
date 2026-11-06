@@ -1,0 +1,1 @@
+Onboarding step 2 of 4: the user picks favourite genres from wrapping SimpleTile chips and continues with a counted primary button.

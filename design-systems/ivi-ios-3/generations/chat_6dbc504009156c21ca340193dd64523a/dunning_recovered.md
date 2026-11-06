@@ -1,0 +1,1 @@
+Dunning step 5: success state after payment recovery — subscription active again, payment summary with next renewal, return to watching and a Continue watching shelf.

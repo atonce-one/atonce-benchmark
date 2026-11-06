@@ -1,0 +1,1 @@
+Onboarding step: pick at least 3 liked titles from a three-column poster grid with a counter badge and a progress bar.

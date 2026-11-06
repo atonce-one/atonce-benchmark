@@ -1,0 +1,1 @@
+Daily movie quiz results: 4/5 score, 420 points, 6-day streak, claimable '3 free days of ivi' reward and a link to the friends leaderboard.

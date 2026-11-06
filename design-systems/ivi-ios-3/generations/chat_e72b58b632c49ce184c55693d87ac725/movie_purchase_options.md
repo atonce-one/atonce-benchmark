@@ -1,0 +1,1 @@
+Movie checkout step 1: movie summary, Rent HD / Buy HD / Buy 4K offer cards, terms of the selected option and a pinned Continue CTA.
