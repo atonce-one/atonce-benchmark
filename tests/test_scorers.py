@@ -3,9 +3,9 @@ import inspect
 import pytest
 
 from benchmark.catalog import DesignSystem
-from benchmark.scorers import JUDGES, SCORERS, Score, Scorer
+from benchmark.scorers import JUDGES, SCORERS, Score, Scorer, compile_rate
 from benchmark.scorers.asset_correctness import AssetCorrectnessScorer
-from benchmark.scorers.compile_rate import TSC_PATH, CompileRateScorer, compile_score
+from benchmark.scorers.compile_rate import CompileRateScorer, compile_score
 from benchmark.scorers.component_reuse import ComponentReuseScorer
 from benchmark.scorers.custom_components import CustomComponentsScorer
 from benchmark.scorers.design_tokens import DesignTokensScorer
@@ -100,7 +100,6 @@ def test_a_byte_identical_copy_of_a_component_is_the_design_system(copied: Scree
     assert CustomComponentsScorer().score_screen(copied, ds) == Score(1.0, [])
 
 
-@pytest.mark.skipif(not TSC_PATH.exists(), reason="typescript is not installed next to the package")
 def test_compiles_runs_the_real_type_check_once_for_all_screens(
     good: Screen, bad: Screen, root_screen: Screen, aliased: Screen, copied: Screen, ds: DesignSystem
 ):
@@ -109,6 +108,24 @@ def test_compiles_runs_the_real_type_check_once_for_all_screens(
     assert scores[bad.path].value == 0.0
     assert any("TS2307" in line for line in scores[bad.path].details)
     assert [scores[screen.path] for screen in (root_screen, aliased, copied)] == [Score(1.0)] * 3
+
+
+def test_compile_rate_refuses_to_run_without_the_compiler(
+    good: Screen, ds: DesignSystem, monkeypatch: pytest.MonkeyPatch
+):
+    monkeypatch.setattr(compile_rate, "TSC_PATH", ds.root / "no-tsc.js")
+    with pytest.raises(ValueError, match="npm ci"):
+        CompileRateScorer().score([good], ds)
+
+
+def _file_not_found(root: object) -> str:
+    return "error TS6053: File 'generations/1/c.tsx' not found."
+
+
+def test_a_compiler_error_without_a_file_stops_the_run(good: Screen, ds: DesignSystem, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(compile_rate, "_run_tsc", _file_not_found)
+    with pytest.raises(ValueError, match="could not check the screens: error TS6053"):
+        CompileRateScorer().score([good], ds)
 
 
 def _concrete_scorers(base: type) -> list[type]:

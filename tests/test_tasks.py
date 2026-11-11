@@ -34,6 +34,8 @@ def test_the_mean_is_taken_per_trial_then_per_task(ds_root: Path, tasks_dir: Pat
     assert report["tasks"]["home"]["metrics"]["import_resolution"] == 0.5
     assert report["metrics"]["import_resolution"]["mean"] == 0.625
     assert report["metrics"]["import_resolution"]["scored"] == 3
+    assert report["tasks"]["cancel_flow"]["metrics"]["compile_rate"] == 0.5
+    assert report["tasks"]["home"]["metrics"]["compile_rate"] == 0.0
     assert report["tasks_without_runs"] == ["search"]
     assert report["manifest"] == {"version": "1.2.3", "model": "m", "date": "2026-11-06", "notes": ""}
     assert "judge_model" not in report

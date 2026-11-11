@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -22,6 +23,8 @@ TIMEOUT_SECONDS = 900.0
 PASS = 1.0
 FAIL = 0.0
 MISSING_MODULE = "TS2307"
+UNPLACED_ERROR = "error TS"
+NO_TYPESCRIPT = "compile_rate needs TypeScript next to the package: run `npm ci --omit=dev`"
 CANONICAL_ALIAS = "@ds/"
 COMPONENTS_TARGET = f"./{COMPONENTS_DIR}/*"
 # why: this mirrors the gate the builder runs on every generated page, so a screen that fails here
@@ -61,11 +64,18 @@ class CompileRateScorer(Scorer):
     def score(self, screens: list[Screen], ds: DesignSystem) -> Scores:
         if not screens:
             return {}
+        if not TSC_PATH.is_file():
+            raise ValueError(NO_TYPESCRIPT)
         resolved = {screen.path: resolve_imports(screen, ds) for screen in screens}
         with tempfile.TemporaryDirectory(prefix="atonce-evals-tsc-") as tmp:
             root = Path(tmp)
             placed = _prepare_workspace(root, screens, ds, _alias_paths(resolved.values()))
             output = _run_tsc(root)
+        # why: an error without a file position means tsc did not check what it was given, and then "no
+        # diagnostics" would pass screens that were never compiled
+        unplaced = [line for line in output.splitlines() if line.startswith(UNPLACED_ERROR)]
+        if unplaced:
+            raise ValueError(f"tsc could not check the screens: {unplaced[0]}")
         diagnostics = _diagnostics_by_file(output)
         foreign = sorted(file for file in diagnostics if file not in placed.values())
         if foreign:
@@ -110,7 +120,11 @@ def _prepare_workspace(
 ) -> dict[Path, str]:
     shutil.copytree(ds.components_dir, root / COMPONENTS_DIR)
     (root / "node_modules").symlink_to(NODE_MODULES, target_is_directory=True)
-    placed = {screen.path: _place(root, screen.path.resolve(), ds.root.resolve()) for screen in screens}
+    ds_root = ds.root.resolve()
+    sources = [screen.path.resolve() for screen in screens]
+    outside = [source.parent for source in sources if not source.is_relative_to(ds_root)]
+    base = Path(os.path.commonpath(outside)) if outside else ds_root
+    placed = {screen.path: _place(root, source, ds_root, base) for screen, source in zip(screens, sources, strict=True)}
     (root / DECLARATIONS).write_text(DECLARATION_SOURCE)
     files = [DECLARATIONS, *sorted(set(placed.values()))]
     options = {**COMPILER_OPTIONS, "paths": paths}
@@ -119,17 +133,16 @@ def _prepare_workspace(
 
 
 # why: a screen under the design-system root keeps its place there so its relative imports resolve as
-# they do on disk; a screen from elsewhere lands under generations/<folder>/ with the files beside it
-def _place(root: Path, screen_path: Path, ds_root: Path) -> str:
-    if screen_path.is_relative_to(ds_root):
-        relative = screen_path.relative_to(ds_root)
-    else:
-        relative = Path(GENERATIONS_DIR) / screen_path.parent.name / screen_path.name
+# they do on disk; a screen from elsewhere keeps its path below the folder all such screens share,
+# because the trial folders of different tasks carry the same names
+def _place(root: Path, source: Path, ds_root: Path, base: Path) -> str:
+    inside = source.is_relative_to(ds_root)
+    relative = source.relative_to(ds_root) if inside else Path(GENERATIONS_DIR) / source.relative_to(base)
     destination = root / relative
     if relative.parent == Path("."):
-        shutil.copy2(screen_path, destination)
-    elif not destination.parent.exists():
-        shutil.copytree(screen_path.parent, destination.parent)
+        shutil.copy2(source, destination)
+    elif not destination.exists():
+        shutil.copytree(source.parent, destination.parent, dirs_exist_ok=True)
     return relative.as_posix()
 
 
