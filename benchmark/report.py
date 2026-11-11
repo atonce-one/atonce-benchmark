@@ -3,14 +3,13 @@ from pathlib import Path
 from statistics import mean
 
 from benchmark.scorers import Score
-from benchmark.tasks import Task
+from benchmark.tasks import Task, trial_of
 
 MEAN = "mean"
 COVERAGE = "coverage"
 SCORED = "scored"
 NOT_APPLICABLE = "not_applicable"
 NA = "n/a"
-TRIAL_DEPTH = 2
 
 Summary = dict[str, dict[str, float | int | None]]
 
@@ -64,12 +63,7 @@ def aggregate(reports: list[ScreenReport]) -> Summary:
 def by_task(reports: list[ScreenReport], tasks: dict[str, Task]) -> dict[str, dict[str, list[ScreenReport]]]:
     grouped: dict[str, dict[str, list[ScreenReport]]] = {}
     for report in reports:
-        parts = Path(report.screen).parts
-        if len(parts) <= TRIAL_DEPTH:
-            raise ValueError(f"{report.screen} is not under <task>/<trial>/")
-        task, trial = parts[0], parts[1]
-        if task not in tasks:
-            raise ValueError(f"{task} is not a task in the task set")
+        task, trial = trial_of(Path(report.screen), tasks)
         grouped.setdefault(task, {}).setdefault(trial, []).append(report)
     return grouped
 

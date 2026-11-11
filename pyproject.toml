@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "Benchmark of generated screens against a reference design system"
 requires-python = ">=3.13"
 dependencies = [
+    "anthropic>=2.8.0",
+    "pydantic>=2.14.3",
     "tree-sitter>=0.22,<0.24",
     "tree-sitter-typescript>=0.23.2,<0.24",
 ]

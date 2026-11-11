@@ -3,6 +3,8 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
+from anthropic import Anthropic, AnthropicError
+
 from benchmark.catalog import DesignSystem, screen_paths
 from benchmark.report import (
     ScreenReport,
@@ -16,14 +18,18 @@ from benchmark.report import (
     task_summaries,
     tasks_markdown,
 )
-from benchmark.scorers import SCORERS
+from benchmark.scorers import JUDGES, SCORERS, JudgeContext, Scorer
 from benchmark.screen import ScreenParser
-from benchmark.tasks import load_manifest, load_tasks
+from benchmark.tasks import Task, load_manifest, load_tasks
 
 COMMAND_SCORE = "score"
 REPORT_JSON = "report.json"
 REPORT_MD = "report.md"
 SCREENS_DIR = "screens"
+JUDGMENTS_DIR = "judgments"
+DEFAULT_JUDGE_MODEL = "claude-opus-5-5"
+JUDGE_NEEDS_TASKS = "--judge needs --tasks: a judgment is made per task and trial"
+NO_CREDENTIALS = "--judge needs credentials for the Claude API: set ANTHROPIC_API_KEY"
 JSON_SUFFIX = ".json"
 
 
@@ -40,22 +46,38 @@ def build_parser() -> argparse.ArgumentParser:
     score.add_argument(
         "--tasks", type=Path, help="task set; the screens directory is then read as <task>/<trial>/*.tsx"
     )
+    score.add_argument(
+        "--judge", action="store_true", help="also score the judged metrics with an LLM; needs --tasks and an API key"
+    )
+    score.add_argument("--judge-model", default=DEFAULT_JUDGE_MODEL, help="the model that judges, one per comparison")
     return parser
 
 
-def run_score(ds_dir: Path, screens_dir: Path, system: str, out: Path, tasks_dir: Path | None = None) -> str:
+def run_score(
+    ds_dir: Path,
+    screens_dir: Path,
+    system: str,
+    out: Path,
+    tasks_dir: Path | None = None,
+    judge_client: Anthropic | None = None,
+    judge_model: str = DEFAULT_JUDGE_MODEL,
+) -> str:
     ds = DesignSystem.load(ds_dir)
+    tasks = None if tasks_dir is None else load_tasks(tasks_dir)
+    target = out / system
+    scorers = _scorers(tasks, screens_dir, target / JUDGMENTS_DIR, judge_client, judge_model)
     parser = ScreenParser()
     screens = [parser.parse(path) for path in screen_paths(screens_dir)]
-    scores = {scorer.name: scorer.score(screens, ds) for scorer in SCORERS}
+    scores = {scorer.name: scorer.score(screens, ds) for scorer in scorers}
     reports = screen_reports(screens_dir, scores)
     summary = aggregate(reports)
     document: dict[str, object] = {"system": system, "screens": len(reports)}
+    if judge_client is not None:
+        document["judge_model"] = judge_model
     text = ""
-    if tasks_dir is not None:
-        summary, text = _with_tasks(reports, summary, screens_dir, tasks_dir, document)
+    if tasks is not None:
+        summary, text = _with_tasks(reports, summary, screens_dir, tasks, document)
     document["metrics"] = summary
-    target = out / system
     for report in reports:
         destination = (target / SCREENS_DIR / report.screen).with_suffix(JSON_SUFFIX)
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -66,10 +88,35 @@ def run_score(ds_dir: Path, screens_dir: Path, system: str, out: Path, tasks_dir
     return text
 
 
+# why: the SDK reports missing credentials as a TypeError and only at the first request, so one free call
+# before any scoring turns that, a wrong key and an unknown model into an error at the start of the run
+def judge_client(model: str) -> Anthropic:
+    client = Anthropic()
+    try:
+        client.models.retrieve(model)
+    except TypeError as error:
+        raise ValueError(NO_CREDENTIALS) from error
+    return client
+
+
+def _scorers(
+    tasks: dict[str, Task] | None, screens_dir: Path, judgments_dir: Path, client: Anthropic | None, model: str
+) -> tuple[Scorer, ...]:
+    if client is None:
+        return SCORERS
+    if tasks is None:
+        raise ValueError(JUDGE_NEEDS_TASKS)
+    context = JudgeContext(tasks, screens_dir, judgments_dir, client, model)
+    return SCORERS + tuple(judge(context) for judge in JUDGES)
+
+
 def _with_tasks(
-    reports: list[ScreenReport], summary: Summary, screens_dir: Path, tasks_dir: Path, document: dict[str, object]
+    reports: list[ScreenReport],
+    summary: Summary,
+    screens_dir: Path,
+    tasks: dict[str, Task],
+    document: dict[str, object],
 ) -> tuple[Summary, str]:
-    tasks = load_tasks(tasks_dir)
     by_tasks = task_summaries(by_task(reports, tasks), tasks, metric_names(reports))
     without_runs = sorted(set(tasks) - set(by_tasks))
     manifest = load_manifest(screens_dir)
@@ -83,7 +130,8 @@ def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
     try:
-        text = run_score(args.ds, args.screens, args.system, args.out, args.tasks)
-    except ValueError as error:
+        client = judge_client(args.judge_model) if args.judge else None
+        text = run_score(args.ds, args.screens, args.system, args.out, args.tasks, client, args.judge_model)
+    except (ValueError, AnthropicError) as error:
         parser.error(str(error))
     print(text, end="")

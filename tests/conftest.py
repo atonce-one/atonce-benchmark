@@ -1,3 +1,5 @@
+import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -103,6 +105,12 @@ export function CopiedScreen() {
 """
 CARD_SOURCE = "export const Card = () => <div />;\n"
 POSTER_BYTES = b"jpeg-a"
+REFERENCE_IMAGE = b"png"
+TASK_BRIEFS = {
+    "cancel_flow": "---\ncategory: flow\n---\nDesign a five-screen cancellation flow.\n",
+    "home": "---\ncategory: screen\n---\nStart from the `root` page and design the home screen.\n",
+    "search": "---\ncategory: screen\n---\nDesign the search screen.\n",
+}
 ASSETS_SCREEN = """import { PosterShelf } from '@ds/components/PosterShelf';
 
 const posters = [
@@ -190,3 +198,24 @@ def copied(ds_root: Path) -> Screen:
 @pytest.fixture(scope="session")
 def assets_screen(ds_root: Path) -> Screen:
     return ScreenParser().parse(ds_root / "generations" / "x" / "assets_screen.tsx")
+
+
+@pytest.fixture
+def tasks_dir(tmp_path: Path) -> Path:
+    tasks = tmp_path / "tasks"
+    for task, brief in TASK_BRIEFS.items():
+        (tasks / task).mkdir(parents=True)
+        (tasks / task / "brief.md").write_text(brief)
+    (tasks / "cancel_flow" / "reference.png").write_bytes(REFERENCE_IMAGE)
+    return tasks
+
+
+@pytest.fixture
+def runs_dir(tmp_path: Path, ds_root: Path) -> Path:
+    runs = tmp_path / "runs" / "fixture"
+    good, bad = ds_root / "generations" / "u" / "good.tsx", ds_root / "generations" / "u" / "bad.tsx"
+    for target, source in (("cancel_flow/1/a.tsx", good), ("cancel_flow/2/b.tsx", bad), ("home/1/c.tsx", bad)):
+        (runs / target).parent.mkdir(parents=True)
+        shutil.copy(source, runs / target)
+    (runs / "manifest.json").write_text(json.dumps({"version": "1.2.3", "model": "m", "date": "2026-11-06"}))
+    return runs

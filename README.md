@@ -23,6 +23,9 @@ compiler, the same gate the product applies to every generated page.
 | trial | one fresh session of a system given a task's brief; a task is run several times per system |
 | run | the screens one trial produced, under `runs/<system>/<task>/<trial>/` |
 | manifest | `runs/<system>/manifest.json`: the system's version, the model and the date of the trials |
+| judge | the model that scores a judged metric, one per comparison, named in the report as `judge_model` |
+| requirement | one thing a brief asks for: a screen, an element on a screen, or a constraint |
+| judgment | what the judge decided for one trial: every requirement, met or not, with its evidence |
 | asset | a file under the design system's `assets/` folder: a poster, a logo, a photo |
 | not applicable | a screen gave the metric nothing to judge, or the evidence is missing; excluded from the mean |
 | coverage | the share of screens a metric could score |
@@ -40,11 +43,11 @@ compiler, the same gate the product applies to every generated page.
 │   ├── screen.py             Screen: tree-sitter parse of one TSX file
 │   ├── resolve.py            where each import lands: react, design system, custom component, missing, outside
 │   ├── tasks.py              Task and Manifest: the task set and a run's manifest
-│   ├── scorers/              one module per metric, named after it; SCORERS in __init__.py is the registry
+│   ├── scorers/              one module per metric, named after it; SCORERS and JUDGES in __init__.py are the registry
 │   ├── report.py             per-screen reports, aggregation, Markdown table
 │   └── cli.py                `python -m benchmark score ...`
 ├── tests/                    pytest: a fixture design system with one good and one bad screen
-├── outputs/<system>/         report.json, report.md and screens/**.json (the last is gitignored)
+├── outputs/<system>/         report.json, report.md, judgments/**.json and screens/**.json (the last is gitignored)
 ├── Dockerfile                python 3.13 + uv + node 20 + typescript
 ├── docker-compose.yml        the one service `make` runs everything in
 ├── pyproject.toml            uv project: tree-sitter, tree-sitter-typescript; dev: pytest, ruff, pyright
@@ -57,6 +60,7 @@ compiler, the same gate the product applies to every generated page.
 make test                            # ruff, ruff format --check, pyright, pytest
 make score                           # score the Atonce corpus, print the report table
 make score SYSTEM=figma-make SCREENS=runs/figma-make TASKS=tasks   # score a system's trials per task
+make score SYSTEM=figma-make SCREENS=runs/figma-make TASKS=tasks JUDGE=1   # and judge task_completion
 ```
 
 Both run in the `benchmark` container from `docker-compose.yml`. CI runs the same four checks on
@@ -144,7 +148,10 @@ that copies `Button.tsx` into its project unchanged still gets credit for it.
    fixture screens.
 4. Add a section under "The metrics" below.
 
-The registry test fails on a scorer module without an entry in `SCORERS`, on a duplicate name, and on
+A judged metric is added the same way, with two differences: its class takes a `JudgeContext`, which
+carries the task set, the client and the judge model, and it is listed in `JUDGES` instead of `SCORERS`.
+
+The registry test fails on a scorer module without an entry in `SCORERS` or `JUDGES`, on a duplicate name, and on
 a name that differs from its module name.
 
 ## Pipeline
@@ -167,6 +174,7 @@ flowchart LR
 
 Each screen is parsed once. Six scorers look at one screen at a time; `compile_rate` takes the
 whole list, because one `tsc` run over 613 screens takes seconds while 613 runs would take minutes.
+`task_completion`, the one judged metric, runs only with `--judge` and looks at a trial at a time.
 
 ```mermaid
 classDiagram
@@ -192,6 +200,7 @@ classDiagram
     ScreenScorer <|-- PageContractScorer
     ScreenScorer <|-- DesignTokensScorer
     ScreenScorer <|-- AssetCorrectnessScorer
+    Scorer <|-- TaskCompletionJudge
     Scorer ..> Score
 ```
 
@@ -342,6 +351,57 @@ an import the resolver already marked missing says nothing about the screen; if 
 of diagnostic the screen is not applicable. Diagnostics inside the design system's own
 files are reported on stderr and ignored.
 
+### task_completion
+
+The share of a brief's requirements that a trial meets. No script can compute this, so a model reads
+the brief and the code. It is scored only with `--judge`, which needs `--tasks` and `ANTHROPIC_API_KEY`.
+
+The judge is given, per trial:
+
+- the brief, and any image beside it, which is what the person attached to the prompt;
+- any page of the design system the brief names in backticks, such as `series`: a refill brief builds
+  on that page, and "keep its layout" cannot be judged without it;
+- every `*.tsx` of the trial, the custom components under `components/` included.
+
+It is not given a rendered screen. The judgment is made from the source.
+
+The judge lists every requirement the brief states, in the brief's order, and marks each one met or
+not met with its evidence: the file and the element that shows it, or what is missing. `value = met
+requirements / all requirements`. The score belongs to the trial and is written on each of its
+screens, with one `not met: …` line per unmet requirement in the details.
+
+Each judgment is stored as `outputs/<system>/judgments/<task>/<trial>.json` with the model that
+answered, its token counts, and a hash of everything the judge was given:
+
+```json
+{
+  "key": "835e70e8…",
+  "model": "claude-opus-5-5",
+  "input_tokens": 9100,
+  "output_tokens": 640,
+  "requirements": [
+    { "requirement": "a reason picker", "met": true, "evidence": "cancel_reason.tsx: CellGroup with five reasons" },
+    { "requirement": "the access end date", "met": false, "evidence": "cancel_confirmed.tsx shows no date" }
+  ]
+}
+```
+
+A stored judgment is reused for as long as the brief, the files, the instructions and the judge model
+are unchanged, so a second run costs nothing and an interrupted run resumes where it stopped. Delete
+the file to have a trial judged again. Judgments are committed with the reports, so every score can be
+traced to the requirement and the evidence behind it.
+
+What keeps the numbers comparable:
+
+- **One judge per comparison.** `--judge-model` names it, `claude-opus-5-5` unless told otherwise, and
+  `report.json` records it as `judge_model`. A run stops if another model answers, and there is no
+  fallback to a second model. The judge should not be the model a compared system generates with.
+- **A judgment is kept, not re-asked.** The current models accept no sampling parameters, so the same
+  question can get a different answer; the stored judgment is the answer of record.
+- **No verdict is not a zero.** A judge that declines or is cut off leaves the trial not applicable.
+- **Credentials and the model are checked first.** One free call at the start of a run reports a
+  missing key or an unknown model before anything is scored.
+
 ## Output
 
 `outputs/<system>/report.md` is the table printed at the end of a run. `report.json` holds the same
@@ -388,7 +448,8 @@ that follows every rule, a screen that breaks every one of them, a root page imp
 screen importing through another alias, and a screen that copied `Button.tsx` next to itself. Each scorer has a test asserting
 both the value and the details for both screens; the compile test runs the real `tsc` and is skipped
 when TypeScript is not installed next to the package. One more test holds the registry together:
-every concrete `Scorer` subclass is in `SCORERS` once, under the name of its module.
+every concrete `Scorer` subclass is in `SCORERS` or `JUDGES` once, under the name of its module. The
+judge's tests put a stand-in in place of the client, so they need no key and make no call.
 
 ## Design Arena
 

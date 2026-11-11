@@ -1,12 +1,20 @@
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Literal
 
 BRIEF = "brief.md"
 MANIFEST = "manifest.json"
 FENCE = "---"
 CATEGORY = "category"
-IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg", ".webp")
+TRIAL_DEPTH = 2
+MediaType = Literal["image/png", "image/jpeg", "image/webp"]
+IMAGE_MEDIA_TYPES: dict[str, MediaType] = {
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+}
 
 
 @dataclass(frozen=True)
@@ -14,7 +22,7 @@ class Task:
     id: str
     category: str
     prompt: str
-    attachments: tuple[str, ...]
+    attachments: tuple[Path, ...]
 
 
 @dataclass(frozen=True)
@@ -34,9 +42,18 @@ def load_tasks(tasks_dir: Path) -> dict[str, Task]:
         front, prompt = split_front_matter(brief.read_text())
         if CATEGORY not in front:
             raise ValueError(f"{brief} declares no {CATEGORY}")
-        attachments = tuple(sorted(path.name for path in folder.iterdir() if path.suffix.lower() in IMAGE_SUFFIXES))
+        attachments = tuple(sorted(path for path in folder.iterdir() if path.suffix.lower() in IMAGE_MEDIA_TYPES))
         tasks[folder.name] = Task(folder.name, front[CATEGORY], prompt, attachments)
     return tasks
+
+
+def trial_of(relative: Path, tasks: dict[str, Task]) -> tuple[str, str]:
+    if len(relative.parts) <= TRIAL_DEPTH:
+        raise ValueError(f"{relative} is not under <task>/<trial>/")
+    task, trial = relative.parts[0], relative.parts[1]
+    if task not in tasks:
+        raise ValueError(f"{task} is not a task in the task set")
+    return task, trial
 
 
 def split_front_matter(text: str) -> tuple[dict[str, str], str]:

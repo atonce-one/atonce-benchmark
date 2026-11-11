@@ -2,8 +2,11 @@ import abc
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from anthropic import Anthropic
+
 from benchmark.catalog import DesignSystem
 from benchmark.screen import Screen
+from benchmark.tasks import Task
 
 
 @dataclass
@@ -28,6 +31,15 @@ class ScreenScorer(Scorer):
 
     @abc.abstractmethod
     def score_screen(self, screen: Screen, ds: DesignSystem) -> Score: ...
+
+
+@dataclass(frozen=True)
+class JudgeContext:
+    tasks: dict[str, Task]
+    screens_dir: Path
+    judgments_dir: Path
+    client: Anthropic
+    model: str
 
 
 def ratio(good: int, total: int) -> float | None:

@@ -3,7 +3,7 @@ import inspect
 import pytest
 
 from benchmark.catalog import DesignSystem
-from benchmark.scorers import SCORERS, Score, Scorer
+from benchmark.scorers import JUDGES, SCORERS, Score, Scorer
 from benchmark.scorers.asset_correctness import AssetCorrectnessScorer
 from benchmark.scorers.compile_rate import TSC_PATH, CompileRateScorer, compile_score
 from benchmark.scorers.component_reuse import ComponentReuseScorer
@@ -121,8 +121,8 @@ def _concrete_scorers(base: type) -> list[type]:
 
 
 def test_every_scorer_is_registered_once_under_its_module_name():
-    registered = [type(scorer) for scorer in SCORERS]
+    registered = [type(scorer) for scorer in SCORERS] + list(JUDGES)
     assert sorted(cls.__name__ for cls in _concrete_scorers(Scorer)) == sorted(cls.__name__ for cls in registered)
-    assert len({scorer.name for scorer in SCORERS}) == len(SCORERS)
-    for scorer in SCORERS:
-        assert scorer.name == type(scorer).__module__.rsplit(".", 1)[-1]
+    assert len({cls.name for cls in registered}) == len(registered)
+    for cls in registered:
+        assert cls.name == cls.__module__.rsplit(".", 1)[-1]

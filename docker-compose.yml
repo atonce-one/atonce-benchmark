@@ -1,6 +1,8 @@
 services:
   benchmark:
     build: .
+    environment:
+      - ANTHROPIC_API_KEY
     volumes:
       - .:/app
       - venv:/app/.venv
