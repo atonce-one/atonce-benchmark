@@ -75,4 +75,7 @@ def load_manifest(runs_dir: Path) -> Manifest | None:
     path = runs_dir / MANIFEST
     if not path.is_file():
         return None
-    return Manifest(**json.loads(path.read_text()))
+    try:
+        return Manifest(**json.loads(path.read_text()))
+    except (TypeError, json.JSONDecodeError) as error:
+        raise ValueError(f"{path} must be a JSON object with version, model and date, and optionally notes") from error

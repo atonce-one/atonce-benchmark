@@ -50,3 +50,9 @@ def test_a_run_folder_must_name_a_task(ds_root: Path, tasks_dir: Path, runs_dir:
     shutil.copy(ds_root / "generations" / "u" / "good.tsx", runs_dir / "unknown" / "1" / "x.tsx")
     with pytest.raises(ValueError, match="unknown is not a task"):
         run_score(ds_root, runs_dir, "fixture", tmp_path / "out", tasks_dir)
+
+
+def test_a_manifest_must_name_the_version_the_model_and_the_date(tmp_path: Path):
+    (tmp_path / "manifest.json").write_text('{"version": "1.2.3"}')
+    with pytest.raises(ValueError, match="version, model and date"):
+        load_manifest(tmp_path)
