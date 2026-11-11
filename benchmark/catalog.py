@@ -11,7 +11,9 @@ ROLE_SECTION = "section"
 ROLE_PART = "part"
 ROLE_UNKNOWN = "unknown"
 STICKY = "Sticky"
-ROLE_LINE = re.compile(r"^\s*\*\s+(Section|Part)\b", re.MULTILINE)
+SECTION_WORD = "Section"
+PART_WORD = "Part"
+DESCRIPTION_LINE = re.compile(r"^\s*\*\s+((?:Section|Part)\b.*)$", re.MULTILINE)
 # why: a class selector follows a separator and never a digit, so decimals inside values stay out
 CSS_CLASS_SELECTOR = re.compile(r"(?:^|[{},\s>+~)])\.((?:\\.|[A-Za-z0-9_-])+)")
 CSS_ESCAPE = re.compile(r"\\(.)")
@@ -20,6 +22,7 @@ CSS_ESCAPE = re.compile(r"\\(.)")
 @dataclass(frozen=True)
 class DesignSystem:
     root: Path
+    descriptions: dict[str, str]
     roles: dict[str, str]
     css_classes: frozenset[str]
     component_hashes: dict[str, str]
@@ -28,13 +31,14 @@ class DesignSystem:
     @classmethod
     def load(cls, root: Path) -> "DesignSystem":
         components = sorted((root / COMPONENTS_DIR).glob(f"*{TSX_SUFFIX}"))
-        roles = {path.stem: _role(path.read_text()) for path in components}
+        descriptions = {path.stem: _description(path.read_text()) for path in components}
         css = root / COMPILED_CSS_PATH
         classes = frozenset(_css_classes(css.read_text())) if css.exists() else frozenset()
         assets = sorted(path for path in (root / ASSETS_DIR).rglob("*") if path.is_file())
         return cls(
             root,
-            roles,
+            descriptions,
+            {name: _role(description) for name, description in descriptions.items()},
             classes,
             {sha256_of(path): path.stem for path in components},
             {sha256_of(path): path.relative_to(root / ASSETS_DIR).as_posix() for path in assets},
@@ -59,11 +63,16 @@ def screen_paths(screens_dir: Path) -> list[Path]:
     return sorted(path for path in screens_dir.rglob(f"*{TSX_SUFFIX}") if COMPONENTS_DIR not in path.parts)
 
 
-def _role(source: str) -> str:
-    match = ROLE_LINE.search(source)
-    if match is None:
-        return ROLE_UNKNOWN
-    return ROLE_SECTION if match.group(1) == "Section" else ROLE_PART
+# why: the first doc line that opens with a role is the one line a generator reads when it picks a component
+def _description(source: str) -> str:
+    match = DESCRIPTION_LINE.search(source)
+    return "" if match is None else match.group(1).strip()
+
+
+def _role(description: str) -> str:
+    if description.startswith(SECTION_WORD):
+        return ROLE_SECTION
+    return ROLE_PART if description.startswith(PART_WORD) else ROLE_UNKNOWN
 
 
 def sha256_of(path: Path) -> str:

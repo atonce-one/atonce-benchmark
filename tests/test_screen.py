@@ -7,6 +7,7 @@ from benchmark.screen import Screen, ScreenParser
 def test_the_catalog_reads_roles_and_compiled_classes(ds: DesignSystem):
     assert ds.role("Navbar") == ROLE_SECTION
     assert ds.role("Button") == ROLE_PART
+    assert ds.descriptions["Button"] == "Part, not a section. A wide button."
     assert ds.css_classes == {"flex", "mt-2", "hover:bg-x"}
 
 

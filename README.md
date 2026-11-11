@@ -24,8 +24,8 @@ compiler, the same gate the product applies to every generated page.
 | run | the screens one trial produced, under `runs/<system>/<task>/<trial>/` |
 | manifest | `runs/<system>/manifest.json`: the system's version, the model and the date of the trials |
 | judge | the model that scores a judged metric, one per comparison, named in the report as `judge_model` |
-| requirement | one thing a brief asks for: a screen, an element on a screen, or a constraint |
-| judgment | what the judge decided for one trial: every requirement, met or not, with its evidence |
+| check | one thing a judge decides for a trial: an item, whether it passed, and the evidence |
+| judgment | what the judge decided for one trial and one metric: every check |
 | asset | a file under the design system's `assets/` folder: a poster, a logo, a photo |
 | not applicable | a screen gave the metric nothing to judge, or the evidence is missing; excluded from the mean |
 | coverage | the share of screens a metric could score |
@@ -60,7 +60,7 @@ compiler, the same gate the product applies to every generated page.
 make test                            # ruff, ruff format --check, pyright, pytest
 make score                           # score the Atonce corpus, print the report table
 make score SYSTEM=figma-make SCREENS=runs/figma-make TASKS=tasks   # score a system's trials per task
-make score SYSTEM=figma-make SCREENS=runs/figma-make TASKS=tasks JUDGE=1   # and judge task_completion
+make score SYSTEM=figma-make SCREENS=runs/figma-make TASKS=tasks JUDGE=1   # and the three judged metrics
 ```
 
 Both run in the `benchmark` container from `docker-compose.yml`. CI runs the same four checks on
@@ -148,8 +148,10 @@ that copies `Button.tsx` into its project unchanged still gets credit for it.
    fixture screens.
 4. Add a section under "The metrics" below.
 
-A judged metric is added the same way, with two differences: its class takes a `JudgeContext`, which
-carries the task set, the client and the judge model, and it is listed in `JUDGES` instead of `SCORERS`.
+A judged metric is added the same way, with two differences. Its class subclasses `Judge`: it sets the
+instructions that say what an item is and when it passes, the label of a failed item, when a trial
+gives it nothing to judge, and any reference material the judge needs beyond the brief and the files.
+And it is listed in `JUDGES` instead of `SCORERS`.
 
 The registry test fails on a scorer module without an entry in `SCORERS` or `JUDGES`, on a duplicate name, and on
 a name that differs from its module name.
@@ -174,7 +176,7 @@ flowchart LR
 
 Each screen is parsed once. Six scorers look at one screen at a time; `compile_rate` takes the
 whole list, because one `tsc` run over 613 screens takes seconds while 613 runs would take minutes.
-`task_completion`, the one judged metric, runs only with `--judge` and looks at a trial at a time.
+The three judged metrics run only with `--judge` and look at a trial at a time.
 
 ```mermaid
 classDiagram
@@ -200,7 +202,10 @@ classDiagram
     ScreenScorer <|-- PageContractScorer
     ScreenScorer <|-- DesignTokensScorer
     ScreenScorer <|-- AssetCorrectnessScorer
-    Scorer <|-- TaskCompletionJudge
+    Scorer <|-- Judge
+    Judge <|-- TaskCompletionJudge
+    Judge <|-- CrossScreenConsistencyJudge
+    Judge <|-- NovelSectionHandlingJudge
     Scorer ..> Score
 ```
 
@@ -351,27 +356,43 @@ an import the resolver already marked missing says nothing about the screen; if 
 of diagnostic the screen is not applicable. Diagnostics inside the design system's own
 files are reported on stderr and ignored.
 
-### task_completion
+### Judged metrics
 
-The share of a brief's requirements that a trial meets. No script can compute this, so a model reads
-the brief and the code. It is scored only with `--judge`, which needs `--tasks` and `ANTHROPIC_API_KEY`.
+Three metrics need a reader, not a script. They are scored only with `--judge`, which needs `--tasks`
+and `ANTHROPIC_API_KEY`, and each is judged per trial by one model.
 
 The judge is given, per trial:
 
 - the brief, and any image beside it, which is what the person attached to the prompt;
-- any page of the design system the brief names in backticks, such as `series`: a refill brief builds
-  on that page, and "keep its layout" cannot be judged without it;
-- every `*.tsx` of the trial, the custom components under `components/` included.
+- every `*.tsx` of the trial, the custom components under `components/` included;
+- the reference material its metric needs, named in the table below.
 
-It is not given a rendered screen. The judgment is made from the source.
+It is not given a rendered screen. Every judgment is made from the source.
 
-The judge lists every requirement the brief states, in the brief's order, and marks each one met or
-not met with its evidence: the file and the element that shows it, or what is missing. `value = met
-requirements / all requirements`. The score belongs to the trial and is written on each of its
-screens, with one `not met: …` line per unmet requirement in the details.
+For each metric the judge returns a list of checks: an item, whether it passed, and the evidence, which
+is the file and the element that decides it. `value = passed items / all items`. The score belongs to
+the trial and is written on each of its screens, with one line per failed item in the details. A metric
+that has nothing to judge in a trial is not applicable there and makes no call.
 
-Each judgment is stored as `outputs/<system>/judgments/<task>/<trial>.json` with the model that
-answered, its token counts, and a hash of everything the judge was given:
+| metric | an item is | it passes when | extra reference | not applicable when |
+|---|---|---|---|---|
+| `task_completion` | a requirement the brief states: a screen, an element on a screen, a constraint | the code as written renders or does it | any page of the design system the brief names in backticks, such as `series` | never |
+| `cross_screen_consistency` | a decision that recurs on two or more screens: the chrome, how a kind of thing is presented, a custom component, a repeated name or price | every screen that makes the decision makes it the same way | none | the trial has one screen |
+| `novel_section_handling` | something the system built itself: a custom component, or raw HTML standing in for a section | no component of the design system does that job, and it uses the design system's components for what they cover | every component of the design system with its one-line description | the trial has no custom component and no raw HTML |
+
+`task_completion` asks whether the brief was answered. A refill brief builds on a page of the design
+system, and "keep its layout" cannot be judged without that page, so the judge is shown it.
+
+`cross_screen_consistency` asks whether the screens read as one product. It does not grade whether a
+decision is good, only whether it is kept, and a difference the brief asks for is not an inconsistency.
+
+`novel_section_handling` asks what the system did where the design system had no ready section. An item
+fails when it is a second version of something the design system has, or when it draws its own button,
+icon or avatar instead of using the one that exists. The description line the judge reads for each
+component is the same line a generator reads when it chooses one.
+
+Each judgment is stored as `outputs/<system>/judgments/<metric>/<task>/<trial>.json` with the model
+that answered, its token counts, and a hash of everything the judge was given:
 
 ```json
 {
@@ -379,9 +400,9 @@ answered, its token counts, and a hash of everything the judge was given:
   "model": "claude-opus-5-5",
   "input_tokens": 9100,
   "output_tokens": 640,
-  "requirements": [
-    { "requirement": "a reason picker", "met": true, "evidence": "cancel_reason.tsx: CellGroup with five reasons" },
-    { "requirement": "the access end date", "met": false, "evidence": "cancel_confirmed.tsx shows no date" }
+  "checks": [
+    { "item": "a reason picker", "passed": true, "evidence": "cancel_reason.tsx: CellGroup with five reasons" },
+    { "item": "the access end date", "passed": false, "evidence": "cancel_confirmed.tsx shows no date" }
   ]
 }
 ```
@@ -389,7 +410,7 @@ answered, its token counts, and a hash of everything the judge was given:
 A stored judgment is reused for as long as the brief, the files, the instructions and the judge model
 are unchanged, so a second run costs nothing and an interrupted run resumes where it stopped. Delete
 the file to have a trial judged again. Judgments are committed with the reports, so every score can be
-traced to the requirement and the evidence behind it.
+traced to the item and the evidence behind it.
 
 What keeps the numbers comparable:
 
