@@ -1,9 +1,9 @@
 .PHONY: test score
 
 DS ?= design-systems/ivi-ios-3
-SCREENS ?= $(DS)/generations
 SYSTEM ?= atonce
-TASKS ?=
+SCREENS ?= runs/$(SYSTEM)
+TASKS ?= tasks
 JUDGE ?=
 RUN = docker compose run --rm --build benchmark
 

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from anthropic import Anthropic, AnthropicError
 
-from benchmark.catalog import DesignSystem, screen_paths
+from benchmark.catalog import COMPONENTS_DIR, DesignSystem, screen_paths
 from benchmark.report import (
     ScreenReport,
     Summary,
@@ -18,7 +18,9 @@ from benchmark.report import (
     task_summaries,
     tasks_markdown,
 )
-from benchmark.scorers import JUDGES, SCORERS, JudgeContext, Scorer
+from benchmark.scorers import SCORERS, Scorer
+from benchmark.scorers.judge import Judge, JudgeContext
+from benchmark.scorers.judge_config import JudgeConfig, load_judge_config
 from benchmark.screen import ScreenParser
 from benchmark.tasks import Task, load_manifest, load_tasks
 
@@ -27,7 +29,6 @@ REPORT_JSON = "report.json"
 REPORT_MD = "report.md"
 SCREENS_DIR = "screens"
 JUDGMENTS_DIR = "judgments"
-DEFAULT_JUDGE_MODEL = "claude-opus-5-5"
 JUDGE_NEEDS_TASKS = "--judge needs --tasks: a judgment is made per task and trial"
 NO_CREDENTIALS = "--judge needs credentials for the Claude API: set ANTHROPIC_API_KEY"
 JSON_SUFFIX = ".json"
@@ -47,9 +48,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--tasks", type=Path, help="task set; the screens directory is then read as <task>/<trial>/*.tsx"
     )
     score.add_argument(
-        "--judge", action="store_true", help="also score the judged metrics with an LLM; needs --tasks and an API key"
+        "--judge", action="store_true", help="also score the metrics of judge.yaml; needs --tasks and an API key"
     )
-    score.add_argument("--judge-model", default=DEFAULT_JUDGE_MODEL, help="the model that judges, one per comparison")
     return parser
 
 
@@ -60,20 +60,24 @@ def run_score(
     out: Path,
     tasks_dir: Path | None = None,
     judge_client: Anthropic | None = None,
-    judge_model: str = DEFAULT_JUDGE_MODEL,
+    judge_config: JudgeConfig | None = None,
 ) -> str:
+    for folder in (ds_dir / COMPONENTS_DIR, screens_dir):
+        if not folder.is_dir():
+            raise ValueError(f"{folder} is not a folder")
     ds = DesignSystem.load(ds_dir)
     tasks = None if tasks_dir is None else load_tasks(tasks_dir)
     target = out / system
-    scorers = _scorers(tasks, screens_dir, target / JUDGMENTS_DIR, judge_client, judge_model)
+    config = None if judge_client is None else judge_config or load_judge_config()
+    scorers = _scorers(tasks, screens_dir, target / JUDGMENTS_DIR, judge_client, config)
     parser = ScreenParser()
     screens = [parser.parse(path) for path in screen_paths(screens_dir)]
     scores = {scorer.name: scorer.score(screens, ds) for scorer in scorers}
     reports = screen_reports(screens_dir, scores)
     summary = aggregate(reports)
     document: dict[str, object] = {"system": system, "screens": len(reports)}
-    if judge_client is not None:
-        document["judge_model"] = judge_model
+    if config is not None:
+        document["judge_model"] = config.model
     text = ""
     if tasks is not None:
         summary, text = _with_tasks(reports, summary, screens_dir, tasks, document)
@@ -100,14 +104,21 @@ def judge_client(model: str) -> Anthropic:
 
 
 def _scorers(
-    tasks: dict[str, Task] | None, screens_dir: Path, judgments_dir: Path, client: Anthropic | None, model: str
+    tasks: dict[str, Task] | None,
+    screens_dir: Path,
+    judgments_dir: Path,
+    client: Anthropic | None,
+    config: JudgeConfig | None,
 ) -> tuple[Scorer, ...]:
-    if client is None:
+    if client is None or config is None:
         return SCORERS
     if tasks is None:
         raise ValueError(JUDGE_NEEDS_TASKS)
-    context = JudgeContext(tasks, screens_dir, judgments_dir, client, model)
-    return SCORERS + tuple(judge(context) for judge in JUDGES)
+    taken = sorted({scorer.name for scorer in SCORERS} & set(config.metrics))
+    if taken:
+        raise ValueError(f"judge.yaml names a scripted metric: {', '.join(taken)}")
+    context = JudgeContext(tasks, screens_dir, judgments_dir, client)
+    return SCORERS + tuple(Judge(name, config, context) for name in config.metrics)
 
 
 def _with_tasks(
@@ -130,8 +141,9 @@ def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
     try:
-        client = judge_client(args.judge_model) if args.judge else None
-        text = run_score(args.ds, args.screens, args.system, args.out, args.tasks, client, args.judge_model)
+        config = load_judge_config() if args.judge else None
+        client = None if config is None else judge_client(config.model)
+        text = run_score(args.ds, args.screens, args.system, args.out, args.tasks, client, config)
     except (ValueError, AnthropicError) as error:
         parser.error(str(error))
     print(text, end="")
