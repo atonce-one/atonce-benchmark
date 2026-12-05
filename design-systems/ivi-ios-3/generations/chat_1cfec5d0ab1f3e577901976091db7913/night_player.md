@@ -1,1 +1,0 @@
-Night-mode player for «Одни из нас» S1E1: dimmed controls, active moon toggle, sleep timer chip, title line.

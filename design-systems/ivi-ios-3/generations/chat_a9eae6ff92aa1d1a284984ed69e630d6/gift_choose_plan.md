@@ -1,1 +1,0 @@
-Gift flow step 2: pick a gift card design (preview + 4 text-free thumbnails, 'winter' gift box default) and a 1/3/12-month duration; continue calls onContinue with the plan id.

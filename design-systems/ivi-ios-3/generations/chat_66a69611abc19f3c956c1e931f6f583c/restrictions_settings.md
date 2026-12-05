@@ -1,1 +1,0 @@
-Restrictions for Mia: age rating chips, blocked titles with Unblock, daily limit chips, bedtime switch; Save changes opens pin_confirm_sheet.

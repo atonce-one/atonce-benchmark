@@ -1,1 +1,0 @@
-Shared playlist activity feed (screen 4 of 5): pinned Navbar 'Activity', Today/Yesterday events about the playlist's titles (Interstellar, Anora, The Silence of the Lambs) with You/Anya avatars, posters and comments, and a pinned comment TextArea that adds a new 'You' comment to the top of the feed.

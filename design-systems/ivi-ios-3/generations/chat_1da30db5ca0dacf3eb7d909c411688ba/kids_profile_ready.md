@@ -1,1 +1,0 @@
-Step 5 of 5: success screen for Mia's new kids profile. The hero shows the kitten avatar, which is the default selection on the avatar picker (the DS has no fox art). Below it are a settings summary and the Start watching / Edit settings actions.

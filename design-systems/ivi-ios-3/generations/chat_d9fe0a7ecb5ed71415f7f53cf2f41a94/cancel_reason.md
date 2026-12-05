@@ -1,1 +1,0 @@
-Шаг 1 из 7 сценария удержания Иви: выбор одной причины отмены подписки; в Navbar только кнопка закрытия; «Продолжить» ведёт на экран по причине (cancel_discount, cancel_pause, cancel_picks, cancel_support, cancel_losses).

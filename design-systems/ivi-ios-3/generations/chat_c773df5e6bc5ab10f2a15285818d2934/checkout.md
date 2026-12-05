@@ -1,1 +1,0 @@
-Checkout for the plan chosen via ?plan= (basic/standard/premium, default standard): order summary, saved Visa card, promo code (STREAM20 gives 20% off), and a Pay button that opens checkout_success?plan=<id>.

@@ -1,1 +1,0 @@
-Profile screen with a bold uppercase УПЯЧКА!!!!!!!!!!!!!! headline at the top.

@@ -1,1 +1,0 @@
-Active sessions: back + title, a grouped panel of three device sessions with 'Stop watching here' on remote devices and a 'This device' badge on the current one, plus a short footer note.

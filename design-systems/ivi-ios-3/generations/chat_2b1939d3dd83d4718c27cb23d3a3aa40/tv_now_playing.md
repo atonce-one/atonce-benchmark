@@ -1,1 +1,0 @@
-Now playing on TV: pinned Navbar and a mini-card for 'Kholod' (built-in Smart TV placeholder thumbnail, since no text-free film still exists in Asset Manager) with progress, play/pause, audio/subtitle chips and Disconnect.

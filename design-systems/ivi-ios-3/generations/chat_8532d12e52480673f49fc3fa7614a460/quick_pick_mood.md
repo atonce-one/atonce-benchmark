@@ -1,1 +1,0 @@
-Quick pick step 1: single-select mood tiles (Cozy initially selected) and a Next button to quick filters. Tiles use tinted gradients because no mood images matching the brief were found in Asset Manager.

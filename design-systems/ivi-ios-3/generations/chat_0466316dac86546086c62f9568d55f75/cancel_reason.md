@@ -1,1 +1,0 @@
-Step 3 of 6 of the cancellation flow: a single-select list of cancellation reasons. Continue opens retention_offer with ?reason=.

@@ -1,1 +1,0 @@
-Crypto subscription flow step 5: subscription activated status, receipt with crypto coin icons (USDT, TRON) and copyable transaction hash, and a Start watching button.

@@ -1,1 +1,0 @@
-Home feed of a social film diary: popular-this-week poster shelf and friends' watched / rated / reviewed activity with posters, half-star ratings and likes.

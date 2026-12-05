@@ -1,1 +1,0 @@
-Plan comparison (step 2 of 4): Basic, Standard and Premium side by side across Quality, Devices, Downloads and Ads, with the label column header mirroring the plan headers so every feature label shares a row with its values. Standard is recommended and selected by default.

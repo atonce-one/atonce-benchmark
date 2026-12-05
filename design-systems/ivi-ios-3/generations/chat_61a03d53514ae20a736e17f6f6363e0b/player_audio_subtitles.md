@@ -1,1 +1,0 @@
-Paused, dimmed player behind an Audio & subtitles sheet: audio tracks with dubbing studios, subtitle languages, size and style chips, and a live preview line. No video-frame asset was found, so the player background is a plain fullscreen surface. The candidate sheet and overlay components couldn't be read, so this screen uses DS components and tokens only.

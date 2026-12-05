@@ -1,1 +1,0 @@
-Your year on ivi, card 3 of 6: the most-watched series with a large poster and big episode and hour counts. The poster uses a sample from the Asset Manager because the library has no artwork for Два капитана.

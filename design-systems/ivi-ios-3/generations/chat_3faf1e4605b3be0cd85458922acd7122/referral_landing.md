@@ -1,1 +1,0 @@
-Referral landing: ivi poster-fan hero, three-step "How it works" list, two reward rules, one Invite friends button and a tertiary My invitations link.

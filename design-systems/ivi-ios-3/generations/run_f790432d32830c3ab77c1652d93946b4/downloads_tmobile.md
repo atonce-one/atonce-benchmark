@@ -1,1 +1,0 @@
-Downloads screen with a T-Mobile zero-rating banner (magenta accent via runtimeVars), in-progress rows with progress bars, downloads grouped by series with expiry, and the storage bar. The banner and progress rows are built inside the page because the planned candidate components did not exist.

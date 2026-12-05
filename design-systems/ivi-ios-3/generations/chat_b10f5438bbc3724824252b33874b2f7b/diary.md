@@ -1,1 +1,0 @@
-Diary: logged films grouped by month with day, poster, title, year, half-star rating, like heart and rewatch marker.

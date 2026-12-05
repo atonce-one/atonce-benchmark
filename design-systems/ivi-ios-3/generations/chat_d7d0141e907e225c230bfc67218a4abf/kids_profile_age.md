@@ -1,1 +1,0 @@
-Kids profile creation, step 3 of 5: the parent picks one age rating (0+, 6+, 12+) and taps Continue.

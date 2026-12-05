@@ -1,1 +1,0 @@
-Checkout screen replica: plan choice, order summary, card fields, auto-renewal note and a pinned Pay button.

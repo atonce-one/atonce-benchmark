@@ -1,1 +1,0 @@
-Referral flow step 3: personal invite link in a read-only field with copy, code row with Copy, share tiles and one Share link button. No messenger icon assets exist in Asset Manager, so share tiles use letter avatars.

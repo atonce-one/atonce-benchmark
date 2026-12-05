@@ -1,1 +1,0 @@
-Create-list screen: name, description, ranked/public switches, film search and numbered film rows with remove actions. Only three poster assets exist, so one poster is reused.

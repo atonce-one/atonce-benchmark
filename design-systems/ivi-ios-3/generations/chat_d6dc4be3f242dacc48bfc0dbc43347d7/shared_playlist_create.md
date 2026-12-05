@@ -1,1 +1,0 @@
-Create shared playlist (screen 1 of 5): cover picker (Cinema Paradiso selected by default), playlist name field, invite exactly one friend, and a Create playlist button that stays disabled until a name is entered and a friend is invited.

@@ -1,1 +1,0 @@
-Kids profile step 3 of 5: birth-year chips set the allowed age rating (0+, 6+, 12+); a stricter rating can be chosen; Continue saves the rating and opens kids_profile_parental_controls.

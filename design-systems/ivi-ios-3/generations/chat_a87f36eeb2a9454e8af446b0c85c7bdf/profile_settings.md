@@ -1,1 +1,0 @@
-Profile settings screen (screen 3/3): rename the Тимур profile, toggle kids mode, change interface language, and manage the PIN lock, mirroring settings.tsx's parental-control block. Avatar tap navigates to avatar_editor via hash change.

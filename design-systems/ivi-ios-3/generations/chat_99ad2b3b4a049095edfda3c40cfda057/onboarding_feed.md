@@ -1,1 +1,0 @@
-Personalised home feed after taste onboarding: For you tabs, a top pick, 'Because you picked Interstellar' and 'Because you like Thrillers' shelves, and a plate card tied to the user's picks.

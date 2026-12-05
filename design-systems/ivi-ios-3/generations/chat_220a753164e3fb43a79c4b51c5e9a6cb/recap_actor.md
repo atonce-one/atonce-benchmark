@@ -1,1 +1,0 @@
-Your year on ivi, story card 4 of 6: favourite actor. It has a big round photo, the name and the number of titles watched. The story progress bar is drawn with token markup because the CandidateStoryProgress component isn't available in this run, and the photo is a stand-in because the Asset Manager has no portrait of Alexander Petrov.

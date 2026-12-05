@@ -1,1 +1,0 @@
-Step 1 of the crypto subscription flow: choose a monthly or annual plan and a payment method (saved card, new card, or Pay with crypto), then continue.

@@ -1,1 +1,0 @@
-Accessibility settings list: Subtitles and Audio description chevron rows, plus High contrast, Reduced motion and Larger text switches.

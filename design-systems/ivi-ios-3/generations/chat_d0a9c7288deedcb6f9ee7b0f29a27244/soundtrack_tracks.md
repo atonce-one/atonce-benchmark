@@ -1,1 +1,0 @@
-Poor Things soundtrack track list: Navbar (back, 'Soundtrack'), four CandidateSoundtrackTrackRow rows with covers, artists, scene timestamps and Jump to scene (active state via page state), TabBarApp.

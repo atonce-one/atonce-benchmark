@@ -1,1 +1,0 @@
-Fullscreen trailer state of New this week: the Poor Things still fills the frame (no default clip). It has a collapse control, a progress bar, and Watch, Add to list and Mute/Unmute overlaid at the bottom.

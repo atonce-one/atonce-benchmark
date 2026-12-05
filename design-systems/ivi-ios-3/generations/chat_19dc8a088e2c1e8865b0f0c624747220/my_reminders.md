@@ -1,1 +1,0 @@
-My reminders: an iOS-style push notification preview above a list of premiere reminders, each with a switch.

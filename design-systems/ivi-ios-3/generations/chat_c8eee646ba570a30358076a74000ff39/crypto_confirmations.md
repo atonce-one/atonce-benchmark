@@ -1,1 +1,0 @@
-Crypto payment step 4: pending blockchain confirmations with a simulated live counter that navigates to crypto_payment_success at 20 of 20.

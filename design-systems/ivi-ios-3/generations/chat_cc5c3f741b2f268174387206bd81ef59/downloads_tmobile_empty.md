@@ -1,1 +1,0 @@
-Empty Downloads state with the T-Mobile zero-rating banner kept at the top, a one-icon empty state and the storage bar.

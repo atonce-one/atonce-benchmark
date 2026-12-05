@@ -1,1 +1,0 @@
-Checkout screen: DS Navbar with status bar, back ArrowIcon aligned with the Checkout title, plan choice, order summary, Apple Pay payment.

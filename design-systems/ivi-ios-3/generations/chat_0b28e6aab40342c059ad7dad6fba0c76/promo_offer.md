@@ -1,1 +1,0 @@
-Offer landing for "First month for 1 ₽": poster-fan hero, live countdown with expiry, benefits and terms panels, and a pinned "Get it for 1 ₽" button that leads to promo_payment.

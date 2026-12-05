@@ -1,1 +1,0 @@
-Cinephile profile: large avatar with name and handle, three stats, edit button, four favourite posters, recent diary activity and the tab bar with Profile active.

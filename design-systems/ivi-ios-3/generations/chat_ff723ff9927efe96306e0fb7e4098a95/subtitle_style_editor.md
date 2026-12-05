@@ -1,1 +1,0 @@
-Subtitle style editor: live caption preview anchored to the bottom-centre of the film frame, with Size, Font, Background chip rows and a Colour swatch picker driven by page state.

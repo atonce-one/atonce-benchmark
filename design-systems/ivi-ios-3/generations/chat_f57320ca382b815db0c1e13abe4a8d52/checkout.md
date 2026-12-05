@@ -1,1 +1,0 @@
-Checkout (English): annual vs monthly plan cards placed tightly side by side (8px gap), order summary, auto-renewal note and a pinned white Apple Pay button.

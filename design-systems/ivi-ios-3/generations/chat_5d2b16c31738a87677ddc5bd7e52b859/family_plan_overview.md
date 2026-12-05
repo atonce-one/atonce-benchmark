@@ -1,1 +1,0 @@
-Family plan overview: plan hero, seats used and free with member avatars, four plan benefits and one Invite a member button. Uses initials for member avatars because there is no matching avatar photo.

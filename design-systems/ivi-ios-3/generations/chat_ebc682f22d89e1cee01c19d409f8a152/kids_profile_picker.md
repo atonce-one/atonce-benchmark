@@ -1,1 +1,0 @@
-Who's watching profile picker (kids profile flow step 1 of 5): 3 family profiles plus an 'Add kids profile' tile that navigates to kids_profile_name_avatar. No suitable portrait or cartoon assets were verified, so all three profiles use letter avatars (the previous Anna image showed a man, and Misha's image was a generic silhouette).

@@ -1,1 +1,0 @@
-Watch together: party header for 'Friday movie nights' with You and Anya, single-select list of the shared playlist titles with display-only reaction faces (mine + friend's) left of the check circle, and a primary Watch together button with loader → started states.

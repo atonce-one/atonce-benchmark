@@ -1,1 +1,0 @@
-Топ-50 Bybit: список разбит на массив субкомпонентов CandidateRankedFilmList, по одному на фильм, через films.map.

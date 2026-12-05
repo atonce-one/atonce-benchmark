@@ -1,1 +1,0 @@
-Card 6 of 6 of the 'Your year on ivi' recap: a shareable summary plate with all five stats and one full-width Share button. Story progress bars are drawn with token markup because the candidate progress component was not readable; the poster and portrait are stand-ins from the ivi library.

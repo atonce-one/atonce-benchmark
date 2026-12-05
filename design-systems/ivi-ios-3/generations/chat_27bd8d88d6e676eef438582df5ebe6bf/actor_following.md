@@ -1,1 +1,0 @@
-Actor profile in the Following state: the hero with a Following toggle, release notification switches that turn disabled while unfollowed, and a list of other people the user follows.

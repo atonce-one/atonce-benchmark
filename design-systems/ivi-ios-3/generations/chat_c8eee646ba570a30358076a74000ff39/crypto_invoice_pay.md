@@ -1,1 +1,0 @@
-Crypto payment step 3 of 6: invoice with QR code, exact amount 32.48 USDT on TRC-20, wallet address with copy feedback, live countdown with expired redirect, Open in wallet deep link and I've paid button.

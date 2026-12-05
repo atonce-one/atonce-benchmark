@@ -1,1 +1,0 @@
-Step 2 of 5 of kids profile creation: child's name input, single-select character avatar grid and a Continue button that is disabled while the name is empty. The DS has no fox, robot, unicorn or dino art, so the grid uses the kids cartoon avatars from Asset Manager instead.

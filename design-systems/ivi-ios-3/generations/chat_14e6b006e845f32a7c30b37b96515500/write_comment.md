@@ -1,1 +1,0 @@
-Write-comment bottom sheet for Shōgun S1 · E5 with episode tag row, controlled 'Mark as spoiler' switch and growing comment field with send.

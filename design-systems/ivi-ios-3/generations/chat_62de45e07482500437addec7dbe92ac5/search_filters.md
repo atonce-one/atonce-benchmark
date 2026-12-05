@@ -1,1 +1,0 @@
-Search filters sheet: content type chips, genre tiles, collapsed Years / ivi rating / Countries rows, availability pills and pinned Show results / Reset actions.

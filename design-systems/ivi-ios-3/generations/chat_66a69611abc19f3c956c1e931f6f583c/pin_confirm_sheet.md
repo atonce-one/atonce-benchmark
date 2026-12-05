@@ -1,1 +1,0 @@
-Screen 4 of 4: PIN confirmation bottom sheet over the dimmed Restrictions screen (demo PIN 1234), with a 'Restrictions saved' success toast that hides itself after 3 seconds.

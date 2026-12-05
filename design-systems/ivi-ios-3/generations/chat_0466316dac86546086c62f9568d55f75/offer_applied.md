@@ -1,1 +1,0 @@
-Step 5 of the cancellation flow (retained branch): a quiet success state for an applied discount, a cheaper plan or a pause, picked by the `variant` prop or the `?variant=discount|plan|pause&months=N` query param from retention_offer. The top-right close uses the Navbar extra button with the close icon.
