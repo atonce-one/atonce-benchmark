@@ -58,7 +58,8 @@ Run every command from the repository root. `<base>` is `design-systems/<name>` 
    | `components/index.d.ts` | each component's props type |
    | `components/<Name>/README.md`, `preview.html` | the doc comment, the variants, the props; a live preview |
    | `components/<Screen>/…` | each root page as a showcase page with its source |
-   | `assets/<Group>/…` | a copy of every asset of `assets.tsv`, and one note per group |
+   | `rules/8-pictures-on-a-canvas.md` | how a design canvas gets this system's pictures; never hand-edit |
+| `assets/<Group>/…` | a copy of every asset of `assets.tsv`, and one note per group |
    | `design-system.json` | the index |
 
    It re-encodes a video over 15 MiB with `ffmpeg` on its way in, once. It prints notes (a
@@ -123,6 +124,21 @@ Run every command from the repository root. `<base>` is `design-systems/<name>` 
 - **Asset URLs are rewritten in the bundle, not on a server.** The rewrite covers JSX and direct
   `createElement` calls. A component that sets a URL another way (`element.src = …`, a string
   passed to a library) keeps the base URL and shows a broken image.
+- **An upload's address dies outside its artifact.** `/_blob/<id>` works only in the artifact that
+  holds the upload. A design canvas installs a copy of the bundle, the stylesheet, the fonts and
+  the tokens, never the uploads, and it holds 512 files and 256 MB at most. A bundle that only
+  maps asset URLs to this system's uploads shows every icon and poster broken on a canvas. So the
+  build does three things:
+  - It embeds as `data:` URIs the SVGs a component source or the stylesheet names, by full URL or
+    by the fixed start of a URL built at run time. Those work on every canvas. Watch the 6 MB cap
+    on `bundle.js`: the build fails over it, and the cure is fewer embedded files, not a second
+    script. Claude also warns that a file holding hundreds of `data:` URIs cannot be reviewed, so
+    a version with it cannot be opened by people outside the user's organization. Tell the user:
+    it matters only if they mean to share the system outside the organization.
+  - The bundle reads `window.<Namespace>Assets` before its own table, so a canvas names its own
+    copy of a poster without editing the bundle. An edited bundle is lost at the next update.
+  - It writes `rules/8-pictures-on-a-canvas.md`, generated on every build: the steps for a canvas,
+    and the list of non-SVG pictures a component draws by default. Point to it from `README.md`.
 - **The page saves versions of its own** when someone opens or edits the system. Read the live
   version right before each publish, and send only the files that changed.
 

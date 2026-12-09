@@ -107,7 +107,30 @@ async function build(base, target) {
   }
   const mapFile = path.join(target, 'asset-map.json');
   const assetMap = fs.existsSync(mapFile) ? JSON.parse(fs.readFileSync(mapFile, 'utf8')) : {};
-  const mapped = (text) => text.replace(/\/asset-manager\/[^"'`)\s\\]+/g, (url) => assetMap[url] ?? assetMap[encodeURI(decodeURI(url))] ?? url);
+
+  // An upload's /_blob/<id> address exists only in the artifact that holds it. A design canvas installs a copy of the
+  // bundle and the stylesheet, not the uploads, so there every such address is dead. So the pictures the components draw
+  // themselves travel inside the bundle: an SVG a component source or the stylesheet names, by its full URL or by the
+  // fixed start of a URL it builds, is embedded as a data: URI. Every other picture stays an upload, and a canvas
+  // gives its own address for it in window.<namespace>Assets, which the bundle reads before its own table.
+  const sourceText = [...walk(path.join(base, 'components')).filter((f) => /\.tsx?$/.test(f)).map((f) => fs.readFileSync(f, 'utf8')), read('styles.css'), read('styles/build.css')].join('\n');
+  const named = [...new Set([...sourceText.matchAll(/\/asset-manager\/[^"'`\s)\\]*/g)].map((m) => decodeURI(m[0].split('${')[0])))];
+  const drawn = assets.filter((a) => a.type && !/\.(woff2?|ttf|otf)$/i.test(a.file) && named.some((start) => decodeURI(a.url).startsWith(start)));
+  const dataUri = (file) => `data:image/svg+xml,${encodeURIComponent(fs.readFileSync(file, 'utf8')).replace(/[\x27()]/g, (c) => `%${c.charCodeAt(0).toString(16)}`)}`;
+  const embedded = Object.fromEntries(drawn.filter((a) => a.type === 'image/svg+xml').map((a) => [a.url, dataUri(a.local)]));
+  const carried = drawn.filter((a) => a.type !== 'image/svg+xml'); // drawn by a component, too heavy to embed: a canvas copies these
+  const address = { ...assetMap, ...embedded };
+  const mapped = (text) => text.replace(/\/asset-manager\/[^"'`)\s\\]+/g, (url) => address[url] ?? address[encodeURI(decodeURI(url))] ?? url);
+
+  write(path.join(out, 'rules/8-pictures-on-a-canvas.md'), [
+    '# Pictures on a design canvas',
+    `Read this before you show a picture of this system on a design canvas. The icons and marks that the components draw themselves (${Object.keys(embedded).length} SVG files) are inside \`components/bundle.js\`: they need nothing copied and work on every canvas.`,
+    `Every other picture is an upload kept by id in this system. An upload's \`/_blob/<id>\` address works only inside the artifact that holds it, so on a canvas the address this system's bundle knows is dead and the picture shows broken. For each such picture a screen shows:`,
+    `1. Copy the upload from this system to the canvas. The id is in \`project/design-system.json\`, under \`assetGroups.<Group>.files\`. The copy gets a new \`/_blob/<id>\` on the canvas.\n2. Tell the bundle the new address. In each artboard, right after the bundle's \`<script>\` tag:\n\n   \`\`\`html\n   <script>window.${namespace}Assets = Object.assign(window.${namespace}Assets || {}, { "/asset-manager/…/poster.jpg": "/_blob/<the canvas's id>" });</script>\n   \`\`\`\n\n   The key is the asset's URL as the component descriptions and examples write it. Where a prop takes a picture's URL, the canvas's own \`/_blob/<id>\` can be passed directly instead.`,
+    `Never edit the canvas's copy of \`bundle.js\`: the next update of the system replaces it.`,
+    carried.length ? `## Pictures a component draws by default\n\nThese ${carried.length} are not embedded. A component that shows one needs it copied as above.\n\n| Asset URL | Group | File |\n| --- | --- | --- |\n${carried.map((a) => `| \`${a.url}\` | ${a.group} | ${a.file} |`).join('\n')}` : '',
+  ].filter(Boolean).join('\n\n') + '\n');
+  if (carried.length) notes.push(`${carried.length} pictures a component draws are not SVG, so they are not embedded: a canvas copies the ones it shows (rules/8-pictures-on-a-canvas.md)`);
 
   // Fonts stay files: each @font-face source is copied to project/fonts/ and listed in tokens.json.
   const stylesheet = read('styles.css');
@@ -172,7 +195,7 @@ async function build(base, target) {
       b.onResolve({ filter: new RegExp(`^(${names.map((n) => n.replace('/', '\\/')).join('|')})$`) }, (a) => ({ path: a.path, namespace: 'global' }));
       b.onLoad({ filter: /.*/, namespace: 'global' }, (a) => ({ contents: wrap && a.path === 'react' ? 'module.exports = { ...window.React, createElement: require("react/jsx-runtime").createElement };' : `module.exports = window.${globals[a.path]};`, loader: 'js' }));
       b.onResolve({ filter: /^react\/jsx-(dev-)?runtime$/ }, () => ({ path: 'jsx', namespace: 'jsx' }));
-      b.onLoad({ filter: /.*/, namespace: 'jsx' }, () => ({ contents: jsxRuntime(assetMap), loader: 'js' }));
+      b.onLoad({ filter: /.*/, namespace: 'jsx' }, () => ({ contents: jsxRuntime(address, namespace), loader: 'js' }));
     },
   });
   const library = async (file, contents, plugins) => {
@@ -313,12 +336,13 @@ function sniff(file) {
 
 // The automatic JSX runtime over window.React. Every host element passes through it, which is where an asset URL of the
 // base (/asset-manager/…) becomes the address of its upload, including the URLs a component builds at run time.
-function jsxRuntime(assetMap) {
+function jsxRuntime(assetMap, namespace) {
   return `
 const React = window.React;
 const MAP = ${JSON.stringify(assetMap)};
 const URL_PATTERN = /\\/asset-manager\\/[^"'\`)\\s]+/g;
-const lookup = (url) => MAP[url] ?? MAP[encodeURI(decodeURI(url))] ?? url;
+// a design canvas has its own uploads: window.${namespace}Assets = { "/asset-manager/…": "/_blob/<its id>" } wins over MAP
+const lookup = (url) => { const own = window.${namespace}Assets || {}; const plain = encodeURI(decodeURI(url)); return own[url] ?? own[plain] ?? MAP[url] ?? MAP[plain] ?? url; };
 const fix = (value) => (typeof value === "string" && value.includes("/asset-manager/") ? value.replace(URL_PATTERN, lookup) : value);
 function mapped(type, props) {
   if (typeof type !== "string" || !props) return props;

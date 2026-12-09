@@ -57,6 +57,8 @@ Icons are components, one per family: `DefaultIcon`, `SymbolIcon`, `ArrowIcon`, 
 
 Every poster, cover, avatar and logo on a screen is real artwork from this system's assets, with its real title. Do not link to an outside image and do not leave a grey placeholder. The asset group `ivi-screenshots` holds production screenshots for reference; never place one on a page.
 
+On a design canvas the icons work as installed, and every other picture has to be copied to the canvas first: read `rules/8-pictures-on-a-canvas.md` before showing one.
+
 ## Which section applies
 
 | Section | Applies to |
