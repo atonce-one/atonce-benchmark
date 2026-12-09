@@ -216,7 +216,7 @@ table are the same for every system. No command merges the reports.
 │       ├── styles/build.css      the compiled CSS, which defines the known class names
 │       ├── rules/, AGENTS.md     the rules a generator follows
 │       ├── assets.tsv            the asset list: a URL and a name per asset
-│       ├── asset-manager/files/  the asset files, 845 MB
+│       ├── asset-manager/ivi/ios/files/  the asset files, 845 MB
 │       └── *.tsx                 23 root pages, the product's own screens
 ├── tasks/<task>/brief.md         the task set: one brief per folder, its attachments beside it
 ├── tasks/<task>/requirements.md  what the brief asks for, one requirement per line
@@ -804,13 +804,11 @@ and `pytest` on every push and pull request.
 - **The asset list knows no ids.** `assets.tsv` holds the 4192 files of the asset manager's export,
   each with its path as its name. The export carries no ids, so a picture written by id
   (`gid_asset_…`) reads as "not in the asset list", even when its file is in the export.
-- **The asset files are heavy.** `asset-manager/files/` is 845 MB. The ten videos, 583 MB, are in
+- **The asset files are heavy.** `asset-manager/ivi/ios/files/` is 845 MB. The ten videos, 583 MB, are in
   Git LFS, so a clone without `git-lfs` gets small pointer files in their place. No scorer reads
   the folder. It is there for a system that needs the pictures.
 - **The `assets/` folder of the design system is empty.** A path-based asset reference resolves
   to "not found".
-- **The rules name tools only Atonce has.** `rules/` mentions `ds_get_file` and
-  `asset_manager_search_assets`. The output contract tells a system what to do instead.
 - **Atonce's download has no custom component sources.** It leaves out the components Atonce
   wrote for a chat, so a run of Atonce needs them fetched separately, or `compile_rate` and
   `custom_components` stay not applicable where they matter most.
