@@ -1,0 +1,45 @@
+<!-- @dsCard height=288 -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { margin: 0; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--color-surface-base-page); font-family: var(--font-sans); }
+  .cover svg { position: absolute; inset: 0; }
+  .brand { fill: var(--color-surface-brand-primary); }
+  .kids { fill: var(--color-surface-kids-primary); }
+  .info { fill: var(--color-surface-info-primary); }
+  .plate { fill: var(--color-surface-base-weak-elevated); }
+  .poster { rx: var(--radius-lg); }
+  .still { rx: var(--radius-md); }
+  .words { position: absolute; left: 48px; bottom: 40px; width: 440px; }
+  .name { margin: 0; font-size: 96px; line-height: 0.95; font-weight: 700; color: var(--color-text-base-primary); }
+  .tagline { margin: 16px 0 0; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--color-text-base-secondary); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <!--
+    blocks: color-surface-brand-primary 144x240, color-surface-kids-primary 96x144, color-surface-info-primary 96x144, color-surface-base-weak-elevated 96x144
+    arrangement: one tall slab bleeding off the top with three posters staggered beside it, the last bleeding off the right edge, as a shelf scrolls
+    pattern: tiles cut by the radius tokens, one merged two-wide: the system is posters on shelves and episode stills in rows
+    scales: spacing-4 gaps, spacing-10 still height, radius-lg posters, radius-md stills
+  -->
+  <svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <rect class="brand poster" x="496" y="-24" width="144" height="240"/>
+    <rect class="kids poster" x="656" y="48" width="96" height="144"/>
+    <rect class="info poster" x="768" y="24" width="96" height="144"/>
+    <rect class="plate poster" x="880" y="64" width="96" height="144"/>
+    <rect class="plate still" x="496" y="232" width="64" height="40"/>
+    <rect class="plate still" x="576" y="232" width="64" height="40"/>
+    <rect class="plate still" x="656" y="232" width="144" height="40"/>
+    <rect class="plate still" x="816" y="232" width="64" height="40"/>
+    <rect class="plate still" x="896" y="232" width="64" height="40"/>
+  </svg>
+  <div class="words">
+    <p class="name">ivi iOS</p>
+    <p class="tagline">Films, series and cartoons, in one dark theme.</p>
+  </div>
+</div>
+</body>
+</html>

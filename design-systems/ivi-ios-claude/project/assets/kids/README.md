@@ -1,0 +1,1 @@
+197 files of the base design system's `kids` folder. In the base they are written as `/asset-manager/ivi/ios/files/kids/avatars/01_%D0%9B%D1%8E%D0%B1%D0%B8%D0%BC%D1%8B%D0%B5_%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6%D0%B8/…`; here each is an upload of this system.

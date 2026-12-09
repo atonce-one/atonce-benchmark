@@ -8,6 +8,7 @@
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
+    --spacing: 4px;
     --font-sans: iviSansBase, system-ui, -apple-system, sans-serif;
     --font-weight-regular: 400;
     --font-weight-medium: 500;
@@ -737,6 +738,9 @@
   }
   .-top-8 {
     top: calc(var(--spacing-8) * -1);
+  }
+  .-top-10 {
+    top: calc(var(--spacing-10) * -1);
   }
   .-top-button-bulb-offset {
     top: calc(var(--spacing-button-bulb-offset) * -1);
@@ -2097,6 +2101,9 @@
   .h-subscription-hero-near-h {
     height: var(--spacing-subscription-hero-near-h);
   }
+  .h-subscription-pack-glow-h {
+    height: var(--spacing-subscription-pack-glow-h);
+  }
   .h-subscription-promo-card-image-h {
     height: var(--spacing-subscription-promo-card-image-h);
   }
@@ -2343,6 +2350,9 @@
   .w-20 {
     width: var(--spacing-20);
   }
+  .w-44 {
+    width: calc(var(--spacing) * 44);
+  }
   .w-auto {
     width: auto;
   }
@@ -2543,6 +2553,9 @@
   }
   .w-subscription-pack {
     width: var(--spacing-subscription-pack);
+  }
+  .w-subscription-pack-glow-w {
+    width: var(--spacing-subscription-pack-glow-w);
   }
   .w-subscription-promo-card {
     width: var(--spacing-subscription-promo-card);
@@ -3610,6 +3623,9 @@
   }
   .rounded-subscription-badge {
     border-radius: var(--radius-subscription-badge);
+  }
+  .rounded-subscription-pack-glow {
+    border-radius: var(--radius-subscription-pack-glow);
   }
   .rounded-tabbar-player-cover {
     border-radius: var(--radius-tabbar-player-cover);
@@ -5771,6 +5787,10 @@
   .inset-ring-subscription-pack-tone-success {
     --tw-inset-ring-color: var(--color-subscription-pack-tone-success);
   }
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
+  }
   .blur-category-tabs-ambient {
     --tw-blur: blur(var(--blur-category-tabs-ambient));
     filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
@@ -5781,6 +5801,10 @@
   }
   .blur-poster-ambient {
     --tw-blur: blur(var(--blur-poster-ambient));
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
+  .blur-subscription-pack-glow {
+    --tw-blur: blur(var(--blur-subscription-pack-glow));
     filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
   }
   .brightness-0 {
@@ -6832,6 +6856,11 @@
   inherits: false;
   initial-value: 0 0 #0000;
 }
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
 @property --tw-blur {
   syntax: "*";
   inherits: false;
@@ -6934,11 +6963,6 @@
   initial-value: "";
   inherits: false;
 }
-@property --tw-outline-style {
-  syntax: "*";
-  inherits: false;
-  initial-value: solid;
-}
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -6999,6 +7023,7 @@
       --tw-ring-offset-width: 0px;
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-outline-style: solid;
       --tw-blur: initial;
       --tw-brightness: initial;
       --tw-contrast: initial;
@@ -7024,7 +7049,6 @@
       --tw-duration: initial;
       --tw-ease: initial;
       --tw-content: "";
-      --tw-outline-style: solid;
     }
   }
 }

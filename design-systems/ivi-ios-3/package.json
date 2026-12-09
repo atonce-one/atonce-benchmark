@@ -1,0 +1,24 @@
+{
+  "name": "ivi-ios-3",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The ivi iOS design system: components, root pages, tokens, rules and assets. Serve this folder as the web root.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "css": "tailwindcss -i styles/source.css -o styles/build.css",
+    "preview": "node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.3",
+    "@types/react": "19.2.15",
+    "@types/react-dom": "19.2.3",
+    "esbuild": "0.28.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.8.3"
+  }
+}

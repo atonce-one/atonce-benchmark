@@ -113,6 +113,29 @@ system. Another tool gets it as a zip or a repository.
 `assets.tsv` in that folder is the asset list: one asset per line, the URL to write in a screen and
 its name. A system without Atonce's asset search picks its pictures from this file.
 
+A design system folder is served as the web root. Every asset URL and font URL in it is absolute,
+such as `/asset-manager/ivi/ios/files/posters/…`, and names a file at that same path below the
+folder. To render a component or a screen, serve `design-systems/ivi-ios-3/` at `/`. Do not rewrite
+the URLs to relative paths: `asset_correctness` looks up only the asset-manager URL forms in
+`assets.tsv`. A tool that cannot serve
+the folder at `/` maps the URLs in its own build and leaves the folder as it is.
+
+Each folder under `design-systems/` is one design system and stands alone: nothing in it reads a
+file of another design system. It carries its own `package.json` and `tsconfig.json`, which pin what
+Atonce renders it with: React 19, TypeScript 5.8, Tailwind 4.3, and the `@ds/components/*` import
+alias. In the folder, `npm install` and then:
+
+- `npm run typecheck` checks every component and root page.
+- `npm run css` compiles `styles/source.css` into `styles/build.css`.
+- `npm run preview -- home` renders a root page in a browser, and `npm run preview -- components/Button`
+  renders a component's own preview. It prints a local URL and rebuilds on every change.
+
+The preview needs nothing outside the folder, and no Atonce service. `scripts/preview.mjs` bundles the
+file as Atonce's preview iframe does: one script (esbuild, `iife`, automatic JSX) mounted on
+`<div id="root">`, in a document that links `/styles.css`, with the folder served as the web root.
+The scorers do not read these files. `compile_rate` copies `components/` into its own workspace and
+uses the TypeScript of the repository root.
+
 ### 3. Run every task
 
 A trial is one run of a task. For each folder in `tasks/`, run the same number of trials for every
@@ -211,13 +234,17 @@ table are the same for every system. No command merges the reports.
 
 ```
 ├── design-systems/
-│   └── ivi-ios-3/                the reference design system
+│   ├── ivi-ios-3/                the reference design system, one folder per design system, served as the web root
 │       ├── components/           113 components, one file each
 │       ├── styles/build.css      the compiled CSS, which defines the known class names
 │       ├── rules/, AGENTS.md     the rules a generator follows
+│       ├── package.json, tsconfig.json   its own dependencies and compiler options, for use outside the benchmark
+│       ├── scripts/preview.mjs   `npm run preview`: renders a page or a component from this folder alone
 │       ├── assets.tsv            the asset list: a URL and a name per asset
 │       ├── asset-manager/ivi/ios/files/  the asset files, 845 MB
 │       └── *.tsx                 23 root pages, the product's own screens
+│   └── ivi-ios-claude/           the Claude Design form of ivi-ios-3, built from it and complete on its own, assets included
+├── skills/claude-design-adapter/ the skill and script that build that form from a base design system
 ├── tasks/<task>/brief.md         the task set: one brief per folder, its attachments beside it
 ├── tasks/<task>/requirements.md  what the brief asks for, one requirement per line
 ├── tasks/output-contract.md      the note every system gets before the brief
@@ -807,7 +834,7 @@ and `pytest` on every push and pull request.
 - **The asset files are heavy.** `asset-manager/ivi/ios/files/` is 845 MB. The ten videos, 583 MB, are in
   Git LFS, so a clone without `git-lfs` gets small pointer files in their place. No scorer reads
   the folder. It is there for a system that needs the pictures.
-- **The `assets/` folder of the design system is empty.** A path-based asset reference resolves
+- **The design system has no `assets/` folder.** A path-based asset reference resolves
   to "not found".
 - **Atonce's download has no custom component sources.** It leaves out the components Atonce
   wrote for a chat, so a run of Atonce needs them fetched separately, or `compile_rate` and
