@@ -147,6 +147,14 @@ Run every command from the repository root. `<base>` is `design-systems/<name>` 
 A system holds 4,080 files and 256 MiB, 15 MiB a file. Its asset store holds 5,000 uploads, 20 MB
 each, 2 MB for an SVG. `bundle.js` is 6 MB at most. The build checks all of these.
 
+What the build cannot check:
+
+- A design canvas holds 512 files and 256 MB, an installed system included, and four systems at most.
+- A preview or a canvas loads pictures only from its own artifact: no outside image host.
+- An uploaded SVG is rewritten, and the asset gallery shows it through `<img>` only, so it cannot
+  take `currentColor` there.
+- A canvas supplies React 18 and skips a system's own React files.
+
 ## What stays different from the base
 
 - Components still write asset URLs as `/asset-manager/…`. They resolve only through the bundle, so
