@@ -1,0 +1,9 @@
+- The flow has 5 screens
+- An Offers from our banks page with a bank selector of horizontal logo chips
+- The offers page shows a grid of promo cards
+- The same page in its filtered state after one bank is picked
+- A promo detail page with the bank logo and the offer terms, such as months free, cashback or a discount on rentals
+- The promo detail page states eligibility and has a Get offer button
+- Activation through the bank app, with a consent screen
+- A My offers screen with active bank promos and their expiry dates
+- The bank logos are assets of the design system

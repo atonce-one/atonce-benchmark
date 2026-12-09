@@ -1,0 +1,8 @@
+- The page keeps the sections of the design system's `catalog` page, in the same order
+- It uses the same components as the `catalog` page, with no new components and no new sections
+- It adds no styling of its own
+- It is the Documentaries catalog
+- Category tabs that fit documentaries
+- A filter row that fits documentaries
+- Shelves named after documentary themes such as nature, history and sport
+- The posters are assets of the design system

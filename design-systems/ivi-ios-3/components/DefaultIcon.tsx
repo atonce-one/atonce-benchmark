@@ -19,11 +19,11 @@ const defaultSizeMap: Record<DefaultIconName, DefaultIconSize[]> = { audio: [20]
  * Part, not a section. A general interface glyph (search, home, download, settings, account); not an arrow, a genre, or a player control.
  * Use it in the tab bar, a button or a cell. Icon is the same family. Do not pick an arrow, a genre or a player control instead.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - Search · 20 — <DefaultIcon size={20} />.
- * - Default size · 16 — <DefaultIcon />.
- * - Large · 56 — <DefaultIcon size={56} />.
- * - Close circle · light — <DefaultIcon size={12} bg="light" />.
- * - Tinted · tertiary — <DefaultIcon size={32} color="currentColor" />.
+ * - Search · 20 — <DefaultIcon name="search" size={20} />.
+ * - Default size · 16 — <DefaultIcon name="download" />.
+ * - Large · 56 — <DefaultIcon name="person" size={56} />.
+ * - Close circle · light — <DefaultIcon name="close_circle" size={12} bg="light" />.
+ * - Tinted · tertiary — <DefaultIcon name="similar" size={32} color="currentColor" className="text-icon-base-tertiary" />.
  * @labels ivi, icon
  */
 const DefaultIcon = ({ name, size = 16, bg = "light", className, color }: DefaultIconProps) => {

@@ -17,9 +17,9 @@ const paymentSizeMap: Record<PaymentName, PaymentIconSize[]> = { card: [16, 20, 
  * Part, not a section. A payment glyph (card, gift, discount, purchase history); not a subscription-benefit icon and not a quality mark.
  * Sits in payment methods and purchase history. Do not confuse it with AdvantageIcon or with an HD or 4K mark.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - Card · 20 — <PaymentIcon size={20} />.
- * - Default size · 16 — <PaymentIcon />.
- * - Tinted · tertiary — <PaymentIcon size={32} color="currentColor" />.
+ * - Card · 20 — <PaymentIcon name="card" size={20} />.
+ * - Default size · 16 — <PaymentIcon name="history" />.
+ * - Tinted · tertiary — <PaymentIcon name="qr_code" size={32} color="currentColor" className="text-icon-base-tertiary" />.
  * @labels ivi, icon
  */
 const PaymentIcon = ({ name, size = 16, className, color }: PaymentIconProps) => {

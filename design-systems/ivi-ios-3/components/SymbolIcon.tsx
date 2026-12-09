@@ -18,10 +18,10 @@ const symbolAssetOverrides: Partial<Record<SymbolName, string>> = { "age_limit_0
  * Part, not a section. A status symbol (add, close, success, warning); not an arrow and not a general interface icon.
  * Do not confuse it with ArrowIcon or with search and home from DefaultIcon.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - Close · 20 — <SymbolIcon size={20} />.
- * - Default size · 16 — <SymbolIcon />.
- * - Age limit · 56 — <SymbolIcon size={56} />.
- * - Tinted · brand — <SymbolIcon size={20} color="currentColor" />.
+ * - Close · 20 — <SymbolIcon name="close" size={20} />.
+ * - Default size · 16 — <SymbolIcon name="add" />.
+ * - Age limit · 56 — <SymbolIcon name="age_limit_16" size={56} />.
+ * - Tinted · brand — <SymbolIcon name="warning" size={20} color="currentColor" className="text-text-brand-primary" />.
  * @labels ivi, icon
  */
 const SymbolIcon = ({ name, size = 16, className, color }: SymbolIconProps) => {

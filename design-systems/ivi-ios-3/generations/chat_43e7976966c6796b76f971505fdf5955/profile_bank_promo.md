@@ -1,1 +1,0 @@
-Profile screen (1 of 4) with the ivi subscription status, a TD Bank partner debit-card promo banner that navigates to promo_detail, and a short settings list.

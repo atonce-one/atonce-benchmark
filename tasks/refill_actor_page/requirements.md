@@ -1,0 +1,8 @@
+- The page keeps the sections of the design system's `actor` page, in the same order
+- It uses the same components as the `actor` page, with no new components and no new sections
+- It adds no styling of its own
+- It is the page of a different actor: another name and portrait
+- Another biography line
+- Other awards
+- A filmography of films and series
+- The filmography posters are assets of the design system

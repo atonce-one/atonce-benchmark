@@ -1,0 +1,8 @@
+- The flow has 4 screens
+- The home Continue watching row with progress bars
+- The Continue watching row shows device icons: phone, tablet, TV
+- A resume prompt for a title started on another device, worded like "Continue from 32:14 on Living Room TV?", with Continue and Start over
+- An Active sessions list showing where the account is watching now
+- The Active sessions list offers Stop watching here
+- A sync conflict state for two devices playing the same title
+- The sync conflict offers pick-device and keep-progress options

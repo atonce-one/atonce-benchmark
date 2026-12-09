@@ -24,7 +24,7 @@ const dropdownFiltersDefaultItems: DropdownFilterItem[] = [
  * Years, rating, countries, quality. Do not confuse it with the horizontal genre row or with the show and reset buttons.
  * Copy one of these:
  * - Default filters — <DropdownFilters />.
- * - Single row — <DropdownFilters items />.
+ * - Single row — <DropdownFilters items={[{header: 'Жанры'}]} spacingBottom={0} />.
  * @labels ivi, section
  */
 const DropdownFilters = ({ items = dropdownFiltersDefaultItems, spacingTop = 0, spacingBottom = 12 }: DropdownFiltersProps) => (

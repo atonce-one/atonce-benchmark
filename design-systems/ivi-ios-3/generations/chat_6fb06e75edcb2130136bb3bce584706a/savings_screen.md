@@ -1,1 +1,0 @@
-Savings account screen: success toast, balance card with Add Money / Transfer, interest stats and Auto-save row (ivi dark theme).

@@ -5,7 +5,7 @@ import { DefaultIcon } from './DefaultIcon';
 import { useButtonInteraction } from './internal/use-button-interaction';
 import type { ComponentVariants, ImagePath, PropMeta, Text } from './types';
 
-type FixedSlimPosterBlockSize = 'alra' | 'compact';
+type FixedSlimPosterBlockSizeCodename = 'alra' | 'compact';
 type FixedSlimPosterBlockPlatform = 'web' | 'app';
 
 type FixedSlimPosterBlockProps = {
@@ -24,12 +24,12 @@ type FixedSlimPosterBlockProps = {
 };
 
 // The first child is the avatar or the placeholder plate; both take the card width.
-const CONTAINER_SIZE_CLASS: Record<FixedSlimPosterBlockSize, string> = {
+const CONTAINER_SIZE_CLASS: Record<FixedSlimPosterBlockSizeCodename, string> = {
     alra: 'w-fixed-slim-poster-alra *:first:size-fixed-slim-poster-alra',
     compact: 'w-fixed-slim-poster-compact *:first:size-fixed-slim-poster-compact',
 };
 
-const LINE_SIZE_CLASS: Record<FixedSlimPosterBlockSize, string> = {
+const LINE_SIZE_CLASS: Record<FixedSlimPosterBlockSizeCodename, string> = {
     alra: 'h-4 text-caption',
     compact: 'h-fixed-slim-poster-line-compact text-nano',
 };
@@ -39,15 +39,26 @@ const NAME_COLOR_CLASS: Record<FixedSlimPosterBlockPlatform, string> = {
     app: 'text-text-base-primary',
 };
 
+const FIXED_SLIM_POSTER_BLOCK_SIZE_CODENAME = {
+    regular: 'alra',
+} as const satisfies Record<string, FixedSlimPosterBlockSizeCodename>;
+
+type FixedSlimPosterBlockSizeName = keyof typeof FIXED_SLIM_POSTER_BLOCK_SIZE_CODENAME;
+type FixedSlimPosterBlockSize = FixedSlimPosterBlockSizeName | FixedSlimPosterBlockSizeCodename;
+
+const toFixedSlimPosterBlockSizeCodename = (value: FixedSlimPosterBlockSize): FixedSlimPosterBlockSizeCodename =>
+    value in FIXED_SLIM_POSTER_BLOCK_SIZE_CODENAME ? FIXED_SLIM_POSTER_BLOCK_SIZE_CODENAME[value as FixedSlimPosterBlockSizeName] : (value as FixedSlimPosterBlockSizeCodename);
+
 /**
  * Part, not a section. One compact person card: a round photo above the name, surname and a quantity; not the cast tile and not the upright role card.
  * The extra line is a quantity, not a role. Do not confuse it with Actors (a credit, about 72px, inside a cast row) or with PosterUprightBlock (a role under the name).
+ * Sizes: regular, compact. Older codename still works: alra = regular.
  * Copy one of these:
- * - With photo — <FixedSlimPosterBlock photoUrl />.
- * - Compact — <FixedSlimPosterBlock size="compact" photoUrl />.
+ * - With photo — <FixedSlimPosterBlock name="Эдвард" surname="Нортон" quantity="12 фильмов" photoUrl="/asset-manager/ivi/ios/files/images/avatar-preview.png" />.
+ * - Compact — <FixedSlimPosterBlock name="Эдвард" surname="Нортон" quantity="12 фильмов" size="compact" photoUrl="/asset-manager/ivi/ios/files/images/avatar-preview.png" />.
  * - Placeholder — <FixedSlimPosterBlock photo={false} />.
  * - Placeholder · compact — <FixedSlimPosterBlock photo={false} size="compact" />.
- * - App platform — <FixedSlimPosterBlock platform="app" photoUrl />.
+ * - App platform — <FixedSlimPosterBlock name="Брэд" surname="Питт" quantity="5 фильмов" platform="app" photoUrl="/asset-manager/ivi/ios/files/images/avatar-preview.png" />.
  * @labels ivi, component
  */
 const FixedSlimPosterBlock = ({
@@ -57,13 +68,14 @@ const FixedSlimPosterBlock = ({
     quantity = 'Quantity',
     photoUrl,
     photo = true,
-    size = 'alra',
+    size: sizeProp = 'regular',
     platform = 'web',
     className = '',
     onClick,
     ariaLabel,
     enabled = true,
 }: FixedSlimPosterBlockProps) => {
+    const size = toFixedSlimPosterBlockSizeCodename(sizeProp);
     const line = `m-0 w-full truncate font-sans ${LINE_SIZE_CLASS[size]}`;
     const textClasses = `${line} font-medium ${NAME_COLOR_CLASS[platform]}`;
     const quantityClasses = `${line} font-regular text-text-base-tertiary`;

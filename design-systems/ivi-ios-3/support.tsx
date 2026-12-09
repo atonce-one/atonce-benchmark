@@ -14,21 +14,15 @@ import { TabBarApp } from './components/TabBarApp';
  * Four support rows, the build line, and the tab bar.
  * Figma CvICJ6QjAEFyHmhbLlVdzo, node 1:16212.
  */
-export function SupportScreen() {
+function SupportScreen() {
     return (
         <>
             <Sticky side="top">
                 <Navbar showStatusBar surface="transparent" showBackButton />
             </Sticky>
-            <Navbar
-                size="large"
-                style="trugu"
-                titleSize="pageLarge"
-                showTitle
-                title="Поддержка"
-                showBackButton={false}
-                spacingBottom={4}
-            />
+            <Section spacingTop={0} spacingBottom={4} gap="None">
+                <BlockHeader header="Поддержка" size="pageLarge" />
+            </Section>
 
             <CellGroup spacingBottom={4}>
                 <Cell
@@ -88,3 +82,5 @@ export function SupportScreen() {
         </>
     );
 }
+
+export { SupportScreen };

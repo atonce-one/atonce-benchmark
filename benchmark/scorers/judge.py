@@ -75,6 +75,10 @@ class Judge(Scorer):
     def reference(self, task: Task, ds: DesignSystem) -> list[Block]:
         return []
 
+    def expected_checks(self, task: Task) -> int | None:
+        """How many checks a verdict must carry, for a metric whose list of items is fixed per task."""
+        return None
+
     def score(self, screens: list[Screen], ds: DesignSystem) -> Scores:
         trials: dict[tuple[str, str], list[Screen]] = {}
         for screen in screens:
@@ -101,6 +105,9 @@ class Judge(Scorer):
         if response.stop_reason != END_TURN:
             return Score(None, [f"the judge gave no verdict: {response.stop_reason}"])
         judgment = _judgment(response, key)
+        expected = self.expected_checks(task)
+        if expected is not None and len(judgment.checks) != expected:
+            return Score(None, [f"the judge returned {len(judgment.checks)} checks for {expected} requirements"])
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(judgment.model_dump_json(indent=2))
         return self._score(judgment)

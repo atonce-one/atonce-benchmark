@@ -1,8 +1,11 @@
 import inspect
+from dataclasses import replace
+from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
-from benchmark.catalog import DesignSystem
+from benchmark.catalog import DesignSystem, asset_key
 from benchmark.scorers import JUDGES, SCORERS, Score, Scorer, compile_rate
 from benchmark.scorers.asset_correctness import AssetCorrectnessScorer
 from benchmark.scorers.compile_rate import CompileRateScorer, compile_score
@@ -11,7 +14,7 @@ from benchmark.scorers.custom_components import CustomComponentsScorer
 from benchmark.scorers.design_tokens import DesignTokensScorer
 from benchmark.scorers.import_resolution import ImportResolutionScorer
 from benchmark.scorers.page_contract import PageContractScorer
-from benchmark.screen import Screen
+from benchmark.screen import Screen, ScreenParser
 
 
 def test_imports_count_the_ones_the_design_system_resolves(good: Screen, bad: Screen, ds: DesignSystem):
@@ -56,14 +59,23 @@ def test_assets_must_come_from_the_asset_manager(good: Screen, bad: Screen, ds: 
     assert score.details == ["not a design system asset: https://example.com/a.png"]
 
 
+def test_an_asset_path_matches_encoded_or_raw():
+    listed = asset_key("/asset-manager/ivi/ios/files/Rich%20Titles/%D0%B9.jpg")
+    assert listed == asset_key("/api/v0/base/ivi-ios/asset-content/ivi/ios/files/Rich Titles/\u0438\u0306.jpg?w=2")
+
+
 def test_an_asset_is_a_file_of_the_design_system_by_path_or_by_content(assets_screen: Screen, ds: DesignSystem):
     score = AssetCorrectnessScorer().score_screen(assets_screen, ds)
-    assert score.value == 4 / 7
+    assert score.value == 5 / 10
     assert score.details == [
         "not a design system asset: ./assets/own.jpg",
+        "built at run time, so it cannot be looked up: /asset-manager/ivi/ios/files/flags/flag_${}.svg",
+        "not in the design system's asset list: /asset-manager/ivi/ios/files/x.jpg",
         "not a design system asset: https://example.com/b.png",
         "not found: posters/missing.jpg",
     ]
+    unlisted = replace(ds, asset_keys=None)
+    assert AssetCorrectnessScorer().score_screen(assets_screen, unlisted).value == 7 / 10
 
 
 def test_a_custom_component_without_exported_source_is_not_applicable(good: Screen, bad: Screen, ds: DesignSystem):
@@ -119,7 +131,7 @@ def test_compile_rate_refuses_to_run_without_the_compiler(
 
 
 def _file_not_found(root: object) -> str:
-    return "error TS6053: File 'generations/1/c.tsx' not found."
+    return "error TS6053: File 'screens/1/c.tsx' not found."
 
 
 def test_a_compiler_error_without_a_file_stops_the_run(good: Screen, ds: DesignSystem, monkeypatch: pytest.MonkeyPatch):
@@ -143,3 +155,106 @@ def test_every_scorer_is_registered_once_under_its_module_name():
     assert len({cls.name for cls in registered}) == len(registered)
     for cls in registered:
         assert cls.name == cls.__module__.rsplit(".", 1)[-1]
+
+
+OWN_FLOW = {
+    "aliased.tsx": "import { Promo } from '@/components/Promo';\n\nexport function Aliased() {\n"
+    "    return (\n        <>\n            <Promo />\n        </>\n    );\n}\n",
+    "direct.tsx": "import { Broken } from './components/Broken';\n\nexport function Direct() {\n"
+    "    return (\n        <>\n            <Broken />\n        </>\n    );\n}\n",
+    "nested.tsx": "import { Outer } from './components/Outer';\n\nexport function Nested() {\n"
+    "    return (\n        <>\n            <Outer />\n        </>\n    );\n}\n",
+    "components/Promo.tsx": "import { Button } from '@/components/Button';\nimport { Plain } from '@/components/Plain';\n"
+    'export const Promo = () => <div><Button label="x" /><Plain /></div>;\n',
+    "components/Plain.tsx": "export const Plain = () => <p>plain</p>;\n",
+    "components/Broken.tsx": "export const Broken = () => {\n    const count: number = 'three';\n"
+    "    return <p>{count}</p>;\n};\n",
+    "components/Outer.tsx": "import { Broken } from './Broken';\nexport const Outer = () => <Broken />;\n",
+}
+
+
+@pytest.fixture
+def own_flow(tmp_path: Path) -> dict[str, Screen]:
+    trial = tmp_path / "(runs)" / "flow" / "1"
+    for name, source in OWN_FLOW.items():
+        (trial / name).parent.mkdir(parents=True, exist_ok=True)
+        (trial / name).write_text(source)
+    return {name: ScreenParser().parse(trial / name) for name in OWN_FLOW if "/" not in name}
+
+
+def test_a_trials_own_component_may_be_imported_through_an_alias(own_flow: dict[str, Screen], ds: DesignSystem):
+    aliased = own_flow["aliased.tsx"]
+    assert ImportResolutionScorer().score_screen(aliased, ds).value == 1.0
+    assert ComponentReuseScorer().score_screen(aliased, ds).details == ["custom component: 1"]
+    assert CustomComponentsScorer().score_screen(aliased, ds) == Score(1.0, [])
+    assert PageContractScorer().score_screen(aliased, ds).value == 1.0
+
+
+def test_a_screen_fails_with_the_own_components_it_pulls_in(own_flow: dict[str, Screen], ds: DesignSystem):
+    scores = CompileRateScorer().score(list(own_flow.values()), ds)
+    aliased, direct, nested = (scores[own_flow[name].path] for name in ("aliased.tsx", "direct.tsx", "nested.tsx"))
+    assert aliased == Score(1.0)
+    assert direct.value == nested.value == 0.0
+    assert direct.details == nested.details
+    assert direct.details[0].startswith("components/Broken.tsx L2:11 TS2322")
+
+
+def test_a_broken_own_component_behind_an_index_file_still_fails_the_screen(tmp_path: Path, ds: DesignSystem):
+    trial = tmp_path / "flow" / "1"
+    (trial / "components").mkdir(parents=True)
+    (trial / "hero.png").write_bytes(b"\x89PNG\xff\xfe")
+    (trial / "components" / "index.ts").write_text("export * from './Tile';\n")
+    (trial / "components" / "Tile.tsx").write_text(
+        "export const Tile = () => {\n    const n: number = 'x';\n    return <p>{n}</p>;\n};\n"
+    )
+    (trial / "barrel.tsx").write_text(
+        "import hero from './hero.png';\nimport { Tile } from './components';\n\n"
+        "export function Barrel() {\n    return (\n        <>\n            <Tile />\n            <img src={hero} />\n        </>\n    );\n}\n"
+    )
+    screen = ScreenParser().parse(trial / "barrel.tsx")
+    score = CompileRateScorer().score([screen], ds)[screen.path]
+    assert score.value == 0.0
+    assert score.details == ["components/Tile.tsx L2:11 TS2322: Type 'string' is not assignable to type 'number'."]
+
+
+def test_a_changed_copy_of_a_design_system_component_is_the_trials_own(tmp_path: Path, ds: DesignSystem):
+    trial = tmp_path / "flow" / "1"
+    (trial / "components").mkdir(parents=True)
+    (trial / "components" / "Button.tsx").write_text(
+        "type Props = { label: string; tone?: string };\nexport const Button = ({ label }: Props) => <b>{label}</b>;\n"
+    )
+    (trial / "own.tsx").write_text(
+        "import { Button } from '@/components/Button';\n\nexport function Own() {\n    return (\n        <>\n"
+        '            <Button label="x" tone="loud" />\n        </>\n    );\n}\n'
+    )
+    screen = ScreenParser().parse(trial / "own.tsx")
+    assert ComponentReuseScorer().score_screen(screen, ds).details == ["custom component: 1"]
+    assert CustomComponentsScorer().score_screen(screen, ds).details == ["Button duplicates a design system component"]
+    assert CompileRateScorer().score([screen], ds)[screen.path] == Score(1.0)
+
+
+def test_a_picture_from_elsewhere_fails_however_its_url_is_written(tmp_path: Path, ds: DesignSystem):
+    path = tmp_path / "pictures.tsx"
+    path.write_text(
+        "const cards = [\n    { imageSrc: 'https://images.example.com/photo-1?w=400', href: 'https://example.com/help' },\n"
+        "    { imageSrc: '/asset-manager/ivi/ios/files/a.jpg?w=2' },\n];\n"
+        "export function Pictures({ id }: { id: string }) {\n"
+        "    return <img src={`/asset-manager/ivi/ios/files/made/${id}.jpg`} alt={`https://picsum.example/${id}.jpg`} />;\n}\n"
+    )
+    score = AssetCorrectnessScorer().score_screen(ScreenParser().parse(path), ds)
+    assert score.value == 0.25
+    assert score.details == [
+        "built at run time, so it cannot be looked up: /asset-manager/ivi/ios/files/made/${}.jpg",
+        "not a design system asset: https://images.example.com/photo-1?w=400",
+        "not a design system asset: https://picsum.example/${}.jpg",
+    ]
+
+
+def _crashed(*args: object, **kwargs: object) -> SimpleNamespace:
+    return SimpleNamespace(returncode=134, stdout="", stderr="FATAL ERROR: heap out of memory")
+
+
+def test_a_compiler_that_dies_stops_the_run(good: Screen, ds: DesignSystem, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(compile_rate.subprocess, "run", _crashed)
+    with pytest.raises(ValueError, match="exit code 134"):
+        CompileRateScorer().score([good], ds)

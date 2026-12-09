@@ -1,1 +1,0 @@
-Full-screen episode player with hidden controls, a thin progress line, a Skip intro pill and a Next episode prompt with a countdown, all fitted into one screen.

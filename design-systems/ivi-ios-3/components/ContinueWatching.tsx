@@ -63,8 +63,8 @@ const CAROUSEL_CLASS: Record<ContinueWatchingVariant, string> = {
  * Section. Full-width shelf: a heading over a sideways row of wide episode cards with time left and a progress bar; not the video player.
  * The card inside the shelf is Series. Do not put Player here.
  * Copy one of these:
- * - Shelf — <ContinueWatching items />.
- * - Feed · new episode — <ContinueWatching variant="feed" items />.
+ * - Shelf — <ContinueWatching header="Продолжить просмотр" items={[ {posterUrl: '/asset-manager/ivi/ios/files/13klinicheskaya/ep2.jpg', title: '13 клиническая', subtitle: 'Сезон 1, серия 2', remainingTime: 'осталось 12 мин', progress: 65}, {posterUrl: '/asset-manager/ivi/ios/files/13klinicheskaya/ep5.jpg', title: '13 клиническая', subtitle: 'Сезон 1, серия 5', remainingTime: 'осталось 28 мин', progress: 35}, ]} />.
+ * - Feed · new episode — <ContinueWatching variant="feed" header="Продолжить просмотр" items={[ {posterUrl: '/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg', title: '13 клиническая', subtitle: 'Сезон 1, серия 2', progress: 25, newLabel: 'New',}, ]} />.
  * - Feed · empty — <ContinueWatching variant="feed" items={[]} />.
  * @labels ivi, section
  */

@@ -1,1 +1,0 @@
-Step 1 of the kids profile flow: Who's watching picker with existing profiles and an Add kids profile tile linking to kids_profile_name_avatar.

@@ -1,1 +1,0 @@
-Bank handoff screen: close Navbar "Get the card", Nova Bank logo, copyable promo code IVI6FREE, buttons to open the bank app or website, and a crediting note.

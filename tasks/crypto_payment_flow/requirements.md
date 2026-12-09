@@ -1,0 +1,12 @@
+- The flow has 5 to 6 screens
+- Plan selection, monthly or annual
+- A Pay with crypto option next to cards on the plan selection
+- A choose coin and network screen with USDT, BTC, ETH and TON
+- The coin screen shows the exact amount in crypto, a rate lock timer and the network fee
+- The payment screen with a QR code
+- The payment screen shows the wallet address with a copy button and an Open in wallet link
+- A waiting for blockchain confirmation state with the confirmations count
+- Success: subscription activated, with the end date
+- The success screen has a receipt with the transaction hash
+- An error state for an underpaid or expired invoice, with options to top up or create a new invoice
+- The crypto company logos are assets of the design system

@@ -1,3 +1,5 @@
+import { BlockHeader } from './components/BlockHeader';
+import { Section } from './components/Section';
 import { Navbar } from './components/Navbar';
 import { TabBarApp } from './components/TabBarApp';
 import { MySubscriptions } from './components/MySubscriptions';
@@ -9,18 +11,20 @@ import { Sticky } from './components/Sticky';
  *
  * User subscriptions surface. The top chrome (`Navbar showStatusBar`) is pinned via `Sticky side="top"`; the bottom `TabBarApp` via
  * `Sticky side="bottom"`. The body is a flat stack of content sections:
- * `Navbar` (page title) followed by `MySubscriptions` (active
+ * a `Section` with the page title (`BlockHeader size="page"`) followed by `MySubscriptions` (active
  * subscription) and `MoreSubscriptions` (upsell catalogue).
  */
 
-export function SubscriptionsScreen() {
+function SubscriptionsScreen() {
     return (
         <>
             <Sticky side="top">
                 <Navbar showStatusBar />
             </Sticky>
 
-            <Navbar size="large" style="trugu" showTitle showBackButton={false} title="Subscriptions" spacingTop={0} spacingBottom={6} />
+            <Section spacingTop={0} spacingBottom={6} gap="None">
+                <BlockHeader header="Подписки" size="page" />
+            </Section>
 
             <MySubscriptions />
 
@@ -35,3 +39,5 @@ export function SubscriptionsScreen() {
         </>
     );
 }
+
+export { SubscriptionsScreen };

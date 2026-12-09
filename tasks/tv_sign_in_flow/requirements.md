@@ -1,0 +1,8 @@
+- The flow has 4 to 5 screens
+- A Sign in on TV entry in the profile or settings
+- A camera QR scanner with framing guides
+- The scanner has a fallback Enter code manually
+- Manual 6-digit code entry
+- A confirmation screen showing the TV device name and model, with Allow and Cancel
+- The success state
+- A My devices list with the option to sign out remote devices

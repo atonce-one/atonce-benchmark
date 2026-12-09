@@ -14,9 +14,9 @@ type SharingIconProps = {
  * Part, not a section. A family-sharing glyph (member, join, invitation); not a device icon and not a person photo.
  * Do not confuse it with DeviceIcon or with a person's photo.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - Join · 16 — <SharingIcon />.
- * - Member · 32 — <SharingIcon size={32} />.
- * - Invitation · 56 — <SharingIcon size={56} />.
+ * - Join · 16 — <SharingIcon name="join" />.
+ * - Member · 32 — <SharingIcon name="subscription_member" size={32} />.
+ * - Invitation · 56 — <SharingIcon name="invitation" size={56} />.
  * @labels ivi, icon
  */
 const SharingIcon = ({ name, size = 16, className }: SharingIconProps) => {

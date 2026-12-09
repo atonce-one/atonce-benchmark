@@ -37,10 +37,10 @@ const ROLE_COLOR_CLASS: Record<PosterUprightBlockStatus, string> = {
  * Part, not a section. One circular person card: a round photo above a two-line name and a role; not the cast tile and not the quantity card.
  * Do not confuse it with Actors (a credit in a cast row) or with FixedSlimPosterBlock (a quantity, not a role).
  * Copy one of these:
- * - With photo — <PosterUprightBlock photoUrl />.
+ * - With photo — <PosterUprightBlock firstName="Эдвард" lastName="Нортон" role="Актёр" photoUrl="/asset-manager/ivi/ios/files/images/avatar-preview.png" />.
  * - Placeholder — <PosterUprightBlock photo={false} />.
- * - Collection role — <PosterUprightBlock status="collection" photoUrl />.
- * - App platform — <PosterUprightBlock platform="app" photoUrl />.
+ * - Collection role — <PosterUprightBlock firstName="Брэд" lastName="Питт" role="Коллекция" status="collection" photoUrl="/asset-manager/ivi/ios/files/images/avatar-preview.png" />.
+ * - App platform — <PosterUprightBlock firstName="Брэд" lastName="Питт" role="Актёр" platform="app" photoUrl="/asset-manager/ivi/ios/files/images/avatar-preview.png" />.
  * @labels ivi, component
  */
 const PosterUprightBlock = ({

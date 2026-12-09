@@ -58,7 +58,7 @@ const GAP_CLASS: Record<SectionGap, string> = {
  * - Joined rows — <Section gap="Joined" background="Primary" />.
  * - Primary background — <Section background="Primary" />.
  * - Secondary · padded — <Section background="Secondary" spacingTop={6} spacingBottom={8} />.
- * - Escape inside primary — <Section background="Primary" nested={<Section sidePadding="Escape" />} />.
+ * - Escape inside primary — <Section background="Primary"><Section background="Secondary" sidePadding="Escape" spacingTop={6} spacingBottom={6}><div className="rounded-md bg-surface-base-plate p-3 text-caption text-text-base-primary">Escape</div></Section></Section>.
  * - Custom colour — <Section backgroundColor="#1f1f1f" spacingTop={4} spacingBottom={4} gap="Tight" />.
  * @labels ivi, section
  */

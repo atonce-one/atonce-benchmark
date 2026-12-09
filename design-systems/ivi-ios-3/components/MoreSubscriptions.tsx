@@ -17,11 +17,11 @@ type SubscriptionBrand =
     | "kinopoisk"
     | "yandexPlus";
 
-type SubscriptionBadgeStyle = "linus" | "azom" | "gwyn" | "danika";
+type SubscriptionBadgeStyle = "brand" | "white" | "dark" | "transparent" | "linus" | "azom" | "gwyn" | "danika";
 
 type SubscriptionStatus = "noStatus" | "active" | "unactive";
 
-type SubscriptionButtonStyle = "kioshi" | "iekichi";
+type SubscriptionButtonStyle = "primary" | "player" | "kioshi" | "iekichi";
 
 type SubscriptionBadgeItem = {
     brand: SubscriptionBrand;
@@ -76,7 +76,7 @@ const moreSubscriptionsDefaultCards: MoreSubscriptionCard[] = [
         textBadges: ["Premium series", "Premium movies", "New Releases", "Top Picks", "All IVI perks"],
         showButton: true,
         buttonText: "Upgrade from $2.99 / mo",
-        buttonStyle: "kioshi",
+        buttonStyle: "primary",
     },
     {
         title: "HBO Max",
@@ -86,7 +86,7 @@ const moreSubscriptionsDefaultCards: MoreSubscriptionCard[] = [
         textBadges: ["Premium series", "Premium movies", "Top Picks", "New Releases"],
         showButton: true,
         buttonText: "Add for $3.99 / mo",
-        buttonStyle: "iekichi",
+        buttonStyle: "player",
     },
     {
         title: "Start",
@@ -97,7 +97,7 @@ const moreSubscriptionsDefaultCards: MoreSubscriptionCard[] = [
         textBadges: ["Originals", "Featured films", "New Releases", "Top Picks"],
         showButton: true,
         buttonText: "Resume from $2.49 / mo",
-        buttonStyle: "iekichi",
+        buttonStyle: "player",
     },
 ];
 
@@ -106,7 +106,7 @@ const moreSubscriptionsDefaultCards: MoreSubscriptionCard[] = [
  * A heading plus cards of other plans. Do not confuse it with MySubscriptions, which shows plans the user already has.
  * Copy one of these:
  * - List of upsell cards — <MoreSubscriptions />.
- * - Promo carousel — <MoreSubscriptions layout="carousel" promoCards />.
+ * - Promo carousel — <MoreSubscriptions layout="carousel" header="Больше сериалов и фильмов" subheader="Подключите подписку партнёра" promoCards={[ {title: 'Смотри только на Иви', subtitle: 'Оригинальные драмы, комедии, детский и семейный контент', posters: [ {imageSrc: '/asset-manager/ivi/ios/files/posters/sklif.jpg', alt: 'Склиф'}, {imageSrc: '/asset-manager/ivi/ios/files/posters/zolotoe-dno.jpg', alt: 'Золотое дно'}, {imageSrc: '/asset-manager/ivi/ios/files/posters/operativnaya-pamyat.jpg', alt: 'Оперативная память'}, ],}, {title: 'Амедиатека', brand: 'amediateka', subtitle: 'Сериалы HBO и премьеры мировых студий', buttonText: 'Подключить', posters: [ {imageSrc: '/asset-manager/ivi/ios/files/posters/alisa.jpg', alt: 'Алиса в стране чудес'}, {imageSrc: '/asset-manager/ivi/ios/files/posters/clouds_2020.jpg', alt: 'Облака'}, {imageSrc: '/asset-manager/ivi/ios/files/posters/belorussky-vokzal.jpg', alt: 'Белорусский вокзал'}, ],}, ]} />.
  * @labels ivi, section
  */
 const MoreSubscriptions = ({

@@ -16,9 +16,9 @@ const emotionsWithOnlySize32: EmotionName[] = ["claim"];
  * Part, not a section. A coloured reaction face for a rating or feedback; not a heart, star or thumb glyph.
  * Sits in a rating block and in a more-like-this question. Do not confuse it with GradeIcon.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - Like · 32 — <EmotionIcon />.
- * - Neutral · 56 — <EmotionIcon size={56} />.
- * - Claim · fixed 32 — <EmotionIcon size={72} />.
+ * - Like · 32 — <EmotionIcon name="like" />.
+ * - Neutral · 56 — <EmotionIcon name="neutral" size={56} />.
+ * - Claim · fixed 32 — <EmotionIcon name="claim" size={72} />.
  * @labels ivi, icon
  */
 const EmotionIcon = ({ name, size = 32, className }: EmotionIconProps) => {

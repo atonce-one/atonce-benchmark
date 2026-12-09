@@ -13,7 +13,7 @@ import { Sticky } from './components/Sticky';
  * (role tabs + poster grid).
  */
 
-export function ActorScreen() {
+function ActorScreen() {
     return (
         <>
             <Sticky side="top">
@@ -21,13 +21,13 @@ export function ActorScreen() {
             </Sticky>
 
             <ActorHeader
-                name="Quentin Dupieux"
-                role="Filmography"
+                name="Квентин Дюпьё"
+                role="Фильмография"
                 imageSrc="/asset-manager/ivi/ios/files/actors/brad_pitt.jpg"
             />
 
             <Filmography
-                tabs={[{ id: "1", title: "Act" }, { id: "2", title: "Cinematographer" }, { id: "3", title: "Writer" }, { id: "4", title: "Editor" }]}
+                tabs={[{ id: "1", title: "Актёр" }, { id: "2", title: "Оператор" }, { id: "3", title: "Сценарист" }, { id: "4", title: "Монтажёр" }]}
                 activeIndex={0}
                 movies={[
                     { imageSrc: "/asset-manager/ivi/ios/files/posters/parasite_2019.jpg", ageValue: "18+" },
@@ -46,3 +46,5 @@ export function ActorScreen() {
         </>
     );
 }
+
+export { ActorScreen };

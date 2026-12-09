@@ -56,10 +56,10 @@ const renderPlank = (item: QuickActionItem, key?: Key) => (
  * Section. A grid of quick-action planks with an optional heading and one wide featured plank; not a single plank.
  * The plank inside is QuickActionPlank. Do not pick one plank instead of the grid.
  * Copy one of these:
- * - Mosaic · featured — <QuickActionGrid items />.
- * - Two columns — <QuickActionGrid layout="columns" items />.
+ * - Mosaic · featured — <QuickActionGrid spacingBottom={0} featuredItem={{title: 'Поделиться подпиской', subtitle: '4 человека могут смотреть вместе с вами'}} items={[ {title: 'Вход по коду', subtitle: 'Подключить устройство', assetType: 'vector'}, {title: 'Настройка рекомендаций', subtitle: 'Рассказать, что мне нравится', assetType: 'vector'}, {title: 'Подключить телевизор', subtitle: 'Нашли в сети Samsung QLED 65', assetType: 'vector'}, ]} />.
+ * - Two columns — <QuickActionGrid title="Две колонки" layout="columns" spacingBottom={0} items={[ {title: 'Вход по коду', subtitle: 'Подключить устройство', assetType: 'vector'}, {title: 'Настройка рекомендаций', subtitle: 'Рассказать, что мне нравится', assetType: 'vector'}, {title: 'Подключить телевизор', subtitle: 'Нашли в сети Samsung QLED 65', assetType: 'vector'}, ]} />.
  * - Plank children · custom icons — <QuickActionGrid />.
- * - Disabled and pressed — <QuickActionGrid title="" items /> (state disabled or pressed).
+ * - Disabled and pressed — <QuickActionGrid title="" spacingBottom={0} items={[ {title: 'Недоступно', state: 'disabled'}, {title: 'Нажатие', state: 'pressed'}, ]} /> (state disabled or pressed).
  * - Empty grid — <QuickActionGrid items={[]} />.
  * @labels ivi, section
  */

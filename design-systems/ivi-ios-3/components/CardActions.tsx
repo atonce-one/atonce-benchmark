@@ -48,9 +48,9 @@ const DOCKED_SIZE_CLASS: Record<CardActionsSize, string> = {
  * - Small — <CardActions size="small" />.
  * - Large · favorite active — <CardActions size="large" isFavorite />.
  * - Docked — <CardActions layout="docked" />.
- * - Favorite + share — <CardActions actions />.
- * - Vertical · playing — <CardActions layout="vertical" actions isFavorite playing />.
- * @labels ivi, section
+ * - Favorite + share — <CardActions actions={['favorite', 'share']} />.
+ * - Vertical · playing — <CardActions layout="vertical" actions={['favorite', 'share', 'play']} isFavorite playing />.
+ * @labels ivi, component
  */
 const CardActions = ({
     layout = 'default',

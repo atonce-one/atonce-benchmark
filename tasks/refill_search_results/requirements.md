@@ -1,0 +1,9 @@
+- The page keeps the sections of the design system's `search` page, in the same order
+- It uses the same components as the `search` page, with no new components and no new sections
+- It adds no styling of its own
+- It shows the results for the query "space"
+- Matching titles
+- Matching people
+- Live broadcasts and channels
+- One collection row
+- The posters and photos are assets of the design system

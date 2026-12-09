@@ -93,7 +93,14 @@ def test_each_judge_sees_the_brief_the_trial_and_the_reference_its_metric_needs(
     completion_flow, _, completion_home, _, novel_home = client.messages.calls
     assert (completion_flow["model"], completion_flow["output_config"]["effort"]) == (MODEL, "medium")
     assert completion_flow["output_config"]["format"]["schema"]["required"] == ["checks"]
-    brief, image, screen = completion_flow["messages"][0]["content"]
+    brief, image, requirements, screen = completion_flow["messages"][0]["content"]
+    assert requirements["text"].splitlines() == [
+        "<requirements>",
+        "1. a reason picker",
+        "2. a Continue button",
+        "3. a retention offer",
+        "</requirements>",
+    ]
     assert brief["text"] == "<brief>\nDesign a five-screen cancellation flow.\n</brief>"
     assert image["source"] == {
         "type": "base64",
@@ -104,7 +111,7 @@ def test_each_judge_sees_the_brief_the_trial_and_the_reference_its_metric_needs(
 
     files = ['<file path="c.tsx">', '<file path="components/Card.tsx">']
     headers = [block["text"].split("\n", 1)[0] for block in completion_home["messages"][0]["content"]]
-    assert headers == ["<brief>", '<reference_page path="root.tsx">', *files]
+    assert headers == ["<brief>", "<requirements>", '<reference_page path="root.tsx">', *files]
     catalog = novel_home["messages"][0]["content"][1]["text"].splitlines()
     assert catalog[:3] == [
         "<design_system_components>",
@@ -115,7 +122,7 @@ def test_each_judge_sees_the_brief_the_trial_and_the_reference_its_metric_needs(
 
     opening = "You are grading one entry in a public benchmark of design tools."
     assert completion_home["system"].startswith(opening) and novel_home["system"].startswith(opening)
-    assert "every requirement the brief states" in completion_home["system"]
+    assert "exactly one item per requirement" in completion_home["system"]
     assert "everything the tool built itself" in novel_home["system"]
 
 
@@ -129,6 +136,27 @@ def test_a_judge_that_gives_no_verdict_leaves_the_trial_not_applicable(
     assert report["metrics"]["task_completion"] == {"mean": None, "coverage": 0.0, "scored": 0, "not_applicable": 3}
     assert _details(out, "home/1/c", "task_completion") == [f"the judge gave no verdict: {stop_reason}"]
     assert not (out / "fixture" / "judgments").exists()
+
+
+def test_a_verdict_that_does_not_follow_the_requirements_is_not_kept(
+    ds_root: Path, tasks_dir: Path, runs_dir: Path, tmp_path: Path
+):
+    (tasks_dir / "home" / "requirements.md").write_text("- a search field\n- a hero\n")
+    out = tmp_path / "out"
+    run_score(ds_root, runs_dir, "fixture", out, tasks_dir, _client(), MODEL)
+    assert _details(out, "home/1/c", "task_completion") == ["the judge returned 3 checks for 2 requirements"]
+    assert not (out / "fixture" / "judgments" / "task_completion" / "home").exists()
+    assert (out / "fixture" / "judgments" / "task_completion" / "cancel_flow" / "1.json").is_file()
+
+
+def test_a_trial_without_a_screen_met_no_requirement(ds_root: Path, tasks_dir: Path, runs_dir: Path, tmp_path: Path):
+    (runs_dir / "search" / "1").mkdir(parents=True)
+    out = tmp_path / "out"
+    run_score(ds_root, runs_dir, "fixture", out, tasks_dir, _client(), MODEL)
+    report = json.loads((out / "fixture" / "report.json").read_text())
+    assert report["tasks"]["search"]["metrics"]["task_completion"] == 0.0
+    assert report["tasks"]["search"]["metrics"]["cross_screen_consistency"] is None
+    assert _details(out, "search/1/(no screen)", "task_completion") == ["the trial produced no screen"]
 
 
 def test_a_judge_served_by_another_model_stops_the_run(ds_root: Path, tasks_dir: Path, runs_dir: Path, tmp_path: Path):

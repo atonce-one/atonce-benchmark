@@ -1,1 +1,0 @@
-Title detail bento: fixed rating hierarchy, full-width ratings/synopsis/facts/languages tiles, non-shrinking horizontal rails, titled similar posters.

@@ -19,10 +19,10 @@ const genresWithoutSize24: GenreName[] = ["latino"];
  * Part, not a section. A genre pictogram (comedy, drama, anime, sport and the rest); not a content-type mark and not a general icon.
  * Sits on a GenresFilter tile. Do not use it for a feed content type or as DefaultIcon.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - Comedy · 24 — <GenreIcon />.
- * - Small · 16 — <GenreIcon size={16} />.
- * - Large · 64 — <GenreIcon size={64} />.
- * - Tinted · tertiary — <GenreIcon color="currentColor" />.
+ * - Comedy · 24 — <GenreIcon name="comedy" />.
+ * - Small · 16 — <GenreIcon name="horror" size={16} />.
+ * - Large · 64 — <GenreIcon name="drama" size={64} />.
+ * - Tinted · tertiary — <GenreIcon name="sport" color="currentColor" className="text-icon-base-tertiary" />.
  * @labels ivi, icon
  */
 const GenreIcon = ({ name, size = 24, className, color }: GenreIconProps) => {

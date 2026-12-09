@@ -4,6 +4,7 @@
 @theme {
   --color-*: initial;
   --spacing-*: initial;
+  --spacing: 4px;
   --radius-*: initial;
   --text-*: initial;
   --font-*: initial;

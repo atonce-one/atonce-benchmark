@@ -5,7 +5,7 @@ import { TextBadge } from './TextBadge';
 import { useButtonInteraction } from './internal/use-button-interaction';
 import type { ComponentVariants, ImagePath, Multiline, PropMeta, Text } from './types';
 
-type BrickTileSize = 'elnasa' | 'phine' | 'grysho' | 'zati' | 'amlofe';
+type BrickTileSizeCodename = 'elnasa' | 'phine' | 'grysho' | 'zati' | 'amlofe';
 type BrickTileAvailability = 'available' | 'unavailable';
 type BrickTileBasicSize = 'elnasa' | 'phine';
 type BrickTilePromoSize = 'grysho' | 'zati';
@@ -20,7 +20,7 @@ type BrickTileProps = {
     hasIcon?: boolean;
     iconSrc?: ImagePath;
     subscriptionBadges?: Array<{
-        style?: 'linus' | 'azom' | 'gwyn' | 'danika';
+        style?: 'brand' | 'white' | 'dark' | 'transparent' | 'linus' | 'azom' | 'gwyn' | 'danika';
         brand?: 'ivi' | 'amediateka' | 'paramount' | 'start' | 'currency_ruble' | 'tv' | 'pull' | 'reposition_ivi' | 'kinopoisk' | 'yandexPlus';
     }>;
     textBadge?: Text;
@@ -30,7 +30,7 @@ type BrickTileProps = {
     ariaLabel?: Text;
 };
 
-const SIZE_CLASS: Record<BrickTileSize, string> = {
+const SIZE_CLASS: Record<BrickTileSizeCodename, string> = {
     elnasa: 'h-brick-tile-elnasa-h w-brick-tile',
     phine: 'h-brick-tile-phine-h w-brick-tile',
     grysho: 'h-brick-tile-grysho-h w-brick-tile',
@@ -76,21 +76,36 @@ const PRESS_CLASS = {
 
 const PLATE = 'absolute inset-0 rounded-lg bg-surface-base-plate';
 
+const BRICK_TILE_SIZE_CODENAME = {
+    'basic-small': 'elnasa',
+    'basic-large': 'phine',
+    'promo-small': 'grysho',
+    'promo-large': 'zati',
+    compact: 'amlofe',
+} as const satisfies Record<string, BrickTileSizeCodename>;
+
+type BrickTileSizeName = keyof typeof BRICK_TILE_SIZE_CODENAME;
+type BrickTileSize = BrickTileSizeName | BrickTileSizeCodename;
+
+const toBrickTileSizeCodename = (value: BrickTileSize): BrickTileSizeCodename =>
+    value in BRICK_TILE_SIZE_CODENAME ? BRICK_TILE_SIZE_CODENAME[value as BrickTileSizeName] : (value as BrickTileSizeCodename);
+
 /**
  * Part, not a section. One fixed-size promo or navigation tile, in a basic, promo or compact layout; not a wide poster and not a full promo card.
  * Sits in a profile column or a grid. Do not confuse it with a wide poster row or with PromoCard.
+ * Sizes: basic-small, basic-large, promo-small, promo-large, compact. Older codenames still work: elnasa = basic-small, phine = basic-large, grysho = promo-small, zati = promo-large, amlofe = compact.
  * Copy one of these:
- * - Basic — <BrickTile size="elnasa" />.
- * - Basic · tall — <BrickTile size="phine" />.
- * - Promo · icon — <BrickTile size="grysho" hasIcon />.
- * - Promo · subscriptions — <BrickTile size="zati" subscriptionBadges />.
- * - Promo · badge — <BrickTile size="zati" />.
- * - Compact — <BrickTile size="amlofe" hasIcon />.
- * - Unavailable — <BrickTile size="elnasa" availability="unavailable" />.
+ * - Basic — <BrickTile size="basic-small" />.
+ * - Basic · tall — <BrickTile size="basic-large" />.
+ * - Promo · icon — <BrickTile size="promo-small" hasIcon />.
+ * - Promo · subscriptions — <BrickTile size="promo-large" header="Подписки" subheader="Все сервисы в одном месте" subscriptionBadges={[{brand: 'ivi'}, {brand: 'amediateka'}]} />.
+ * - Promo · badge — <BrickTile size="promo-large" />.
+ * - Compact — <BrickTile size="compact" hasIcon />.
+ * - Unavailable — <BrickTile size="basic-small" availability="unavailable" />.
  * @labels ivi, component
  */
 const BrickTile = ({
-    size = 'elnasa',
+    size: sizeProp = 'basic-small',
     availability = 'available',
     header,
     subheader,
@@ -105,6 +120,7 @@ const BrickTile = ({
     onClick,
     ariaLabel,
 }: BrickTileProps) => {
+    const size = toBrickTileSizeCodename(sizeProp);
     const isCompactSize = size === 'amlofe';
     const isBasicSize = size === 'elnasa' || size === 'phine';
     const isUnavailable = availability === 'unavailable';
@@ -180,7 +196,7 @@ const BrickTile = ({
             {hasSubscriptionBadges && (
                 <div className={`absolute flex gap-1 ${PROMO_INSET_CLASS[size]}`}>
                     {subscriptionBadges.map((badge, index) => (
-                        <SubscriptionBadge key={index} style={badge.style || 'linus'} size="rasro" brand={badge.brand || 'ivi'} />
+                        <SubscriptionBadge key={index} style={badge.style || 'brand'} size="28" brand={badge.brand || 'ivi'} />
                     ))}
                 </div>
             )}

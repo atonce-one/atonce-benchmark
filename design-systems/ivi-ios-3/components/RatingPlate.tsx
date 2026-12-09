@@ -1,6 +1,6 @@
 import type { ComponentVariants, PropMeta, Text } from './types';
 
-type RatingPlateSize = 'ash' | 'wyrms' | 'fiery' | 'rigid';
+type RatingPlateSizeCodename = 'ash' | 'wyrms' | 'fiery' | 'rigid';
 type RatingPlateSource = 'ivi' | 'kinopoisk' | 'imdb';
 
 type RatingPlateProps = {
@@ -10,32 +10,47 @@ type RatingPlateProps = {
     className?: Text;
 };
 
-const SIZE_CLASS: Record<RatingPlateSize, string> = {
+const SIZE_CLASS: Record<RatingPlateSizeCodename, string> = {
     ash: 'size-16 rounded-lg',
     wyrms: 'size-12 rounded-md',
     fiery: 'size-11 rounded-md',
     rigid: 'size-9 rounded-rating-plate-s',
 };
 
-const RATING_TEXT_CLASS: Record<RatingPlateSize, string> = {
+const RATING_TEXT_CLASS: Record<RatingPlateSizeCodename, string> = {
     ash: 'text-title-s font-bold',
     wyrms: 'text-subtitle font-bold',
     fiery: 'text-body font-medium',
     rigid: 'text-caption font-medium',
 };
 
+const RATING_PLATE_SIZE_CODENAME = {
+    '64': 'ash',
+    '48': 'wyrms',
+    '44': 'fiery',
+    '36': 'rigid',
+} as const satisfies Record<string, RatingPlateSizeCodename>;
+
+type RatingPlateSizeName = keyof typeof RATING_PLATE_SIZE_CODENAME;
+type RatingPlateSize = RatingPlateSizeName | RatingPlateSizeCodename;
+
+const toRatingPlateSizeCodename = (value: RatingPlateSize): RatingPlateSizeCodename =>
+    value in RATING_PLATE_SIZE_CODENAME ? RATING_PLATE_SIZE_CODENAME[value as RatingPlateSizeName] : (value as RatingPlateSizeCodename);
+
 /**
  * Part, not a section. A square colour-coded score chip with one decimal; not the match flame and not an age pictogram.
  * The colour follows the source and, for ivi, the score. It sits inside the rating block and a medallion. Do not confuse it with the match flame.
+ * Sizes (pixels): 64, 48, 44, 36. Older codenames still work: ash = 64, wyrms = 48, fiery = 44, rigid = 36.
  * Copy one of these:
  * - ivi · low score — <RatingPlate rating={6.1} source="ivi" />.
  * - Kinopoisk — <RatingPlate rating={8.2} source="kinopoisk" />.
  * - IMDb — <RatingPlate rating={7.7} source="imdb" />.
- * - Large · ash — <RatingPlate rating={9.3} size="ash" />.
- * - Small · rigid — <RatingPlate rating={9.3} size="rigid" />.
+ * - Large · 64 — <RatingPlate rating={9.3} size="64" />.
+ * - Small · 36 — <RatingPlate rating={9.3} size="36" />.
  * @labels ivi, component
  */
-const RatingPlate = ({ size = 'wyrms', source = 'ivi', rating, className = '' }: RatingPlateProps) => {
+const RatingPlate = ({ size: sizeProp = '48', source = 'ivi', rating, className = '' }: RatingPlateProps) => {
+    const size = toRatingPlateSizeCodename(sizeProp);
     const tone =
         source === 'kinopoisk'
             ? 'bg-rating-pharaun text-text-base-primary'

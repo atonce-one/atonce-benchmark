@@ -27,8 +27,8 @@ type IconProps = {
  * Part, not a section. The general ivi interface icon, the same set as DefaultIcon; not a genre, arrow, player or status symbol.
  * Same family as DefaultIcon. Do not choose it when the screen needs a genre, an arrow, a player control or a status symbol.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - Search · 20 — <Icon size={20} />.
- * - Tinted · tertiary — <Icon size={32} color="currentColor" />.
+ * - Search · 20 — <Icon name="search" size={20} />.
+ * - Tinted · tertiary — <Icon name="similar" size={32} color="currentColor" className="text-icon-base-tertiary" />.
  * @labels ivi, icon
  */
 const Icon = (props: IconProps) => <DefaultIcon {...props} />;

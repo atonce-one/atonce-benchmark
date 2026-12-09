@@ -45,7 +45,7 @@ const defaultEpisodes: Episode[] = [
  * The card inside is Series and the tabs are ScrollableTabs. Do not replace it with Player or with one episode.
  * Copy one of these:
  * - One season — <SeasonsAndEpisodes />.
- * - Several seasons — <SeasonsAndEpisodes seasons activeIndex={1} episodes />.
+ * - Several seasons — <SeasonsAndEpisodes seasons={[ {id: 's1', title: '1 сезон'}, {id: 's2', title: '2 сезон'}, {id: 's3', title: '3 сезон'}, ]} activeIndex={1} episodes={[ {posterUrl: '/asset-manager/ivi/ios/files/13klinicheskaya/ep3.jpg', title: '1 серия', duration: '43 мин'}, {posterUrl: '/asset-manager/ivi/ios/files/13klinicheskaya/ep4.jpg', title: '2 серия', duration: '44 мин', isCurrent: true}, {posterUrl: '/asset-manager/ivi/ios/files/13klinicheskaya/ep5.jpg', title: '3 серия', duration: '46 мин'}, ]} />.
  * - Detail · notify button — <SeasonsAndEpisodes layout="detail" />.
  * - No episodes — <SeasonsAndEpisodes episodes={[]} />.
  * @labels ivi, section

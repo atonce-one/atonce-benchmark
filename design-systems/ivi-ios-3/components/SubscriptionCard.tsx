@@ -7,7 +7,7 @@ import type { ComponentVariants, ImagePath, Multiline, PropMeta, Text } from './
 
 type SubscriptionBadgeItem = {
     brand: "ivi" | "amediateka" | "paramount" | "start" | "currency_ruble" | "tv" | "pull" | "reposition_ivi" | "kinopoisk" | "yandexPlus";
-    style?: "linus" | "azom" | "gwyn" | "danika";
+    style?: "brand" | "white" | "dark" | "transparent" | "linus" | "azom" | "gwyn" | "danika";
 };
 
 type StatusType = "noStatus" | "active" | "unactive";
@@ -32,7 +32,7 @@ type SubscriptionCardProps = {
     textBadges?: Text[];
     showButton?: boolean;
     buttonText?: Text;
-    buttonStyle?: "kioshi" | "iekichi";
+    buttonStyle?: "primary" | "player" | "kioshi" | "iekichi";
     showSecondButton?: boolean;
     secondButtonText?: Text;
     onButtonClick?: () => void;
@@ -54,15 +54,15 @@ const BULB_CLASS = {
  * Part, not a section. One subscription bundle card: brand badges, status, feature chips and actions; not the subscriptions shelf.
  * It sits in MySubscriptions or MoreSubscriptions. Do not take the whole shelf.
  * Copy one of these:
- * - Default — <SubscriptionCard subscriptionBadges textBadges />.
- * - Active · two buttons — <SubscriptionCard status="active" subscriptionBadges textBadges showSecondButton />.
- * - Expired — <SubscriptionCard status="unactive" subscriptionBadges buttonStyle="kioshi" />.
- * - With posters — <SubscriptionCard status="unactive" showPosterBlock posters subscriptionBadges textBadges buttonStyle="kioshi" />.
- * - Unavailable — <SubscriptionCard availability="unavailable" subscriptionBadges />.
- * - Payment failed · grace period — <SubscriptionCard status="unactive" subscriptionBadges showSecondButton />.
- * - Cancelled · active until end of period — <SubscriptionCard status="active" subscriptionBadges buttonStyle="kioshi" />.
- * - Trial — <SubscriptionCard status="active" subscriptionBadges textBadges />.
- * @labels ivi, section
+ * - Default — <SubscriptionCard title="ivi" description="Фильмы, сериалы и мультфильмы без рекламы в 4K." subscriptionBadges={[{brand: "ivi"}]} textBadges={["4K", "Без рекламы", "Скачивание"]} buttonText="Подключить" />.
+ * - Active · two buttons — <SubscriptionCard title="ivi + Amediateka" description="Подписка действует до 12 августа 2026 года." status="active" subscriptionBadges={[{brand: "ivi"}, {brand: "amediateka"}]} textBadges={["Сериалы HBO"]} showSecondButton buttonText="Продлить" secondButtonText="Управлять" />.
+ * - Expired — <SubscriptionCard title="Кинопоиск" description="Подписка истекла. Возобновите, чтобы продолжить смотреть." status="unactive" subscriptionBadges={[{brand: "kinopoisk", style: "transparent"}]} buttonStyle="primary" buttonText="Возобновить" />.
+ * - With posters — <SubscriptionCard title="ivi + Amediateka" description="Расширенный каталог" status="unactive" statusText="приостановлена 13 июля 2024" showPosterBlock posters={[ {imageSrc: "/asset-manager/ivi/ios/files/posters/sklif.jpg", alt: "Склиф"}, {imageSrc: "/asset-manager/ivi/ios/files/posters/zolotoe-dno.jpg", alt: "Золотое дно"}, {imageSrc: "/asset-manager/ivi/ios/files/posters/operativnaya-pamyat.jpg", alt: "Оперативная память"}, ]} subscriptionBadges={[{brand: "ivi", style: "brand"}, {brand: "amediateka", style: "white"}]} textBadges={["Премиальные сериалы", "Новинки"]} buttonStyle="primary" buttonText="Подключить от 299 ₽ в месяц" />.
+ * - Unavailable — <SubscriptionCard title="Paramount+" description="Подписка временно недоступна в вашем регионе." availability="unavailable" subscriptionBadges={[{brand: "paramount"}]} />.
+ * - Payment failed · grace period — <SubscriptionCard title="Иви" description="Доступ сохранится до 12 декабря. Обновите карту, чтобы не прерывать просмотр." status="unactive" statusText="не удалось списать 399 ₽ · осталось 3 дня" subscriptionBadges={[{brand: "ivi", style: "brand"}]} showSecondButton secondButtonText="Обновить оплату" buttonText="Другие тарифы" />.
+ * - Cancelled · active until end of period — <SubscriptionCard title="Иви" description="Автопродление отключено. Все фильмы и сериалы доступны до конца оплаченного периода." status="active" statusText="отменена · действует до 12 декабря" subscriptionBadges={[{brand: "ivi", style: "brand"}]} buttonStyle="primary" buttonText="Возобновить за 399 ₽" />.
+ * - Trial — <SubscriptionCard title="Иви" description="Потом 399 ₽ в месяц. Отключить можно в любой момент." status="active" statusText="пробный период до 14 октября" subscriptionBadges={[{brand: "ivi", style: "brand"}]} textBadges={["Фильмы", "Сериалы", "Детям"]} buttonText="Управлять" />.
+ * @labels ivi, component
  */
 const SubscriptionCard = ({
     title,
@@ -78,7 +78,7 @@ const SubscriptionCard = ({
     textBadges = [],
     showButton = true,
     buttonText = "Подключить",
-    buttonStyle = "iekichi",
+    buttonStyle = "player",
     showSecondButton = false,
     secondButtonText = "Управлять",
     onButtonClick,
@@ -114,7 +114,7 @@ const SubscriptionCard = ({
         return (
             <div className="flex h-8 shrink-0 items-start justify-end gap-1">
                 {subscriptionBadges.map((badge, index) => (
-                    <SubscriptionBadge key={index} brand={badge.brand} style={badge.style || "linus"} size="okita" />
+                    <SubscriptionBadge key={index} brand={badge.brand} style={badge.style || "brand"} size="32" />
                 ))}
             </div>
         );
@@ -146,9 +146,9 @@ const SubscriptionCard = ({
         return (
             <div className="flex w-full flex-col gap-3 pt-4">
                 {showSecondButton && (
-                    <Button style="kioshi" size="shinnok" fullWidth onClick={onSecondButtonClick} label={secondButtonText} />
+                    <Button style="primary" size={40} fullWidth onClick={onSecondButtonClick} label={secondButtonText} />
                 )}
-                <Button style={buttonStyle} size="shinnok" fullWidth onClick={onButtonClick} label={buttonText} />
+                <Button style={buttonStyle} size={40} fullWidth onClick={onButtonClick} label={buttonText} />
             </div>
         );
     };
@@ -224,7 +224,7 @@ export const subscriptionCardVariants = [
                 description="Подписка истекла. Возобновите, чтобы продолжить смотреть."
                 status="unactive"
                 subscriptionBadges={[{ brand: "kinopoisk", style: "danika" }]}
-                buttonStyle="kioshi"
+                buttonStyle="primary"
                 buttonText="Возобновить"
             />
         ),
@@ -245,7 +245,7 @@ export const subscriptionCardVariants = [
                 ]}
                 subscriptionBadges={[{ brand: "ivi", style: "linus" }, { brand: "amediateka", style: "azom" }]}
                 textBadges={["Премиальные сериалы", "Новинки"]}
-                buttonStyle="kioshi"
+                buttonStyle="primary"
                 buttonText="Подключить от 299 ₽ в месяц"
             />
         ),
@@ -285,7 +285,7 @@ export const subscriptionCardVariants = [
                 status="active"
                 statusText="отменена · действует до 12 декабря"
                 subscriptionBadges={[{ brand: "ivi", style: "linus" }]}
-                buttonStyle="kioshi"
+                buttonStyle="primary"
                 buttonText="Возобновить за 399 ₽"
             />
         ),
@@ -342,7 +342,7 @@ const Preview = () => (
                 description="Подписка истекла. Возобновите, чтобы продолжить смотреть."
                 status="unactive"
                 subscriptionBadges={[{ brand: "kinopoisk", style: "danika" }]}
-                buttonStyle="kioshi"
+                buttonStyle="primary"
                 buttonText="Возобновить"
             />
         </PreviewSection>

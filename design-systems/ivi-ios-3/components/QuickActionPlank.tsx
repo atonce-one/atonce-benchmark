@@ -57,7 +57,7 @@ const SUBTITLE_STATE_CLASS: Record<QuickActionPlankState, string> = {
  * - Empty · with subtitle — <QuickActionPlank />.
  * - Vector · QR code — <QuickActionPlank assetType="vector" />.
  * - Vector · custom icon — <QuickActionPlank assetType="vector" icon={<PaymentIcon name="gift" size={32} color="currentColor" />} />.
- * - Raster — <QuickActionPlank assetType="raster" imageSrc />.
+ * - Raster — <QuickActionPlank assetType="raster" title="Быстрое действие" subtitle="Краткое описание быстрого действия" imageSrc="/asset-manager/ivi/ios/files/images/gift.png" imageAlt="Подарок" />.
  * - Disabled — <QuickActionPlank state="disabled" />.
  * - Full width — <QuickActionPlank fullWidth />.
  * @labels ivi, component

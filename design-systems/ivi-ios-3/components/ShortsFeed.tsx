@@ -99,7 +99,7 @@ const ACTION_LABEL = 'font-sans text-footnote font-medium text-text-base-primary
  * - First slide with video — <ShortsFeed />.
  * - Second slide · liked — <ShortsFeed activeIndex={1} isLiked activeTabIndex={1} />.
  * - Without tabs — <ShortsFeed activeIndex={2} tabs={[]} />.
- * - Frame only — <ShortsFeed tabs={[]} slides />.
+ * - Frame only — <ShortsFeed tabs={[]} slides={[ {id: 'zhenskoe-delo', posterSrc: '/asset-manager/ivi/ios/files/posters/zhenskoe-delo.jpg', alt: 'Кадр из сериала «Женское дело»', title: 'Женское дело', meta: '2022, 16+, детектив, драма',}, ]} />.
  * @labels ivi, section
  */
 const ShortsFeed = ({
@@ -252,7 +252,7 @@ const ShortsFeed = ({
                                     {slide.ctaTitle && (
                                         <div className="pt-1">
                                             <Button
-                                                style="kioshi"
+                                                style="primary"
                                                 size={48}
                                                 fullWidth
                                                 assetSize="medium"

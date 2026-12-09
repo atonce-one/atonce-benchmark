@@ -24,7 +24,7 @@ How the vocabulary is organised:
   and sizes that carry their line-height (`text-hero` 88 … `text-nano` 9).
 - **Radius**: `rounded-sm` 4, `rounded-md` 12, `rounded-lg` 16, `rounded-full`, plus domain radii.
 - **Runtime values** (a colour or image from props, a measured width) are not tokens: they go
-  through `runtimeVars` and a `*-runtime-*` utility, see `AGENTS.md`.
+  through `runtimeVars` and a `*-runtime-*` utility, see `rules/components.md`.
 
 If no suitable token exists, explain the missing semantic role, propose the token and its value,
 and wait for explicit user confirmation before editing the theme or using a substitute.

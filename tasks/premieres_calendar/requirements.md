@@ -1,0 +1,7 @@
+- A premieres calendar screen
+- A week strip at the top
+- Per day, a list of upcoming premieres
+- The premieres include films and new episodes
+- Each premiere has its poster and release time
+- Each premiere has a Remind me button
+- The posters are assets of the design system

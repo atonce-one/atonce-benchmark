@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { ArrowIcon } from './ArrowIcon';
 import type { ComponentVariants, ImagePath, Multiline, PropMeta, Text } from './types';
 
-type BlockHeaderSize =
+type BlockHeaderSizeCodename =
     | 'elkas'
     | 'zylros'
     | 'barros'
@@ -20,7 +20,7 @@ type BlockHeaderSize =
     | 'section'
     | 'group';
 
-type BlockHeaderComposition = 'tebhat' | 'chep' | 'chepWhite' | 'nigbo' | 'ullaz' | 'zel' | 'apken' | 'vaal';
+type BlockHeaderCompositionCodename = 'tebhat' | 'chep' | 'chepWhite' | 'nigbo' | 'ullaz' | 'zel' | 'apken' | 'vaal';
 
 type BlockHeaderArrowMode = 'none' | 'outsideTitle' | 'insideTitle';
 
@@ -60,7 +60,7 @@ const SECONDARY = 'text-blockheader-text-secondary font-regular';
 const WRAP = 'whitespace-normal overflow-visible';
 const SUBHEADER_WHITE = `${SECONDARY} text-body ${WRAP}`;
 
-const SLOTS: Record<BlockHeaderSize, BlockHeaderSlots> = {
+const SLOTS: Record<BlockHeaderSizeCodename, BlockHeaderSlots> = {
     elkas: {
         header: `${PRIMARY} ${CLAMP} text-subtitle font-medium`,
         headerH1: '',
@@ -223,7 +223,7 @@ const SLOTS: Record<BlockHeaderSize, BlockHeaderSlots> = {
     },
 };
 
-const COMPOSITION_CLASS: Record<BlockHeaderComposition, string> = {
+const COMPOSITION_CLASS: Record<BlockHeaderCompositionCodename, string> = {
     tebhat: 'items-center gap-2',
     chep: 'items-start gap-2',
     chepWhite: 'items-start gap-2',
@@ -237,26 +237,64 @@ const COMPOSITION_CLASS: Record<BlockHeaderComposition, string> = {
 const ROW = 'flex min-w-0 flex-1 flex-nowrap items-center gap-2';
 const BLOCK = 'flex min-w-0 flex-1 flex-col gap-1 overflow-hidden';
 
+const BLOCK_HEADER_SIZE_CODENAME = {
+    'subtitle-medium': 'elkas',
+    'title-bold-large': 'zylros',
+    'body-large-medium': 'barros',
+    'title-bold': 'barxiron',
+    'subtitle-bold': 'sylnan',
+    'title-medium': 'sarben',
+    'body-large-medium-relaxed': 'elsys',
+    'title-medium-relaxed': 'prinys',
+    'title-bold-wrap': 'ferko',
+    'subtitle-bold-wrap': 'ferkoSmall',
+} as const satisfies Record<string, BlockHeaderSizeCodename>;
+
+type BlockHeaderSizeName = keyof typeof BLOCK_HEADER_SIZE_CODENAME;
+type BlockHeaderSize = BlockHeaderSizeName | BlockHeaderSizeCodename;
+
+const toBlockHeaderSizeCodename = (value: BlockHeaderSize): BlockHeaderSizeCodename =>
+    value in BLOCK_HEADER_SIZE_CODENAME ? BLOCK_HEADER_SIZE_CODENAME[value as BlockHeaderSizeName] : (value as BlockHeaderSizeCodename);
+
+const BLOCK_HEADER_COMPOSITION_CODENAME = {
+    plain: 'tebhat',
+    subheader: 'chep',
+    'subheader-white': 'chepWhite',
+    overline: 'nigbo',
+    thumbnail: 'ullaz',
+    'thumbnail-caption': 'zel',
+    'thumbnail-overline': 'apken',
+    'top-badge': 'vaal',
+} as const satisfies Record<string, BlockHeaderCompositionCodename>;
+
+type BlockHeaderCompositionName = keyof typeof BLOCK_HEADER_COMPOSITION_CODENAME;
+type BlockHeaderComposition = BlockHeaderCompositionName | BlockHeaderCompositionCodename;
+
+const toBlockHeaderCompositionCodename = (value: BlockHeaderComposition): BlockHeaderCompositionCodename =>
+    value in BLOCK_HEADER_COMPOSITION_CODENAME ? BLOCK_HEADER_COMPOSITION_CODENAME[value as BlockHeaderCompositionName] : (value as BlockHeaderCompositionCodename);
+
 /**
  * Part, not a section. The heading row of a shelf: title, optional subtitle, thumbnail, badge and arrow; not the shelf itself.
  * Shelves use this row as their title. Do not pick the heading instead of the shelf, and do not use it as a person hero.
+ * Sizes (text style), besides page, pageLarge, section and group: subtitle-medium, title-bold-large, body-large-medium, title-bold, subtitle-bold, title-medium, body-large-medium-relaxed, title-medium-relaxed, title-bold-wrap, subtitle-bold-wrap. Older codenames still work: elkas = subtitle-medium, zylros = title-bold-large, barros = body-large-medium, barxiron = title-bold, sylnan = subtitle-bold, sarben = title-medium, elsys = body-large-medium-relaxed, prinys = title-medium-relaxed, ferko = title-bold-wrap, ferkoSmall = subtitle-bold-wrap.
+ * Compositions: plain, subheader, subheader-white, overline, thumbnail, thumbnail-caption, thumbnail-overline, top-badge. Older codenames still work: tebhat = plain, chep = subheader, chepWhite = subheader-white, nigbo = overline, ullaz = thumbnail, zel = thumbnail-caption, apken = thumbnail-overline, vaal = top-badge.
  * Copy one of these:
- * - Row heading · elkas — <BlockHeader />.
- * - With arrow — <BlockHeader arrowMode="insideTitle" />.
- * - Group label — <BlockHeader size="group" />.
- * - Section with subheader — <BlockHeader size="section" composition="chep" />.
- * - Page title — <BlockHeader size="page" />.
- * - Thumbnail · zel — <BlockHeader composition="zel" thumbnail arrowMode="outsideTitle" />.
- * - Favourite · sarben — <BlockHeader size="sarben" favoriteIcon arrowMode="insideTitle" />.
- * - Dropdown row — <BlockHeader size="elsys" arrowMode="outsideTitle" arrowDirection="down" fullWidth />.
+ * - Row heading · subtitle-medium — <BlockHeader header="Продолжить просмотр" />.
+ * - With arrow — <BlockHeader header="Новинки подписки" arrowMode="insideTitle" />.
+ * - Group label — <BlockHeader header="Настройки и поддержка" size="group" />.
+ * - Section with subheader — <BlockHeader header="Родительский контроль" size="section" composition="subheader" subheader="Пин-код защищает от переключения во взрослые аккаунты и от случайных покупок" />.
+ * - Page title — <BlockHeader header="Поиск стал умнее" size="page" />.
+ * - Thumbnail · thumbnail-caption — <BlockHeader header="Пророк" title="История Александра Пушкина" composition="thumbnail-caption" thumbnail="/asset-manager/ivi/ios/files/images/avatar-preview.png" arrowMode="outsideTitle" />.
+ * - Favourite · title-medium — <BlockHeader header="Избранное" size="title-medium" favoriteIcon arrowMode="insideTitle" />.
+ * - Dropdown row — <BlockHeader header="Годы" size="body-large-medium-relaxed" arrowMode="outsideTitle" arrowDirection="down" fullWidth />.
  * @labels ivi, component
  */
 const BlockHeader = ({
     header,
     subheader,
     title,
-    size = 'elkas',
-    composition = 'tebhat',
+    size: sizeProp = 'subtitle-medium',
+    composition: compositionProp = 'plain',
     arrowMode = 'none',
     arrowDirection = 'right',
     fullWidth = false,
@@ -266,6 +304,8 @@ const BlockHeader = ({
     className = '',
     onClick,
 }: BlockHeaderProps) => {
+    const composition = toBlockHeaderCompositionCodename(compositionProp);
+    const size = toBlockHeaderSizeCodename(sizeProp);
     const slots = SLOTS[size];
     const hasArrow = arrowMode !== 'none';
     const arrowInside = arrowMode === 'insideTitle';

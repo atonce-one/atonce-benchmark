@@ -1,0 +1,13 @@
+- A mobile title detail page in a bento grid layout
+- It uses the design system's components, colors and typography
+- The video player is at the top, exactly as it is in the design system
+- Only the content below the player uses the bento layout, with tiles of different sizes
+- A title and key info tile with the title, year, genres, age rating, duration and the primary Watch action
+- A ratings tile
+- A synopsis tile
+- A cast and crew tile with avatars
+- A seasons and episodes tile, or a trailers and extras tile
+- A facts tile with country, director, audio and subtitle languages, 4K and HDR
+- An actions tile with Add to list, Download, Share and Rate
+- A Similar titles tile with posters
+- Consistent gaps and corner radii across the grid

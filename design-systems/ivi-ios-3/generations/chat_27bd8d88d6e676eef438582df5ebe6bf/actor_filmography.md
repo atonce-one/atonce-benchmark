@@ -1,1 +1,0 @@
-Actor filmography: Films / Series / Upcoming tabs, By year / By rating sort held in page state, 3-column poster grid with role, year and rating captions.

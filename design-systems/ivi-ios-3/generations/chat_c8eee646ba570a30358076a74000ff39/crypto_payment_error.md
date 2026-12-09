@@ -1,1 +1,0 @@
-Crypto payment error (step 6, error branch): underpaid or expired invoice with top-up and new invoice actions; Navbar extra button toggles the preview case.

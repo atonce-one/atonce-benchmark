@@ -1,1 +1,0 @@
-Screen 1 of 4 in the resume flow: a series player paused by a phone call, with an overlay showing the reason and 42:18 / 1:48:00, and the episode title and one meta line underneath. Tapping play starts playback and hides the overlay.

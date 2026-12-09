@@ -1,0 +1,8 @@
+- The page keeps the sections of the design system's `series` page, in the same order
+- It uses the same components as the `series` page, with no new components and no new sections
+- It adds no styling of its own
+- It is the page of a different series: a new title, year and age rating
+- A new season count and synopsis
+- A new cast
+- A new episode list
+- The poster, the stills and the cast photos are assets of the design system

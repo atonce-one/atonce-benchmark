@@ -1,0 +1,7 @@
+- The page keeps the sections of the design system's `home` page, in the same order
+- It uses the same components as the `home` page, with no new components and no new sections
+- It adds no styling of its own
+- Another premiere in the hero
+- Other titles in the continue-watching rail
+- Other rails further down
+- All posters and backdrops are assets of the design system

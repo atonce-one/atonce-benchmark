@@ -1,0 +1,9 @@
+- The flow has 4 to 5 screens
+- The title page with Rent and Buy price buttons
+- An option sheet comparing rent with buy forever
+- The rent option states 48 hours after start and the HD and 4K prices
+- Checkout with a saved card, Apple Pay and a promo code field
+- A payment processing state
+- The success state with Watch now
+- A Purchases library showing rented titles with the time remaining
+- The Purchases library shows bought titles

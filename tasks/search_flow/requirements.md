@@ -1,0 +1,7 @@
+- The flow has 4 screens
+- Search start with recent queries and trending searches
+- Live results while typing, grouped into titles, people and collections
+- The filters sheet with type, genre, year range, rating and country
+- The filters include free, subscription or rent
+- The voice search listening state with a waveform
+- The voice search state shows the recognised text

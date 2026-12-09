@@ -14,7 +14,7 @@ import { Sticky } from './components/Sticky';
  * Filter sheet. Chips and collapsed rows in the scroll, apply and reset pinned to the bottom.
  * Figma CvICJ6QjAEFyHmhbLlVdzo, node 1:3298.
  */
-export function FiltersScreen() {
+function FiltersScreen() {
     return (
         <>
             <Sticky side="top">
@@ -46,8 +46,8 @@ export function FiltersScreen() {
                 header="Жанры"
                 spacingBottom={4}
                 genres={[
-                    { title: 'Комедии', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_comedy_32.svg' },
-                    { title: 'Драмы', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_drama_32.svg' },
+                    { title: 'Комедии', genre: 'comedy' },
+                    { title: 'Драмы', genre: 'drama' },
                 ]}
             />
             <Section gap="None" spacingBottom={2}>
@@ -80,3 +80,5 @@ export function FiltersScreen() {
         </>
     );
 }
+
+export { FiltersScreen };

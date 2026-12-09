@@ -1,3 +1,5 @@
+import { BlockHeader } from './components/BlockHeader';
+import { Section } from './components/Section';
 import { Navbar } from './components/Navbar';
 import { TabBarApp } from './components/TabBarApp';
 import { DownloadsList } from './components/DownloadsList';
@@ -9,11 +11,11 @@ import { Sticky } from './components/Sticky';
  * Offline downloads surface. The top chrome (`Navbar showStatusBar`
  * with a back button and an "Edit" extra action) is pinned via
  * `Sticky side="top"`; the bottom `TabBarApp` via `Sticky side="bottom"`. The
- * body is a flat stack of content sections: `Navbar` (page title
- * "Downloads") followed by `DownloadsList` (the downloaded titles).
+ * body is a flat stack of content sections: a `Section` with the page title
+ * (`BlockHeader size="page"`) followed by `DownloadsList` (the downloaded titles).
  */
 
-export function DownloadsScreen() {
+function DownloadsScreen() {
     return (
         <>
             <Sticky side="top">
@@ -21,14 +23,16 @@ export function DownloadsScreen() {
                     showStatusBar
                     showExtraButton
                     extraButtonIcon="delete"
-                    extraButtonText="Edit"
+                    extraButtonText="Изменить"
                 />
             </Sticky>
 
-            <Navbar size="large" style="trugu" showTitle showBackButton={false} spacingTop={0} spacingBottom={6} title="Downloads" />
+            <Section spacingTop={0} spacingBottom={6} gap="None">
+                <BlockHeader header="Загрузки" size="page" />
+            </Section>
 
             <DownloadsList
-                items={[{ posterImage: "/api/v0/base/ivi-ios/asset-content/ivi/ios/files/posters/sklif.jpg", title: "Sklifosovsky", subtitle: "2.2 GB, Russian", duration: "83 min, 16+" }, { posterImage: "/api/v0/base/ivi-ios/asset-content/ivi/ios/files/posters/ironiya-sudby.jpg", title: "The Irony of Fate", subtitle: "2.17 GB, Russian", duration: "102 min, 12+" }]}
+                items={[{ posterImage: "/asset-manager/ivi/ios/files/posters/sklif.jpg", title: "Склифосовский", subtitle: "2,2 ГБ, русский", duration: "83 мин, 16+" }, { posterImage: "/asset-manager/ivi/ios/files/posters/ironiya-sudby.jpg", title: "Ирония судьбы", subtitle: "2,17 ГБ, русский", duration: "102 мин, 12+" }]}
             />
 
             <Sticky side="bottom">
@@ -40,3 +44,5 @@ export function DownloadsScreen() {
         </>
     );
 }
+
+export { DownloadsScreen };

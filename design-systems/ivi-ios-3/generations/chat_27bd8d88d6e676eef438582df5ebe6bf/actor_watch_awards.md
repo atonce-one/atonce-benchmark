@@ -1,1 +1,0 @@
-Actor page, next scroll beat: compact ActorHeader, an 'Available to watch now' PosterShelf with see-all, and a horizontally scrolling Awards section (CandidatePersonAwards), with sticky Navbar and TabBarApp.

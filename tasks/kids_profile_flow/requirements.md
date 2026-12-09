@@ -1,0 +1,10 @@
+- The flow has 5 screens
+- The Who is watching profile picker with an Add kids profile tile
+- A screen for the child's name
+- A playful character avatar picker
+- An age selection that sets the allowed age rating: 0+, 6+, 12+
+- The age options carry short explanations and example titles
+- Parental controls with a 4-digit PIN to leave the kids profile
+- Parental controls offer an optional daily screen-time limit and a bedtime lock
+- A success screen with the new avatar and a settings summary
+- The success screen has Start watching and Edit settings buttons

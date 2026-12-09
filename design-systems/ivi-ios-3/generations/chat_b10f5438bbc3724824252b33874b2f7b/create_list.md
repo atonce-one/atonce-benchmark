@@ -1,1 +1,0 @@
-Create List: name, description, ranked/public switches, film search and a numbered list of added films with posters (the DS has only a few poster assets, so one is reused).

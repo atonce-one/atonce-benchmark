@@ -1,1 +1,0 @@
-Search start: empty search field with voice entry, recent queries with remove and clear, and trending searches; the Search tab is active.

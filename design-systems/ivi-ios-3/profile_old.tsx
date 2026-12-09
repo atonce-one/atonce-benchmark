@@ -16,7 +16,7 @@ import { Sticky } from './components/Sticky';
  * `ProfileFooter` (logout button).
  */
 
-export function ProfileScreen() {
+function ProfileScreen() {
     return (
         <>
             <Sticky side="top">
@@ -24,28 +24,28 @@ export function ProfileScreen() {
             </Sticky>
 
             <ProfileHeader
-                name="Andrew"
-                balance="420 ₽ balance"
+                name="Андрей"
+                balance="420 ₽ на балансе"
                 avatarSrc="/asset-manager/ivi/ios/files/profile_images/avatar"
             />
 
             <ProfilePromos
                 items={[
                     {
-                        header: "Share your plan",
-                        subheader: "2 open spots left",
+                        header: "Поделиться подпиской",
+                        subheader: "Осталось 2 места",
                         backgroundImage: "/asset-manager/ivi/ios/files/profile_images/640x320",
-                        textBadge: "free",
+                        textBadge: "бесплатно",
                     },
                     {
-                        header: "All plans",
-                        subheader: "Active",
+                        header: "Все подписки",
+                        subheader: "Активна",
                         hasIcon: true,
                         iconSrc: "/asset-manager/ivi/ios/files/profile_images/quality_32.svg",
                     },
                     {
-                        header: "Promo code",
-                        subheader: "Redeem",
+                        header: "Промокод",
+                        subheader: "Активировать",
                         hasIcon: true,
                         iconSrc: "/asset-manager/ivi/ios/files/profile_images/certificate_32.svg",
                     },
@@ -53,10 +53,10 @@ export function ProfileScreen() {
             />
 
             <ProfileMenu
-                items={[{ title: "Purchases", iconSrc: "/api/v0/base/ivi-ios/asset-content/ivi/ios/files/profile_images/payment_32.svg" }, { title: "My Accounts", iconSrc: "/api/v0/base/ivi-ios/asset-content/ivi/ios/files/profile_images/avatar_32.svg" }, { title: "Watchlist", iconSrc: "/api/v0/base/ivi-ios/asset-content/ivi/ios/files/profile_images/favorite_32.svg" }, { title: "History", iconSrc: "/api/v0/base/ivi-ios/asset-content/ivi/ios/files/profile_images/history_32.svg" }, { title: "My Devices", iconSrc: "/api/v0/base/ivi-ios/asset-content/ivi/ios/files/profile_images/anyDev_32.svg" }, { title: "Payment Methods", iconSrc: "/api/v0/base/ivi-ios/asset-content/ivi/ios/files/profile_images/card_32.svg" }, { title: "Sign in with Code", iconSrc: "/api/v0/base/ivi-ios/asset-content/ivi/ios/files/profile_images/smartTv_32.svg" }, { title: "Receipts", iconSrc: "/api/v0/base/ivi-ios/asset-content/ivi/ios/files/profile_images/invoice_32.svg" }, { title: "Help", iconSrc: "/api/v0/base/ivi-ios/asset-content/ivi/ios/files/profile_images/support_32.svg" }]}
+                items={[{ title: "Покупки", iconSrc: "/asset-manager/ivi/ios/files/profile_images/payment_32.svg" }, { title: "Мои аккаунты", iconSrc: "/asset-manager/ivi/ios/files/profile_images/avatar_32.svg" }, { title: "Смотреть позже", iconSrc: "/asset-manager/ivi/ios/files/profile_images/favorite_32.svg" }, { title: "История", iconSrc: "/asset-manager/ivi/ios/files/profile_images/history_32.svg" }, { title: "Мои устройства", iconSrc: "/asset-manager/ivi/ios/files/profile_images/anyDev_32.svg" }, { title: "Способы оплаты", iconSrc: "/asset-manager/ivi/ios/files/profile_images/card_32.svg" }, { title: "Вход по коду", iconSrc: "/asset-manager/ivi/ios/files/profile_images/smartTv_32.svg" }, { title: "Чеки", iconSrc: "/asset-manager/ivi/ios/files/profile_images/invoice_32.svg" }, { title: "Помощь", iconSrc: "/asset-manager/ivi/ios/files/profile_images/support_32.svg" }]}
             />
 
-            <ProfileFooter label="Sign Out" />
+            <ProfileFooter label="Выйти" />
 
             <Sticky side="bottom">
                 <TabBarApp
@@ -67,3 +67,5 @@ export function ProfileScreen() {
         </>
     );
 }
+
+export { ProfileScreen };

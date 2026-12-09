@@ -46,10 +46,10 @@ const FEED_INFO_LINE = 'truncate text-caption font-regular text-text-base-tertia
  * On a title page it includes the status bar and slide dots; in a feed it includes the side actions. Do not replace it with a bare Player or with ShortsFeed.
  * Copy one of these:
  * - Trailer · detail page — <PlayerAndActions pinned={false} videoSrc="" autoPlay={false} />.
- * - Series · slides — <PlayerAndActions pinned={false} variant="series" slides />.
- * - Series · no actions — <PlayerAndActions pinned={false} variant="series" videoSrc="" posterSrc actions={[]} />.
- * - Feed · with copy — <PlayerAndActions variant="feed" videoSrc="" posterSrc actions autoPlay={false} />.
- * - Feed · logo — <PlayerAndActions variant="feed" videoSrc="" posterSrc logoSrc actions autoPlay={false} />.
+ * - Series · slides — <PlayerAndActions pinned={false} variant="series" slides={[ {posterSrc: '/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg'}, {posterSrc: '/asset-manager/ivi/ios/files/13klinicheskaya/ep1.jpg'}, {posterSrc: '/asset-manager/ivi/ios/files/13klinicheskaya/ep2.jpg'}, {posterSrc: '/asset-manager/ivi/ios/files/13klinicheskaya/ep3.jpg'}, ]} />.
+ * - Series · no actions — <PlayerAndActions pinned={false} variant="series" videoSrc="" posterSrc="/asset-manager/ivi/ios/files/13klinicheskaya/ep1.jpg" actions={[]} />.
+ * - Feed · with copy — <PlayerAndActions variant="feed" videoSrc="" posterSrc="/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg" title="13 клиническая" subtitle="Сезон 1, серия 1" text="Больница с необычными пациентами" viewsText="4,4 млн просмотров" actions={['favorite', 'share']} autoPlay={false} />.
+ * - Feed · logo — <PlayerAndActions variant="feed" videoSrc="" posterSrc="/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg" logoSrc="/asset-manager/ivi/ios/files/images/home/surgeon-logo.png" title="Хирург" subtitle="Сезон 1, серия 1" actions={['favorite', 'share']} autoPlay={false} />.
  * @labels ivi, section
  */
 const PlayerAndActions = ({

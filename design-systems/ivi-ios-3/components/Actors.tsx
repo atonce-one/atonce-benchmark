@@ -18,8 +18,8 @@ const LINE_CLASS = 'm-0 w-full truncate font-sans text-caption';
  * Part, not a section. One ~72px card: a round photo above the name, surname and a credit; the tile inside a cast row, not the page hero.
  * Place it in the horizontal row inside CastAndCrew. Several cards in a preview are one part repeated, not a section of their own.
  * Copy one of these:
- * - With photo — <Actors photoUrl />.
- * - Placeholder — <Actors photo={false} />.
+ * - With photo — <Actors name="Том" surname="Хэнкс" quantity="42 фильма" photoUrl="/asset-manager/ivi/ios/files/images/avatar-preview.png" />.
+ * - Placeholder — <Actors name="Без" surname="фото" quantity="5 ролей" photo={false} />.
  * @labels ivi, component
  */
 const Actors = ({ loading = 'lazy', name, surname, quantity, photo = true, photoUrl }: ActorsProps) => (

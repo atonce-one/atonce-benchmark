@@ -48,8 +48,8 @@ const ProfileHeader = ({
         <div className="flex flex-col items-center gap-4 pt-4 pb-6">
             <div className="flex w-full items-center justify-between px-4">
                 <Button
-                    style="makoto"
-                    size="shinnok"
+                    style="secondaryOverlay"
+                    size={40}
                     iconMode="onlyIcon"
                     ariaLabel="Settings"
                     onClick={onSettingsClick}
@@ -57,8 +57,8 @@ const ProfileHeader = ({
                 />
                 <Avatar size="rona" imageSrc={avatarSrc} fallbackImageSrc="" />
                 <Button
-                    style="makoto"
-                    size="shinnok"
+                    style="secondaryOverlay"
+                    size={40}
                     iconMode="onlyIcon"
                     ariaLabel="Notifications"
                     onClick={onNotificationsClick}

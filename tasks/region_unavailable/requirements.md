@@ -1,0 +1,11 @@
+- A single screen
+- It uses the design system's components, colors and typography
+- The centerpiece is an illustration of a retro TV set showing static noise, built as an inline SVG
+- The illustration is animated with a flickering noise pattern on the screen
+- The animation has moving horizontal scan lines and a slight screen flicker
+- The animation loops continuously
+- The headline "Not available in your region" below the illustration
+- A short explanation that the service is not supported in the person's current country
+- A primary Try again button
+- A secondary Learn more link
+- It keeps the dark theme and a clear hierarchy

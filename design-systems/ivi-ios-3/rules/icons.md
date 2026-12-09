@@ -15,6 +15,9 @@ generation. Never invent an icon name, never build an `/asset-manager/.../images
 hand, never pass a path found through asset search to an icon component, and never inline an SVG
 or use an emoji in place of an icon.
 
+Components that show a genre icon take its name, not a path: `Tile genre="comedy"`,
+`GenresFilter` items `{ title, genre }`, `SlimPosterBlock genre`. The name is any `GenreIcon` name.
+
 `size` is forgiving: if the chosen name has no asset at that size the component snaps to the
 nearest available one.
 
@@ -29,7 +32,8 @@ import { ArrowIcon } from './ArrowIcon';
 ```
 
 Each family is its own file and named export (`./DefaultIcon`, `./SymbolIcon`, …). `Icon` is a
-thin alias of `DefaultIcon`. From a generated page the import is `../../components/DefaultIcon`.
+thin alias of `DefaultIcon`. From a generated page the import is the one the component summary
+gives, `@ds/components/DefaultIcon`.
 
 ## The 17 components
 
@@ -58,7 +62,7 @@ thin alias of `DefaultIcon`. From a generated page the import is `../../componen
 The 325 names are not in this file. Before you write your first icon, read them:
 
 ```
-ds_get_file(path="rules/icons-vocabulary.md")
+ds_get_file(path="rules/icon-vocabulary.md")
 ```
 
 Then pick `name` verbatim from the union of the component you are using. If the icon you want is

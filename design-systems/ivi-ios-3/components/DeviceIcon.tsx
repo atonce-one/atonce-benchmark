@@ -17,9 +17,9 @@ const deviceSizeMap: Record<DeviceName, DeviceIconSize[]> = { any_dev: [16, 20, 
  * Part, not a section. A device glyph (phone, laptop, Smart TV, console, browser); not a general interface icon.
  * Sits in the account device list. Do not replace it with DefaultIcon or with a family-sharing icon.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - Mobile · 20 — <DeviceIcon size={20} />.
- * - Default size · 16 — <DeviceIcon />.
- * - Tinted · tertiary — <DeviceIcon size={32} color="currentColor" />.
+ * - Mobile · 20 — <DeviceIcon name="mobile" size={20} />.
+ * - Default size · 16 — <DeviceIcon name="browser" />.
+ * - Tinted · tertiary — <DeviceIcon name="smart_tv" size={32} color="currentColor" className="text-icon-base-tertiary" />.
  * @labels ivi, icon
  */
 const DeviceIcon = ({ name, size = 16, className, color }: DeviceIconProps) => {

@@ -11,7 +11,7 @@ type ProfileFooterProps = {
 };
 
 /**
- * Section, bottom of the profile page only. A full-width coloured sign-out button; not a stack of menu tiles.
+ * Section, last on the page (profile). A full-width coloured sign-out button; not a stack of menu tiles.
  * The bottom of the profile. Do not put it in the middle, and do not use it instead of ProfileMenu.
  * Copy one of these:
  * - Sign out — <ProfileFooter />.

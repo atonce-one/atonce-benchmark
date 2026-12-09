@@ -14,10 +14,10 @@ type SwitcherProps = {
  * Part, not a section. The small on/off toggle used in a list row; not the row itself.
  * A track with a knob. Cell places it on the right. Do not choose it instead of the whole row.
  * Copy one of these:
- * - Off — <Switcher />.
- * - On — <Switcher defaultChecked />.
- * - Disabled — <Switcher disabled />.
- * - Disabled · on — <Switcher defaultChecked disabled />.
+ * - Off — <Switcher ariaLabel="Выключен" />.
+ * - On — <Switcher ariaLabel="Включен" defaultChecked />.
+ * - Disabled — <Switcher ariaLabel="Недоступен" disabled />.
+ * - Disabled · on — <Switcher ariaLabel="Недоступен, включен" defaultChecked disabled />.
  * @labels ivi, component
  */
 const Switcher = ({ ariaLabel, checked, defaultChecked = false, onChange, disabled = false, className = '' }: SwitcherProps) => {

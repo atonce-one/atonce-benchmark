@@ -1,0 +1,10 @@
+- A Your year on ivi recap as a sequence of 5 to 6 full-screen story cards
+- A total hours watched card
+- A top genre card
+- A most-watched series card
+- A favorite actor card
+- A binge-record day card
+- A final shareable summary card with a share button
+- Story progress bars at the top
+- Bold typography and big numbers
+- The posters and photos are assets of the design system

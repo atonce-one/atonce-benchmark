@@ -5,7 +5,7 @@ from benchmark.cli import run_score
 
 
 def test_score_writes_one_json_per_screen_and_a_report(ds_root: Path, tmp_path: Path):
-    text = run_score(ds_root, ds_root / "generations", "fixture", tmp_path)
+    text = run_score(ds_root, ds_root / "screens", "fixture", tmp_path)
     report = json.loads((tmp_path / "fixture" / "report.json").read_text())
     assert report["screens"] == 5
     assert report["metrics"]["import_resolution"] == {"mean": 0.9, "coverage": 1.0, "scored": 5, "not_applicable": 0}

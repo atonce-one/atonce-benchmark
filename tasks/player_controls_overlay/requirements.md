@@ -1,0 +1,8 @@
+- The video player screen with its controls overlay visible
+- A scrubber with a thumbnail preview
+- Play and pause
+- 10 seconds back and 10 seconds forward
+- The episode title
+- A Skip intro button
+- An audio and subtitles entry point
+- It uses the design system's player components as they are

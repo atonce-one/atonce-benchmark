@@ -9,14 +9,14 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from benchmark.catalog import COMPONENTS_DIR, DesignSystem
-from benchmark.resolve import ImportKind, ResolvedImport, resolve_imports
+from benchmark.resolve import RELATIVE_PREFIXES, SOURCE_SUFFIXES, ImportKind, ResolvedImport, resolve_imports
 from benchmark.scorers.base import Score, Scorer, Scores
-from benchmark.screen import Screen
+from benchmark.screen import Screen, ScreenParser
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
 NODE_MODULES = PACKAGE_ROOT / "node_modules"
 TSC_PATH = NODE_MODULES / "typescript" / "lib" / "tsc.js"
-GENERATIONS_DIR = "generations"
+SCREENS_DIR = "screens"
 TSCONFIG = "tsconfig.json"
 DECLARATIONS = "declarations.d.ts"
 TIMEOUT_SECONDS = 900.0
@@ -24,6 +24,7 @@ PASS = 1.0
 FAIL = 0.0
 MISSING_MODULE = "TS2307"
 UNPLACED_ERROR = "error TS"
+DIAGNOSTIC_CODE = " TS"
 NO_TYPESCRIPT = "compile_rate needs TypeScript next to the package: run `npm ci --omit=dev`"
 CANONICAL_ALIAS = "@ds/"
 COMPONENTS_TARGET = f"./{COMPONENTS_DIR}/*"
@@ -54,7 +55,7 @@ DECLARATION_SOURCE = (
     + "declare module '*.css' { const styles: { readonly [className: string]: string }; export default styles; }\n"
 )
 DIAGNOSTIC = re.compile(
-    r"^(?P<file>[^(]+)\((?P<line>\d+),(?P<col>\d+)\): (?P<severity>error|warning) (?P<rest>TS\d+: .*)$"
+    r"^(?P<file>.+?)\((?P<line>\d+),(?P<col>\d+)\): (?P<severity>error|warning) (?P<rest>TS\d+: .*)$"
 )
 
 
@@ -66,10 +67,14 @@ class CompileRateScorer(Scorer):
             return {}
         if not TSC_PATH.is_file():
             raise ValueError(NO_TYPESCRIPT)
-        resolved = {screen.path: resolve_imports(screen, ds) for screen in screens}
+        parser = ScreenParser()
+        sources = {screen.path: _own_sources(screen, ds, parser) for screen in screens}
+        resolved = {screen.path: sources[screen.path][screen.path.resolve()] for screen in screens}
         with tempfile.TemporaryDirectory(prefix="atonce-evals-tsc-") as tmp:
             root = Path(tmp)
-            placed = _prepare_workspace(root, screens, ds, _alias_paths(resolved.values()))
+            aliases = _alias_paths(imports for files in sources.values() for imports in files.values())
+            placed = _prepare_workspace(root, screens, ds, aliases)
+            own = {screen.path: _relink(root, screen, placed[screen.path], sources[screen.path]) for screen in screens}
             output = _run_tsc(root)
         # why: an error without a file position means tsc did not check what it was given, and then "no
         # diagnostics" would pass screens that were never compiled
@@ -77,18 +82,66 @@ class CompileRateScorer(Scorer):
         if unplaced:
             raise ValueError(f"tsc could not check the screens: {unplaced[0]}")
         diagnostics = _diagnostics_by_file(output)
-        foreign = sorted(file for file in diagnostics if file not in placed.values())
+        charged = {*placed.values(), *(file for files in own.values() for file in files)}
+        foreign = sorted(file for file in diagnostics if file not in charged)
         if foreign:
             print(
-                f"tsc: {len(foreign)} design system file(s) carry diagnostics of their own: {', '.join(foreign[:5])}",
+                f"tsc: {len(foreign)} file(s) no screen was charged for carry diagnostics: {', '.join(foreign[:5])}",
                 file=sys.stderr,
             )
         return {
             screen.path: compile_score(
-                diagnostics.get(placed[screen.path], []), _missing_sources(resolved[screen.path])
+                diagnostics.get(placed[screen.path], [])
+                + _inherited(diagnostics, placed[screen.path], own[screen.path]),
+                _missing_sources(resolved[screen.path]),
             )
             for screen in screens
         }
+
+
+# why: a screen is only as sound as the components the trial wrote for it, so it carries their diagnostics
+def _inherited(diagnostics: dict[str, list[str]], placed: str, own: list[str]) -> list[str]:
+    folder = Path(placed).parent
+    return [f"{Path(file).relative_to(folder).as_posix()} {line}" for file in own for line in diagnostics.get(file, [])]
+
+
+def _own_sources(screen: Screen, ds: DesignSystem, parser: ScreenParser) -> dict[Path, tuple[ResolvedImport, ...]]:
+    """Every file of its trial that the screen pulls in, itself first, with where each import of that file lands."""
+    start = screen.path.resolve()
+    found = {start: resolve_imports(screen, ds)}
+    queue = [start]
+    while queue:
+        for item in found[queue.pop()]:
+            if item.file is not None and item.file not in found and item.file.suffix in SOURCE_SUFFIXES:
+                found[item.file] = resolve_imports(parser.parse(item.file), ds, start.parent)
+                queue.append(item.file)
+    return found
+
+
+# why: tsc maps an alias to one folder, the design system's, so an own component imported through that
+# alias is pointed at its file inside the workspace copy; the line numbers stay as they are
+def _relink(root: Path, screen: Screen, placed: str, sources: dict[Path, tuple[ResolvedImport, ...]]) -> list[str]:
+    folder = screen.path.resolve().parent
+    own: list[str] = []
+    for file, imports in sources.items():
+        copy = root / Path(placed).parent / file.relative_to(folder) if file.is_relative_to(folder) else None
+        if copy is None or not copy.is_file():
+            continue
+        aliased = [
+            (item.source, item.file)
+            for item in imports
+            if item.file is not None and not item.source.startswith(RELATIVE_PREFIXES)
+        ]
+        if aliased:
+            text = copy.read_text()
+            for source, own_file in aliased:
+                target = os.path.relpath(own_file.with_suffix(""), file.parent)
+                for quote in "'\"":
+                    text = text.replace(f"{quote}{source}{quote}", f"{quote}./{target}{quote}")
+            copy.write_text(text)
+        if file != screen.path.resolve():
+            own.append(copy.relative_to(root).as_posix())
+    return own
 
 
 # why: a custom component whose source was never exported cannot compile anywhere, so it says nothing about
@@ -137,7 +190,7 @@ def _prepare_workspace(
 # because the trial folders of different tasks carry the same names
 def _place(root: Path, source: Path, ds_root: Path, base: Path) -> str:
     inside = source.is_relative_to(ds_root)
-    relative = source.relative_to(ds_root) if inside else Path(GENERATIONS_DIR) / source.relative_to(base)
+    relative = source.relative_to(ds_root) if inside else Path(SCREENS_DIR) / source.relative_to(base)
     destination = root / relative
     if relative.parent == Path("."):
         shutil.copy2(source, destination)
@@ -154,7 +207,11 @@ def _run_tsc(root: Path) -> str:
         text=True,
         timeout=TIMEOUT_SECONDS,
     )
-    return completed.stdout + completed.stderr
+    output = completed.stdout + completed.stderr
+    # why: a compiler that died says nothing about the screens, and its silence would pass every one of them
+    if completed.returncode != 0 and DIAGNOSTIC_CODE not in output:
+        raise ValueError(f"tsc stopped with exit code {completed.returncode}: {output[-400:].strip()}")
+    return output
 
 
 def _diagnostics_by_file(output: str) -> dict[str, list[str]]:

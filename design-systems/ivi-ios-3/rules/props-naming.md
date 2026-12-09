@@ -24,13 +24,17 @@ examples.
   (`spacingTop`, `spacingBottom`, `sidePadding`, `background`, `backgroundColor`, `gap`) — never
   invent per-section synonyms for them.
 
-## The Historical Core Prop Values Stay
+## Enum Values Are Descriptive; Old Codenames Are Aliases
 
-Existing base components use opaque enum values: `style="makoto"`, `size="kioshi"`,
-`composition="tebhat"`, `variant="linus"` and similar. These are the real public API of components
-already in production and are **kept exactly as they are** — they are not normalized, and you may
-not "improve" them while editing a component.
+Enum values say what they look like: `style="primary"`, `variant="success"`, `size={40}`,
+`composition="subheader"`. Older base components were built with opaque codenames
+(`style="kioshi"`, `variant="beirut"`, `size="shinnok"`, `composition="tebhat"`). Those still work,
+because production screens use them: each component keeps its codename union as `XCodename`, maps
+descriptive names to it in `X_CODENAME`, and resolves the prop with `toXCodename()` at the top.
 
-So when you use such a component, the only allowed values are the ones in its own interface: a
-plausible English value (`size="large"`, `style="primary"`) is a type error. Copy the value from the
-component's API or from a working exemplar.
+- Use the descriptive value in new code and in doc examples. Write a codename only to match code
+  that already uses it.
+- Never remove a codename from a component's union: that breaks production screens.
+- A new value gets a descriptive name only. Do not invent a new codename.
+- Only the values in a component's own interface are allowed. Copy them from the component's doc,
+  which lists the descriptive names and the codename each one replaces.

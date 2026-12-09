@@ -111,6 +111,7 @@ TASK_BRIEFS = {
     "home": "---\ncategory: screen\n---\nStart from the `root` page and design the home screen.\n",
     "search": "---\ncategory: screen\n---\nDesign the search screen.\n",
 }
+TASK_REQUIREMENTS = "The requirements of the brief.\n\n- a reason picker\n- a Continue button\n- a retention offer\n"
 ASSETS_SCREEN = """import { PosterShelf } from '@ds/components/PosterShelf';
 
 const posters = [
@@ -121,6 +122,9 @@ const posters = [
     { imageSrc: 'posters/missing.jpg' },
     { imageSrc: 'https://example.com/b.png' },
     { imageSrc: '/asset-manager/ivi/ios/files/x.jpg' },
+    { imageSrc: '/api/v0/base/ivi-ios/asset-content/ivi/ios/files/a.jpg' },
+    { imageSrc: '/api/v0/assets/scopes/base/s/by-global-id/gid_asset_0123456789abcdef0123456789abcdef/content' },
+    { imageSrc: `/asset-manager/ivi/ios/files/flags/flag_${'ru'}.svg` },
 ];
 
 export function AssetsScreen() {
@@ -146,22 +150,26 @@ def ds_root(tmp_path_factory: pytest.TempPathFactory) -> Path:
         (root / "components" / f"{name}.tsx").write_text(_component_file(name))
     (root / "styles").mkdir()
     (root / "styles" / "build.css").write_text(BUILD_CSS)
-    (root / "generations" / "u").mkdir(parents=True)
-    (root / "generations" / "u" / "good.tsx").write_text(GOOD_SCREEN)
-    (root / "generations" / "u" / "bad.tsx").write_text(BAD_SCREEN)
+    (root / "screens" / "u").mkdir(parents=True)
+    (root / "screens" / "u" / "good.tsx").write_text(GOOD_SCREEN)
+    (root / "screens" / "u" / "bad.tsx").write_text(BAD_SCREEN)
     (root / "root.tsx").write_text(ROOT_SCREEN)
-    (root / "generations" / "w").mkdir()
-    (root / "generations" / "w" / "aliased.tsx").write_text(ALIASED_SCREEN)
-    (root / "generations" / "v" / "components").mkdir(parents=True)
-    (root / "generations" / "v" / "copied.tsx").write_text(COPIED_SCREEN)
-    (root / "generations" / "v" / "components" / "Button.tsx").write_text(_component_file("Button"))
-    (root / "generations" / "v" / "components" / "Card.tsx").write_text(CARD_SOURCE)
+    (root / "screens" / "w").mkdir()
+    (root / "screens" / "w" / "aliased.tsx").write_text(ALIASED_SCREEN)
+    (root / "screens" / "v" / "components").mkdir(parents=True)
+    (root / "screens" / "v" / "copied.tsx").write_text(COPIED_SCREEN)
+    (root / "screens" / "v" / "components" / "Button.tsx").write_text(_component_file("Button"))
+    (root / "screens" / "v" / "components" / "Card.tsx").write_text(CARD_SOURCE)
     (root / "assets" / "posters").mkdir(parents=True)
     (root / "assets" / "posters" / "a.jpg").write_bytes(POSTER_BYTES)
-    (root / "generations" / "x" / "assets").mkdir(parents=True)
-    (root / "generations" / "x" / "assets_screen.tsx").write_text(ASSETS_SCREEN)
-    (root / "generations" / "x" / "assets" / "copy.jpg").write_bytes(POSTER_BYTES)
-    (root / "generations" / "x" / "assets" / "own.jpg").write_bytes(b"jpeg-own")
+    (root / "assets.tsv").write_text(
+        "# url\tname\n/asset-manager/ivi/ios/files/a.jpg\ta.jpg\n"
+        "/api/v0/assets/by-global-id/gid_asset_0123456789abcdef0123456789abcdef/content\tlogo\n"
+    )
+    (root / "screens" / "x" / "assets").mkdir(parents=True)
+    (root / "screens" / "x" / "assets_screen.tsx").write_text(ASSETS_SCREEN)
+    (root / "screens" / "x" / "assets" / "copy.jpg").write_bytes(POSTER_BYTES)
+    (root / "screens" / "x" / "assets" / "own.jpg").write_bytes(b"jpeg-own")
     return root
 
 
@@ -172,12 +180,12 @@ def ds(ds_root: Path) -> DesignSystem:
 
 @pytest.fixture(scope="session")
 def good(ds_root: Path) -> Screen:
-    return ScreenParser().parse(ds_root / "generations" / "u" / "good.tsx")
+    return ScreenParser().parse(ds_root / "screens" / "u" / "good.tsx")
 
 
 @pytest.fixture(scope="session")
 def bad(ds_root: Path) -> Screen:
-    return ScreenParser().parse(ds_root / "generations" / "u" / "bad.tsx")
+    return ScreenParser().parse(ds_root / "screens" / "u" / "bad.tsx")
 
 
 @pytest.fixture(scope="session")
@@ -187,17 +195,17 @@ def root_screen(ds_root: Path) -> Screen:
 
 @pytest.fixture(scope="session")
 def aliased(ds_root: Path) -> Screen:
-    return ScreenParser().parse(ds_root / "generations" / "w" / "aliased.tsx")
+    return ScreenParser().parse(ds_root / "screens" / "w" / "aliased.tsx")
 
 
 @pytest.fixture(scope="session")
 def copied(ds_root: Path) -> Screen:
-    return ScreenParser().parse(ds_root / "generations" / "v" / "copied.tsx")
+    return ScreenParser().parse(ds_root / "screens" / "v" / "copied.tsx")
 
 
 @pytest.fixture(scope="session")
 def assets_screen(ds_root: Path) -> Screen:
-    return ScreenParser().parse(ds_root / "generations" / "x" / "assets_screen.tsx")
+    return ScreenParser().parse(ds_root / "screens" / "x" / "assets_screen.tsx")
 
 
 @pytest.fixture
@@ -206,6 +214,7 @@ def tasks_dir(tmp_path: Path) -> Path:
     for task, brief in TASK_BRIEFS.items():
         (tasks / task).mkdir(parents=True)
         (tasks / task / "brief.md").write_text(brief)
+        (tasks / task / "requirements.md").write_text(TASK_REQUIREMENTS)
     (tasks / "cancel_flow" / "reference.png").write_bytes(REFERENCE_IMAGE)
     return tasks
 
@@ -213,7 +222,7 @@ def tasks_dir(tmp_path: Path) -> Path:
 @pytest.fixture
 def runs_dir(tmp_path: Path, ds_root: Path) -> Path:
     runs = tmp_path / "runs" / "fixture"
-    good, bad = ds_root / "generations" / "u" / "good.tsx", ds_root / "generations" / "u" / "bad.tsx"
+    good, bad = ds_root / "screens" / "u" / "good.tsx", ds_root / "screens" / "u" / "bad.tsx"
     for target, source in (("cancel_flow/1/a.tsx", good), ("cancel_flow/2/b.tsx", bad), ("home/1/c.tsx", bad)):
         (runs / target).parent.mkdir(parents=True)
         shutil.copy(source, runs / target)

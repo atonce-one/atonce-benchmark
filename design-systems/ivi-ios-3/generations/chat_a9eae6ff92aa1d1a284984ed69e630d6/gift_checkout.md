@@ -1,1 +1,0 @@
-Step 4 of the gift purchase: order summary and payment with a saved Visa card or Apple Pay. Every row in a group has the same leading slot. The chosen method is page state, not a badge.

@@ -1,1 +1,0 @@
-Checkout (step 3 of 5): order summary, saved card or Apple Pay selection, promo code with Apply, and one Pay 299 ₽ button. There was no Dune poster in the library, so the order row uses the sample poster artwork.

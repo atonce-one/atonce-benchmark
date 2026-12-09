@@ -32,7 +32,7 @@ const BADGES_CLASS: Record<InfoLayout, string> = {
  * Copy one of these:
  * - Default — <InfoLanguagesSubtitlesQuality />.
  * - Detail page — <InfoLanguagesSubtitlesQuality layout="detail" />.
- * - Many qualities — <InfoLanguagesSubtitlesQuality layout="detail" qualities />.
+ * - Many qualities — <InfoLanguagesSubtitlesQuality layout="detail" languages="русский, английский, оригинальный" subtitles="русские" qualities={['4K', 'HDR', 'Full HD', 'HD', '5.1', 'Dolby Atmos']} />.
  * @labels ivi, section
  */
 const InfoLanguagesSubtitlesQuality = ({

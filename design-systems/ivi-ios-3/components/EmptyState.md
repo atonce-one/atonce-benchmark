@@ -1,1 +1,0 @@
-A centred icon and one sentence for a screen that has nothing to list.

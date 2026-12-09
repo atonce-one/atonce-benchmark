@@ -53,8 +53,9 @@ The semantic aliases come from `./types` — never redeclare them locally:
 - A repeated group is an array, not `poster1 / poster2 / poster3`.
 - Editable content is a prop (`title`, `label`, `text`), not `children`. Existing components that
   already accept `children` keep them.
-- Names follow `rules/props-naming.md`. Historical enum values (`style="kioshi"`,
-  `size="shinnok"`, `composition="tebhat"`) are production API and stay exactly as they are.
+- Names follow `rules/props-naming.md`. Enum values are descriptive (`style="primary"`,
+  `size={40}`, `composition="plain"`). Old codenames (`kioshi`, `shinnok`, `tebhat`) stay in the
+  union as aliases and are never removed.
 
 ## Meta
 

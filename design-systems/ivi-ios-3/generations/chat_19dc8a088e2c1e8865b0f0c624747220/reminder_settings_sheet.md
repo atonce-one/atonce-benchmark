@@ -1,1 +1,0 @@
-Reminder sheet for a premiere: close control, premiere name and release time, three switch rows (at release, 1 hour before, 1 day before) and one Save button.

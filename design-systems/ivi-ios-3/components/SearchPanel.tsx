@@ -83,10 +83,10 @@ const DEFAULT_PROMPTS: SearchPanelItem[] = [
  * Section. The search intro: prompt cards and a search field, a prompt fills the field; not one suggestion card.
  * Tapping a prompt fills the field. Do not replace the panel with one SearchPromptCard.
  * Copy one of these:
- * - With artwork — <SearchPanel imageSrc />.
- * - Filled query — <SearchPanel defaultValue />.
- * - Loading — <SearchPanel defaultValue inProgress />.
- * - Error — <SearchPanel defaultValue error />.
+ * - With artwork — <SearchPanel imageSrc="/asset-manager/ivi/ios/files/images/search-background.jpeg" />.
+ * - Filled query — <SearchPanel defaultValue="Детектив чтоб прям затянул" />.
+ * - Loading — <SearchPanel defaultValue="Лёгкий фильм на вечер" inProgress />.
+ * - Error — <SearchPanel defaultValue="Комедия" error="Не удалось выполнить поиск. Попробуйте ещё раз." />.
  * - Field only — <SearchPanel showIntro={false} items={[]} />.
  * - Disabled — <SearchPanel enabled={false} />.
  * @labels ivi, section

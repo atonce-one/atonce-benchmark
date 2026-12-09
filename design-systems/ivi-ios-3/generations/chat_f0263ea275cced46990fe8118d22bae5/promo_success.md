@@ -1,1 +1,0 @@
-Success screen confirming promo code redemption: transparent top Navbar with close, a gift illustration (Artwork), page headline "Промокод активирован" plus a secondary line stating the unlocked offer (30 дней подписки Иви) and expiry date (25 июля 2025), and a bottom primary "Смотреть" button that navigates onward to home.

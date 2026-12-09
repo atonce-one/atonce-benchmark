@@ -11,16 +11,19 @@ from benchmark.report import (
     Summary,
     aggregate,
     by_task,
+    failed_trials,
     macro_means,
     markdown,
     metric_names,
     screen_reports,
     task_summaries,
     tasks_markdown,
+    with_trials,
 )
 from benchmark.scorers import JUDGES, SCORERS, JudgeContext, Scorer
+from benchmark.scorers.task_completion import TaskCompletionJudge
 from benchmark.screen import ScreenParser
-from benchmark.tasks import Task, load_manifest, load_tasks
+from benchmark.tasks import Manifest, Task, load_manifest, load_tasks, trial_dirs
 
 COMMAND_SCORE = "score"
 REPORT_JSON = "report.json"
@@ -63,27 +66,36 @@ def run_score(
     judge_model: str = DEFAULT_JUDGE_MODEL,
 ) -> str:
     ds = DesignSystem.load(ds_dir)
+    if not screens_dir.is_dir():
+        raise ValueError(f"{screens_dir} is not a folder")
     tasks = None if tasks_dir is None else load_tasks(tasks_dir)
+    # why: a manifest or a folder name that cannot be read should stop the run before the judge is paid
+    manifest = None if tasks is None else load_manifest(screens_dir)
+    trials = [] if tasks is None else trial_dirs(screens_dir, tasks)
     target = out / system
     scorers = _scorers(tasks, screens_dir, target / JUDGMENTS_DIR, judge_client, judge_model)
     parser = ScreenParser()
     screens = [parser.parse(path) for path in screen_paths(screens_dir)]
     scores = {scorer.name: scorer.score(screens, ds) for scorer in scorers}
     reports = screen_reports(screens_dir, scores)
+    if tasks is not None:
+        reports = with_trials(reports, trials, (TaskCompletionJudge.name,) if judge_client is not None else ())
+    if not reports:
+        raise ValueError(f"{screens_dir} holds no screen")
     summary = aggregate(reports)
-    document: dict[str, object] = {"system": system, "screens": len(reports)}
+    document: dict[str, object] = {"system": system, "screens": len(screens)}
     if judge_client is not None:
         document["judge_model"] = judge_model
     text = ""
     if tasks is not None:
-        summary, text = _with_tasks(reports, summary, screens_dir, tasks, document)
+        summary, text = _with_tasks(reports, summary, manifest, tasks, document)
     document["metrics"] = summary
     for report in reports:
         destination = (target / SCREENS_DIR / report.screen).with_suffix(JSON_SUFFIX)
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(json.dumps(report.as_dict(), ensure_ascii=False, indent=2))
     (target / REPORT_JSON).write_text(json.dumps(document, indent=2))
-    text = markdown(system, summary, len(reports)) + text
+    text = markdown(system, summary, len(screens)) + text
     (target / REPORT_MD).write_text(text)
     return text
 
@@ -113,17 +125,18 @@ def _scorers(
 def _with_tasks(
     reports: list[ScreenReport],
     summary: Summary,
-    screens_dir: Path,
+    manifest: Manifest | None,
     tasks: dict[str, Task],
     document: dict[str, object],
 ) -> tuple[Summary, str]:
     by_tasks = task_summaries(by_task(reports, tasks), tasks, metric_names(reports))
     without_runs = sorted(set(tasks) - set(by_tasks))
-    manifest = load_manifest(screens_dir)
+    failed = failed_trials(reports)
     document["manifest"] = None if manifest is None else asdict(manifest)
     document["tasks"] = {task: asdict(row) for task, row in by_tasks.items()}
     document["tasks_without_runs"] = without_runs
-    return macro_means(summary, by_tasks), tasks_markdown(by_tasks, metric_names(reports), without_runs)
+    document["trials_without_a_screen"] = failed
+    return macro_means(summary, by_tasks), tasks_markdown(by_tasks, metric_names(reports), without_runs, failed)
 
 
 def main() -> None:

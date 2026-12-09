@@ -1,8 +1,8 @@
 import { cssUrl, runtimeVars } from './internal/runtime';
 import type { ComponentVariants, ImagePath, PropMeta, Text } from './types';
 
-type BadgeStyle = 'linus' | 'azom' | 'gwyn' | 'danika';
-type BadgeSize = 'azom' | 'alors' | 'okita' | 'rasro' | 'shutu' | 'zellu';
+type BadgeStyleCodename = 'linus' | 'azom' | 'gwyn' | 'danika';
+type BadgeSizeCodename = 'azom' | 'alors' | 'okita' | 'rasro' | 'shutu' | 'zellu';
 type BadgeBrand =
     | 'ivi'
     | 'amediateka'
@@ -24,7 +24,7 @@ type SubscriptionBadgeProps = {
     className?: Text;
 };
 
-const SIZE_CLASS: Record<BadgeSize, string> = {
+const SIZE_CLASS: Record<BadgeSizeCodename, string> = {
     azom: 'size-12',
     alors: 'size-10',
     okita: 'size-8',
@@ -33,7 +33,7 @@ const SIZE_CLASS: Record<BadgeSize, string> = {
     zellu: 'size-subscription-badge-zellu',
 };
 
-const STYLE_CLASS: Record<BadgeStyle, string> = {
+const STYLE_CLASS: Record<BadgeStyleCodename, string> = {
     linus: 'rounded-subscription-badge bg-subscription-badge-linus-bg text-icon-base-primary',
     azom: 'rounded-subscription-badge bg-subscription-badge-azom-bg text-text-inverse-primary',
     gwyn: 'rounded-subscription-badge bg-subscription-badge-gwyn-bg text-icon-base-primary',
@@ -41,7 +41,7 @@ const STYLE_CLASS: Record<BadgeStyle, string> = {
 };
 
 // Artwork shown without any badge surface; the monochrome ink keeps the style colour.
-const BARE_CLASS: Record<BadgeStyle, string> = {
+const BARE_CLASS: Record<BadgeStyleCodename, string> = {
     linus: 'rounded-none bg-transparent text-icon-base-primary',
     azom: 'rounded-none bg-transparent text-text-inverse-primary',
     gwyn: 'rounded-none bg-transparent text-icon-base-primary',
@@ -51,19 +51,51 @@ const BARE_CLASS: Record<BadgeStyle, string> = {
 const PREVIEW_BRANDS: BadgeBrand[] = ['ivi', 'amediateka', 'paramount', 'start', 'currency_ruble', 'tv', 'pull', 'reposition_ivi', 'kinopoisk', 'yandexPlus'];
 const PREVIEW_SIZES: BadgeSize[] = ['azom', 'alors', 'okita', 'rasro', 'shutu', 'zellu'];
 
+const BADGE_STYLE_CODENAME = {
+    brand: 'linus',
+    white: 'azom',
+    dark: 'gwyn',
+    transparent: 'danika',
+} as const satisfies Record<string, BadgeStyleCodename>;
+
+type BadgeStyleName = keyof typeof BADGE_STYLE_CODENAME;
+type BadgeStyle = BadgeStyleName | BadgeStyleCodename;
+
+const toBadgeStyleCodename = (value: BadgeStyle): BadgeStyleCodename =>
+    value in BADGE_STYLE_CODENAME ? BADGE_STYLE_CODENAME[value as BadgeStyleName] : (value as BadgeStyleCodename);
+
+const BADGE_SIZE_CODENAME = {
+    '48': 'azom',
+    '40': 'alors',
+    '32': 'okita',
+    '28': 'rasro',
+    '22': 'shutu',
+    '18': 'zellu',
+} as const satisfies Record<string, BadgeSizeCodename>;
+
+type BadgeSizeName = keyof typeof BADGE_SIZE_CODENAME;
+type BadgeSize = BadgeSizeName | BadgeSizeCodename;
+
+const toBadgeSizeCodename = (value: BadgeSize): BadgeSizeCodename =>
+    value in BADGE_SIZE_CODENAME ? BADGE_SIZE_CODENAME[value as BadgeSizeName] : (value as BadgeSizeCodename);
+
 /**
  * Part, not a section. A small square brand badge for a subscription service; not a text pill and not the subscription card.
  * Size and surface can change; it is still a badge. Do not confuse it with TextBadge or with SubscriptionCard.
+ * Styles: brand, white, dark, transparent. Older codenames still work: linus = brand, azom = white, gwyn = dark, danika = transparent.
+ * Sizes (pixels): 48, 40, 32, 28, 22, 18. Older codenames still work: azom = 48, alors = 40, okita = 32, rasro = 28, shutu = 22, zellu = 18.
  * Copy one of these:
- * - ivi · linus — <SubscriptionBadge brand="ivi" style="linus" />.
- * - Amediateka · white — <SubscriptionBadge brand="amediateka" style="azom" size="okita" />.
- * - Kinopoisk · no surface — <SubscriptionBadge brand="kinopoisk" style="danika" size="alors" />.
- * - Ruble · gwyn — <SubscriptionBadge brand="currency_ruble" style="gwyn" size="rasro" />.
- * - Yandex Plus · small — <SubscriptionBadge brand="yandexPlus" style="danika" size="zellu" />.
- * - Full-colour artwork — <SubscriptionBadge brand="start" imageSrc size="okita" />.
+ * - ivi · brand — <SubscriptionBadge brand="ivi" style="brand" />.
+ * - Amediateka · white — <SubscriptionBadge brand="amediateka" style="white" size="32" />.
+ * - Kinopoisk · no surface — <SubscriptionBadge brand="kinopoisk" style="transparent" size="40" />.
+ * - Ruble · dark — <SubscriptionBadge brand="currency_ruble" style="dark" size="28" />.
+ * - Yandex Plus · small — <SubscriptionBadge brand="yandexPlus" style="transparent" size="18" />.
+ * - Full-colour artwork — <SubscriptionBadge brand="start" imageSrc="/asset-manager/ivi/ios/files/images/start-full-color.svg.svg" size="32" />.
  * @labels ivi, component
  */
-const SubscriptionBadge = ({ style = 'linus', size = 'azom', brand = 'ivi', className = '', imageSrc, imageAlt }: SubscriptionBadgeProps) => {
+const SubscriptionBadge = ({ style: styleProp = 'brand', size: sizeProp = '48', brand = 'ivi', className = '', imageSrc, imageAlt }: SubscriptionBadgeProps) => {
+    const size = toBadgeSizeCodename(sizeProp);
+    const style = toBadgeStyleCodename(styleProp);
     const renderSvg = (src: string, alt: string, boxClass: string, monochrome = false) => {
         if (monochrome || (style === 'azom' && brand !== 'yandexPlus' && brand !== 'reposition_ivi')) {
             return (

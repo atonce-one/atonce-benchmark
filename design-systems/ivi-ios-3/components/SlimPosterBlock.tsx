@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
+import type { GenreName } from './GenreIcon';
 import { PosterApp } from './PosterApp';
 import { SubscriptionBadge } from './SubscriptionBadge';
 import { TextBadge } from './TextBadge';
+import type { TextBadgeVariant } from './TextBadge';
 import { useButtonInteraction } from './internal/use-button-interaction';
 import type { ComponentVariants, ImagePath, PropMeta, Text } from './types';
 
@@ -16,7 +18,6 @@ type SlimPosterBlockType =
     | 'seriesAlt'
     | 'audio';
 type SubtitleVariant = 'default' | 'paid' | 'subscription' | 'collection';
-type TextBadgeVariant = 'beirut' | 'madrid' | 'hanoi' | 'york' | 'alexandria' | 'dublin';
 type HasIconType = 'none' | 'genre' | 'person' | 'collection' | 'horizontalPoster';
 type SubscriptionBadgeType = 'ivi' | 'currency_ruble';
 type CardType = Exclude<SlimPosterBlockType, 'audio'>;
@@ -39,6 +40,7 @@ type SlimPosterBlockProps = {
     subtitleVariant?: SubtitleVariant;
     subscriptionBadge?: SubscriptionBadgeType;
     hasIcon?: HasIconType;
+    genre?: GenreName;
     iconSrc?: ImagePath;
     lockedOverlay?: boolean;
     dislikeOverlay?: boolean;
@@ -110,12 +112,12 @@ const BADGE_SLOT = 'absolute z-2';
  * Part, not a section. One poster card whose shape follows its layout (poster, top-10, audio and others); not the shelf.
  * It sits in PosterShelf. Do not pick the shelf, and do not confuse it with the person card PosterUprightBlock.
  * Copy one of these:
- * - Poster · new — <SlimPosterBlock type="poster" posterImage />.
- * - Poster · subscription badge — <SlimPosterBlock type="posterAlt" posterImage textBadge="4K" subscriptionBadge="ivi" />.
- * - Teaser — <SlimPosterBlock type="teaserPoster" posterImage />.
- * - Episode — <SlimPosterBlock type="seriesAlt" posterImage textBadge="HD" />.
- * - Locked — <SlimPosterBlock type="poster" posterImage subtitleVariant="subscription" lockedOverlay />.
- * - Plate · posters — <SlimPosterBlock type="plate" plateContent="posters" plateImages />.
+ * - Poster · new — <SlimPosterBlock type="poster" posterImage="/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg" title="13 клиническая" subtitle="Бесплатно" textBadge="Новинка" />.
+ * - Poster · subscription badge — <SlimPosterBlock type="posterAlt" posterImage="/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg" textBadge="4K" subscriptionBadge="ivi" />.
+ * - Teaser — <SlimPosterBlock type="teaserPoster" posterImage="/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg" subtitle="Скоро" />.
+ * - Episode — <SlimPosterBlock type="seriesAlt" posterImage="/asset-manager/ivi/ios/files/13klinicheskaya/ep1.jpg" episodeNumber="1 серия" duration="48 мин" textBadge="HD" />.
+ * - Locked — <SlimPosterBlock type="poster" posterImage="/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg" title="13 клиническая" subtitle="По подписке" subtitleVariant="subscription" lockedOverlay />.
+ * - Plate · posters — <SlimPosterBlock type="plate" title="Подборка" subtitle="Постеры" plateContent="posters" plateImages={[ '/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg', '/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg', '/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg', ]} />.
  * - Audio — <SlimPosterBlock type="audio" posterImage="" />.
  * - Loading — <SlimPosterBlock type="poster" stub />.
  * @labels ivi, component
@@ -131,12 +133,13 @@ const SlimPosterBlock = ({
     title = '13 клиническая',
     subtitle = 'Бесплатно',
     textBadge,
-    textBadgeVariant = 'madrid',
+    textBadgeVariant = 'brand',
     auxTextBadge,
-    auxTextBadgeVariant = 'york',
+    auxTextBadgeVariant = 'kids',
     subtitleVariant = 'default',
     subscriptionBadge,
     hasIcon = 'none',
+    genre,
     iconSrc,
     lockedOverlay = false,
     dislikeOverlay = false,
@@ -244,7 +247,7 @@ const SlimPosterBlock = ({
         subscriptionBadge && (
             <div className={`${BADGE_SLOT} bottom-1.5 left-1.5`}>
                 {subscriptionBadge === 'ivi' ? (
-                    <SubscriptionBadge brand="ivi" style="linus" size="shutu" />
+                    <SubscriptionBadge brand="ivi" style="brand" size="22" />
                 ) : (
                     <SubscriptionBadge brand={subscriptionBadge} style="azom" size="shutu" />
                 )}
@@ -267,7 +270,7 @@ const SlimPosterBlock = ({
                     <div className="absolute inset-0 bg-surface-base-weak-plate" />
                     {hasIcon === 'genre' && (
                         <img
-                            src={iconSrc || '/asset-manager/ivi/ios/files/images/icons/genre_comedy_64.svg'}
+                            src={iconSrc || `/asset-manager/ivi/ios/files/images/icons/genre_${genre ?? 'comedy'}_${genre === 'minidrama' ? 24 : 64}.svg`}
                             alt=""
                             className={iconPlateIcon}
                         />
@@ -527,7 +530,8 @@ export const slimPosterBlockMeta = {
     textBadge: { hideable: true },
     auxTextBadge: { hideable: true },
     subscriptionBadge: { hideable: true },
-    iconSrc: { hideable: true },
+    genre: { label: 'Genre', hideable: true },
+    iconSrc: { hidden: true },
     plateImages: { hideable: true, label: 'Plate images' },
     episodeNumber: { hideable: true },
     duration: { hideable: true },

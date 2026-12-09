@@ -1,1 +1,0 @@
-Sleep timer bottom sheet over the dimmed The Last of Us player: single-choice timer options (30 мин selected, custom picker), warm tint and quiet sound switches, and a Готово button.

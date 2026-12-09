@@ -16,9 +16,9 @@ const playerSizeMap: Record<PlayerControlName, PlayerIconSize[]> = { play: [12, 
  * Part, not a section. A primary playback glyph: play, pause, seek or track skip; not a secondary control and not a keyboard key.
  * Sits on a poster or in the player. Do not confuse it with PlayerSecondaryIcon or with KeyIcon.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - Play · 32 — <PlayerIcon size={32} />.
- * - Default size · 16 — <PlayerIcon />.
- * - Forward · 56 — <PlayerIcon size={56} />.
+ * - Play · 32 — <PlayerIcon name="play" size={32} />.
+ * - Default size · 16 — <PlayerIcon name="play" />.
+ * - Forward · 56 — <PlayerIcon name="forward" size={56} />.
  * @labels ivi, icon
  */
 const PlayerIcon = ({ name, size = 16, className }: PlayerIconProps) => {

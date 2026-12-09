@@ -6,12 +6,12 @@ import { PaymentIcon } from './PaymentIcon';
 import { DefaultIcon } from './DefaultIcon';
 import { Button } from './Button';
 import { TextBadge } from './TextBadge';
+import type { TextBadgeVariant } from './TextBadge';
 import { Switcher } from './Switcher';
 import { Avatar } from './Avatar';
 import type { ComponentVariants, Multiline, PropMeta, Text } from './types';
 
-type TextBadgeVariant = 'beirut' | 'madrid' | 'hanoi' | 'alexandria' | 'york' | 'rome' | 'dublin' | 'osaka' | 'shendi' | 'sofia' | 'rolin';
-type ButtonStyle = "success" | "primary" | "secondaryOverlay" | "secondaryBlur" | "tertiary" | "tertiarySubtle" | "player" | "playerBlur" | "lightBlur" | "lightOverlay" | "kioshi" | "makoto" | "honoto" | "ran" | "toshi" | "dafu" | "betane" | "tefumi" | "etose" | "hokan" | "iekichi" | "setada" | "esano" | "eri";
+type ButtonStyle = "success" | "primary" | "secondaryOverlay" | "secondaryBlur" | "tertiary" | "tertiarySubtle" | "player" | "playerBlur" | "lightBlur" | "lightOverlay" | "highlight" | "outline" | "promo" | "plate" | "selected" | "white" | "brandOutline" | "kioshi" | "makoto" | "honoto" | "ran" | "toshi" | "dafu" | "betane" | "tefumi" | "etose" | "hokan" | "iekichi" | "setada" | "esano" | "eri";
 type CellProps = {
     title: Text;
     iconSize?: 20 | 32;
@@ -106,25 +106,25 @@ const CHEVRON_CLASS: Record<CellSize, string> = {
  * Lives inside CellGroup or on a settings screen. Do not use it as a shelf or as Navbar.
  * In one CellGroup every row uses the same leading slot: every Cell has leftSide, or none do. A payment-method row uses iconSize={20} and PaymentIcon size={20}. Do not use leftSideType="bankCard" in a method list: that slot is 68px wide. TextBadge in trailingView is a status that stays on the row, such as an expired card. It is not a selection marker, and its label is never "selected". An amount goes in meta, except the single receipt-total example.
  * Copy one of these:
- * - Subscription · promo before subtitle — <Cell promoVariant="shendi" promoIcon={null} promoLinePosition="beforeSubtitle" actionType="empty" />.
- * - Account · compact icon + avatar — <Cell iconSize={20} leftSide={<DefaultIcon name="person" size={20} />} trailingView={<Avatar size="athena" />} />.
- * - Promo · icon + button — <Cell leftSide={<DefaultIcon name="catalog" size={32} />} actionType="buttonRight" />.
- * - Medium · settings — <Cell size="medium" style="primary" />.
- * - Regular · chevron — <Cell size="regular" style="primary" />.
- * - Regular · meta — <Cell size="regular" style="primary" actionType="empty" />.
- * - Regular · switcher — <Cell size="regular" style="primary" actionType="switcher" defaultChecked />.
- * - Disabled — <Cell style="primary" state="disabled" actionType="switcher" />.
- * - Subscription · payment failed — <Cell promoVariant="hanoi" promoIcon={null} promoLinePosition="beforeSubtitle" />.
- * - Payment methods, same icon on every row — <Cell iconSize={20} leftSide={<PaymentIcon name="card" size={20} />} meta="··· 4790" actionType="empty" />.
- * - Card status · expired — <Cell iconSize={20} leftSide={<PaymentIcon name="card" size={20} />} trailingView={<TextBadge size="small" variant="hanoi" />} actionType="empty" />. The badge names a fact about the card. It does not mean the row is chosen.
- * - Receipt · amount — <Cell iconSize={20} leftSide={<PaymentIcon name="history" size={20} />} actionType="empty" />.
- * - Receipt · total — <Cell size="regular" actionType="empty" trailingView={<TextBadge variant="beirut" size="large" />} />.
- * - Subscription benefit — <Cell iconSize={20} leftSide={<AdvantageIcon name="no_ads" size={20} />} actionType="empty" />.
+ * - Subscription · promo before subtitle — <Cell title="Подписка Иви" subtitle="Продлится 6 июня за 399 ₽" promoText="Активная" promoNote="с 7 мая 2023 года" promoVariant="successText" promoIcon={null} promoLinePosition="beforeSubtitle" actionType="empty" />.
+ * - Account · compact icon + avatar — <Cell title="Аккаунт" iconSize={20} leftSide={<DefaultIcon name="person" size={20} />} trailingView={<Avatar size="rounded-24" letter="Д" />} />.
+ * - Promo · icon + button — <Cell title="Amediateka" subtitle="Фильмы и сериалы со всего мира" promoText="7 дней бесплатно" promoNote="потом 699 ₽ в месяц" leftSide={<DefaultIcon name="catalog" size={32} />} actionType="buttonRight" />.
+ * - Medium · settings — <Cell size="medium" style="primary" title="Full HD 1080, Русский" subtitle="Качество видео и язык" />.
+ * - Regular · chevron — <Cell size="regular" style="primary" title="Качество загружаемого контента" subtitle="Среднее" />.
+ * - Regular · meta — <Cell size="regular" style="primary" title="Удалить всё" meta="2,01 ГБ" actionType="empty" />.
+ * - Regular · switcher — <Cell size="regular" style="primary" title="Не выключать экран" subtitle="При загрузке видео" actionType="switcher" defaultChecked />.
+ * - Disabled — <Cell style="primary" state="disabled" title="Уведомления" actionType="switcher" />.
+ * - Subscription · payment failed — <Cell title="Подписка Иви" subtitle="Обновите способ оплаты до 12 декабря" promoText="Не удалось продлить" promoNote="осталось 3 дня" promoVariant="error" promoIcon={null} promoLinePosition="beforeSubtitle" />.
+ * - Payment methods, same icon on every row — <Cell title="Карта Visa" iconSize={20} leftSide={<PaymentIcon name="card" size={20} />} meta="··· 4790" actionType="empty" />.
+ * - Card status · expired — <Cell size="regular" style="primary" title="Сбер ··· 4790" subtitle="Срок карты истёк, списание не прошло" iconSize={20} leftSide={<PaymentIcon name="card" size={20} />} trailingView={<TextBadge label="Истекла" size="small" variant="error" />} actionType="empty" />. The badge names a fact about the card. It does not mean the row is chosen.
+ * - Receipt · amount — <Cell title="399 ₽" subtitle="Списано 12 ноября" iconSize={20} leftSide={<PaymentIcon name="history" size={20} />} actionType="empty" />.
+ * - Receipt · total — <Cell size="regular" title="Итого" actionType="empty" trailingView={<TextBadge appearance="solid" variant="success" size="large" label="199 ₽" />} />.
+ * - Subscription benefit — <Cell title="Без рекламы" subtitle="Ни до, ни во время просмотра" iconSize={20} leftSide={<AdvantageIcon name="no_ads" size={20} />} actionType="empty" />.
  * @labels ivi, component
  */
 const Cell = ({
     title, iconSize = 32, trailingView, subtitleLines = 'none', subtitle, subtitlePosition = 'below', size = 'small', state = 'idle', actionType = 'shevron',
-    leftSide, leftSideType = 'icon', promoText, promoNote, promoLinePosition = 'below', promoVariant = 'york',
+    leftSide, leftSideType = 'icon', promoText, promoNote, promoLinePosition = 'below', promoVariant = 'kids',
     promoIcon, meta, buttonText = 'Подключить', buttonStyle = 'lightOverlay', onAction,
     checked, defaultChecked = false, onCheckedChange, hasDivider = false, className = '',
 }: CellProps) => {

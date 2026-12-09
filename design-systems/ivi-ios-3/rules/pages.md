@@ -1,56 +1,57 @@
-
 ---
 tags: [pages]
-description: "Page contract: a flat fragment of sections, chrome pinned by Sticky, page surface colour, and the generated-page traps (import depth, type gate)"
+description: "Page contract: a flat fragment of sections, chrome pinned by Sticky, how full a screen is, page surface colour, and the generated-page traps (imports, export form, type gate)"
 ---
 
 # ivi Pages
 
 A page does one job. It has three responsibilities: return a **flat fragment**, **pin the chrome**
-with `Sticky`, and lay out that one content pattern. There is no full-screen frame component; the
-scroll container is `document.body`. Do not stack every related section onto the page to make it
-feel complete.
+with `Sticky`, and lay out the content of that one job as fully as the real ivi app does. There is no
+full-screen frame component; the scroll container is `document.body`.
 
 ## Anatomy
 
-How much the screen holds is in `rules/screenshots.md`: pick one row and fetch that screenshot.
-Take component props from a composed page only when it is the same kind of screen. Do not start
-from `actor`.
+The composed root pages (`home`, `series`, `subscription`, `my`, …) are screens of the real app.
+Start from the one of the same kind (`rules/screenshots.md` maps each kind of screen to its root
+page): it shows which components that screen uses, in which order, with which props, and how much it
+holds. Do not start from `actor` unless the screen is a person's filmography.
 
 ```tsx
-import { PlayerAndActions } from './components/PlayerAndActions';
-import { SeriesMetadataAndCta } from './components/SeriesMetadataAndCta';
-import { TabBarApp } from './components/TabBarApp';
-import { Sticky } from './components/Sticky';
+import { PlayerAndActions } from '@ds/components/PlayerAndActions';
+import { SeriesMetadataAndCta } from '@ds/components/SeriesMetadataAndCta';
+import { SeasonsAndEpisodes } from '@ds/components/SeasonsAndEpisodes';
+import { TabBarApp } from '@ds/components/TabBarApp';
+import { Sticky } from '@ds/components/Sticky';
 
 /**
  * ## Page: Title
  *
- * A title above the fold: the picture, the name, one metadata line, one Watch button.
- * Episodes, cast and rating are the next screen, not more sections on this one.
+ * A series title: the player, the name with its metadata and the Watch button, then the episodes.
  */
-export function TitleScreen() {
+function TitleScreen() {
     return (
         <>
-            <PlayerAndActions
-                statusBarLayout="compact"
-                variant="series"
-                title="Холод"
-            />
+            <PlayerAndActions statusBarLayout="compact" variant="series" title="Холод" />
             <SeriesMetadataAndCta
                 layout="detail"
                 title="Холод"
                 meta={['2026', '18+', '1 сезон']}
-                description="Unjustly convicted, Zhenya escapes from prison."
+                description="Несправедливо осуждённый Женя бежит из тюрьмы."
                 ctaTitle="Смотреть"
             />
+            <SeasonsAndEpisodes layout="detail" />
             <Sticky side="bottom">
                 <TabBarApp activeIndex={1} />
             </Sticky>
         </>
     );
 }
+
+export { TitleScreen };
 ```
+
+Take every component name and prop from that component's summary; the example only shows the
+shape of a page.
 
 - The fragment's direct children are sections plus the `Sticky` blocks.
 - The body is sections only. A bare `Button` or a stray `<div>` of text belongs inside a section.
@@ -58,13 +59,14 @@ export function TitleScreen() {
 - No wrapper `<div>` adding padding, margin or background around sections, no `style={{…}}`, no
   page-level classes. Layout goes through the sections' layout props (`rules/sections.md`).
 - Page state (filters, selection) lives in `useState` / `useMemo` inside the page function.
-- If an edge needs no chrome, omit that `Sticky` block.
-- One named export per page: `export function ActorScreen()`. No `export default`.
+- A screen inside the app has its chrome: a `Navbar` or the status bar at the top, and `TabBarApp`
+  at the bottom on a top-level tab (feed, search, my ivi, account). A sheet, a player or a form
+  opened from another screen has no tab bar. Copy the chrome of the root page of the same kind.
 
 ## `Sticky`
 
 ```tsx
-import { Sticky } from './components/Sticky';
+import { Sticky } from '@ds/components/Sticky';
 ```
 
 It renders a full-width fixed layer at the chosen edge, measures its own height and writes the
@@ -89,36 +91,37 @@ useEffect(() => {
 
 Per-block backgrounds are a section concern (`background` / `backgroundColor`), not a page concern.
 
-## Visual direction
+## How full a screen is
 
-Keep pages light, minimal and visually quiet. Prefer the simplest composition that satisfies the
-product intent: generous whitespace, clear hierarchy, restrained density, as few visible elements as
-possible. Do not add decorative containers, cards, backgrounds, dividers, labels, icons, controls or
-extra sections unless they serve a clear purpose or are present in the exemplar.
+Match the real ivi app, which the root pages show. A screen is as full as its job, no fuller and no
+emptier.
 
-## Density
+- **Content screens are full.** A feed, catalog, search, title, subscription, my ivi or account screen
+  carries every block the real screen has, in its order. A shelf holds five or more posters, so it runs
+  off the right edge the way the app scrolls. Every poster, cover, avatar and logo is real artwork from
+  the asset library, with a real title under it.
+- **Task screens are focused.** A promo code, a PIN, creating a kids account, a filter sheet or a
+  rating sheet is the control, its button and the one line the real screen has under them. The space
+  below stays empty, as it does in the app.
+- **An empty state** is one icon, one sentence and one button. Use it only when the brief asks for the
+  empty state, never as a shortcut for a content screen.
+- Do not invent blocks that are not part of the screen's job (a promo strip on a settings screen, a
+  second hero), and do not add decorative containers, dividers or helper paragraphs the root page does
+  not have.
+- Copy is a title, one metadata line and at most two lines of synopsis per item (`rules/texts.md`).
 
-Match the real app, not a dossier.
-
-- A feed, search, catalog, TV or books screen is shelves and posters. Search has one field.
-- A title screen above the fold is the picture, the name, one metadata line, and one Watch button. Episodes, cast and rating are the next screen or the next scroll beat, not extra sections piled on to make the page feel complete.
-- A filter sheet is chips plus collapsed rows (Year, Country, Quality) and one Show results button. Do not render the collapsed rows as open forms.
-- Account creation, a promo code and a PIN are one control and one button. The rest of the screen stays empty.
-- A list screen may contain two or three rows. Do not invent extra rows, sections or explanatory paragraphs to fill the phone.
-- An empty state is one icon, one sentence, one button.
-- Copy is a title, one metadata line, and at most two lines of synopsis. No helper paragraph under every control.
+When the brief asks for less or more than the root page shows, follow the brief.
 
 ## Generated pages
 
 A generated page lives under `generations/{user}/` and follows the same rules, with differences:
 
-- **Import depth.** From `generations/{user}/Page.tsx` components are two levels up:
-  `../../components/Navbar`. Copy the import line the reader gives for each component; never guess.
+- **Imports.** Copy each component's import line from its summary (`import_from_generated_page`),
+  which is `@ds/components/Name`. Never build a relative path.
+- **Export form.** One named export at the bottom, `export { ScreenName }`, and no `export default`.
+  No `import React from 'react'` line: import a hook by name only where it is used,
+  `import { useState } from 'react'`. The save refuses any other form.
 - **It is type-gated.** A generated page is checked by real `tsc`, and an invalid prop copied from
-  an exemplar fails the whole run. Use only props from the component's own type.
+  an exemplar fails the whole save. Use only props from the component's own type.
 - **Unroll lists into literal JSX** instead of hoisting `const ITEMS = [...]` with union-typed
   fields: a hoisted literal widens `'primary'` to `string` and fails the union.
-
-Follow the exemplar for chrome: copy its `Sticky` blocks and props. If the exemplar has no chrome,
-do not add any. Do not copy extra sections from a long exemplar just to keep its rhythm; stop after
-the one job this screen does.

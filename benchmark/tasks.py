@@ -4,6 +4,9 @@ from pathlib import Path
 from typing import Literal
 
 BRIEF = "brief.md"
+REQUIREMENTS = "requirements.md"
+BULLET = "- "
+HIDDEN = "."
 MANIFEST = "manifest.json"
 FENCE = "---"
 CATEGORY = "category"
@@ -23,6 +26,7 @@ class Task:
     category: str
     prompt: str
     attachments: tuple[Path, ...]
+    requirements: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -43,8 +47,33 @@ def load_tasks(tasks_dir: Path) -> dict[str, Task]:
         if CATEGORY not in front:
             raise ValueError(f"{brief} declares no {CATEGORY}")
         attachments = tuple(sorted(path for path in folder.iterdir() if path.suffix.lower() in IMAGE_MEDIA_TYPES))
-        tasks[folder.name] = Task(folder.name, front[CATEGORY], prompt, attachments)
+        tasks[folder.name] = Task(folder.name, front[CATEGORY], prompt, attachments, _requirements(folder))
     return tasks
+
+
+# why: every system is graded against one list per brief; a list the judge wrote per trial would differ
+# from trial to trial and from system to system
+def _requirements(folder: Path) -> tuple[str, ...]:
+    path = folder / REQUIREMENTS
+    lines = path.read_text().splitlines() if path.is_file() else []
+    requirements = tuple(line[len(BULLET) :].strip() for line in lines if line.startswith(BULLET))
+    if not requirements:
+        raise ValueError(f"{path} must list the requirements of the brief, one per line that starts with '{BULLET}'")
+    return requirements
+
+
+def trial_dirs(runs_dir: Path, tasks: dict[str, Task]) -> list[tuple[str, str]]:
+    """Every <task>/<trial>/ folder of a run, whether or not it holds a screen."""
+    trials: list[tuple[str, str]] = []
+    for task in _folders(runs_dir):
+        if task.name not in tasks:
+            raise ValueError(f"{task.name} is not a task in the task set")
+        trials.extend((task.name, trial.name) for trial in _folders(task))
+    return trials
+
+
+def _folders(parent: Path) -> list[Path]:
+    return sorted(path for path in parent.iterdir() if path.is_dir() and not path.name.startswith(HIDDEN))
 
 
 def trial_of(relative: Path, tasks: dict[str, Task]) -> tuple[str, str]:

@@ -3,7 +3,7 @@ import { GenreIcon } from './GenreIcon';
 import { RatingPlate } from './RatingPlate';
 import type { ComponentVariants, ImagePath, PropMeta, Range, Text } from './types';
 
-type MedallionSize = 'cobra' | 'zion' | 'falcon' | 'hefty';
+type MedallionSizeCodename = 'cobra' | 'zion' | 'falcon' | 'hefty';
 
 type MedallionIcon =
     | 'genre'
@@ -17,7 +17,7 @@ type MedallionIcon =
     | 'top-10'
     | 'popular';
 
-type MedallionStyle = 'daen' | 'senan';
+type MedallionStyleCodename = 'daen' | 'senan';
 
 type GenreName =
     | 'action'
@@ -190,108 +190,134 @@ const genreLabels: Partial<Record<GenreName, string>> = {
 
 const getGenreLabel = (genre: GenreName): string => genreLabels[genre] || genre;
 
-const ROOT_SIZE_CLASS: Record<MedallionSize, string> = {
+const ROOT_SIZE_CLASS: Record<MedallionSizeCodename, string> = {
     cobra: 'w-14',
     zion: 'w-medallion-wide',
     falcon: 'w-medallion-compact',
     hefty: 'w-medallion-compact',
 };
 
-const BACKGROUND_SIZE_CLASS: Record<MedallionSize, string> = {
+const BACKGROUND_SIZE_CLASS: Record<MedallionSizeCodename, string> = {
     cobra: 'size-14',
     zion: 'size-14',
     falcon: 'size-11',
     hefty: 'size-11',
 };
 
-const LABEL_SIZE_CLASS: Record<MedallionSize, string> = {
+const LABEL_SIZE_CLASS: Record<MedallionSizeCodename, string> = {
     cobra: 'mt-2 h-8 w-medallion-wide text-caption',
     zion: 'mt-2 h-8 w-medallion-wide text-caption',
     falcon: 'mt-1 h-6 w-medallion-compact text-micro',
     hefty: 'mt-1 h-6 w-medallion-compact text-micro',
 };
 
-const FLAG_CLASS: Record<MedallionSize, string> = {
+const FLAG_CLASS: Record<MedallionSizeCodename, string> = {
     cobra: 'size-10 rounded-md',
     zion: 'rounded-md',
     falcon: 'size-8 rounded-medallion-compact',
     hefty: 'rounded-md',
 };
 
-const MATCH_CLASS: Record<MedallionSize, string> = {
+const MATCH_CLASS: Record<MedallionSizeCodename, string> = {
     cobra: 'text-body',
     zion: '',
     falcon: 'text-caption',
     hefty: '',
 };
 
-const PHOTO_CLASS: Record<MedallionSize, string> = {
+const PHOTO_CLASS: Record<MedallionSizeCodename, string> = {
     cobra: 'size-12 rounded-md',
     zion: 'size-12 rounded-md',
     falcon: 'size-10 rounded-medallion-compact',
     hefty: 'size-12 rounded-md',
 };
 
-const AVATAR_BADGE_CLASS: Record<MedallionSize, string> = {
+const AVATAR_BADGE_CLASS: Record<MedallionSizeCodename, string> = {
     cobra: 'top-1.5 size-11 rounded-md',
     zion: 'rounded-md',
     falcon: 'top-1 size-9 rounded-medallion-compact',
     hefty: 'rounded-md',
 };
 
-const AWARD_CLASS: Record<MedallionSize, string> = {
+const AWARD_CLASS: Record<MedallionSizeCodename, string> = {
     cobra: 'size-10',
     zion: '',
     falcon: 'size-9',
     hefty: '',
 };
 
-const TOP_GAP_CLASS: Record<MedallionSize, string> = {
+const TOP_GAP_CLASS: Record<MedallionSizeCodename, string> = {
     cobra: 'gap-0.5',
     zion: 'gap-0.5',
     falcon: 'gap-0.5',
     hefty: 'gap-px',
 };
 
-const LAUREL_CLASS: Record<MedallionSize, string> = {
+const LAUREL_CLASS: Record<MedallionSizeCodename, string> = {
     cobra: '',
     zion: 'h-6 w-medallion-laurel',
     falcon: '',
     hefty: 'h-5 w-2',
 };
 
-const TOP_NUMBER_CLASS: Record<MedallionSize, string> = {
+const TOP_NUMBER_CLASS: Record<MedallionSizeCodename, string> = {
     cobra: '',
     zion: 'text-body',
     falcon: '',
     hefty: 'text-caption',
 };
 
-const LIGHTNING_CLASS: Record<MedallionSize, string> = {
+const LIGHTNING_CLASS: Record<MedallionSizeCodename, string> = {
     cobra: '',
     zion: 'size-5',
     falcon: '',
     hefty: 'size-4',
 };
 
+const MEDALLION_SIZE_CODENAME = {
+    large: 'cobra',
+    wide: 'zion',
+    compact: 'falcon',
+    'compact-laurel': 'hefty',
+} as const satisfies Record<string, MedallionSizeCodename>;
+
+type MedallionSizeName = keyof typeof MEDALLION_SIZE_CODENAME;
+type MedallionSize = MedallionSizeName | MedallionSizeCodename;
+
+const toMedallionSizeCodename = (value: MedallionSize): MedallionSizeCodename =>
+    value in MEDALLION_SIZE_CODENAME ? MEDALLION_SIZE_CODENAME[value as MedallionSizeName] : (value as MedallionSizeCodename);
+
+const MEDALLION_STYLE_CODENAME = {
+    plate: 'daen',
+    transparent: 'senan',
+} as const satisfies Record<string, MedallionStyleCodename>;
+
+type MedallionStyleName = keyof typeof MEDALLION_STYLE_CODENAME;
+type MedallionStyle = MedallionStyleName | MedallionStyleCodename;
+
+const toMedallionStyleCodename = (value: MedallionStyle): MedallionStyleCodename =>
+    value in MEDALLION_STYLE_CODENAME ? MEDALLION_STYLE_CODENAME[value as MedallionStyleName] : (value as MedallionStyleCodename);
+
 /**
  * Part, not a section. A small rounded facet for a genre, country, match, rating, person, award or top mark; not the square score chip alone.
  * These sit in a row on a card. Do not replace one with RatingPlate when the screen needs a fact facet.
+ * Sizes: large, wide, compact, compact-laurel. Older codenames still work: cobra = large, zion = wide, falcon = compact, hefty = compact-laurel.
+ * Variants: plate, transparent. Older codenames still work: daen = plate, senan = transparent.
  * Copy one of these:
  * - Genre — <Medallion icon="genre" genre="comedy" />.
  * - Country — <Medallion icon="country" country="usa" />.
  * - Match — <Medallion icon="match" matchPercent={95} />.
  * - Rating · Kinopoisk — <Medallion icon="rating-kinopoisk" rating={7.9} ratingSource="kinopoisk" />.
  * - Award — <Medallion icon="award" awardType="oscar" />.
- * - Top-10 · zion — <Medallion icon="top-10" topNumber={3} size="zion" />.
- * - Compact · falcon — <Medallion icon="rating-ivi" rating={8.4} size="falcon" />.
- * - Transparent · senan — <Medallion icon="genre" genre="thriller" variant="senan" />.
+ * - Top-10 · wide — <Medallion icon="top-10" topNumber={3} size="wide" />.
+ * - Compact — <Medallion icon="rating-ivi" rating={8.4} size="compact" />.
+ * - Transparent — <Medallion icon="genre" genre="thriller" variant="transparent" />.
  * @labels ivi, component
  */
 const Medallion = ({
-    size = 'cobra',
+    size: sizeProp = 'large',
     icon = 'genre',
-    variant = 'daen',
+    variant: variantProp = 'plate',
     genre = 'adventure',
     genreLabel,
     country = 'gbr',
@@ -312,6 +338,8 @@ const Medallion = ({
     popularLabel,
     className = '',
 }: MedallionProps) => {
+    const variant = toMedallionStyleCodename(variantProp);
+    const size = toMedallionSizeCodename(sizeProp);
     const isTop10OrPopular = icon === 'top-10' || icon === 'popular';
     const showLabel = variant === 'daen' || (variant === 'senan' && isTop10OrPopular);
     const hasPlate = variant === 'daen' || isTop10OrPopular;

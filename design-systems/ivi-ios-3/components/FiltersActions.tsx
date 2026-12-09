@@ -18,17 +18,17 @@ type FiltersActionsProps = {
 };
 
 /**
- * Section, bottom of the filters modal only. A primary apply button stacked over a secondary reset; not the filter rows.
+ * Section, bottom of the screen only (filter sheet). A primary apply button stacked over a secondary reset; not the filter rows.
  * Show above, reset below. Do not put it in the middle of the page, and do not use it instead of DropdownFilters.
  * Copy one of these:
  * - Apply and reset — <FiltersActions />.
- * - Apply only — <FiltersActions actions />.
+ * - Apply only — <FiltersActions actions={[{label: 'Показать 248 фильмов', style: 'primary'}]} />.
  * @labels ivi, section
  */
 const FiltersActions = ({
     actions,
-    primaryLabel = 'Show results',
-    secondaryLabel = 'Reset filters',
+    primaryLabel = 'Показать результаты',
+    secondaryLabel = 'Сбросить фильтры',
     spacingTop = 0,
     spacingBottom = 6,
 }: FiltersActionsProps) => {

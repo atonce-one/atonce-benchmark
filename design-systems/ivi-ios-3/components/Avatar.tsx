@@ -5,7 +5,7 @@ import { SymbolIcon } from './SymbolIcon';
 import { runtimeVars } from './internal/runtime';
 import type { Color, ComponentVariants, ImagePath, PropMeta, Text } from './types';
 
-type AvatarSize =
+type AvatarSizeCodename =
     | 'raffle'
     | 'rona'
     | 'cloven'
@@ -38,7 +38,7 @@ type AvatarProps = {
     className?: Text;
 };
 
-const SIZE_CLASS: Record<AvatarSize, string> = {
+const SIZE_CLASS: Record<AvatarSizeCodename, string> = {
     raffle: 'size-avatar-152',
     rona: 'size-avatar-124',
     cloven: 'size-avatar-88',
@@ -58,7 +58,7 @@ const SIZE_CLASS: Record<AvatarSize, string> = {
 };
 
 // Every layer (image, initial, overlays) carries the shape; the root stays unclipped for the name badge shadow.
-const RADIUS_CLASS: Record<AvatarSize, string> = {
+const RADIUS_CLASS: Record<AvatarSizeCodename, string> = {
     raffle: 'rounded-avatar-32',
     rona: 'rounded-avatar-24',
     cloven: 'rounded-avatar-20',
@@ -77,7 +77,7 @@ const RADIUS_CLASS: Record<AvatarSize, string> = {
     flare: 'rounded-full',
 };
 
-const LETTER_CLASS: Record<AvatarSize, string> = {
+const LETTER_CLASS: Record<AvatarSizeCodename, string> = {
     raffle: 'text-hero',
     rona: 'text-display',
     cloven: 'text-title-xl',
@@ -96,7 +96,7 @@ const LETTER_CLASS: Record<AvatarSize, string> = {
     flare: 'text-title-l',
 };
 
-const CHECK_CLASS: Record<AvatarSize, string> = {
+const CHECK_CLASS: Record<AvatarSizeCodename, string> = {
     raffle: 'size-8',
     rona: 'size-8',
     cloven: 'size-8',
@@ -115,25 +115,51 @@ const CHECK_CLASS: Record<AvatarSize, string> = {
     flare: 'size-5',
 };
 
+const AVATAR_SIZE_CODENAME = {
+    'rounded-152': 'raffle',
+    'rounded-124': 'rona',
+    'rounded-88': 'cloven',
+    'rounded-72': 'sheza',
+    'rounded-56': 'eros',
+    'rounded-48': 'kira',
+    'rounded-44': 'esprit',
+    'rounded-40': 'toric',
+    'rounded-36': 'dolby',
+    'rounded-32': 'snowey',
+    'rounded-24': 'athena',
+    'rounded-20': 'lugano',
+    'circle-124': 'raven',
+    'circle-88': 'gatsby',
+    'circle-80': 'essen',
+    'circle-72': 'flare',
+} as const satisfies Record<string, AvatarSizeCodename>;
+
+type AvatarSizeName = keyof typeof AVATAR_SIZE_CODENAME;
+type AvatarSize = AvatarSizeName | AvatarSizeCodename;
+
+const toAvatarSizeCodename = (value: AvatarSize): AvatarSizeCodename =>
+    value in AVATAR_SIZE_CODENAME ? AVATAR_SIZE_CODENAME[value as AvatarSizeName] : (value as AvatarSizeCodename);
+
 /**
  * Part, not a section. One round photo or initial, with an optional select, edit or loading overlay; not a group and not a captioned picker tile.
  * One circle, used in a header, a cell or a group. Do not confuse it with AvatarGroup or with AvatarPillar, which has a caption under the circle.
+ * Sizes (shape and pixel size): rounded-152, rounded-124, rounded-88, rounded-72, rounded-56, rounded-48, rounded-44, rounded-40, rounded-36, rounded-32, rounded-24, rounded-20, circle-124, circle-88, circle-80, circle-72. Older codenames still work: raffle = rounded-152, rona = rounded-124, cloven = rounded-88, sheza = rounded-72, eros = rounded-56, kira = rounded-48, esprit = rounded-44, toric = rounded-40, dolby = rounded-36, snowey = rounded-32, athena = rounded-24, lugano = rounded-20, raven = circle-124, gatsby = circle-88, essen = circle-80, flare = circle-72.
  * Copy one of these:
- * - Photo · cloven — <Avatar size="cloven" imageSrc />.
- * - Initial · sheza — <Avatar size="sheza" />.
- * - Initial · brand colour — <Avatar size="eros" letterColor="#f30745" />.
- * - Circle · gatsby — <Avatar size="gatsby" imageSrc />.
- * - Selected — <Avatar size="cloven" imageSrc hasSelectOverlay />.
- * - Edit — <Avatar size="cloven" imageSrc hasEditOverlay />.
- * - Loading — <Avatar size="cloven" imageSrc hasLoadingOverlay />.
- * - Name badge — <Avatar size="rona" imageSrc />.
+ * - Photo · rounded-88 — <Avatar size="rounded-88" imageSrc="/asset-manager/ivi/ios/files/images/avatar-preview.png" />.
+ * - Initial · rounded-72 — <Avatar size="rounded-72" />.
+ * - Initial · brand colour — <Avatar size="rounded-56" letterColor="#f30745" />.
+ * - Circle · circle-88 — <Avatar size="circle-88" imageSrc="/asset-manager/ivi/ios/files/images/avatar-preview.png" />.
+ * - Selected — <Avatar size="rounded-88" imageSrc="/asset-manager/ivi/ios/files/images/avatar-preview.png" hasSelectOverlay />.
+ * - Edit — <Avatar size="rounded-88" imageSrc="/asset-manager/ivi/ios/files/images/avatar-preview.png" hasEditOverlay />.
+ * - Loading — <Avatar size="rounded-88" imageSrc="/asset-manager/ivi/ios/files/images/avatar-preview.png" hasLoadingOverlay />.
+ * - Name badge — <Avatar size="rounded-124" imageSrc="/asset-manager/ivi/ios/files/images/avatar-preview.png" name="Жанна" />.
  * @labels ivi, component
  */
 const Avatar = ({
     loading = 'eager',
     alt = '',
     fallbackImageSrc = '/asset-manager/ivi/ios/files/images/person-photo.webp',
-    size = 'raffle',
+    size: sizeProp = 'rounded-152',
     imageSrc,
     letter,
     letterColor,
@@ -143,6 +169,7 @@ const Avatar = ({
     hasLoadingOverlay = false,
     className = '',
 }: AvatarProps) => {
+    const size = toAvatarSizeCodename(sizeProp);
     const hasText = !!letter && !imageSrc;
     const hasTextBadge = !!name;
     const radius = RADIUS_CLASS[size];

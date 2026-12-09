@@ -1,3 +1,5 @@
+import { BlockHeader } from './components/BlockHeader';
+import { Section } from './components/Section';
 import { Navbar } from './components/Navbar';
 import { TabBarApp } from './components/TabBarApp';
 import { ContinueWatching } from './components/ContinueWatching';
@@ -17,57 +19,59 @@ import { Sticky } from './components/Sticky';
  * horizontally to the screen edges while its header keeps the page gutter.
  */
 
-export function MyScreen() {
+function MyScreen() {
     return (
         <>
             <Sticky side="top">
                 <Navbar showStatusBar showNavigation={false} />
             </Sticky>
 
-            <Navbar size="large" style="trugu" showTitle showBackButton={false} spacingTop={4} spacingBottom={6} title="My Stuff" />
+            <Section spacingTop={4} spacingBottom={6} gap="None">
+                <BlockHeader header="Моё" size="page" />
+            </Section>
 
             <ContinueWatching
-                header="Continue Watching"
+                header="Продолжить просмотр"
                 items={[
                     {
                         posterUrl: "/asset-manager/ivi/ios/files/13klinicheskaya/ep2.jpg",
-                        title: "Breaking Bad",
-                        subtitle: "Season 1, Episode 8",
-                        remainingTime: "12 min left",
+                        title: "Во все тяжкие",
+                        subtitle: "Сезон 1, серия 8",
+                        remainingTime: "Осталось 12 мин",
                         progress: 65,
                     },
                     {
                         posterUrl: "/asset-manager/ivi/ios/files/13klinicheskaya/ep5.jpg",
-                        title: "Interstellar",
+                        title: "Интерстеллар",
                         subtitle: "2014",
-                        remainingTime: "28 min left",
+                        remainingTime: "Осталось 28 мин",
                         progress: 35,
                     },
                     {
                         posterUrl: "/asset-manager/ivi/ios/files/13klinicheskaya/teaser.jpg",
-                        title: "The Dark Knight",
+                        title: "Тёмный рыцарь",
                         subtitle: "2008",
-                        remainingTime: "18 min left",
+                        remainingTime: "Осталось 18 мин",
                         progress: 42,
                     },
                 ]}
             />
 
-            <PosterShelf headerImageSrc="/api/v0/base/ivi-ios/asset-content-by-id/gid_asset_58055c19fc6044c19745290da590c66d/content"
-                header="Watchlist"
+            <PosterShelf
+                header="Смотреть позже"
                 posters={[
                     { imageSrc: "/asset-manager/ivi/ios/files/posters/inception_2010.jpg", ageValue: "16+" },
                     { imageSrc: "/asset-manager/ivi/ios/files/posters/parasite_2019.jpg", ageValue: "18+" },
                     {
                         imageSrc: "/asset-manager/ivi/ios/files/posters/the_shawshank_redemption_1994.jpg",
-                        textBadgeText: "Editors' Pick",
-                        textBadgeVariant: "hanoi",
+                        textBadgeText: "Выбор редакции",
+                        textBadgeVariant: "error",
                         ageValue: "16+",
                     },
                     {
                         imageSrc: "/asset-manager/ivi/ios/files/posters/whiplash_2014.jpg",
                         subscriptionBadgeBrand: "ivi",
-                        subscriptionBadgeStyle: "linus",
+                        subscriptionBadgeStyle: "brand",
                         ageValue: "16+",
                     },
                     { imageSrc: "/asset-manager/ivi/ios/files/posters/spirited_away_2001.jpg", ageValue: "6+" },
@@ -75,18 +79,18 @@ export function MyScreen() {
             />
 
             <PosterShelf
-                header="Purchases"
+                header="Покупки"
                 posters={[
                     {
                         imageSrc: "/asset-manager/ivi/ios/files/posters/the_godfather_1972.jpg",
                         subscriptionBadgeBrand: "ivi",
-                        subscriptionBadgeStyle: "linus",
+                        subscriptionBadgeStyle: "brand",
                         ageValue: "18+",
                     },
                     {
                         imageSrc: "/asset-manager/ivi/ios/files/posters/pulp_fiction_1994.jpg",
-                        textBadgeText: "Mine",
-                        textBadgeVariant: "alexandria",
+                        textBadgeText: "Моё",
+                        textBadgeVariant: "info",
                         ageValue: "18+",
                     },
                     { imageSrc: "/asset-manager/ivi/ios/files/posters/forrest_gump_1994.jpg", ageValue: "12+" },
@@ -96,7 +100,7 @@ export function MyScreen() {
             />
 
             <PosterShelf
-                header="Downloads"
+                header="Загрузки"
                 posters={[
                     { imageSrc: "/asset-manager/ivi/ios/files/posters/the_wild_robot_2024.jpg", ageValue: "6+" },
                     { imageSrc: "/asset-manager/ivi/ios/files/posters/howl_s_moving_castle_2004.jpg", ageValue: "0+" },
@@ -105,14 +109,14 @@ export function MyScreen() {
             />
 
             <PosterShelf
-                header="History"
+                header="История"
                 posters={[
                     { imageSrc: "/asset-manager/ivi/ios/files/posters/fight_club_1999.jpg", ageValue: "18+" },
                     { imageSrc: "/asset-manager/ivi/ios/files/posters/se7en_1995.jpg", ageValue: "18+" },
                     {
                         imageSrc: "/asset-manager/ivi/ios/files/posters/the_matrix_1999.jpg",
-                        textBadgeText: "Exclusive",
-                        textBadgeVariant: "hanoi",
+                        textBadgeText: "Эксклюзив",
+                        textBadgeVariant: "error",
                         ageValue: "16+",
                     },
                     { imageSrc: "/asset-manager/ivi/ios/files/posters/the_green_mile_1999.jpg", ageValue: "16+" },
@@ -129,3 +133,5 @@ export function MyScreen() {
         </>
     );
 }
+
+export { MyScreen };

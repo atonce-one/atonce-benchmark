@@ -7,8 +7,8 @@ import { TextBadge } from './TextBadge';
 import { runtimeVars } from './internal/runtime';
 import type { ComponentVariants, DateString, ImagePath, Multiline, PropMeta, Range, Text } from './types';
 
-type SeriesType = 'trailer' | 'series' | 'horizontalPoster' | 'horizontalPosterGak' | 'horizontalPosterKis' | 'horizontalPosterFeed';
-type SeriesBadgeVariant = 'beirut' | 'madrid' | 'hanoi' | 'alexandria' | 'york' | 'rome' | 'dublin' | 'osaka' | 'shendi';
+type SeriesTypeCodename = 'trailer' | 'series' | 'horizontalPoster' | 'horizontalPosterGak' | 'horizontalPosterKis' | 'horizontalPosterFeed';
+type SeriesBadgeVariant = 'success' | 'brand' | 'error' | 'info' | 'kids' | 'promoText' | 'neutral' | 'dark' | 'successText' | 'beirut' | 'madrid' | 'hanoi' | 'alexandria' | 'york' | 'rome' | 'dublin' | 'osaka' | 'shendi';
 
 type SeriesProps = {
     newLabel?: Text;
@@ -54,31 +54,43 @@ const WIDE_TITLE = 'truncate text-text-base-primary';
 const WIDE_SUBTITLE = 'truncate text-caption font-regular text-text-base-secondary';
 const FEED_OPEN = 'absolute inset-0 block size-full border-0 bg-transparent p-0 text-left font-sans text-text-base-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-inverse-primary';
 
+const SERIES_TYPE_CODENAME = {
+    horizontalPosterLarge: 'horizontalPosterGak',
+    horizontalPosterClosable: 'horizontalPosterKis',
+} as const satisfies Record<string, SeriesTypeCodename>;
+
+type SeriesTypeName = keyof typeof SERIES_TYPE_CODENAME;
+type SeriesType = SeriesTypeName | SeriesTypeCodename;
+
+const toSeriesTypeCodename = (value: SeriesType): SeriesTypeCodename =>
+    value in SERIES_TYPE_CODENAME ? SERIES_TYPE_CODENAME[value as SeriesTypeName] : (value as SeriesTypeCodename);
+
 /**
  * Part, not a section. One episode, trailer or continue-watching card; not the shelf and not the full-width player.
  * The layout depends on its type. It sits in a shelf or in seasons. Do not confuse it with the whole ContinueWatching shelf or with Player.
+ * Types: trailer, series, horizontalPoster, horizontalPosterLarge, horizontalPosterClosable, horizontalPosterFeed. Older codenames still work: horizontalPosterGak = horizontalPosterLarge, horizontalPosterKis = horizontalPosterClosable.
  * Copy one of these:
  * - Trailer — <Series type="trailer" posterUrl quality="4K" isFree />.
- * - Episode · current with badge — <Series type="series" posterUrl isCurrent />.
- * - Episode · locked premiere — <Series type="series" posterUrl isLocked overlayTime="20:00" />.
- * - Horizontal · with progress — <Series type="horizontalPoster" posterUrl progress={45} />.
- * - Horizontal · no subtitles — <Series type="horizontalPoster" posterUrl hasSubtitles={false} subtitlesLang="EN" progress={10} />.
- * - Wide · Gak — <Series type="horizontalPosterGak" posterUrl progress={70} />.
- * - Wide · Kis with actions — <Series type="horizontalPosterKis" posterUrl progress={30} />.
- * - Feed · new episode — <Series type="horizontalPosterFeed" posterUrl progress={35} newLabel="New" />.
+ * - Episode · current with badge — <Series type="series" posterUrl="/asset-manager/ivi/ios/files/13klinicheskaya/ep1.jpg" title="1 серия" description="Краткое описание серии в несколько строк." duration="48 мин" isCurrent badge="Новинка" />.
+ * - Episode · locked premiere — <Series type="series" posterUrl="/asset-manager/ivi/ios/files/13klinicheskaya/ep2.jpg" title="2 серия" description="Премьера скоро." isLocked overlayDate="12 июня" overlayTime="20:00" />.
+ * - Horizontal · with progress — <Series type="horizontalPoster" posterUrl="/asset-manager/ivi/ios/files/13klinicheskaya/ep3.jpg" title="Продолжить просмотр" seasonInfo="Сезон 2" remainingTime="осталось 12 мин" progress={45} />.
+ * - Horizontal · no subtitles — <Series type="horizontalPoster" posterUrl="/asset-manager/ivi/ios/files/13klinicheskaya/ep4.jpg" title="Без субтитров" seasonInfo="Сезон 1" hasSubtitles={false} subtitlesLang="EN" progress={10} />.
+ * - Wide · large — <Series type="horizontalPosterLarge" posterUrl="/asset-manager/ivi/ios/files/13klinicheskaya/ep5.jpg" title="Большой фильм" subtitle="2024, Боевик" remainingTime="12 мин" progress={70} />.
+ * - Wide · closable with actions — <Series type="horizontalPosterClosable" posterUrl="/asset-manager/ivi/ios/files/13klinicheskaya/ep6.jpg" title="Сериал" seasonInfo="3 серия" remainingTime="25 мин" progress={30} />.
+ * - Feed · new episode — <Series type="horizontalPosterFeed" posterUrl="/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg" title="13 клиническая" subtitle="Сезон 1, серия 2" progress={35} newLabel="New" />.
  * @labels ivi, component
  */
 const Series = ({
     loading = 'lazy',
     newLabel,
     onClick,
-    type = 'trailer',
+    type: typeProp = 'trailer',
     posterUrl,
     title,
     duration,
     description,
     badge,
-    badgeVariant = 'beirut',
+    badgeVariant = 'success',
     quality,
     isFree = false,
     isCurrent = false,
@@ -98,6 +110,7 @@ const Series = ({
     onCloseClick,
     onContentActionsClick,
 }: SeriesProps) => {
+    const type = toSeriesTypeCodename(typeProp);
     const containerClasses = [CONTAINER, className].filter(Boolean).join(' ');
 
     if (type === 'horizontalPosterFeed') {

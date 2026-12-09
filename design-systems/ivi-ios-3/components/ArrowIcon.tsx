@@ -17,10 +17,10 @@ const arrowSizeMap: Record<ArrowName, ArrowIconSize[]> = { left: [12, 16, 20, 32
  * Part, not a section. A directional arrow or guide-sign glyph; not a playback control and not a close or add symbol.
  * Sits in a header, a shelf title or a button. Do not confuse it with PlayerIcon or with the plus and close marks in SymbolIcon.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - Left · 20 — <ArrowIcon size={20} />.
- * - Default size · 16 — <ArrowIcon />.
- * - Guide sign · 56 — <ArrowIcon size={56} />.
- * - Tinted · tertiary — <ArrowIcon size={16} color="currentColor" />.
+ * - Left · 20 — <ArrowIcon name="left" size={20} />.
+ * - Default size · 16 — <ArrowIcon name="down" />.
+ * - Guide sign · 56 — <ArrowIcon name="guide_sign_up_right" size={56} />.
+ * - Tinted · tertiary — <ArrowIcon name="right" size={16} color="currentColor" className="text-icon-base-tertiary" />.
  * @labels ivi, icon
  */
 const ArrowIcon = ({ name, size = 16, className, color }: ArrowIconProps) => {

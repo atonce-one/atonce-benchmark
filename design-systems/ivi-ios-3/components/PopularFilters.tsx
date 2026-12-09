@@ -26,7 +26,7 @@ const popularFiltersDefaultItems: PopularFilterItem[] = [
  * A popular heading and a two-column pill grid. Do not confuse it with DropdownFilters.
  * Copy one of these:
  * - Default filters — <PopularFilters />.
- * - Two filters — <PopularFilters items />.
+ * - Two filters — <PopularFilters header="Быстрый выбор" items={[{label: 'Бесплатные'}, {label: 'Новинки'}]} />.
  * @labels ivi, section
  */
 const PopularFilters = ({

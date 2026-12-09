@@ -1,1 +1,0 @@
-«Вы ещё смотрите?» — paused night frame of «Одни из нас» S1E2 under a dark overlay with a live 0:30 countdown, continue and stop actions.

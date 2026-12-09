@@ -1,1 +1,0 @@
-Full-screen episode player for Two Captains S1 E3 with the controls overlay open mid-scrub: top bar, ±10s seek with pause, a scrubber with a thumbnail preview, and quick actions. The scrub preview reuses the series poster because no separate frame still exists.

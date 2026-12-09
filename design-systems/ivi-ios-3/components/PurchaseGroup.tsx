@@ -31,7 +31,7 @@ const rentOptions: PurchaseOption[] = [
  * Two of these make the purchase screen. Do not replace the pair with SubscriptionPack.
  * Copy one of these:
  * - Buy — <PurchaseGroup />.
- * - Rent — <PurchaseGroup icon="rent" title="Аренда" options />.
+ * - Rent — <PurchaseGroup icon="rent" title="Аренда" subtitle="30 дней для начала просмотра, и 48 часов, чтобы его завершить" options={[{ title: 'Full HD', caption: '5.1', price: '249 ₽' }, { title: 'SD', price: '149 ₽' }]} />.
  * @labels ivi, section
  */
 const PurchaseGroup = ({

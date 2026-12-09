@@ -1,1 +1,0 @@
-Post-match highlights feed (Spartak 2 : 1 Zenit) with a floating transparent status bar and a bottom TabBarApp given explicit English items (Home, Search, Audio, My ivi, Sign in). Note: TabBarApp marks items as deprecated and still renders its built-in labels.

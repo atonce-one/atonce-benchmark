@@ -1,1 +1,0 @@
-Family join screen: the invited member accepts Denis's Family plan invite and picks a profile (Maria, Kids or New profile) before tapping Accept and join. Profiles show letter initials.

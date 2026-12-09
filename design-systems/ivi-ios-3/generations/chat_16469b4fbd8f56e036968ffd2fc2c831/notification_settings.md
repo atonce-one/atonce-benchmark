@@ -1,1 +1,0 @@
-Sheet with series notification settings for Breaking Bad: three alert toggles and a collapsed quiet hours row.

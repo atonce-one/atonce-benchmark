@@ -8,7 +8,7 @@ type SheetProps = {
 
 /**
  * Section. A bottom sheet with a grabber and a soft glow on a dark page; not a full-screen form and not a dialog.
- * Kid profile sits inside it. Do not replace it with Sticky or with a plain Section.
+ * Holds a short task: chapters, the TV guide, the rating form, creating a kids account. Do not replace it with Sticky or with a plain Section.
  * Copy one of these:
  * - Glow — <Sheet />.
  * @labels ivi, section

@@ -14,8 +14,8 @@ type QualityIconProps = {
  * Part, not a section. A quality mark (HD, 4K, HDR, Dolby, 5.1); not a subscription-benefit glyph and not an age pictogram.
  * Sits on a poster or in the languages table. Do not confuse it with a subscription benefit or with an age badge.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - 4K · 32 — <QualityIcon />.
- * - HDR · 56 — <QualityIcon size={56} />.
+ * - 4K · 32 — <QualityIcon name="4k" />.
+ * - HDR · 56 — <QualityIcon name="hdr" size={56} />.
  * @labels ivi, icon
  */
 const QualityIcon = ({ name, size = 32, className }: QualityIconProps) => {

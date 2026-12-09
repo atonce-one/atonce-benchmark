@@ -1,1 +1,0 @@
-Home screen with a non-blocking failed-renewal banner (3 of 7 grace days left, access until 12 December) and a Fix payment CTA above the normal poster shelves.

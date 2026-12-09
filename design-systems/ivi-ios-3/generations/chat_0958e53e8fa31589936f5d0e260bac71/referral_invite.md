@@ -1,1 +1,0 @@
-Referral invite screen: read-only referral link with copy, code row with Copy button, four compact share tiles (Messages, Telegram, WhatsApp, Contacts) in an equal 4-column grid so all are visible, and one Share link button. Telegram/WhatsApp use generic share and call glyphs; Contacts uses an avatar letter tile.

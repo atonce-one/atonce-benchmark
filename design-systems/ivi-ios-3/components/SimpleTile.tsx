@@ -74,12 +74,12 @@ const EMPHASIS_CLASS = {
  * Part, not a section. One compact chip with an optional leading icon and a label; not the category row.
  * No icon unless iconName or iconSrc is set. matchstick is one content-type picture, not a filler. CategoryTabs is the row of these chips.
  * Copy one of these:
- * - Idle — <SimpleTile iconName="happy_face" />.
- * - Selected — <SimpleTile iconName="medal" status="selected" />.
- * - No icon — <SimpleTile showIcon={false} />.
- * - Feed · selected — <SimpleTile variant="feed" status="selected" showIcon={false} />.
- * - Feed · outlined — <SimpleTile variant="feed" emphasis="outlined" showIcon={false} />.
- * - Disabled — <SimpleTile enabled={false} />.
+ * - Idle — <SimpleTile label="Комедии" iconName="happy_face" />.
+ * - Selected — <SimpleTile label="Награды" iconName="medal" status="selected" />.
+ * - No icon — <SimpleTile label="Все жанры" showIcon={false} />.
+ * - Feed · selected — <SimpleTile variant="feed" label="Всё" status="selected" showIcon={false} />.
+ * - Feed · outlined — <SimpleTile variant="feed" emphasis="outlined" label="Мини-драмы" showIcon={false} />.
+ * - Disabled — <SimpleTile label="Выбрать жанр" enabled={false} onClick={() => {}} />.
  * @labels ivi, component
  */
 const SimpleTile = ({

@@ -28,9 +28,9 @@ const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : us
  * It grows, then scrolls, and submits with the round button. Do not confuse it with the single-line Input.
  * Copy one of these:
  * - Empty — <TextArea />.
- * - Filled · floating label — <TextArea defaultValue />.
+ * - Filled · floating label — <TextArea placeholder="Ваш отзыв" defaultValue="Отличные актёры, интересная история и красивый финал." caption="Не раскрывайте сюжетные повороты" />.
  * - Disabled — <TextArea state="disabled" />.
- * - Read only — <TextArea defaultValue readOnly />.
+ * - Read only — <TextArea placeholder="Ваш отзыв" defaultValue="Мне понравилось!" readOnly caption="Только чтение" />.
  * @labels ivi, component
  */
 const TextArea = ({

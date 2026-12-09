@@ -35,8 +35,8 @@ const CHIP_ROW = 'flex gap-2 overflow-x-auto scrollbar-none *:shrink-0';
  * Section. The download header of a series: title, current quality and language, and season chips; not the episode rows.
  * The episode list comes after it. Do not replace it with EpisodeDownloadList.
  * Copy one of these:
- * - Compact · seasons — <SeriesDownloadHeader seasons />.
- * - Settings · series — <SeriesDownloadHeader layout="settings" seasons spacingBottom={6} />.
+ * - Compact · seasons — <SeriesDownloadHeader seasons={[ {id: 's1', label: '1 сезон'}, {id: 's2', label: '2 сезон'}, {id: 's3', label: '3 сезон'}, ]} />.
+ * - Settings · series — <SeriesDownloadHeader layout="settings" title="Загрузка" seriesTitle="Блеск" subtitle="Full HD 1080, Русский" description="Загрузка включает в себя все доступные субтитры. Офлайн-просмотр будет доступен только с выбранным качеством видео и языком" seasons={[ {id: 's1', label: '1 сезон'}, {id: 's2', label: '2 сезон'}, {id: 's3', label: '3 сезон'}, ]} spacingBottom={6} />.
  * - Settings · film — <SeriesDownloadHeader layout="settings" seasons={[]} />.
  * - Settings · no quality line — <SeriesDownloadHeader layout="settings" subtitle="" seasons={[]} />.
  * @labels ivi, section

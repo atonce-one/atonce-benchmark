@@ -6,7 +6,9 @@ import type { ComponentVariants, PropMeta, Text } from './types';
 
 type TextBadgeAppearance = 'solid' | 'text' | 'promo';
 type TextBadgeSize = 'small' | 'klemud' | 'medium' | 'large';
-type TextBadgeVariant = 'beirut' | 'madrid' | 'hanoi' | 'alexandria' | 'york' | 'rome' | 'dublin' | 'osaka' | 'shendi' | 'sofia' | 'rolin';
+type TextBadgeColor = 'success' | 'brand' | 'error' | 'info' | 'kids' | 'promoText' | 'neutral' | 'dark' | 'successText' | 'plate' | 'selected';
+type TextBadgeCodename = 'beirut' | 'madrid' | 'hanoi' | 'alexandria' | 'york' | 'rome' | 'dublin' | 'osaka' | 'shendi' | 'sofia' | 'rolin';
+export type TextBadgeVariant = TextBadgeColor | TextBadgeCodename;
 
 type TextBadgeProps = {
     appearance?: TextBadgeAppearance;
@@ -44,7 +46,24 @@ const PADDING_X_CLASS: Record<TextBadgeSize, string> = {
     large: 'px-2.5',
 };
 
-const SOLID_CLASS: Record<TextBadgeVariant, string> = {
+const CODENAME: Record<TextBadgeColor, TextBadgeCodename> = {
+    success: 'beirut',
+    brand: 'madrid',
+    error: 'hanoi',
+    info: 'alexandria',
+    kids: 'york',
+    promoText: 'rome',
+    neutral: 'dublin',
+    dark: 'osaka',
+    successText: 'shendi',
+    plate: 'sofia',
+    selected: 'rolin',
+};
+
+const toCodename = (variant: TextBadgeVariant): TextBadgeCodename =>
+    variant in CODENAME ? CODENAME[variant as TextBadgeColor] : (variant as TextBadgeCodename);
+
+const SOLID_CLASS: Record<TextBadgeCodename, string> = {
     beirut: 'bg-badge-beirut text-text-base-primary',
     madrid: 'bg-badge-madrid text-text-base-primary',
     hanoi: 'bg-badge-hanoi text-text-base-primary',
@@ -59,7 +78,7 @@ const SOLID_CLASS: Record<TextBadgeVariant, string> = {
 };
 
 // Text-only labels keep the variant hue as the text colour.
-const TEXT_COLOR_CLASS: Record<TextBadgeVariant, string> = {
+const TEXT_COLOR_CLASS: Record<TextBadgeCodename, string> = {
     beirut: 'text-badge-beirut',
     madrid: 'text-badge-madrid',
     hanoi: 'text-badge-hanoi',
@@ -73,7 +92,7 @@ const TEXT_COLOR_CLASS: Record<TextBadgeVariant, string> = {
     rolin: 'text-text-base-secondary',
 };
 
-const SHADOW_CLASS: Partial<Record<TextBadgeVariant, string>> = {
+const SHADOW_CLASS: Partial<Record<TextBadgeCodename, string>> = {
     beirut: 'shadow-badge-beirut',
     madrid: 'shadow-badge-madrid',
     hanoi: 'shadow-badge-hanoi',
@@ -84,21 +103,25 @@ const SHADOW_CLASS: Partial<Record<TextBadgeVariant, string>> = {
 /**
  * Part, not a section. A tiny colored text pill for a status or label on another component; not an age icon and not a button.
  * It sits on a poster, in a cell or on the player. Do not confuse it with the age pictogram or with a button.
+ * variant is the colour: success green, brand red, error red-orange, info blue, kids purple, neutral grey, dark translucent
+ * black, plate and selected translucent white; promoText and successText are coloured text without a fill. The older
+ * codenames still work: beirut = success, madrid = brand, hanoi = error, alexandria = info, york = kids, rome = promoText,
+ * dublin = neutral, osaka = dark, shendi = successText, sofia = plate, rolin = selected. size klemud = small.
  * Copy one of these:
- * - Beirut · medium — <TextBadge variant="beirut" />.
- * - Madrid · large with icon — <TextBadge variant="madrid" size="large" hasIcon />.
- * - York · small — <TextBadge variant="york" size="small" />.
- * - Alexandria · glow — <TextBadge variant="alexandria" hasShadow />.
- * - Promo tab — <TextBadge appearance="promo" variant="madrid" />.
- * - Text · laurel — <TextBadge appearance="text" variant="beirut" decoration="laurel" />.
- * - Square · rolin — <TextBadge variant="rolin" rounding="square" />.
+ * - Success · medium — <TextBadge variant="success" label="Новинка" />.
+ * - Brand · large with icon — <TextBadge variant="brand" size="large" hasIcon label="Премьера" />.
+ * - Kids · small — <TextBadge variant="kids" size="small" label="HDR" />.
+ * - Info · glow — <TextBadge variant="info" hasShadow label="4K" />.
+ * - Promo tab — <TextBadge appearance="promo" variant="brand" label="СЕРИАЛ ИВИ" />.
+ * - Text · laurel — <TextBadge appearance="text" variant="success" decoration="laurel" label="8,5" />.
+ * - Square · selected — <TextBadge variant="selected" rounding="square" label="Скоро" />.
  * @labels ivi, component
  */
 const TextBadge = ({
     children,
     label,
     size = 'medium',
-    variant = 'beirut',
+    variant = 'success',
     hasShadow = false,
     hasIcon = false,
     className = '',
@@ -108,6 +131,7 @@ const TextBadge = ({
     decoration = 'none',
     icon,
 }: TextBadgeProps) => {
+    const key = toCodename(variant);
     const shape =
         appearance === 'text'
             ? `rounded-none p-0 font-medium ${TEXT_SIZE_CLASS[size]}`
@@ -118,10 +142,10 @@ const TextBadge = ({
                     TEXT_SIZE_CLASS[size],
                     PADDING_Y_CLASS[size],
                     paddingX === 'narrow' ? 'px-1.5' : PADDING_X_CLASS[size],
-                    rounding === 'square' || variant === 'rolin' ? 'rounded-sm' : 'rounded-badge',
+                    rounding === 'square' || key === 'rolin' ? 'rounded-sm' : 'rounded-badge',
                 ].join(' ');
-    const colors = appearance === 'text' ? TEXT_COLOR_CLASS[variant] : SOLID_CLASS[variant];
-    const shadow = hasShadow && appearance !== 'text' ? (SHADOW_CLASS[variant] ?? '') : '';
+    const colors = appearance === 'text' ? TEXT_COLOR_CLASS[key] : SOLID_CLASS[key];
+    const shadow = hasShadow && appearance !== 'text' ? (SHADOW_CLASS[key] ?? '') : '';
 
     return (
         <span
@@ -173,13 +197,13 @@ export const textBadgeMeta = {
 } satisfies PropMeta<TextBadgeProps>;
 
 export const textBadgeVariants = [
-    { name: 'Beirut · medium', element: <TextBadge variant="beirut" label="Новинка" /> },
-    { name: 'Madrid · large with icon', element: <TextBadge variant="madrid" size="large" hasIcon label="Премьера" /> },
-    { name: 'York · small', element: <TextBadge variant="york" size="small" label="HDR" /> },
-    { name: 'Alexandria · glow', element: <TextBadge variant="alexandria" hasShadow label="4K" /> },
-    { name: 'Promo tab', element: <TextBadge appearance="promo" variant="madrid" label="СЕРИАЛ ИВИ" /> },
-    { name: 'Text · laurel', element: <TextBadge appearance="text" variant="beirut" decoration="laurel" label="8,5" /> },
-    { name: 'Square · rolin', element: <TextBadge variant="rolin" rounding="square" label="Скоро" /> },
+    { name: 'Success · medium', element: <TextBadge variant="success" label="Новинка" /> },
+    { name: 'Brand · large with icon', element: <TextBadge variant="brand" size="large" hasIcon label="Премьера" /> },
+    { name: 'Kids · small', element: <TextBadge variant="kids" size="small" label="HDR" /> },
+    { name: 'Info · glow', element: <TextBadge variant="info" hasShadow label="4K" /> },
+    { name: 'Promo tab', element: <TextBadge appearance="promo" variant="brand" label="СЕРИАЛ ИВИ" /> },
+    { name: 'Text · laurel', element: <TextBadge appearance="text" variant="success" decoration="laurel" label="8,5" /> },
+    { name: 'Square · selected', element: <TextBadge variant="selected" rounding="square" label="Скоро" /> },
 ] satisfies ComponentVariants;
 
 const Preview = () => (

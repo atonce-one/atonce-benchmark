@@ -35,7 +35,7 @@ const downloadsListDefaultItems: DownloadsListItem[] = [
  * Each row is BroadPosterBlock. Do not pick a single row, and do not use it for episodes that are still waiting to download.
  * Copy one of these:
  * - Two downloads — <DownloadsList />.
- * - Single download — <DownloadsList items />.
+ * - Single download — <DownloadsList items={[ {posterImage: "/asset-manager/ivi/ios/files/posters/sklif.jpg", title: "Склиф", subtitle: "2,2 ГБ, русский", duration: "83 мин, 18+",}, ]} />.
  * @labels ivi, section
  */
 const DownloadsList = ({ items = downloadsListDefaultItems, spacingTop = 0, spacingBottom = 6 }: DownloadsListProps) => (

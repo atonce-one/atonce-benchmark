@@ -45,8 +45,8 @@ const defaultSegments: StorageSegment[] = [
  * An optional legend can sit with the meter, above the downloads list. Do not replace DownloadsList with it.
  * Copy one of these:
  * - Regular usage — <StorageUsageBar />.
- * - Almost full — <StorageUsageBar segments /> (tone occupied or ivi or free).
- * - Without ivi downloads — <StorageUsageBar segments /> (tone occupied or free).
+ * - Almost full — <StorageUsageBar segments={[ {label: 'Занято', value: 75, tone: 'occupied'}, {label: 'Занято Иви', value: 23, tone: 'ivi'}, {label: 'Свободно', value: 2, tone: 'free'}, ]} /> (tone occupied or ivi or free).
+ * - Without ivi downloads — <StorageUsageBar segments={[ {label: 'Занято', value: 75, tone: 'occupied'}, {label: 'Свободно', value: 25, tone: 'free'}, ]} /> (tone occupied or free).
  * - Without legend — <StorageUsageBar showLegend={false} />.
  * @labels ivi, component
  */

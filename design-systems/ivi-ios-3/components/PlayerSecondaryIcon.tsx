@@ -17,9 +17,9 @@ const playerSecondaryAssetOverrides: Partial<Record<PlayerSecondaryName, string>
  * Part, not a section. A secondary player glyph: settings, subtitles, volume, cast or screen mode; not play or pause.
  * Use it for the controls around playback. Do not choose it when the screen needs play or pause.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - Settings · 20 — <PlayerSecondaryIcon size={20} />.
- * - Default size · 16 — <PlayerSecondaryIcon />.
- * - Asset override · subtitles 12 — <PlayerSecondaryIcon size={12} />.
+ * - Settings · 20 — <PlayerSecondaryIcon name="settings" size={20} />.
+ * - Default size · 16 — <PlayerSecondaryIcon name="volume_max" />.
+ * - Asset override · subtitles 12 — <PlayerSecondaryIcon name="subtitles_12" size={12} />.
  * @labels ivi, icon
  */
 const PlayerSecondaryIcon = ({ name, size = 16, className }: PlayerSecondaryIconProps) => {

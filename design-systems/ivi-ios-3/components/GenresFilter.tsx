@@ -1,11 +1,13 @@
 import { BlockHeader } from './BlockHeader';
 import { Section } from './Section';
+import type { GenreName } from './GenreIcon';
 import { Tile } from './Tile';
 import type { ComponentVariants, ImagePath, PropMeta, Range, Text } from './types';
 
 type GenreItem = {
     title: Text;
-    iconSrc: ImagePath;
+    genre?: GenreName;
+    iconSrc?: ImagePath;
 };
 
 type GenresFilterProps = {
@@ -16,26 +18,26 @@ type GenresFilterProps = {
 };
 
 const genresFilterDefaultGenres: GenreItem[] = [
-    { title: 'Comedy', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_comedy_32.svg' },
-    { title: 'Drama', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_drama_32.svg' },
-    { title: 'Action', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_action_32.svg' },
-    { title: 'Horror', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_horror_32.svg' },
-    { title: 'Sci-Fi', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_fantastic_32.svg' },
-    { title: 'Romance', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_melodrama_32.svg' },
-    { title: 'Mystery', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_detective_32.svg' },
-    { title: 'Adventure', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_adventure_32.svg' },
+    { title: 'Комедии', genre: 'comedy' },
+    { title: 'Драмы', genre: 'drama' },
+    { title: 'Боевики', genre: 'action' },
+    { title: 'Ужасы', genre: 'horror' },
+    { title: 'Фантастика', genre: 'fantastic' },
+    { title: 'Мелодрамы', genre: 'melodrama' },
+    { title: 'Детективы', genre: 'detective' },
+    { title: 'Приключения', genre: 'adventure' },
 ];
 
 /**
  * Section. A headed row of genre tiles with an icon and a name; not the genre glyph alone and not category chips.
- * A genres heading over a horizontal row of tiles. Do not pick one GenreIcon, and do not use CategoryTabs.
+ * A genres heading over a horizontal row of tiles. Each item takes a genre (any GenreIcon name); the tile picks the icon file itself. Do not pick one GenreIcon, and do not use CategoryTabs.
  * Copy one of these:
  * - Default genres — <GenresFilter />.
- * - Short row — <GenresFilter genres />.
+ * - Short row — <GenresFilter header="Популярные жанры" genres={[ {title: 'Детективы', genre: 'detective'}, {title: 'Приключения', genre: 'adventure'}, ]} />.
  * @labels ivi, section
  */
 const GenresFilter = ({
-    header = 'Genres',
+    header = 'Жанры',
     genres = genresFilterDefaultGenres,
     spacingTop = 0,
     spacingBottom = 0,
@@ -46,7 +48,7 @@ const GenresFilter = ({
         </div>
         <div className="flex gap-2 overflow-x-auto px-4 *:shrink-0">
             {genres.map((genre, index) => (
-                <Tile key={index} type="tornor" contentType="icon" iconSrc={genre.iconSrc} title={genre.title} />
+                <Tile key={index} type="tornor" contentType="icon" genre={genre.genre} iconSrc={genre.iconSrc} title={genre.title} />
             ))}
         </div>
     </Section>
@@ -65,11 +67,11 @@ export const genresFilterVariants = [
             <GenresFilter
                 header="Жанры"
                 genres={[
-                    { title: 'Комедии', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_comedy_32.svg' },
-                    { title: 'Драмы', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_drama_32.svg' },
-                    { title: 'Боевики', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_action_32.svg' },
-                    { title: 'Ужасы', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_horror_32.svg' },
-                    { title: 'Фантастика', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_fantastic_32.svg' },
+                    { title: 'Комедии', genre: 'comedy' },
+                    { title: 'Драмы', genre: 'drama' },
+                    { title: 'Боевики', genre: 'action' },
+                    { title: 'Ужасы', genre: 'horror' },
+                    { title: 'Фантастика', genre: 'fantastic' },
                 ]}
             />
         ),
@@ -80,8 +82,8 @@ export const genresFilterVariants = [
             <GenresFilter
                 header="Популярные жанры"
                 genres={[
-                    { title: 'Детективы', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_detective_32.svg' },
-                    { title: 'Приключения', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_adventure_32.svg' },
+                    { title: 'Детективы', genre: 'detective' },
+                    { title: 'Приключения', genre: 'adventure' },
                 ]}
             />
         ),

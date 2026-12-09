@@ -3,13 +3,18 @@ from pathlib import Path
 from statistics import mean
 
 from benchmark.scorers import Score
-from benchmark.tasks import Task, trial_of
+from benchmark.tasks import TRIAL_DEPTH, Task, trial_of
 
 MEAN = "mean"
 COVERAGE = "coverage"
 SCORED = "scored"
 NOT_APPLICABLE = "not_applicable"
 NA = "n/a"
+TRIAL_SUCCESS = "trial_success"
+NO_SCREEN = "(no screen)"
+NO_SCREEN_DETAIL = "the trial produced no screen"
+PRODUCED = 1.0
+FAILED = 0.0
 
 Summary = dict[str, dict[str, float | int | None]]
 
@@ -38,6 +43,28 @@ def screen_reports(screens_dir: Path, scores_by_metric: dict[str, dict[Path, Sco
         )
         for path in paths
     ]
+
+
+# why: a trial that produced nothing has no screen to score, so without a row of its own it would vanish
+# from every mean and a system would score higher by failing the hard briefs
+def with_trials(
+    reports: list[ScreenReport], trials: list[tuple[str, str]], zeroed: tuple[str, ...]
+) -> list[ScreenReport]:
+    """Adds trial_success to every screen, and one report for each trial without a screen, where it and `zeroed` are 0."""
+    produced = {Path(report.screen).parts[:TRIAL_DEPTH] for report in reports}
+    failed = {name: Score(FAILED, [NO_SCREEN_DETAIL]) for name in (TRIAL_SUCCESS, *zeroed)}
+    return [
+        *(ScreenReport(report.screen, {TRIAL_SUCCESS: Score(PRODUCED), **report.scores}) for report in reports),
+        *(
+            ScreenReport(f"{task}/{trial}/{NO_SCREEN}", dict(failed))
+            for task, trial in trials
+            if (task, trial) not in produced
+        ),
+    ]
+
+
+def failed_trials(reports: list[ScreenReport]) -> list[str]:
+    return [str(Path(report.screen).parent) for report in reports if Path(report.screen).name == NO_SCREEN]
 
 
 def metric_names(reports: list[ScreenReport]) -> list[str]:
@@ -117,7 +144,9 @@ def markdown(system: str, summary: Summary, screens: int) -> str:
     return "\n".join(lines) + "\n"
 
 
-def tasks_markdown(by_tasks: dict[str, TaskSummary], metrics: list[str], without_runs: list[str]) -> str:
+def tasks_markdown(
+    by_tasks: dict[str, TaskSummary], metrics: list[str], without_runs: list[str], failed: list[str]
+) -> str:
     lines = [
         "",
         "## Tasks",
@@ -128,6 +157,8 @@ def tasks_markdown(by_tasks: dict[str, TaskSummary], metrics: list[str], without
     for task, row in by_tasks.items():
         cells = [_cell(row.metrics.get(metric)) for metric in metrics]
         lines.append(f"| {task} | {row.category} | {row.trials} | {' | '.join(cells)} |")
+    if failed:
+        lines.extend(["", f"Trials without a screen: {', '.join(failed)}"])
     if without_runs:
         lines.extend(["", f"Tasks without runs: {', '.join(without_runs)}"])
     return "\n".join(lines) + "\n"

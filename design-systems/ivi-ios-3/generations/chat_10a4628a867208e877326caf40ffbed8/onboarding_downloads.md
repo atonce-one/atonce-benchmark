@@ -1,1 +1,0 @@
-Онбординг, шаг 2 из 3: загрузки и просмотр без интернета. «Назад» → onboarding_welcome, «Далее» → onboarding_profiles, «Пропустить» → колбэк хоста onExtraClick.

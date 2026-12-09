@@ -1,0 +1,7 @@
+- The home page
+- A search field
+- A genre rubricator that scrolls horizontally
+- Stories
+- A list of recommendations
+- A "Continue watching" block placed after the first row of recommendation snippets
+- The Continue watching block shows films the person started but did not finish

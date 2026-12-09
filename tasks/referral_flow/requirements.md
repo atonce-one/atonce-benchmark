@@ -1,0 +1,10 @@
+- The flow has 5 to 6 screens
+- The home page with a prominent entry point, a banner or card "Invite friends and get free subscription days"
+- The referral program landing explains how it works in 3 steps
+- The landing states the reward rules, for example 14 days for each friend who subscribes and a trial bonus for the friend
+- The invite screen with a personal link and code
+- The invite screen has a copy button and share options
+- The share sheet or contact picker state
+- A referral tracker listing invited friends with the statuses invited, signed up and subscribed
+- The tracker shows the total days earned
+- The reward success screen "You have earned 14 days" with the updated subscription end date

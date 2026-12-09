@@ -3,3 +3,8 @@ node_modules/
 __pycache__/
 .pytest_cache/
 outputs/*/screens/
+# 846 MB of pictures and videos; no scorer reads them
+design-systems/*/asset-manager/
+.DS_Store
+# screens a tool generated earlier are never part of a design system here
+design-systems/*/generations/

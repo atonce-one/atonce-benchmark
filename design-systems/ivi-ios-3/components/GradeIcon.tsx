@@ -18,9 +18,9 @@ const DIRECTION_CLASS = { up: '', down: 'rotate-180' } as const;
  * Part, not a section. A grade glyph: heart, rating star or thumb; not a reaction face and not an age pictogram.
  * Sits next to a score or a helpful vote. Do not confuse it with EmotionIcon or with the 0+ pictogram.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - Heart · 20 — <GradeIcon size={20} />.
- * - Rating · 16 — <GradeIcon />.
- * - Thumb up · 32 — <GradeIcon size={32} />.
+ * - Heart · 20 — <GradeIcon name="heart" size={20} />.
+ * - Rating · 16 — <GradeIcon name="rating_solid" />.
+ * - Thumb up · 32 — <GradeIcon name="thumb_up_solid" size={32} />.
  * @labels ivi, icon
  */
 const GradeIcon = ({ name, size = 16, className }: GradeIconProps) => {

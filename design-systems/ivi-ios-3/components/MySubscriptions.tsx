@@ -15,11 +15,11 @@ type SubscriptionBrand =
     | "kinopoisk"
     | "yandexPlus";
 
-type SubscriptionBadgeStyle = "linus" | "azom" | "gwyn" | "danika";
+type SubscriptionBadgeStyle = "brand" | "white" | "dark" | "transparent" | "linus" | "azom" | "gwyn" | "danika";
 
 type SubscriptionStatus = "noStatus" | "active" | "unactive";
 
-type SubscriptionButtonStyle = "kioshi" | "iekichi";
+type SubscriptionButtonStyle = "primary" | "player" | "kioshi" | "iekichi";
 
 type SubscriptionBadgeItem = {
     brand: SubscriptionBrand;
@@ -66,7 +66,7 @@ const mySubscriptionsDefaultCards: MySubscriptionCard[] = [
         textBadges: ["Movies", "Series", "Kids", "New Releases"],
         showButton: true,
         buttonText: "Manage",
-        buttonStyle: "iekichi",
+        buttonStyle: "player",
     },
 ];
 
@@ -76,8 +76,8 @@ const mySubscriptionsDefaultCards: MySubscriptionCard[] = [
  * Copy one of these:
  * - One active plan — <MySubscriptions />.
  * - No subscriptions · upsell — <MySubscriptions cards={[]} />.
- * - Active and expired — <MySubscriptions cards /> (status active or unactive).
- * - Trial and cancelled — <MySubscriptions cards /> (status active).
+ * - Active and expired — <MySubscriptions header="Мои подписки" cards={[ {title: "Иви", description: "Фильмы, сериалы и мультфильмы без рекламы на 5 устройствах.", status: "active", statusText: "активна до 12 августа", subscriptionBadges: [{brand: "ivi", style: "brand"}], textBadges: ["Фильмы", "Сериалы", "Детям"], buttonText: "Управлять",}, {title: "Амедиатека", description: "Сериалы HBO и премьеры мировых студий.", status: "unactive", statusText: "истекла 17 августа 2025", subscriptionBadges: [{brand: "amediateka", style: "white"}], buttonText: "Возобновить", buttonStyle: "primary",}, ]} /> (status active or unactive).
+ * - Trial and cancelled — <MySubscriptions header="Мои подписки" cards={[ {title: "Иви", description: "Потом 399 ₽ в месяц. Отключить можно в любой момент.", status: "active", statusText: "пробный период до 14 октября", subscriptionBadges: [{brand: "ivi", style: "brand"}], buttonText: "Управлять",}, {title: "Амедиатека", description: "Автопродление отключено, доступ сохранится до конца периода.", status: "active", statusText: "отменена · действует до 20 октября", subscriptionBadges: [{brand: "amediateka", style: "white"}], buttonText: "Возобновить", buttonStyle: "primary",}, ]} /> (status active).
  * @labels ivi, section
  */
 const MySubscriptions = ({
@@ -114,7 +114,7 @@ const MySubscriptions = ({
                     title={emptyTitle}
                     description={emptyDescription}
                     buttonText={emptyButtonText}
-                    buttonStyle="kioshi"
+                    buttonStyle="primary"
                     onButtonClick={onEmptyButtonClick}
                 />
             )}
@@ -167,7 +167,7 @@ export const mySubscriptionsVariants = [
                         statusText: "истекла 17 августа 2025",
                         subscriptionBadges: [{ brand: "amediateka", style: "azom" }],
                         buttonText: "Возобновить",
-                        buttonStyle: "kioshi",
+                        buttonStyle: "primary",
                     },
                 ]}
             />
@@ -186,7 +186,7 @@ export const mySubscriptionsVariants = [
                         statusText: "не удалось списать 399 ₽ · осталось 3 дня",
                         subscriptionBadges: [{ brand: "ivi", style: "linus" }],
                         buttonText: "Обновить оплату",
-                        buttonStyle: "kioshi",
+                        buttonStyle: "primary",
                     },
                     {
                         title: "Амедиатека",
@@ -221,7 +221,7 @@ export const mySubscriptionsVariants = [
                         statusText: "отменена · действует до 20 октября",
                         subscriptionBadges: [{ brand: "amediateka", style: "azom" }],
                         buttonText: "Возобновить",
-                        buttonStyle: "kioshi",
+                        buttonStyle: "primary",
                     },
                 ]}
             />

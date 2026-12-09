@@ -74,10 +74,10 @@ const PREVIEW_IMAGE = '/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg';
  * Part, not a section. One promo card for a title, a collection or a live event, with artwork, synopsis and an optional button; not the carousel.
  * PromoSlider pages through these cards. Do not place the carousel when one card is enough, and do not use a feed card.
  * Copy one of these:
- * - Title · badge — <PromoCard imageSrc />.
- * - Editorial collection — <PromoCard variant="editorial" imageSrc />.
+ * - Title · badge — <PromoCard title="13 клиническая" imageSrc="/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg" badgeText="Сериал Иви" text="Хирург попадает в больницу, где врачи борются со сверхъестественными силами." />.
+ * - Editorial collection — <PromoCard variant="editorial" title="Больницы с секретами" imageSrc="/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg" text="Медицинские драмы и триллеры" badgeText="Подборка редакции" />.
  * - Live event — <PromoCard variant="live" />.
- * - Slider · CTA — <PromoCard imageSrc density="slider" />.
+ * - Slider · CTA — <PromoCard title="13 клиническая" imageSrc="/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg" text="Медицинский триллер" actionTitle="Смотреть" density="slider" />.
  * - Disabled · long title — <PromoCard enabled={false} />.
  * @labels ivi, component
  */

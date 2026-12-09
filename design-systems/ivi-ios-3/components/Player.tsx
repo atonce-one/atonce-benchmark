@@ -72,13 +72,13 @@ const PROGRESS_CLASS: Record<PlayerVariant, string> = {
  * Section only, always full width. A 16:9 video frame with back, volume, a badge and progress over the picture; never a small control.
  * Only as this full-width section. Do not nest it in a card, and do not confuse it with a play button.
  * Copy one of these:
- * - Trailer · full chrome — <Player videoSrc="" posterSrc progress={35} volume="min" />.
- * - Series · plain back arrow — <Player variant="series" videoSrc="" posterSrc progress={30} showBadge={false} showVolumeButton={false} />.
- * - Feed — <Player variant="feed" videoSrc="" posterSrc showBadge={false} showBackButton={false} progress={35} />.
- * - No badge or volume — <Player videoSrc="" posterSrc progress={50} showBadge={false} showVolumeButton={false} />.
- * - No progress or back — <Player videoSrc="" posterSrc showProgress={false} showBackButton={false} volume="off" />.
+ * - Trailer · full chrome — <Player videoSrc="" posterSrc="/asset-manager/ivi/ios/files/13klinicheskaya/teaser.jpg" progress={35} volume="min" />.
+ * - Series · plain back arrow — <Player variant="series" videoSrc="" posterSrc="/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg" progress={30} showBadge={false} showVolumeButton={false} />.
+ * - Feed — <Player variant="feed" videoSrc="" posterSrc="/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg" showBadge={false} showBackButton={false} progress={35} />.
+ * - No badge or volume — <Player videoSrc="" posterSrc="/asset-manager/ivi/ios/files/13klinicheskaya/ep1.jpg" progress={50} showBadge={false} showVolumeButton={false} />.
+ * - No progress or back — <Player videoSrc="" posterSrc="/asset-manager/ivi/ios/files/13klinicheskaya/ep2.jpg" showProgress={false} showBackButton={false} volume="off" />.
  * - Without artwork — <Player videoSrc="" progress={80} volume="max" />.
- * @labels ivi, component
+ * @labels ivi, section
  */
 const Player = ({
     variant = 'default',

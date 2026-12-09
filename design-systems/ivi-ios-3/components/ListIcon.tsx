@@ -15,9 +15,9 @@ type ListIconProps = {
  * Part, not a section. A document glyph for an agreement or an invoice; not a general interface icon.
  * Sits in a list of legal documents. Do not confuse it with DefaultIcon.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - Agreement · 16 — <ListIcon />.
- * - Invoice lira · 32 — <ListIcon size={32} />.
- * - Tinted · tertiary — <ListIcon size={32} color="currentColor" />.
+ * - Agreement · 16 — <ListIcon name="agreement" />.
+ * - Invoice lira · 32 — <ListIcon name="invoice_lira" size={32} />.
+ * - Tinted · tertiary — <ListIcon name="invoice" size={32} color="currentColor" className="text-icon-base-tertiary" />.
  * @labels ivi, icon
  */
 const ListIcon = ({ name, size = 16, className, color }: ListIconProps) => {

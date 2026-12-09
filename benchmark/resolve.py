@@ -8,6 +8,7 @@ from benchmark.screen import Import, Screen
 REACT = "react"
 RELATIVE_PREFIXES = ("./", "../")
 SOURCE_SUFFIXES = (TSX_SUFFIX, ".ts")
+INDEX = "index"
 COMPONENTS_SEGMENT = f"{COMPONENTS_DIR}/"
 
 
@@ -25,6 +26,8 @@ class ResolvedImport:
     kind: ImportKind
     component: str | None
     line: int
+    # the source file of a custom component, when the trial ships it
+    file: Path | None = None
 
     @property
     def is_custom(self) -> bool:
@@ -38,8 +41,10 @@ class ResolvedImport:
         return None if parts is None else parts[0]
 
 
-def resolve_imports(screen: Screen, ds: DesignSystem) -> tuple[ResolvedImport, ...]:
-    return tuple(_resolve(item, screen.path, ds) for item in screen.imports)
+def resolve_imports(screen: Screen, ds: DesignSystem, own_root: Path | None = None) -> tuple[ResolvedImport, ...]:
+    """`own_root` is the folder whose components/ holds the trial's own components; the screen's folder by default."""
+    root = screen.path.parent if own_root is None else own_root
+    return tuple(_resolve(item, screen.path, root, ds) for item in screen.imports)
 
 
 def resolved_for_tag(screen: Screen, resolved: tuple[ResolvedImport, ...], tag: str) -> ResolvedImport | None:
@@ -55,7 +60,7 @@ def alias_parts(source: str) -> tuple[str, str] | None:
     return alias, path
 
 
-def _resolve(item: Import, screen_path: Path, ds: DesignSystem) -> ResolvedImport:
+def _resolve(item: Import, screen_path: Path, own_root: Path, ds: DesignSystem) -> ResolvedImport:
     if item.source == REACT:
         return ResolvedImport(item.source, ImportKind.REACT, None, item.line)
     if item.source.startswith(RELATIVE_PREFIXES):
@@ -64,6 +69,11 @@ def _resolve(item: Import, screen_path: Path, ds: DesignSystem) -> ResolvedImpor
     if parts is None:
         return ResolvedImport(item.source, ImportKind.OUTSIDE, None, item.line)
     target = ds.components_dir / parts[1]
+    # why: most tools import their own components through the alias they use for the design system, and a
+    # trial that ships its own Button under that alias means its own file
+    own = _existing_source((own_root / COMPONENTS_DIR / parts[1]).resolve())
+    if own is not None and not own.is_relative_to(ds.components_dir.resolve()):
+        return _own(item, own, target.name, ds)
     kind = ImportKind.DESIGN_SYSTEM if _existing_source(target) is not None else ImportKind.OUTSIDE
     return ResolvedImport(item.source, kind, target.name, item.line)
 
@@ -77,12 +87,18 @@ def _resolve_relative(item: Import, screen_path: Path, ds: DesignSystem) -> Reso
         return ResolvedImport(item.source, kind, name, item.line)
     if file is None:
         return ResolvedImport(item.source, ImportKind.MISSING, name, item.line)
+    return _own(item, file, name, ds)
+
+
+def _own(item: Import, file: Path, name: str, ds: DesignSystem) -> ResolvedImport:
     copied = ds.component_hashes.get(sha256_of(file))
     if copied is not None:
         return ResolvedImport(item.source, ImportKind.DESIGN_SYSTEM, copied, item.line)
-    return ResolvedImport(item.source, ImportKind.CUSTOM_COMPONENT, name, item.line)
+    return ResolvedImport(item.source, ImportKind.CUSTOM_COMPONENT, name, item.line, file)
 
 
 def _existing_source(target: Path) -> Path | None:
-    candidates = [target] if target.suffix else [target.with_suffix(suffix) for suffix in SOURCE_SUFFIXES]
+    names = [target] if target.suffix else [target.with_name(target.name + suffix) for suffix in SOURCE_SUFFIXES]
+    # why: `./components` names the index file of that folder
+    candidates = names + [target / f"{INDEX}{suffix}" for suffix in SOURCE_SUFFIXES]
     return next((path for path in candidates if path.is_file()), None)

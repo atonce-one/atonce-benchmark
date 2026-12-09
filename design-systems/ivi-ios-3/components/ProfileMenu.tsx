@@ -30,7 +30,7 @@ const profileMenuDefaultItems: ProfileMenuItem[] = [
  * Do not replace it with one Cell, and do not use the promo column ProfilePromos.
  * Copy one of these:
  * - Full menu — <ProfileMenu />.
- * - Short menu — <ProfileMenu items />.
+ * - Short menu — <ProfileMenu items={[ {title: "Вход по коду", iconSrc: "/asset-manager/ivi/ios/files/profile_images/smartTv_32.svg"}, {title: "Помощь", iconSrc: "/asset-manager/ivi/ios/files/profile_images/support_32.svg"}, ]} />.
  * @labels ivi, section
  */
 const ProfileMenu = ({ items = profileMenuDefaultItems, spacingTop = 0, spacingBottom = 6 }: ProfileMenuProps) => (

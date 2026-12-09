@@ -1,0 +1,9 @@
+- The flow has 5 to 6 screens
+- The My subscription screen with a Cancel subscription link
+- An Are you sure screen showing what the person will lose: personal recommendations, downloads and days left
+- The Are you sure screen shows new premieres coming this month, with posters
+- A reason picker with the reasons too expensive, nothing to watch, technical issues, watching elsewhere and other
+- A personalised retention offer based on the reason, for example 50% off for 3 months, a cheaper plan, or a pause for 1 to 3 months
+- The pause confirmation or the offer-applied success state
+- The final Cancel anyway confirmation with the access end date
+- The final confirmation carries a soft Come back anytime message

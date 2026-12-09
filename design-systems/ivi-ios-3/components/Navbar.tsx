@@ -10,8 +10,8 @@ import { SymbolIcon } from './SymbolIcon';
 import type { ComponentVariants, ImagePath, PropMeta, Range, Text } from './types';
 
 type NavbarSize = 'small' | 'large';
-type NavbarStyle = 'qikk' | 'trugu';
-type ButtonStyle = 'mox' | 'kark';
+type NavbarStyleCodename = 'qikk' | 'trugu';
+type NavbarButtonStyleCodename = 'mox' | 'kark';
 type CloseButtonPosition = 'left' | 'right';
 type NavbarSurface = 'transparent' | 'opaque';
 type NavbarExtraIcon = 'filter' | 'sort' | 'close' | 'delete' | 'settings';
@@ -42,10 +42,10 @@ type NavbarProps = {
     size?: NavbarSize;
     style?: NavbarStyle;
     showBackButton?: boolean;
-    backButtonStyle?: ButtonStyle;
+    backButtonStyle?: NavbarButtonStyle;
     backButtonText?: Text;
     showExtraButton?: boolean;
-    extraButtonStyle?: ButtonStyle;
+    extraButtonStyle?: NavbarButtonStyle;
     extraButtonText?: Text;
     extraButtonIcon?: NavbarExtraIcon;
     showTitle?: boolean;
@@ -66,7 +66,7 @@ const ACCOUNT_SURFACE_CLASS: Record<NavbarSurface, string> = {
     transparent: 'bg-transparent',
 };
 
-const BUTTON_EMPHASIS_CLASS: Record<ButtonStyle, string> = {
+const BUTTON_EMPHASIS_CLASS: Record<NavbarButtonStyleCodename, string> = {
     mox: 'text-text-base-primary',
     kark: 'text-text-base-primary opacity-72',
 };
@@ -88,18 +88,42 @@ const NAVBAR = 'box-border flex w-full';
 const BAR_BUTTON = 'flex shrink-0 cursor-pointer items-center justify-center gap-2 p-4';
 const ICON_ONLY = 'h-navbar-row w-10';
 
+const NAVBAR_STYLE_CODENAME = {
+    default: 'qikk',
+    title: 'trugu',
+} as const satisfies Record<string, NavbarStyleCodename>;
+
+type NavbarStyleName = keyof typeof NAVBAR_STYLE_CODENAME;
+type NavbarStyle = NavbarStyleName | NavbarStyleCodename;
+
+const toNavbarStyleCodename = (value: NavbarStyle): NavbarStyleCodename =>
+    value in NAVBAR_STYLE_CODENAME ? NAVBAR_STYLE_CODENAME[value as NavbarStyleName] : (value as NavbarStyleCodename);
+
+const BUTTON_STYLE_CODENAME = {
+    default: 'mox',
+    muted: 'kark',
+} as const satisfies Record<string, NavbarButtonStyleCodename>;
+
+type NavbarButtonStyleName = keyof typeof BUTTON_STYLE_CODENAME;
+type NavbarButtonStyle = NavbarButtonStyleName | NavbarButtonStyleCodename;
+
+const toButtonStyleCodename = (value: NavbarButtonStyle): NavbarButtonStyleCodename =>
+    value in BUTTON_STYLE_CODENAME ? BUTTON_STYLE_CODENAME[value as NavbarButtonStyleName] : (value as NavbarButtonStyleCodename);
+
 /**
  * Section, top of the screen only. Full-width app bar with back, a compact or large title, and the account; not a content shelf.
  * It may include the status bar. Do not put it in the middle of the page, and do not use it instead of the bottom TabBarApp.
  * showExtraButton draws nothing until extraButtonText or extraButtonIcon is set. There is no default icon. Text alone is a text button. An icon is drawn only when extraButtonIcon is passed: filter, sort, close, delete, or settings.
  * surface defaults to transparent. Pass opaque only for a solid page-colored bar.
+ * Styles: default, title. Older codenames still work: qikk = default, trugu = title.
+ * Back and extra button styles: default, muted. Older codenames still work: mox = default, kark = muted.
  * Copy one of these:
  * - Back · title · filter — <Navbar showBackButton showTitle showExtraButton extraButtonIcon="filter" />.
  * - Back with label — <Navbar showBackButton />.
- * - Kark emphasis · icon-only — <Navbar backButtonStyle="kark" showExtraButton extraButtonStyle="kark" extraButtonIcon="sort" />.
- * - Large page title — <Navbar size="large" style="trugu" showTitle showBackButton={false} />.
- * - Large · close right — <Navbar size="large" style="trugu" showTitle showCloseButton closeButtonPosition="right" />.
- * - Account — <Navbar showStatusBar account={{ unread: true }} />.
+ * - Muted buttons · icon-only — <Navbar backButtonStyle="muted" showExtraButton extraButtonStyle="muted" extraButtonIcon="sort" />.
+ * - Large page title — <Navbar size="large" style="title" showTitle showBackButton={false} />.
+ * - Large · close right — <Navbar size="large" style="title" showTitle showCloseButton closeButtonPosition="right" />.
+ * - Account — <Navbar showStatusBar account={{title: 'Денис', letter: 'Д', language: 'РУ', unread: true}} />.
  * - Status bar + title — <Navbar showStatusBar showTitle />.
  * @labels ivi, section
  */
@@ -115,12 +139,12 @@ const Navbar = ({
     onExtraClick,
     onCloseClick,
     size = 'small',
-    style = 'qikk',
+    style: styleProp = 'default',
     showBackButton = true,
-    backButtonStyle = 'mox',
+    backButtonStyle: backButtonStyleProp = 'default',
     backButtonText = '',
     showExtraButton = false,
-    extraButtonStyle = 'mox',
+    extraButtonStyle: extraButtonStyleProp = 'default',
     extraButtonText = '',
     extraButtonIcon,
     showTitle = false,
@@ -129,6 +153,9 @@ const Navbar = ({
     closeButtonPosition = 'left',
     className = '',
 }: NavbarProps) => {
+    const backButtonStyle = toButtonStyleCodename(backButtonStyleProp);
+    const extraButtonStyle = toButtonStyleCodename(extraButtonStyleProp);
+    const style = toNavbarStyleCodename(styleProp);
     const surfaceClass = SURFACE_CLASS[surface];
     const isLarge = size === 'large' && style === 'trugu';
 

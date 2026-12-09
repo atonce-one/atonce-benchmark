@@ -28,11 +28,11 @@ const BACKGROUND_CLASS: Record<SearchPromptCardState, string> = {
  * Part, not a section. One search suggestion: a small icon above a two-line prompt, the whole card is the button; not the search screen.
  * It sits inside SearchPanel. Do not use it as the whole search screen.
  * Copy one of these:
- * - With genre icon — <SearchPromptCard leadingView={<GenreIcon name="comedy" size={16} color="currentColor" />} />.
- * - Overlay · flash icon — <SearchPromptCard surface="overlay" leadingView={<OtherIcon name="flash_solid" size={16} color="currentColor" />} />.
- * - Selected — <SearchPromptCard selected leadingView={<GenreIcon name="detective" size={16} color="currentColor" />} />.
- * - Disabled — <SearchPromptCard enabled={false} leadingView={<GenreIcon name="horror" size={16} color="currentColor" />} />.
- * - Without icon — <SearchPromptCard surface="overlay" />.
+ * - With genre icon — <SearchPromptCard title="Лучшие комедии этого года, чтобы посмеяться" leadingView={<GenreIcon name="comedy" size={16} color="currentColor" className="text-icon-base-tertiary" />} />.
+ * - Overlay · flash icon — <SearchPromptCard title="Лёгкий фильм для просмотра на вечер" surface="overlay" leadingView={<OtherIcon name="flash_solid" size={16} color="currentColor" className="text-icon-base-tertiary" />} />.
+ * - Selected — <SearchPromptCard title="Детектив чтоб прям затянул" selected leadingView={<GenreIcon name="detective" size={16} color="currentColor" className="text-icon-base-tertiary" />} />.
+ * - Disabled — <SearchPromptCard title="Недоступная карточка" enabled={false} leadingView={<GenreIcon name="horror" size={16} color="currentColor" className="text-icon-base-tertiary" />} />.
+ * - Without icon — <SearchPromptCard title="Карточка без иконки" surface="overlay" />.
  * @labels ivi, component
  */
 const SearchPromptCard = ({

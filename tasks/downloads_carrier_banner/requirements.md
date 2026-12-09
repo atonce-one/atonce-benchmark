@@ -1,0 +1,11 @@
+- The Downloads screen
+- A promotional banner for subscribers of a partner mobile carrier with the text "Download videos without using your mobile data"
+- The banner has a short subline saying that downloads on the mobile network do not count toward the data allowance
+- The banner uses the carrier's accent color
+- The banner has a Learn more button, an Activate button and a dismiss control
+- The banner sits at the top of the downloads list
+- Downloaded titles grouped by series, with episode counts
+- Downloads show file sizes and expiry badges
+- In-progress downloads with progress bars
+- A storage usage bar
+- The empty-downloads state, where the banner is still visible

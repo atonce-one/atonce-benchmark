@@ -4,8 +4,8 @@ import { RatingPlate } from './RatingPlate';
 import type { ComponentVariants, PropMeta, Text } from './types';
 
 type RatingBlockContent = 'spectacularity' | 'spectacularity + rate' | 'rate' | 'newRate';
-type RatingBlockType = 'samotis' | 'pirpuis' | 'torraum' | 'drossyis';
-type RatingBlockStyle = 'marlin' | 'adrian' | 'kai' | 'tad';
+type RatingBlockTypeCodename = 'samotis' | 'pirpuis' | 'torraum' | 'drossyis';
+type RatingBlockStyleCodename = 'marlin' | 'adrian' | 'kai' | 'tad';
 
 type RatingBlockProps = {
     content?: RatingBlockContent;
@@ -18,21 +18,21 @@ type RatingBlockProps = {
     className?: Text;
 };
 
-const TYPE_CLASS: Record<RatingBlockType, string> = {
+const TYPE_CLASS: Record<RatingBlockTypeCodename, string> = {
     samotis: 'min-h-12 px-2.5 py-2',
     pirpuis: 'min-h-12 px-3 py-2',
     torraum: 'min-h-20 py-2.5 pr-5 pl-2.5',
     drossyis: 'min-h-16 px-3 py-2.5',
 };
 
-const CONTENT_CLASS: Record<RatingBlockType, string> = {
+const CONTENT_CLASS: Record<RatingBlockTypeCodename, string> = {
     samotis: 'gap-3',
     pirpuis: 'w-full flex-row justify-between gap-3',
     torraum: 'w-full gap-4',
     drossyis: 'w-full justify-between gap-3',
 };
 
-const SUBTITLE_COLOR_CLASS: Record<RatingBlockType, string> = {
+const SUBTITLE_COLOR_CLASS: Record<RatingBlockTypeCodename, string> = {
     samotis: 'text-text-base-tertiary',
     pirpuis: 'text-text-base-tertiary',
     torraum: 'text-text-base-secondary',
@@ -45,27 +45,55 @@ const CONTENT_BASE_CLASS = 'relative z-1 flex flex-1 items-center';
 // The muted styles repaint the plate grey whatever its score; the plate is the first child of its row.
 const MUTED_PLATE_CLASS = '*:first:bg-badge-dublin';
 
+const RATING_BLOCK_TYPE_CODENAME = {
+    inline: 'samotis',
+    prompt: 'pirpuis',
+    large: 'torraum',
+    count: 'drossyis',
+} as const satisfies Record<string, RatingBlockTypeCodename>;
+
+type RatingBlockTypeName = keyof typeof RATING_BLOCK_TYPE_CODENAME;
+type RatingBlockType = RatingBlockTypeName | RatingBlockTypeCodename;
+
+const toRatingBlockTypeCodename = (value: RatingBlockType): RatingBlockTypeCodename =>
+    value in RATING_BLOCK_TYPE_CODENAME ? RATING_BLOCK_TYPE_CODENAME[value as RatingBlockTypeName] : (value as RatingBlockTypeCodename);
+
+const RATING_BLOCK_STYLE_CODENAME = {
+    branded: 'marlin',
+    muted: 'adrian',
+} as const satisfies Record<string, RatingBlockStyleCodename>;
+
+type RatingBlockStyleName = keyof typeof RATING_BLOCK_STYLE_CODENAME;
+type RatingBlockStyle = RatingBlockStyleName | RatingBlockStyleCodename;
+
+const toRatingBlockStyleCodename = (value: RatingBlockStyle): RatingBlockStyleCodename =>
+    value in RATING_BLOCK_STYLE_CODENAME ? RATING_BLOCK_STYLE_CODENAME[value as RatingBlockStyleName] : (value as RatingBlockStyleCodename);
+
 /**
  * Part, not a section. The compact «Рейтинг Иви» pair: a score plate, a caption and a rate button; not the whole ratings section.
  * RatingSection places this pair inside itself. Do not use the pair as a section, and do not confuse it with a score square that has no button.
+ * Types: inline, prompt, large, count. Older codenames still work: samotis = inline, pirpuis = prompt, torraum = large, drossyis = count.
+ * Styles: branded, muted. Older codenames still work: marlin and kai = branded, adrian and tad = muted.
  * Copy one of these:
- * - Plate inline · samotis — <RatingBlock type="samotis" content="spectacularity" rating={9.3} />.
- * - Prompt to rate · pirpuis — <RatingBlock type="pirpuis" content="newRate" />.
- * - Large plate · torraum — <RatingBlock type="torraum" rating={8.7} spectacularity={8.9} rateCount={120000} />.
- * - Rating count · drossyis — <RatingBlock type="drossyis" content="rate" rateCount={54231} />.
- * - Muted plate · adrian — <RatingBlock type="samotis" content="spectacularity" style="adrian" rating={6.4} />.
+ * - Plate inline — <RatingBlock type="inline" content="spectacularity" rating={9.3} />.
+ * - Prompt to rate — <RatingBlock type="prompt" content="newRate" />.
+ * - Large plate — <RatingBlock type="large" rating={8.7} spectacularity={8.9} rateCount={120000} />.
+ * - Rating count — <RatingBlock type="count" content="rate" rateCount={54231} />.
+ * - Muted plate — <RatingBlock type="inline" content="spectacularity" style="muted" rating={6.4} />.
  * @labels ivi, component
  */
 const RatingBlock = ({
     content = 'spectacularity',
-    type = 'samotis',
-    style = 'marlin',
+    type: typeProp = 'inline',
+    style: styleProp = 'branded',
     rating = 9.3,
     spectacularity = 9.3,
     rateCount = 252558,
     onRate,
     className = '',
 }: RatingBlockProps) => {
+    const style = toRatingBlockStyleCodename(styleProp);
+    const type = toRatingBlockTypeCodename(typeProp);
     const formatRating = (value: number) => value.toFixed(1).replace('.', ',');
     const formatCount = (count: number) => count.toLocaleString('ru-RU').replace(/,/g, ' ');
 

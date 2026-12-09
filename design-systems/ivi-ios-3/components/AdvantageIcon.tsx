@@ -17,9 +17,9 @@ const advantageSizeMap: Record<AdvantageName, AdvantageIconSize[]> = { cup: [16,
  * Part, not a section. A subscription-benefit glyph (no ads, exclusive, quality, original audio, kids); not a genre icon and not a quality mark.
  * Sits on a tariff card or in a benefits list. Do not replace it with GenreIcon or QualityIcon.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - No ads · 20 — <AdvantageIcon size={20} />.
- * - Default size · 16 — <AdvantageIcon />.
- * - Tinted · brand — <AdvantageIcon size={32} color="currentColor" />.
+ * - No ads · 20 — <AdvantageIcon name="no_ads" size={20} />.
+ * - Default size · 16 — <AdvantageIcon name="cup" />.
+ * - Tinted · brand — <AdvantageIcon name="quality" size={32} color="currentColor" className="text-text-brand-primary" />.
  * @labels ivi, icon
  */
 const AdvantageIcon = ({ name, size = 16, className, color }: AdvantageIconProps) => {

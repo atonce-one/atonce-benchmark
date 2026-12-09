@@ -16,7 +16,7 @@ type BadgeBrand =
     | 'kinopoisk'
     | 'yandexPlus';
 
-type BadgeStyle = 'linus' | 'azom' | 'gwyn' | 'danika';
+type BadgeStyle = 'brand' | 'white' | 'dark' | 'transparent' | 'linus' | 'azom' | 'gwyn' | 'danika';
 
 type HeroPoster = {
     imageSrc: ImagePath;
@@ -68,9 +68,9 @@ const EXPORTED_IMAGE_CLASS: Record<PosterPosition, string> = {
  * Section. The subscription identity hero: a fan of posters, one centre poster, or the title only, usually without a logo; not a tariff card.
  * The logo is off. Set showLogo only for a partner brand with no posters, such as Amediateka. A fan of posters does not take a logo. Do not confuse it with the tariff card SubscriptionPack.
  * Copy one of these:
- * - Fan · exported artwork — <SubscriptionHero posters artworkMode="figmaFan" glowImageSrc showLogo={false} />.
- * - Fan · plain posters — <SubscriptionHero posters showLogo={false} />.
- * - Single poster — <SubscriptionHero layout="single" posters showLogo={false} />.
+ * - Fan · exported artwork — <SubscriptionHero posters={[ {imageSrc: '/asset-manager/ivi/ios/files/images/subscription-hero/subscription-hero-1.png', alt: ''}, {imageSrc: '/asset-manager/ivi/ios/files/images/subscription-hero/subscription-hero-2.png', alt: ''}, {imageSrc: '/asset-manager/ivi/ios/files/images/subscription-hero/subscription-hero-3.png', alt: 'Первый отдел'}, {imageSrc: '/asset-manager/ivi/ios/files/images/subscription-hero/subscription-hero-4.png', alt: ''}, {imageSrc: '/asset-manager/ivi/ios/files/images/subscription-hero/subscription-hero-5.png', alt: ''}, ]} artworkMode="figmaFan" glowImageSrc="/asset-manager/ivi/ios/files/images/subscription-hero/subscription-hero-glow.png" showLogo={false} />.
+ * - Fan · plain posters — <SubscriptionHero posters={[ {imageSrc: '/asset-manager/ivi/ios/files/posters/sklif.jpg', alt: 'Склиф'}, {imageSrc: '/asset-manager/ivi/ios/files/posters/zolotoe-dno.jpg', alt: 'Золотое дно'}, {imageSrc: '/asset-manager/ivi/ios/files/posters/operativnaya-pamyat.jpg', alt: 'Оперативная память'}, ]} showLogo={false} />.
+ * - Single poster — <SubscriptionHero layout="single" posters={[{imageSrc: '/asset-manager/ivi/ios/files/posters/zolotoe-dno.jpg', alt: 'Золотое дно'}]} showLogo={false} />.
  * - Title only — <SubscriptionHero layout="titleOnly" showLogo={false} />.
  * - Partner logo, rare — <SubscriptionHero layout="titleOnly" title="Подписка Amediateka" brand="amediateka" badgeStyle="azom" showLogo />.
  * @labels ivi, section
@@ -78,7 +78,7 @@ const EXPORTED_IMAGE_CLASS: Record<PosterPosition, string> = {
 const SubscriptionHero = ({
     title = 'Подписка Иви',
     brand = 'reposition_ivi',
-    badgeStyle = 'linus',
+    badgeStyle = 'brand',
     showLogo = false,
     layout = 'fan',
     posters = [],

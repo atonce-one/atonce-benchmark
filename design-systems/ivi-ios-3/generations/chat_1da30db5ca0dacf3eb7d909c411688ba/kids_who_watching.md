@@ -1,1 +1,0 @@
-Kids profile flow step 1: 'Who's watching?' picker with the Anna and Max profiles and an 'Add kids profile' tile that opens kids_name_avatar.

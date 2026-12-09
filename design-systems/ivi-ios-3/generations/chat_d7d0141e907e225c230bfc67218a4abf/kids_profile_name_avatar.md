@@ -1,1 +1,0 @@
-Kids profile step 2 of 5: enter the child's name and pick a playful avatar. Continue stays disabled until a name is entered.

@@ -1,1 +1,0 @@
-TV voice search: pinned Navbar (status bar, back, "Voice search") and a hold-to-talk panel (idle → listening waveform → recognising → recognised query with "Results are on your TV"); no results list on the phone.

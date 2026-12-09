@@ -30,7 +30,7 @@ const SURFACE_CLASS: Record<StatusBarSurface, string> = {
  * Copy one of these:
  * - Default — <StatusBar />.
  * - Compact — <StatusBar layout="compact" />.
- * - Compact · artwork — <StatusBar layout="compact" imageSrc />.
+ * - Compact · artwork — <StatusBar layout="compact" imageSrc="/asset-manager/ivi/ios/files/images/search-background.jpeg" />.
  * - Transparent — <StatusBar surface="transparent" />.
  * - Transparent · compact — <StatusBar layout="compact" surface="transparent" />.
  * @labels ivi, section

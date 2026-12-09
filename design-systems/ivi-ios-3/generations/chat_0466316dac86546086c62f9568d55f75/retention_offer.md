@@ -1,1 +1,0 @@
-Step 4 of 6 of the cancellation flow: retention offers (discount, pause with a month chip selector, cheaper plan), reordered by the ?reason= query param. Preview state only, no real transactions.

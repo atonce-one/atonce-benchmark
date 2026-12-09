@@ -1,1 +1,0 @@
-Who-is-watching profile picker: large-title Navbar pinned to the top, CandidateProfileAvatarGrid with the three account profiles plus an add-profile tile, and a secondary "Редактировать профили" button opening profile settings for the selected profile.

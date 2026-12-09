@@ -1,1 +1,0 @@
-Family plan invite pending: seats row with a reserved seat, a pending invite row with a secondary Revoke action, and one Resend invite button.

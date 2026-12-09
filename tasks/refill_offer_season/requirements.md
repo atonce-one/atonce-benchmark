@@ -1,0 +1,7 @@
+- The page keeps the sections of the design system's `offer` page, in the same order
+- It uses the same components as the `offer` page, with no new components and no new sections
+- It adds no styling of its own
+- It is a different seasonal offer, with a new period and price
+- Two facts that fit that season
+- The matching picture is an asset of the design system
+- The same two pinned buttons

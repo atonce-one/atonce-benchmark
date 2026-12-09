@@ -55,8 +55,8 @@ const FILL_CLASS: Record<AvatarGroupSurface, string> = {
  * Copy one of these:
  * - Empty places — <AvatarGroup emptySlots={3} showAdd />.
  * - Empty places · 32 — <AvatarGroup size={32} emptySlots={3} showAdd />.
- * - Members — <AvatarGroup items showAdd />.
- * - Overflow counter — <AvatarGroup items />.
+ * - Members — <AvatarGroup items={[ {id: 'a', letter: 'А', title: 'Анна'}, {id: 'd', letter: 'Д', title: 'Денис'}, ]} showAdd />.
+ * - Overflow counter — <AvatarGroup items={[ {id: '1', letter: 'А'}, {id: '2', letter: 'Б'}, {id: '3', letter: 'В'}, {id: '4', letter: 'Г'}, {id: '5', letter: 'Д'}, {id: '6', letter: 'Е'}, {id: '7', letter: 'Ж'}, ]} />.
  * - Add disabled — <AvatarGroup emptySlots={3} showAdd enabled={false} />.
  * @labels ivi, component
  */

@@ -1,3 +1,4 @@
+import type { TextBadgeVariant } from './TextBadge';
 import type { ReactNode } from 'react';
 import { ArrowIcon } from './ArrowIcon';
 import { BlockHeader } from './BlockHeader';
@@ -7,9 +8,8 @@ import { Section } from './Section';
 import { SlimPosterBlock } from './SlimPosterBlock';
 import type { ComponentVariants, ImagePath, PropMeta, Range, Text } from './types';
 
-type TextBadgeVariant = 'beirut' | 'madrid' | 'hanoi' | 'alexandria' | 'york' | 'rome' | 'dublin' | 'osaka' | 'shendi' | 'sofia';
 type SubscriptionBrand = 'ivi' | 'amediateka' | 'paramount' | 'start' | 'currency_ruble' | 'tv' | 'pull' | 'reposition_ivi' | 'kinopoisk' | 'yandexPlus';
-type SubscriptionStyle = 'linus' | 'azom' | 'gwyn' | 'danika';
+type SubscriptionStyle = 'brand' | 'white' | 'dark' | 'transparent' | 'linus' | 'azom' | 'gwyn' | 'danika';
 type AgeValue = '0+' | '6+' | '12+' | '16+' | '18+';
 type PosterShelfVariant = 'default' | 'subscription' | 'top10' | 'audio' | 'audioCollection';
 
@@ -53,7 +53,7 @@ const posterShelfDefaultPosters: ShelfPoster[] = [
     {
         imageSrc: '/asset-manager/ivi/ios/files/posters/whiplash_2014.jpg',
         subscriptionBadgeBrand: 'ivi',
-        subscriptionBadgeStyle: 'linus',
+        subscriptionBadgeStyle: 'brand',
         ageValue: '16+',
     },
     { imageSrc: '/asset-manager/ivi/ios/files/posters/spirited_away_2001.jpg', ageValue: '6+' },
@@ -69,10 +69,10 @@ const CAROUSEL_CLASS: Record<PosterShelfVariant, string> = {
     audioCollection: 'snap-x snap-proximity *:first:ml-0 *:last:mr-3',
 };
 
-const SLIM_BADGE_VARIANTS = ['madrid', 'beirut', 'york', 'alexandria', 'dublin'] as const;
+const SLIM_BADGE_VARIANTS = ['brand', 'success', 'kids', 'info', 'neutral', 'madrid', 'beirut', 'york', 'alexandria', 'dublin'] as const;
 type SlimBadgeVariant = (typeof SLIM_BADGE_VARIANTS)[number];
-const toSlimBadgeVariant = (variant?: TextBadgeVariant): SlimBadgeVariant | 'hanoi' =>
-    SLIM_BADGE_VARIANTS.find((item) => item === variant) ?? 'hanoi';
+const toSlimBadgeVariant = (variant?: TextBadgeVariant): SlimBadgeVariant | 'error' =>
+    SLIM_BADGE_VARIANTS.find((item) => item === variant) ?? 'error';
 
 /**
  * Section. A titled edge-to-edge shelf of posters, top-10 cards or audio covers; not one poster.
@@ -81,8 +81,8 @@ const toSlimBadgeVariant = (variant?: TextBadgeVariant): SlimBadgeVariant | 'han
  * - Watchlist — <PosterShelf />.
  * - Subscription · filters — <PosterShelf variant="subscription" filters={<CategoryTabs variant="subscription" />} showSeeAll /> (status selected).
  * - Top-10 — <PosterShelf variant="top10" />.
- * - Audio — <PosterShelf variant="audio" posters />.
- * - Audio collections — <PosterShelf variant="audioCollection" posters />.
+ * - Audio — <PosterShelf variant="audio" header="Детективы с зимним настроением" posters={[ {imageSrc: '', title: 'Снеговик', subtitle: 'Иван Литвинов', duration: '11 ч 44 мин'}, {imageSrc: '', title: 'У каждого свои секреты', duration: '12 ч 48 мин', textBadgeText: 'Эксклюзив'}, ]} />.
+ * - Audio collections — <PosterShelf variant="audioCollection" header="Подборки аудио" posters={[ {imageSrc: '', title: 'Аудио про спокойствие', subtitle: '7 аудиокниг'}, {imageSrc: '', title: 'Кинематограф и сериаломания', subtitle: '24 аудиокниги'}, ]} />.
  * @labels ivi, section
  */
 const PosterShelf = ({

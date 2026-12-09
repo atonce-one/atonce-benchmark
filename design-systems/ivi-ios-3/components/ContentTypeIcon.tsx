@@ -17,9 +17,9 @@ const managedFeedIcons: Partial<Record<ContentTypeName, string>> = { blinking_ey
  * Part, not a section. A small content-type pictogram for a feed label or tile; not a genre glyph and not a general interface icon.
  * Use it in a feed caption or on a tile. Do not replace it with a genre icon or with a general interface icon.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - Puzzle · 16 — <ContentTypeIcon />.
- * - Oscar · 32 — <ContentTypeIcon size={32} />.
- * - Feed label · info — <ContentTypeIcon size={12} color="currentColor" />.
+ * - Puzzle · 16 — <ContentTypeIcon name="puzzle" />.
+ * - Oscar · 32 — <ContentTypeIcon name="oscar" size={32} />.
+ * - Feed label · info — <ContentTypeIcon name="blinking_eyes" size={12} color="currentColor" className="text-text-info-primary" />.
  * @labels ivi, icon
  */
 const ContentTypeIcon = ({ name, size = 16, className, color }: ContentTypeIconProps) => {

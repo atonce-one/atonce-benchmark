@@ -1,1 +1,0 @@
-Premieres calendar: pinned navbar, large title, a week strip for picking a day, type chips and the selected day's premieres as BroadPosterBlock rows. Some rows reuse the same poster because the Asset Manager has only five posters.

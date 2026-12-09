@@ -17,10 +17,10 @@ const otherSizeMap: Record<OtherIconName, OtherIconSize[]> = { sim_megafon: [32]
  * Part, not a section. A miscellaneous illustration or mark (seasonal, profile, sport, partner); not a general interface icon and not a payment glyph.
  * A rare picture or a third-party mark with no family of its own. Do not use it for search, home, settings or a payment icon.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - Crown · 16 — <OtherIcon />.
- * - Location · 20 — <OtherIcon size={20} />.
- * - Artwork · popcorn — <OtherIcon size={32} />.
- * - Tinted · brand — <OtherIcon size={12} color="currentColor" />.
+ * - Crown · 16 — <OtherIcon name="crown" />.
+ * - Location · 20 — <OtherIcon name="location" size={20} />.
+ * - Artwork · popcorn — <OtherIcon name="popcorn" size={32} />.
+ * - Tinted · brand — <OtherIcon name="snowflake" size={12} color="currentColor" className="text-text-brand-primary" />.
  * @labels ivi, icon
  */
 const OtherIcon = ({ name, size = 16, className, color }: OtherIconProps) => {

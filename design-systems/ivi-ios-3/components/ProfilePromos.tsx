@@ -43,7 +43,7 @@ const profilePromosDefaultItems: ProfilePromoItem[] = [
  * The tile inside is BrickTile. Do not confuse it with PromoCard.
  * Copy one of these:
  * - Share · plans · promo code — <ProfilePromos />.
- * - Icons only — <ProfilePromos items />.
+ * - Icons only — <ProfilePromos items={[ {header: "Все подписки", subheader: "Доступны активные подписки", iconSrc: "/asset-manager/ivi/ios/files/profile_images/quality_32.svg"}, {header: "Промокод", subheader: "Активировать", iconSrc: "/asset-manager/ivi/ios/files/profile_images/certificate_32.svg"}, ]} />.
  * @labels ivi, section
  */
 const ProfilePromos = ({ items = profilePromosDefaultItems, spacingTop = 0, spacingBottom = 4 }: ProfilePromosProps) => (

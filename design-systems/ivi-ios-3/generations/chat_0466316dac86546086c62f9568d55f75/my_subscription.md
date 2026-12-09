@@ -1,1 +1,0 @@
-My subscription: pinned Navbar with back, the active ivi monthly plan card, and a CellGroup with payment method, payment history and a Cancel subscription row that opens cancel_what_you_lose.

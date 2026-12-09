@@ -1,1 +1,0 @@
-Recipient screen: gift card preview (winter artwork, '3 months of ivi', 'From Alex', message), a 'Redeem your gift' heading, and a Widget with a prefilled gift code field and an Activate button.

@@ -1,1 +1,0 @@
-Bottom sheet with a grabber and a soft glow. Kid profile sits inside it.

@@ -73,7 +73,7 @@ const tintLeadingIcons = (nodes: ReactNode): ReactNode =>
  * Copy one of these:
  * - Plate · payment — <CellGroup />.
  * - Outlined · payment — <CellGroup appearance="outlined" />.
- * - Without icons — <CellGroup noLeadingIcon actionType="switcher" />.
+ * - Without icons — <CellGroup title="Без иконок" spacingBottom={0}><Cell title="Получать уведомления" actionType="switcher" hasDivider /><Cell title="Рекомендации" subtitle="Фильмы и сериалы на ваш вкус" state="disabled" /></CellGroup>.
  * - Subscription · footer button — <CellGroup density="subscription" footerInset="text" footer={<Button size={32} style="lightOverlay" />} />.
  * - Subscription · error title inside — <CellGroup density="subscription" titlePlacement="inside" titleTone="error" />.
  * - Subscription · outlined offers — <CellGroup density="subscription" appearance="outlined" />.

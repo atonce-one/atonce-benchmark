@@ -100,9 +100,9 @@ const findBottomLayer = (element: HTMLElement): HTMLElement | null => {
  * Copy one of these:
  * - My Stuff active — <TabBarApp activeIndex={3} />.
  * - Home active · no gradient — <TabBarApp activeIndex={0} showGradient={false} />.
- * - With player · playing — <TabBarApp variant="withPlayer" activeIndex={2} player /> (playing true).
- * - With player · loading — <TabBarApp variant="withPlayer" activeIndex={2} player={{ inProgress: true }} />.
- * - With player · disabled — <TabBarApp variant="withPlayer" player /> (enabled false; playing false).
+ * - With player · playing — <TabBarApp variant="withPlayer" activeIndex={2} animateOnScroll={false} parentBottomPadding={0} player={{title: 'Part 1', subtitle: 'Shadows of the Teutons', imageSrc: '/asset-manager/ivi/ios/files/images/mini-player-cover.png', playing: true, progress: 50,}} /> (playing true).
+ * - With player · loading — <TabBarApp variant="withPlayer" activeIndex={2} animateOnScroll={false} parentBottomPadding={0} player={{title: 'Part 1', subtitle: 'Shadows of the Teutons', inProgress: true, progress: 0}} />.
+ * - With player · disabled — <TabBarApp variant="withPlayer" animateOnScroll={false} parentBottomPadding={0} player={{title: 'Part 1', imageSrc: '/asset-manager/ivi/ios/files/images/mini-player-cover.png', enabled: false, playing: false, progress: 25,}} /> (enabled false; playing false).
  * - Home indicator only — <TabBarApp variant="indicatorOnly" />.
  * @labels ivi, section
  */

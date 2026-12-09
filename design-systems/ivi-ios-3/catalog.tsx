@@ -24,7 +24,7 @@ const shelf = (sources: string[], age: '16+' | '18+' | '12+' | '6+') =>
  * Posters are the ones already in ivi/ios/files/posters.
  * Figma CvICJ6QjAEFyHmhbLlVdzo, node 1:2798.
  */
-export function CatalogScreen() {
+function CatalogScreen() {
     return (
         <>
             <Sticky side="top" zIndex={20}>
@@ -80,9 +80,9 @@ export function CatalogScreen() {
                 header="Жанры"
                 spacingBottom={2}
                 genres={[
-                    { title: 'Драмы', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_drama_32.svg' },
-                    { title: 'Мелодрамы', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_melodrama_32.svg' },
-                    { title: 'Детективы', iconSrc: '/asset-manager/ivi/ios/files/images/icons/genre_detective_32.svg' },
+                    { title: 'Драмы', genre: 'drama' },
+                    { title: 'Мелодрамы', genre: 'melodrama' },
+                    { title: 'Детективы', genre: 'detective' },
                 ]}
             />
             <PosterShelf spacingTop={4}
@@ -104,3 +104,5 @@ export function CatalogScreen() {
         </>
     );
 }
+
+export { CatalogScreen };

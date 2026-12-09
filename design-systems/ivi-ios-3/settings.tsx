@@ -16,7 +16,7 @@ import { Sticky } from './components/Sticky';
  * are preview state; native settings/security/navigation require host callbacks.
  * App icon images use stable Asset Manager URLs from ivi/ios/files/images/avatarpillar.
  */
-export function SettingsScreen() {
+function SettingsScreen() {
   const [activeTab, setActiveTab] = useState(0);
   const [appIcon, setAppIcon] = useState('primary');
   const [keepScreenOn, setKeepScreenOn] = useState(false);
@@ -29,8 +29,9 @@ export function SettingsScreen() {
       <Navbar showStatusBar showBackButton onBackClick={() => window.history.back()} />
     </Sticky>
 
-    <Navbar size="large" style="trugu" titleSize="pageLarge" title="Настройки"
-      showTitle showBackButton={false} spacingTop={0} spacingBottom={6} />
+    <Section spacingTop={0} spacingBottom={6} gap="None">
+      <BlockHeader header="Настройки" size="pageLarge" />
+    </Section>
 
     <AppIconPicker header="Иконка приложения" count={8}
       value={appIcon} onChange={setAppIcon} spacingTop={2} spacingBottom={6}>
@@ -99,3 +100,5 @@ export function SettingsScreen() {
     </Sticky>
   </>;
 }
+
+export { SettingsScreen };

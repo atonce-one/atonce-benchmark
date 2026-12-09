@@ -1,1 +1,0 @@
-One full-width or compact picture and nothing else.

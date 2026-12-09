@@ -1,1 +1,0 @@
-Lists — "Best of 2026": a user's ranked list shown as a three-column poster grid with rank badges, the author's details and stats, and the user's other lists.

@@ -1,1 +1,0 @@
-Dunning step 3: pick a saved card or SBP, or add a new card, then pay 399 ₽ to restore the subscription.

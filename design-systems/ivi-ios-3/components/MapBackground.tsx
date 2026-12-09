@@ -124,7 +124,7 @@ const DEFAULT_STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
  * This is the map block itself. Do not put a poster here, and do not use the empty Section shell in its place.
  * center and zoom move the camera. The block stays one full-width map. Copy:
  * - Default · Berlin — <MapBackground height={320} />.
- * @labels ivi, component
+ * @labels ivi, section
  */
 const MapBackground = ({
     ref,

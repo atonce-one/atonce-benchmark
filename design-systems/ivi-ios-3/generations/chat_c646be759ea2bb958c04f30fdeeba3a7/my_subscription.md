@@ -1,1 +1,0 @@
-My subscription: current Ivi plan card, payment method and next charge rows, and change, pause and cancel entry points.

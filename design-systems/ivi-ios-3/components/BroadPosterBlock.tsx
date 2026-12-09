@@ -54,11 +54,11 @@ const SECONDARY_LINE = 'truncate text-caption font-regular text-text-base-tertia
  * Part, not a section. One wide row: poster, title, metadata, a status line and an optional download icon; not a downloads list.
  * DownloadsList is built from these rows. Do not take the whole list, and do not use it as the continue-watching shelf.
  * Copy one of these:
- * - Free — <BroadPosterBlock posterImage />.
- * - By subscription — <BroadPosterBlock posterImage status="subscription" />.
- * - Downloaded — <BroadPosterBlock posterImage status="success" showDownload />.
- * - Error — <BroadPosterBlock posterImage status="error" />.
- * - With age badge — <BroadPosterBlock posterImage showAgeBadge age="18+" />.
+ * - Free — <BroadPosterBlock posterImage="/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg" title="13 клиническая" statusText="Бесплатно" />.
+ * - By subscription — <BroadPosterBlock posterImage="/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg" title="13 клиническая" status="subscription" statusText="По подписке" />.
+ * - Downloaded — <BroadPosterBlock posterImage="/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg" title="13 клиническая" status="success" statusText="42 МБ" showDownload />.
+ * - Error — <BroadPosterBlock posterImage="/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg" title="13 клиническая" status="error" statusText="Что-то пошло не так" />.
+ * - With age badge — <BroadPosterBlock posterImage="/asset-manager/ivi/ios/files/13klinicheskaya/poster.jpg" title="13 клиническая" showAgeBadge age="18+" />.
  * - No poster — <BroadPosterBlock showPoster={false} status="preorder" />.
  * @labels ivi, component
  */

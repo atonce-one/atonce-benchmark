@@ -1,1 +1,0 @@
-Paywall for a locked title: a still from the trailer (no autoplay), the title's details, 'Choose a plan', which goes to plan_comparison, and 'Not now'. The still is a stand-in from the library because there is no 'Northern Lights' aurora asset.

@@ -1,1 +1,0 @@
-Purchases library: rented titles with time remaining (expiring rental in error tone) and bought titles owned forever, with All / Rented / Bought tabs.

@@ -31,8 +31,8 @@ const contentTypeLabels = new Set([
  * Copy one of these:
  * - Series page — <SeriesMetadataAndCta />.
  * - Detail · with match — <SeriesMetadataAndCta layout="detail" matchPercent={84} overline="" />.
- * - Long title · no rating — <SeriesMetadataAndCta layout="detail" matchPercent={100} rating="" meta />.
- * - Title art — <SeriesMetadataAndCta titleImageSrc ctaSubtitle="" />.
+ * - Long title · no rating — <SeriesMetadataAndCta layout="detail" matchPercent={100} rating="" title="Длинное название сериала" meta={['2022–2024', '12 сезонов', '16+']} />.
+ * - Title art — <SeriesMetadataAndCta title="Хирург" titleImageSrc="/asset-manager/ivi/ios/files/images/home/surgeon-logo.png" overline="Эксклюзив Иви" ctaSubtitle="" />.
  * @labels ivi, section
  */
 const SeriesMetadataAndCta = ({

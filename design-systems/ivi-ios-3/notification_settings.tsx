@@ -13,7 +13,7 @@ import { TabBarApp } from './components/TabBarApp';
  * Three switch groups. The artboard is named «уведомления»; the screen is the preference list.
  * 
  */
-export function NotificationSettingsScreen() {
+function NotificationSettingsScreen() {
     const [giftsEmail, setGiftsEmail] = useState(true);
     const [giftsSms, setGiftsSms] = useState(false);
     const [giftsPush, setGiftsPush] = useState(false);
@@ -26,15 +26,9 @@ export function NotificationSettingsScreen() {
             <Sticky side="top">
                 <Navbar showStatusBar surface="transparent" showBackButton />
             </Sticky>
-            <Navbar
-                size="large"
-                style="trugu"
-                titleSize="pageLarge"
-                showTitle
-                title="Настройки"
-                showBackButton={false}
-                spacingBottom={4}
-            />
+            <Section spacingTop={0} spacingBottom={4} gap="None">
+                <BlockHeader header="Настройки" size="pageLarge" />
+            </Section>
 
             <Section gap="Small" spacingBottom={2}>
                 <BlockHeader
@@ -79,3 +73,5 @@ export function NotificationSettingsScreen() {
         </>
     );
 }
+
+export { NotificationSettingsScreen };

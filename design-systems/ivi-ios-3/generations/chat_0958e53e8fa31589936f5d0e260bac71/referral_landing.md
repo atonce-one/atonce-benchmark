@@ -1,1 +1,0 @@
-Referral program landing: poster-fan hero, three how-it-works steps, reward rules, one Invite friends button and a My invitations link. Hero posters reuse the subscription screen's Asset Manager artwork because no dedicated referral art was found.

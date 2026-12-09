@@ -52,8 +52,8 @@ const TRAILING_SLOT_CLASS: Record<InputTrailingType, string> = {
  * Use it in a form or inside search. Do not confuse it with TextArea or with the whole SearchPanel.
  * Copy one of these:
  * - Search · empty — <Input rounding="pill" floatingLabel={false} type="search" />.
- * - Search · loading — <Input rounding="pill" floatingLabel={false} type="search" defaultValue rightSideType="loader" />.
- * - Filled with caption — <Input defaultValue />.
+ * - Search · loading — <Input rounding="pill" floatingLabel={false} type="search" placeholder="Ищем" defaultValue="Детектив" rightSideType="loader" />.
+ * - Filled with caption — <Input placeholder="Ваше имя" defaultValue="Анна" caption="Как к вам обращаться" />.
  * - Password — <Input type="password" defaultValue="qwerty123" hasLeftSide />.
  * - Error — <Input type="email" reaction="error" defaultValue="example@" />.
  * - Submit button — <Input defaultValue="IVI2026" rightSideType="button" />.

@@ -1,1 +1,0 @@
-Screen 4 of 4: player resumed at 42:18 of The Quiet Hour S1E4 (39% progress, no badge) with a self-dismissing 'Back to your spot · 42:18' toast, compact status bar, title, one meta line and a Pause button.

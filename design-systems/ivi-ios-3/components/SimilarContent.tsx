@@ -1,9 +1,9 @@
+import type { TextBadgeVariant } from './TextBadge';
 import { BlockHeader } from './BlockHeader';
 import { PosterApp } from './PosterApp';
 import { Section } from './Section';
 import type { ComponentVariants, ImagePath, PropMeta, Text } from './types';
 
-type TextBadgeVariant = 'beirut' | 'madrid' | 'hanoi' | 'alexandria' | 'york' | 'rome' | 'dublin' | 'osaka' | 'shendi' | 'sofia';
 
 type PosterItem = {
     imageSrc: ImagePath;
@@ -38,7 +38,7 @@ const similarContentDefaultPosters: PosterItem[] = [
  * Copy one of these:
  * - Default — <SimilarContent />.
  * - Detail page — <SimilarContent layout="detail" />.
- * - Short list — <SimilarContent posters />.
+ * - Short list — <SimilarContent header="Похожие сериалы" posters={[ {imageSrc: '/asset-manager/ivi/ios/files/posters/zolotoe-dno.jpg', textBadgeText: 'Сериал Иви', textBadgeVariant: 'error'}, {imageSrc: '/asset-manager/ivi/ios/files/posters/sklif.jpg'}, {imageSrc: '/asset-manager/ivi/ios/files/posters/chernobyl-zona.jpg', textBadgeText: 'Хит', textBadgeVariant: 'brand'}, ]} />.
  * @labels ivi, section
  */
 const SimilarContent = ({ layout = 'default', header = 'More Like This', posters = similarContentDefaultPosters }: SimilarContentProps) => (

@@ -16,8 +16,8 @@ const keySizeMap: Record<KeyName, KeyIconSize[]> = { backspace: [16, 20, 32], ba
  * Part, not a section. An on-screen keyboard key (backspace, shift, space); not an arrow and not a player control.
  * A key from the on-screen keyboard. Do not replace it with ArrowIcon or with a player button.
  * name is any glyph from this component's union. Copy a row for the size or the tint:
- * - Backspace · 20 — <KeyIcon />.
- * - Backspace · 32 — <KeyIcon size={32} />.
+ * - Backspace · 20 — <KeyIcon name="backspace" />.
+ * - Backspace · 32 — <KeyIcon name="backspace" size={32} />.
  * @labels ivi, icon
  */
 const KeyIcon = ({ name, size = 20, className }: KeyIconProps) => {

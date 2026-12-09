@@ -14,7 +14,7 @@ Composition runs in one direction only:
 tokens → components → sections → page
 ```
 
-A page is a flat fragment. There is no full-screen frame. The document scrolls, and chrome is pinned with `Sticky`. A screen does one job and then stops.
+A page is a flat fragment. There is no full-screen frame. The document scrolls, and chrome is pinned with `Sticky`. A screen does one job, as fully as the real app does it (`rules/pages.md`).
 
 ## Reading a component's description
 
@@ -33,20 +33,20 @@ A page's direct children are the components whose line starts with `Section`, pl
 
 `Sticky` does not draw a bar. It pins a bar you already chose (`Navbar`, `StatusBar`, `TabBarApp`) to an edge.
 
-Prop enum values such as `makoto`, `kioshi` and `tebhat` are the production API. Copy them from the summary. Do not invent an English alias.
+Prop enum values are descriptive: `style="primary"`, `variant="success"`, `composition="subheader"`. Copy them from the summary or the component's doc. Older codenames such as `kioshi`, `beirut` and `tebhat` still work as aliases, but new code uses the descriptive value.
 
 ## Icons
 
-Icons are typed components, one file each: `DefaultIcon`, `SymbolIcon`, `ArrowIcon`, `GenreIcon`, `PlayerIcon`, and the rest. Each takes a `name` from a fixed string union and a `size` from a fixed number union. An unknown name fails the type check. Do not draw an SVG, use an emoji, or build an asset path for an interface icon. `Icon` is the same family as `DefaultIcon`, not a different set. The legal names are in `rules/icons-vocabulary.md`.
+Icons are typed components, one file each: `DefaultIcon`, `SymbolIcon`, `ArrowIcon`, `GenreIcon`, `PlayerIcon`, and the rest. Each takes a `name` from a fixed string union and a `size` from a fixed number union. An unknown name fails the type check. Do not draw an SVG, use an emoji, or build an asset path for an interface icon. `Icon` is the same family as `DefaultIcon`, not a different set. The legal names are in `rules/icon-vocabulary.md`.
 
 ## Which rule applies
 
 | Rule | Applies to |
 |---|---|
-| `rules/pages.md` | Every screen: chrome, density, imports, export form and the type check. |
+| `rules/pages.md` | Every screen: chrome, how full a screen is, imports, export form and the type check. |
 | `rules/texts.md` | Every screen: tone, typesetting, prices, dates, durations. Russian copy for a Russian request. |
-| `rules/screenshots.md` | A screen of a kind listed there: the row says how much that screen holds. |
-| `rules/icons-vocabulary.md` | Naming any icon. |
+| `rules/screenshots.md` | Every screen: which root page to start from and which blocks that kind of screen has. |
+| `rules/icon-vocabulary.md` | Naming any icon. |
 | `rules/icons.md` | Choosing an icon component and a size. |
 | `rules/props-naming.md` | Writing or reading inspector prop types. |
 | `rules/palette.md` | A colour, space, radius or type class the component does not already own. Not for placing components. |

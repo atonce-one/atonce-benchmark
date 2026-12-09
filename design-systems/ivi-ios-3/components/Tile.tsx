@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Avatar } from './Avatar';
+import type { GenreName } from './GenreIcon';
 import { useButtonInteraction } from './internal/use-button-interaction';
 import type { Color, ComponentVariants, ImagePath, PropMeta, Text } from './types';
 
-type TileType = 'compact' | 'regular' | 'tornor';
+type TileTypeCodename = 'compact' | 'regular' | 'tornor';
 
 type TileProps = {
     type?: TileType;
@@ -13,6 +14,7 @@ type TileProps = {
     avatarLetter?: Text;
     avatarColor?: Color;
     avatarImage?: ImagePath;
+    genre?: GenreName;
     iconSrc?: ImagePath;
     showNotification?: boolean;
     className?: Text;
@@ -21,25 +23,25 @@ type TileProps = {
     enabled?: boolean;
 };
 
-const TILE_SIZE_CLASS: Record<TileType, string> = {
+const TILE_SIZE_CLASS: Record<TileTypeCodename, string> = {
     compact: 'h-tile-compact-h',
     regular: 'h-tile-regular-h',
     tornor: 'h-tile-tornor-h',
 };
 
-const CONTENT_CLASS: Record<TileType, string> = {
+const CONTENT_CLASS: Record<TileTypeCodename, string> = {
     compact: 'top-1/2 h-tile-content-h -translate-y-1/2',
     regular: 'top-1/2 -mt-1.5 h-tile-content-h -translate-y-1/2',
     tornor: 'top-4 h-auto',
 };
 
-const TEXT_WRAPPER_CLASS: Record<TileType, string> = {
+const TEXT_WRAPPER_CLASS: Record<TileTypeCodename, string> = {
     compact: 'h-5',
     regular: 'h-10',
     tornor: 'h-4',
 };
 
-const TITLE_CLASS: Record<TileType, string> = {
+const TITLE_CLASS: Record<TileTypeCodename, string> = {
     compact: 'block text-body whitespace-nowrap',
     regular: 'line-clamp-2 text-body whitespace-normal wrap-break-word',
     tornor: 'block text-caption whitespace-nowrap',
@@ -51,26 +53,40 @@ const PRESS_CLASS = {
     interactive: 'hover:scale-102 active:scale-98 aria-disabled:scale-100',
 };
 
+const TILE_TYPE_CODENAME = {
+    small: 'tornor',
+} as const satisfies Record<string, TileTypeCodename>;
+
+type TileTypeName = keyof typeof TILE_TYPE_CODENAME;
+type TileType = TileTypeName | TileTypeCodename;
+
+const toTileTypeCodename = (value: TileType): TileTypeCodename =>
+    value in TILE_TYPE_CODENAME ? TILE_TYPE_CODENAME[value as TileTypeName] : (value as TileTypeCodename);
+
 /**
  * Part, not a section. One small fixed-width tile with a centred avatar or icon above a title; not a poster and not a category chip.
  * Do not confuse it with a poster or with the chip SimpleTile.
+ * For an icon tile pass genre (any GenreIcon name); the tile picks the icon file itself.
+ * Types: compact, regular, small. Older codename still works: tornor = small.
  * Copy one of these:
  * - Compact · letter — <Tile type="compact" />.
  * - Regular · two lines — <Tile type="regular" avatarColor="#a869f0" />.
- * - Tornor — <Tile type="tornor" avatarColor="#00a5ff" />.
- * - Image avatar — <Tile avatarImage />.
+ * - Small — <Tile type="small" avatarColor="#00a5ff" />.
+ * - Image avatar — <Tile title="Анна" avatarImage="/asset-manager/ivi/ios/files/images/avatar-preview.png" />.
  * - Icon — <Tile contentType="icon" />.
+ * - Genre icon — <Tile type="small" contentType="icon" genre="comedy" title="Комедии" />.
  * - Notification — <Tile showNotification />.
  * - Disabled — <Tile enabled={false} />.
  * @labels ivi, component
  */
 const Tile = ({
-    type = 'compact',
+    type: typeProp = 'compact',
     contentType = 'avatar',
     title = 'One Line Title L...',
     avatarLetter = 'R',
     avatarColor,
     avatarImage,
+    genre,
     iconSrc = '/asset-manager/ivi/ios/files/images/icons/other_genres_32.svg',
     showNotification = false,
     className = '',
@@ -78,6 +94,7 @@ const Tile = ({
     ariaLabel,
     enabled = true,
 }: TileProps) => {
+    const type = toTileTypeCodename(typeProp);
     const isMultiLine = type === 'regular';
     const displayTitle = isMultiLine && title === 'One Line Title L...' ? 'Two Line Title with Two Lines' : title;
 
@@ -115,7 +132,7 @@ const Tile = ({
                     />
                 ) : (
                     <div className="flex size-8 shrink-0 items-center justify-center">
-                        <img src={iconSrc} alt="" className="size-8 opacity-56" />
+                        <img src={genre ? `/asset-manager/ivi/ios/files/images/icons/genre_${genre === 'minidrama' ? `${genre}_24` : `${genre}_32`}.svg` : iconSrc} alt="" className="size-8 opacity-56" />
                     </div>
                 )}
 
@@ -139,7 +156,8 @@ export const tileMeta = {
     enabled: { hidden: true },
     avatarColor: { label: 'Letter colour' },
     avatarImage: { hideable: true },
-    iconSrc: { hideable: true },
+    genre: { label: 'Genre', hideable: true },
+    iconSrc: { hidden: true },
     avatarLetter: { hideable: true },
 } satisfies PropMeta<TileProps>;
 

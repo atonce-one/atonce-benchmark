@@ -1,1 +1,0 @@
-Step 5 of 5 of the kids profile flow: Mia's avatar with a success mark, a summary line and a pinned Start watching button.

@@ -1,55 +1,68 @@
 ---
 tags: [pages]
-description: "Index of production app screenshots. Pick one row before composing a screen; do not browse the folder and do not default to the actor page."
+description: "Kinds of ivi screens: which root page to start from, and which blocks the real screen has. Pick one row before composing a screen."
 ---
 
-# Production screenshots
+# Kinds of screens
 
-Composed pages (`home`, `series`, `actor`, …) show which components and props exist. These
-screenshots show how much a real screen holds. When a composed page is longer than the matching
-screenshot, follow the screenshot.
+Each row is a kind of screen in the production app: the composed root page to start from (read it
+with `ds_get_page`), and the blocks the real screen has, top to bottom. A screen of that kind carries
+those blocks, filled with real content (`rules/pages.md`, "How full a screen is"). Rows without a root
+page name the closest one; take its chrome and component choices.
 
-The files live in Asset Manager at `ivi/ios/files/ivi-screenshots/`. Before writing a screen, pick
-the one closest row and fetch that file only:
+The production screenshots behind these rows are in Asset Manager at `ivi/ios/files/ivi-screenshots/`
+(the file is named in each row). They are a reference for people; never place one on a page.
 
-`asset_manager_search_assets` with `query` set to the exact filename, for example `06-title.png`.
+## Content screens
 
-Do not list the folder. Do not fetch a second shot. Do not place the screenshot on the page. The
-overview lists `actor` first; open `actor` only when the task is a person's filmography.
+- **Feed** — `home` (`01-feed.png`). Category chips, a hero card, promo cards, then shelves: continue
+  watching, recommendations, top 10, collections. Tab bar.
+- **Search** — `search` (`02-search.png`). One search field, shortcuts, a poster grid. Tab bar.
+- **Search results** — `search` (`05-results.png`). The search field with the query, a poster grid.
+- **Catalog** — `catalog` (`03-catalog.png`). Back, title, tabs, a banner, filter chips, poster shelves.
+- **Filtered catalog** — `catalog` (`33-filter-results.png`). Title, a summary line, a sort row, a
+  poster grid.
+- **Title (film or series)** — `series` (`06-title.png`, `07-episodes.png`, `28-rating-entry.png`).
+  Player with the poster, name, metadata and genres, the Watch button, seasons and episodes, extra
+  videos, rating, cast and crew, languages and quality, similar titles.
+- **Person** — `actor`. A person's header and filmography. Only for a person.
+- **Subscription** — `subscription` (`08-subscription.png`, `19-subscriptions.png`). Hero art, the
+  subscription name, tariff cards, the price button, what is included and what is not, partner
+  offers, shelves of titles in the subscription, payment rows.
+- **Subscriptions list** — `subscriptions`. The subscriptions the account has and can add.
+- **Offer or purchase** — `offer`, `purchase`. The offer art, the price, the button, the terms line.
+- **My ivi** — `my` (`14-my-ivi.png`). Continue watching, watchlist, purchases, downloads, history:
+  each a shelf of posters. Tab bar.
+- **Downloads** — `downloads`, `download` (`15-downloads.png`, `31-download-options.png`). The
+  downloaded titles as rows; a download sheet has quality, season and episode rows and one button.
+- **Watch history** — `my` (`16-history.png`). Title and the watched rows.
+- **Account** — `profile_new` (`17-account.png`, `21-account-services.png`). Avatar and name, the
+  switch-account row, promo cards, service rows and the tile grid.
+- **Settings** — `settings`, `notification_settings` (`18-settings.png`). App-icon strip, PIN rows,
+  storage bar, download rows, notification switches.
+- **Notifications** — `notifications`. The notification list.
+- **TV** — `home` (`22-tv.png`, `23-tv-channel.png`). Tabs and channel or poster shelves; a channel
+  is its logo strip, the current program, the TV guide button and an about text.
+- **Books and audio** — `home` (`09-books.png`, `10-book-detail.png`, `11-audio-player.png`,
+  `13-mini-player.png`). Featured cover, chips and shelves; a book is its cover, title, metadata,
+  Listen button and synopsis; the player is cover, title, scrubber and controls.
+- **Shorts** — `shorts_feed`. The full-screen vertical feed.
+- **Support, survey, invitation** — `support`, `survey`, `invitation`.
 
-## Catalog
+## Task screens
 
-- `01-feed.png` — Feed. Category chips, one hero card, one promo card, tab bar. Not a stack of shelves.
-- `02-search.png` — Search home. One search field, four shortcuts, one poster grid.
-- `03-catalog.png` — Catalog. Back, title, tabs, one banner, filter chips, two poster shelves.
-- `04-filters.png` — Filter sheet. Chips and collapsed rows (Year, Country, Quality), one Show results button. Not an open form.
-- `05-results.png` — Search results. The same search field with a query, one poster grid.
-- `06-title.png` — Title above the fold. Picture, name, one metadata line, one Watch button. Stop there.
-- `07-episodes.png` — Episodes of a title. Season tabs and a short row of episode cards, one Watch button.
-- `08-subscription.png` — Paywall. Full-bleed art, headline, one button, one cancel line. Nothing else.
-- `09-books.png` — Books home. One featured cover, two chips, one shelf.
-- `10-book-detail.png` — Book. Cover, title, one metadata line, one Listen button, a two-line synopsis.
-- `11-audio-player.png` — Player. Cover, title, scrubber, five controls. No catalog under it.
-- `12-chapters.png` — Chapter sheet. A title and a list of chapters. Close control, no tab bar.
-- `13-mini-player.png` — Book detail with the mini player floating above the tab bar. The page under it stays `10-book-detail.png`.
-- `14-my-ivi.png` — My ivi. Three short blocks: continue, downloads, history. A few posters each.
-- `15-downloads.png` — Downloads. Title and two rows, then empty space. Mini player may sit above the tab bar.
-- `16-history.png` — Watch history. Title and one row, then empty space.
-- `17-account.png` — Account. Avatar, one switch-account row, three promo cards.
-- `18-settings.png` — Settings. App-icon strip, two PIN rows, a storage bar, two download rows. Not a long form.
-- `19-subscriptions.png` — One subscription offer. Poster strip, four chips, one price button.
-- `20-promo.png` — Promo code. One field, one button, one legal line. The rest of the screen is empty.
-- `21-account-services.png` — Account menu. Three wide rows and a grid of six tiles.
-- `22-tv.png` — TV catalog. Tabs and channel or poster shelves.
-- `23-tv-channel.png` — One channel. Logo strip, the current program, one TV guide button, a short about text.
-- `24-tv-guide.png` — Program guide sheet. Day chips and a time list. Close control, no tab bar.
-- `25-profiles.png` — Accounts. Two tabs, one account row, one button. Empty space is correct.
-- `26-kids-empty.png` — Empty kids tab. One icon, one sentence, one button.
-- `27-kid-create.png` — Create a kids account. One name field, one button. Nothing below.
-- `28-rating-entry.png` — Lower part of a title: extra videos, a cast row, one rating plate.
-- `29-recommendation-rating.png` — Rating sheet, not yet rated. Ten stars, four checkboxes, one Rate button.
-- `30-rating-preferences.png` — Same sheet after a score. A big numeral, stars, the same four checkboxes.
-- `31-download-options.png` — Download sheet. One quality row, a season, a locked episode list, one Try button.
-- `32-filter-selected.png` — Same filter sheet as `04-filters.png` with one chip selected.
-- `33-filter-results.png` — Filtered catalog. Title, one summary line, one sort row, a poster grid.
-- `34-pin-form.png` — PIN. One switch and one Set PIN button. No keypad on this screen.
+These are focused in the real app: the control, its button and one line. The rest of the screen is
+empty there too.
+
+- **Sign in** — `auth`.
+- **Promo code** — `settings` chrome (`20-promo.png`). One field, one button, one legal line.
+- **PIN** — `settings` chrome (`34-pin-form.png`). One switch and the Set PIN button.
+- **Create a kids account** — `profile_new` chrome (`27-kid-create.png`). One name field, one button.
+- **Accounts** — `profile_new` (`25-profiles.png`). Two tabs, the account rows, one button.
+- **Empty kids tab** — (`26-kids-empty.png`). One icon, one sentence, one button.
+- **Filter sheet** — `filters` (`04-filters.png`, `32-filter-selected.png`). Chips and collapsed rows
+  (Year, Country, Quality), one Show results button. Not an open form.
+- **Rating sheet** — (`29-recommendation-rating.png`, `30-rating-preferences.png`). Ten stars, four
+  checkboxes, one Rate button; after a score, a big numeral above them.
+- **Sheets** — chapters (`12-chapters.png`), TV guide (`24-tv-guide.png`): a title and a list, a close
+  control, no tab bar.

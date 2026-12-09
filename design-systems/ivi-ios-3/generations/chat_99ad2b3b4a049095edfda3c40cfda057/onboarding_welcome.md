@@ -1,1 +1,0 @@
-Onboarding step 1: ivi poster-fan hero, value proposition, and a pinned Get started button that links to onboarding_genres.
