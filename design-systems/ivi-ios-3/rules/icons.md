@@ -59,11 +59,8 @@ gives, `@ds/components/DefaultIcon`.
 
 ## Getting the names
 
-The 325 names are not in this file. Before you write your first icon, read them:
-
-```
-ds_get_file(path="rules/icon-vocabulary.md")
-```
+The 325 names are not in this file. Before you write your first icon, read them in
+`rules/icon-vocabulary.md`.
 
 Then pick `name` verbatim from the union of the component you are using. If the icon you want is
 not there, choose the closest one that exists.

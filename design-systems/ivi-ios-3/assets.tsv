@@ -1,5 +1,5 @@
 # The assets of this design system: one per line, the URL to write in a screen, then a tab, then its name.
-# Each line is a file of the asset manager's export: the URL ends with the file's path below asset-manager/files/.
+# Each line is a file of the asset manager's export: the URL ends with the file's path below asset-manager/ivi/ios/files/.
 /asset-manager/ivi/ios/files/13klinicheskaya/ep1.jpg	13klinicheskaya/ep1.jpg
 /asset-manager/ivi/ios/files/13klinicheskaya/ep2.jpg	13klinicheskaya/ep2.jpg
 /asset-manager/ivi/ios/files/13klinicheskaya/ep3.jpg	13klinicheskaya/ep3.jpg
