@@ -36,7 +36,8 @@ Three things go in:
 
 One command scores the runs of a system. Scripts compute seven metrics from the TSX source, and one
 of them runs the TypeScript compiler. A model judges three more metrics from the brief and the
-source, only when you pass `--judge`.
+source, only when you pass `--judge`. One file, `judge.yaml`, holds the judge model and every
+prompt.
 
 One report comes out per system: a row per metric, and a table with a row per task.
 
@@ -61,7 +62,7 @@ compiler with the options that Atonce applies to every generated page.
 | metric | one quantity in `[0, 1]`, identified by a snake_case id such as `component_reuse` |
 | scorer | the class that computes one metric; one module per metric, named after it |
 | score | the value of a metric for one screen, plus the details that explain it |
-| judge | the model that scores the judged metrics, one per comparison, named in the report as `judge_model` |
+| judge | the model that scores the judged metrics, named in `judge.yaml` and recorded in the report as `judge_model` |
 | check | one thing a judge decides for a trial: an item, whether it passed, and the evidence |
 | judgment | what the judge decided for one trial and one metric: every check |
 | not applicable | the screen gave the metric nothing to judge, or the evidence is missing; excluded from the mean |
@@ -79,7 +80,7 @@ flowchart TD
         C --> D["Save the screens to<br/>runs/&lt;system&gt;/&lt;task&gt;/&lt;trial&gt;/"]
     end
     D --> S4["4 · Write runs/&lt;system&gt;/manifest.json"]
-    S4 --> S5["5 · Score the scripted metrics<br/>make score … TASKS=tasks"]
+    S4 --> S5["5 · Score the scripted metrics<br/>make score SYSTEM=…"]
     S5 --> S6["6 · Score the judged metrics<br/>add JUDGE=1"]
     S6 --> S7["7 · Read outputs/&lt;system&gt;/report.md,<br/>commit the report and the judgments"]
     S7 --> S8["8 · Repeat for the next system,<br/>compare the reports row by row"]
@@ -114,8 +115,8 @@ its name. A system without Atonce's asset search picks its pictures from this fi
 
 ### 3. Run every task
 
-For each folder in `tasks/`, run the same number of trials for every system you compare. For each
-trial:
+A trial is one run of a task. For each folder in `tasks/`, run the same number of trials for every
+system you compare. For each trial:
 
 1. Open a fresh session, with no history from another trial.
 2. Send `tasks/output-contract.md`, then the body of `brief.md`, both as written. Attach every image
@@ -170,10 +171,10 @@ The benchmark reads a trial folder by these rules:
 ### 5. Score the scripted metrics
 
 ```sh
-make score SYSTEM=figma-make SCREENS=runs/figma-make TASKS=tasks
+make score SYSTEM=figma-make
 ```
 
-Without Docker:
+The command scores `runs/figma-make` against the task set in `tasks/`. Without Docker:
 
 ```sh
 uv run python -m benchmark score --ds design-systems/ivi-ios-3 \
@@ -184,13 +185,12 @@ uv run python -m benchmark score --ds design-systems/ivi-ios-3 \
 
 ```sh
 export ANTHROPIC_API_KEY=…
-make score SYSTEM=figma-make SCREENS=runs/figma-make TASKS=tasks JUDGE=1
+make score SYSTEM=figma-make JUDGE=1
 ```
 
-The run starts with one free call that reports a missing key or an unknown judge model before
-anything is scored. To name another judge, pass `--judge-model` to `python -m benchmark score
---judge`. Use one judge model for every system you compare, and not the model that a compared system
-generates with.
+The judge is the model that `judge.yaml` names. Use one judge model for every system you compare,
+and not the model that a compared system generates with. The run starts with one free call that
+reports a missing key or an unknown judge model before anything is scored.
 
 A judgment is stored and reused, so a second run costs nothing and an interrupted run resumes.
 
@@ -221,6 +221,7 @@ table are the same for every system. No command merges the reports.
 ├── tasks/<task>/brief.md         the task set: one brief per folder, its attachments beside it
 ├── tasks/<task>/requirements.md  what the brief asks for, one requirement per line
 ├── tasks/output-contract.md      the note every system gets before the brief
+├── judge.yaml                    the judge: its model and every prompt of the judged metrics
 ├── benchmark/                    the Python package
 │   ├── cli.py                    `python -m benchmark score …`
 │   ├── catalog.py                DesignSystem: component descriptions and roles, CSS classes, file hashes
@@ -229,18 +230,18 @@ table are the same for every system. No command merges the reports.
 │   ├── tasks.py                  Task, Manifest, and the `<task>/<trial>/` rule
 │   ├── report.py                 per-screen reports, aggregation, the Markdown tables
 │   └── scorers/                  one module per metric, named after it
-│       ├── __init__.py           SCORERS and JUDGES, the registry and the report order
+│       ├── __init__.py           SCORERS, the registry and the report order of the scripted metrics
 │       ├── base.py               Score, Scorer, ScreenScorer
-│       └── judge.py              Judge, the base of the judged metrics
-├── outputs/<system>/             report.md, report.json, judgments/, screens/
+│       ├── judge.py              Judge, the scorer behind every judged metric
+│       └── judge_config.py       the schema of judge.yaml, and the rules and reference blocks it can name
 ├── tests/                        pytest, on a small design system built in a temp folder
 ├── Dockerfile, docker-compose.yml, Makefile    `make test` and `make score` run in one container
 ├── pyproject.toml, uv.lock       the Python project
 └── package.json, package-lock.json   TypeScript and the React types that `compile_rate` needs
 ```
 
-The repository does not ship a `runs/` folder or the `assets/` folder of the design system. See
-[Limits](#limits).
+The repository ships no `runs/` folder and no `outputs/` folder. A benchmark of a system creates
+`runs/<system>/` by hand and `outputs/<system>/` by the score command.
 
 ### A task
 
@@ -276,7 +277,7 @@ Atonce, with company names removed. None of them has an attachment.
 
 ```sh
 python -m benchmark score --ds <design system> --screens <folder> --system <name> --out <folder>
-    [--tasks <task set>] [--judge] [--judge-model <model>]
+    [--tasks <task set>] [--judge]
 ```
 
 | option | meaning |
@@ -285,15 +286,14 @@ python -m benchmark score --ds <design system> --screens <folder> --system <name
 | `--screens` | the folder to score. Every `*.tsx` under it is a screen, except files inside a `components/` folder |
 | `--system` | the name of the system under test. The report goes to `<out>/<system>/` |
 | `--tasks` | the task set. The screens folder is then read as `<task>/<trial>/*.tsx` |
-| `--judge` | also score the judged metrics. Needs `--tasks` and `ANTHROPIC_API_KEY` |
-| `--judge-model` | the model that judges, `claude-opus-5-5` unless you name another |
+| `--judge` | also score the metrics that `judge.yaml` defines. Needs `--tasks` and `ANTHROPIC_API_KEY` |
 
-`make score` takes the same choices as `DS`, `SCREENS`, `SYSTEM`, `TASKS`, and `JUDGE`. `SCREENS` and
-`SYSTEM` have no default.
+`make score` takes the same choices as `DS`, `SYSTEM`, `SCREENS`, `TASKS`, and `JUDGE`. `SCREENS`
+is `runs/<SYSTEM>` and `TASKS` is `tasks` unless you set them.
 
 The run stops with an error, and writes no report, in these cases: the screens folder does not
 exist or holds no screen and no trial, a task has no requirements, a run folder names no task, the
-manifest cannot be read, TypeScript is not installed, the compiler dies or reports an error without
+manifest or `judge.yaml` cannot be read, TypeScript is not installed, the compiler dies or reports an error without
 a file, the key is missing, or a model other than the judge answers. The folder names and the
 manifest are checked before anything is scored.
 
@@ -550,29 +550,84 @@ with an error and no diagnostic, it did not check the screens, and the run stops
 Three metrics need a reader, not a script. They are scored only with `--judge`, and each is judged
 per trial by one model.
 
-The judge is given, per trial:
+One file configures the judge, `judge.yaml`. It holds the model and every prompt:
 
-- the brief, and any image beside it;
-- every `*.tsx` of the trial, the custom components under `components/` included;
-- the reference material that its metric needs, named in the table below.
+```yaml
+model: claude-opus-5-5
+effort: medium
+max_tokens: 16000
 
-For `task_completion` the items are fixed: the judge gets the requirements of the task and returns
-one check per requirement, in order. A verdict with another number of checks is not applicable and
-is not stored. For the other two metrics the judge lists the items itself, because what recurs and
-what was built differ from trial to trial.
+preamble: |
+  You are grading one entry in a public benchmark of design tools. …
 
-The judge is not given a rendered screen. Every judgment is made from the source.
+closing: |
+  For evidence, name the file and the element or text that decides the item. …
+
+metrics:
+  task_completion:
+    failed_label: not met
+    applies_to: every_trial
+    items: requirements
+    reference: [pages_named_in_the_brief]
+    rubric: |
+      The <requirements> block lists what the brief asks for, one numbered requirement per line. …
+```
+
+| key | meaning |
+|---|---|
+| `model`, `effort`, `max_tokens` | the judge model and how it is called |
+| `preamble` | sent before every rubric: what the judge is looking at |
+| `closing` | sent after every rubric: what counts as evidence, and how strict to be |
+| `metrics.<id>` | one judged metric. The id is the name of its row in the report |
+| `rubric` | what an item is, and when an item passes |
+| `failed_label` | the label of a failed item in the details |
+| `applies_to` | which trials are judged. For any other trial the metric is not applicable, and the judge is not called |
+| `reference` | the blocks that the judge gets beyond the brief and the files |
+| `items` | where the items come from: `listed_by_the_judge`, the default, or `requirements` |
+
+The system prompt of a metric is the `preamble`, its `rubric`, and the `closing`, in that order.
+
+`applies_to` takes one of these values:
+
+| value | the trials that are judged |
+|---|---|
+| `every_trial` | all of them |
+| `trials_with_several_screens` | the trials with two or more screens |
+| `trials_with_self_built_parts` | the trials with a custom component, or with raw HTML on a screen |
+
+`reference` takes any of these values:
+
+| value | the block that the judge gets |
+|---|---|
+| `pages_named_in_the_brief` | `<reference_page>`: each page of the design system that the brief names in backticks, such as `series` |
+| `design_system_components` | `<design_system_components>`: every component of the design system with its one-line description |
+
+With `items: requirements` the items are fixed: the judge gets the lines of the task's
+`requirements.md` in a `<requirements>` block and returns one check per requirement, in order. A
+verdict with another number of checks is not applicable and is not stored, and a trial that
+produced no screen scores zero. `task_completion` is set this way. For the other two metrics the
+judge lists the items itself, because what recurs and what was built differ from trial to trial.
+
+Every judge also gets, per trial, a `<brief>` block, any image beside the brief, and one `<file>`
+block per `*.tsx` of the trial, the custom components under `components/` included. The judge is not
+given a rendered screen. Every judgment is made from the source.
+
+To change a prompt, edit `judge.yaml`. To add a judged metric, add an entry under `metrics`. Both
+need no code. A new `applies_to` rule or a new `reference` block is code, in
+`benchmark/scorers/judge_config.py`. A file with an unknown key or an unknown value stops the run,
+and the error names the key and the values it takes.
 
 For each metric the judge returns a list of checks: an item, whether it passed, and the evidence,
 which is the file and the element that decides it. `value = passed items / all items`. The details
-carry one line per failed item. A metric that has nothing to judge in a trial is not applicable
-there and makes no call.
+carry one line per failed item.
 
-| metric | an item is | it passes when | extra reference |
-|---|---|---|---|
-| `task_completion` | a line of the task's `requirements.md`: a screen, an element on a screen, a constraint | the code as written renders or does it, on whichever screen | the requirements, and any page of the design system that the brief names in backticks, such as `series` |
-| `cross_screen_consistency` | a decision that recurs on two or more screens: the chrome, how a kind of thing is presented, a custom component, a repeated name or price | every screen that makes the decision makes it the same way | none |
-| `novel_section_handling` | something that the system built itself: a custom component, or raw HTML that stands in for a section | no component of the design system does that job, and it uses the components of the design system for what they cover | every component of the design system with its one-line description |
+The repository ships three judged metrics:
+
+| metric | an item is | it passes when |
+|---|---|---|
+| `task_completion` | a line of the task's `requirements.md`: a screen, an element on a screen, a constraint | the code as written renders or does it, on whichever screen |
+| `cross_screen_consistency` | a decision that recurs on two or more screens: the chrome, how a kind of thing is presented, a custom component, a repeated name or price | every screen that makes the decision makes it the same way |
+| `novel_section_handling` | something that the system built itself: a custom component, or raw HTML that stands in for a section | no component of the design system does that job, and it uses the components of the design system for what they cover |
 
 `task_completion` asks whether the brief was answered. A refill brief builds on a page of the design
 system, and "keep its layout" cannot be judged without that page, so the judge is shown it. A
@@ -605,15 +660,16 @@ that answered, its token counts, and a hash of everything the judge was given:
 }
 ```
 
-A stored judgment is reused for as long as the brief, the files, the instructions, and the judge
-model are unchanged. Delete the file to have a trial judged again.
+A stored judgment is reused for as long as the brief, the files, the prompts, the model, and the
+effort are unchanged. An edit to one rubric in `judge.yaml` has that metric judged again, and no
+other. Delete a judgment file to have that trial judged again.
 
 Five rules keep the numbers comparable:
 
 - **One list of requirements per brief.** Every system is graded against the same lines of
   `requirements.md`, so two systems are never held to two different lists.
-- **One judge per comparison.** `report.json` records the judge as `judge_model`. A run stops if
-  another model answers, and there is no fallback to a second model.
+- **One judge per comparison.** `judge.yaml` names the model, and `report.json` records it as
+  `judge_model`. A run stops if another model answers, and there is no fallback to a second model.
 - **A judgment is kept, not re-asked.** The current models accept no sampling parameters, so the same
   question can get a different answer. The stored judgment is the answer of record.
 - **No verdict is not a zero.** A judge that declines or is cut off leaves the trial not applicable.
@@ -634,9 +690,10 @@ flowchart LR
         R[component_reuse] --- I[import_resolution] --- U[custom_components] --- C[page_contract] --- T[design_tokens] --- A[asset_correctness] --- K[compile_rate]
     end
     Tasks[("task set")] --> Judges
+    Config[("judge.yaml")] --> Judges
     Catalog --> Judges
     Screen --> Judges
-    subgraph Judges["JUDGES, with --judge"]
+    subgraph Judges["Judge, one per metric of judge.yaml, with --judge"]
         direction TB
         TC[task_completion] --- CS[cross_screen_consistency] --- NS[novel_section_handling]
     end
@@ -647,8 +704,8 @@ flowchart LR
 ```
 
 Each screen is parsed once. Six scripted scorers look at one screen at a time. `compile_rate` takes
-the whole list, because one `tsc` run over all screens takes seconds and a run per screen takes minutes. The
-judged metrics look at one trial at a time.
+the whole list, because one `tsc` run over every screen takes seconds and one run per screen takes
+minutes. The judged metrics look at one trial at a time.
 
 ```mermaid
 classDiagram
@@ -662,13 +719,10 @@ classDiagram
         +score_screen(screen, ds) Score
     }
     class Judge {
-        <<abstract>>
-        +instructions: str
-        +failed: str
-        +not_applicable(members, ds) str | None
-        +reference(task, ds) list
-        +expected_checks(task) int | None
+        +name: str
+        +score(screens, ds) Scores
     }
+    note for Judge "one instance per metric of judge.yaml"
     class Score {
         +value: float | None
         +details: list[str]
@@ -682,9 +736,6 @@ classDiagram
     ScreenScorer <|-- DesignTokensScorer
     ScreenScorer <|-- AssetCorrectnessScorer
     Scorer <|-- Judge
-    Judge <|-- TaskCompletionJudge
-    Judge <|-- CrossScreenConsistencyJudge
-    Judge <|-- NovelSectionHandlingJudge
     Scorer ..> Score
 ```
 
@@ -723,12 +774,11 @@ To add a scripted metric:
    fixture screen.
 5. Add the metric to the table and the sections under [Metrics](#metrics).
 
-To add a judged metric, subclass `Judge` and add the class to `JUDGES`. The class sets four things:
-the instructions that say what an item is and when it passes, the label of a failed item, when a
-trial gives it nothing to judge, and any reference material beyond the brief and the files.
+To add a judged metric, add an entry under `metrics` in `judge.yaml`. See
+[Judged metrics](#judged-metrics).
 
-A registry test fails on a scorer module that is in neither `SCORERS` nor `JUDGES`, on a duplicate
-name, and on a name that differs from its module name.
+A registry test fails on a scorer module that is not in `SCORERS`, on a duplicate name, and on a name
+that differs from its module name.
 
 ### Tests
 
@@ -739,9 +789,9 @@ imports through another alias, a screen that copied `Button.tsx` next to itself,
 every kind of asset reference. A small task set and a runs folder sit on top.
 
 Each scorer has a test that asserts both the value and the details. The tests run the real `tsc`, so
-they need `npm ci --omit=dev`. The tests of the judged metrics put a stand-in in place of the client,
-so they need no key and make no call. CI runs `ruff`, `pyright`, and `pytest` on every push and pull
-request.
+they need `npm ci --omit=dev`. The tests of the judged metrics read the shipped `judge.yaml` and put
+a stand-in in place of the client, so they need no key and make no call. CI runs `ruff`, `pyright`,
+and `pytest` on every push and pull request.
 
 ## Limits
 
@@ -756,7 +806,7 @@ request.
   (`gid_asset_…`) reads as "not in the asset list", even when its file is in the export.
 - **The asset files are not in git.** `asset-manager/files/` is 846 MB, with six videos over 50 MB
   each. No scorer reads it. A system that needs the pictures gets the folder separately.
-- **The design system ships without an `assets/` folder.** A path-based asset reference resolves
+- **The `assets/` folder of the design system is empty.** A path-based asset reference resolves
   to "not found".
 - **The rules name tools only Atonce has.** `rules/` mentions `ds_get_file` and
   `asset_manager_search_assets`. The output contract tells a system what to do instead.

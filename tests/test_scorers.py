@@ -6,13 +6,14 @@ from types import SimpleNamespace
 import pytest
 
 from benchmark.catalog import DesignSystem, asset_key
-from benchmark.scorers import JUDGES, SCORERS, Score, Scorer, compile_rate
+from benchmark.scorers import SCORERS, Score, Scorer, compile_rate
 from benchmark.scorers.asset_correctness import AssetCorrectnessScorer
 from benchmark.scorers.compile_rate import CompileRateScorer, compile_score
 from benchmark.scorers.component_reuse import ComponentReuseScorer
 from benchmark.scorers.custom_components import CustomComponentsScorer
 from benchmark.scorers.design_tokens import DesignTokensScorer
 from benchmark.scorers.import_resolution import ImportResolutionScorer
+from benchmark.scorers.judge import Judge
 from benchmark.scorers.page_contract import PageContractScorer
 from benchmark.screen import Screen, ScreenParser
 
@@ -150,8 +151,10 @@ def _concrete_scorers(base: type) -> list[type]:
 
 
 def test_every_scorer_is_registered_once_under_its_module_name():
-    registered = [type(scorer) for scorer in SCORERS] + list(JUDGES)
-    assert sorted(cls.__name__ for cls in _concrete_scorers(Scorer)) == sorted(cls.__name__ for cls in registered)
+    registered = [type(scorer) for scorer in SCORERS]
+    assert sorted(cls.__name__ for cls in _concrete_scorers(Scorer)) == sorted(
+        cls.__name__ for cls in [*registered, Judge]
+    )
     assert len({cls.name for cls in registered}) == len(registered)
     for cls in registered:
         assert cls.name == cls.__module__.rsplit(".", 1)[-1]
