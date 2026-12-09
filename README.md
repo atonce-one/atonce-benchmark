@@ -801,7 +801,7 @@ and `pytest` on every push and pull request.
   stand-in for the model. Read the first real judgments by hand before you publish a number.
 - **No run of a task is in the repository.** The repository ships no `runs/` folder and no report
   with a task table.
-- **The asset list knows no ids.** `assets.tsv` holds the 4205 files of the asset manager's export,
+- **The asset list knows no ids.** `assets.tsv` holds the 4192 files of the asset manager's export,
   each with its path as its name. The export carries no ids, so a picture written by id
   (`gid_asset_…`) reads as "not in the asset list", even when its file is in the export.
 - **The asset files are not in git.** `asset-manager/files/` is 846 MB, with six videos over 50 MB
