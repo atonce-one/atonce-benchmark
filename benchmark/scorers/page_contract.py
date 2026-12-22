@@ -19,14 +19,15 @@ class PageContractScorer(ScreenScorer):
         for tag in children:
             if tag != STICKY and ds.role(tag) != ROLE_SECTION:
                 details.append(f"<{tag}> is a direct child of the page but is not a section")
-        if screen.default_export or len(screen.named_exports) != 1:
+        # why: an artboard is markup and exports nothing, so the export rule is not one of its checks
+        if not screen.markup and (screen.default_export or len(screen.named_exports) != 1):
             details.append(
                 f"exports: {len(screen.named_exports)} named, default={screen.default_export}; one named export expected"
             )
         styled = [element for element in screen.elements if element.styled]
         if styled:
             details.append(f"inline style on {len(styled)} element(s), first at L{styled[0].line}")
-        total = FIXED_CHECKS + len(children)
+        total = FIXED_CHECKS - screen.markup + len(children)
         return Score(ratio(total - len(details), total), details)
 
 

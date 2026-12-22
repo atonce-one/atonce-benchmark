@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from benchmark.catalog import DesignSystem, asset_key
+from benchmark.markup import parse_screen
 from benchmark.scorers import SCORERS, Score, Scorer, compile_rate
 from benchmark.scorers.asset_correctness import AssetCorrectnessScorer
 from benchmark.scorers.compile_rate import CompileRateScorer, compile_score
@@ -16,6 +17,7 @@ from benchmark.scorers.import_resolution import ImportResolutionScorer
 from benchmark.scorers.judge import Judge
 from benchmark.scorers.page_contract import PageContractScorer
 from benchmark.screen import Screen, ScreenParser
+from tests.test_screen import ARTBOARD
 
 
 def test_imports_count_the_ones_the_design_system_resolves(good: Screen, bad: Screen, ds: DesignSystem):
@@ -261,3 +263,22 @@ def test_a_compiler_that_dies_stops_the_run(good: Screen, ds: DesignSystem, monk
     monkeypatch.setattr(compile_rate.subprocess, "run", _crashed)
     with pytest.raises(ValueError, match="exit code 134"):
         CompileRateScorer().score([good], ds)
+
+
+def test_an_artboard_is_scored_by_the_rules_that_apply_to_markup(ds: DesignSystem, tmp_path: Path):
+    path = tmp_path / "home.dc.html"
+    path.write_text(ARTBOARD)
+    screen = parse_screen(path, ScreenParser())
+
+    # no export rule: root, style, and the four children the design system has a role for
+    contract = PageContractScorer().score_screen(screen, ds)
+    assert contract.details == [
+        "<div> is a direct child of the page but is not a section",
+        "<Missing> is a direct child of the page but is not a section",
+        "inline style on 1 element(s), first at L13",
+    ]
+    assert contract.value == pytest.approx(3 / 6)
+    assert ComponentReuseScorer().score_screen(screen, ds).details == [
+        "custom component: 1", "design system: 3", "raw html: 2", "unknown: 1",
+    ]  # fmt: skip
+    assert CompileRateScorer().score([screen], ds)[path].value is None

@@ -6,6 +6,7 @@ from pathlib import Path
 from anthropic import Anthropic, AnthropicError
 
 from benchmark.catalog import COMPONENTS_DIR, DesignSystem, screen_paths
+from benchmark.markup import parse_screen
 from benchmark.report import (
     ScreenReport,
     Summary,
@@ -76,7 +77,7 @@ def run_score(
     config = None if judge_client is None else judge_config or load_judge_config()
     scorers = _scorers(tasks, screens_dir, target / JUDGMENTS_DIR, judge_client, config)
     parser = ScreenParser()
-    screens = [parser.parse(path) for path in screen_paths(screens_dir)]
+    screens = [parse_screen(path, parser) for path in screen_paths(screens_dir)]
     scores = {scorer.name: scorer.score(screens, ds) for scorer in scorers}
     reports = screen_reports(screens_dir, scores)
     if tasks is not None:

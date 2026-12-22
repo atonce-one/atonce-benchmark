@@ -25,6 +25,7 @@ FAIL = 0.0
 MISSING_MODULE = "TS2307"
 UNPLACED_ERROR = "error TS"
 DIAGNOSTIC_CODE = " TS"
+NOT_TYPESCRIPT = "a canvas artboard is markup, not TypeScript"
 NO_TYPESCRIPT = "compile_rate needs TypeScript next to the package: run `npm ci --omit=dev`"
 CANONICAL_ALIAS = "@ds/"
 COMPONENTS_TARGET = f"./{COMPONENTS_DIR}/*"
@@ -63,8 +64,11 @@ class CompileRateScorer(Scorer):
     name = "compile_rate"
 
     def score(self, screens: list[Screen], ds: DesignSystem) -> Scores:
+        # why: an artboard is markup, not TypeScript, so there is nothing for the compiler to check
+        markup: Scores = {screen.path: Score(None, [NOT_TYPESCRIPT]) for screen in screens if screen.markup}
+        screens = [screen for screen in screens if not screen.markup]
         if not screens:
-            return {}
+            return markup
         if not TSC_PATH.is_file():
             raise ValueError(NO_TYPESCRIPT)
         parser = ScreenParser()
@@ -89,7 +93,7 @@ class CompileRateScorer(Scorer):
                 f"tsc: {len(foreign)} file(s) no screen was charged for carry diagnostics: {', '.join(foreign[:5])}",
                 file=sys.stderr,
             )
-        return {
+        return markup | {
             screen.path: compile_score(
                 diagnostics.get(placed[screen.path], [])
                 + _inherited(diagnostics, placed[screen.path], own[screen.path]),

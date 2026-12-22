@@ -172,7 +172,7 @@ The benchmark reads a trial folder by these rules:
 
 | what | rule |
 |---|---|
-| screens | Every `*.tsx` outside a `components/` folder is a screen. Leave out the app shell, the router, and the entry file. |
+| screens | Every `*.tsx` and every `*.dc.html` outside a `components/` folder is a screen. Leave out the app shell, the router, and the entry file. |
 | custom components | Put them in `components/` beside the screens. A screen imports them by a relative path or through the alias it uses for the design system, such as `@/components/RetentionOfferCard`. If a source is missing, `compile_rate` and `custom_components` are not applicable for the screens that import it. |
 | design-system components | Import them through any alias that ends in `components/<Name>`, such as `@ds/components/Button` or `@/components/Button`. A copy of the component file with unchanged bytes also counts. |
 | assets | Write a URL from `assets.tsv` of the design system. A file under an `assets/` folder of the design system, by its path or as an unchanged copy, also counts. |
@@ -245,6 +245,7 @@ table are the same for every system. No command merges the reports.
 │       └── *.tsx                 23 root pages, the product's own screens
 │   └── ivi-ios-claude/           the Claude Design form of ivi-ios-3, built from it and complete on its own, assets included
 ├── skills/claude-design-adapter/ the skill and script that build that form from a base design system
+├── skills/claude-design-collect/ the skill and script that download a Claude Design canvas as a trial
 ├── tasks/<task>/brief.md         the task set: one brief per folder, its attachments beside it
 ├── tasks/<task>/requirements.md  what the brief asks for, one requirement per line
 ├── tasks/output-contract.md      the note every system gets before the brief
@@ -253,6 +254,7 @@ table are the same for every system. No command merges the reports.
 │   ├── cli.py                    `python -m benchmark score …`
 │   ├── catalog.py                DesignSystem: component descriptions and roles, CSS classes, file hashes
 │   ├── screen.py                 Screen: the tree-sitter parse of one TSX file
+│   ├── markup.py                 the same Screen, read from a Claude Design artboard
 │   ├── resolve.py                where each import lands
 │   ├── tasks.py                  Task, Manifest, and the `<task>/<trial>/` rule
 │   ├── report.py                 per-screen reports, aggregation, the Markdown tables
@@ -383,7 +385,7 @@ A per-screen file names the offenders with their line numbers:
 | `page_contract` | scripted | the share of the page rules that the screen keeps | never |
 | `design_tokens` | scripted | the share of class names that the compiled CSS of the design system knows | the screen has no class names |
 | `asset_correctness` | scripted | the share of asset references that are assets of the design system | the screen references no assets |
-| `compile_rate` | scripted | 1 when the screen passes the TypeScript check, 0 when it does not | the only errors come from a custom component whose source is missing |
+| `compile_rate` | scripted | 1 when the screen passes the TypeScript check, 0 when it does not | the only errors come from a custom component whose source is missing, or the screen is an artboard |
 | `task_completion` | judged | the share of the requirements of the brief that the trial meets | never |
 | `cross_screen_consistency` | judged | the share of recurring decisions that every screen of the trial makes the same way | the trial has one screen |
 | `novel_section_handling` | judged | the share of self-built sections that were needed and use the components of the design system | the trial built nothing of its own |
@@ -438,6 +440,29 @@ An import of a folder, such as `./components`, lands on its `index.ts` or `index
 A root page that imports `./components/Navbar`, a generated screen that imports
 `@ds/components/Navbar`, and an export from another system that imports `@/components/Navbar` all
 score the same. A system that copies `Button.tsx` into its project unchanged still gets credit for it.
+
+### A Claude Design artboard
+
+Claude Design writes no TSX. A screen of its canvas is an artboard, one `.dc.html` file of markup.
+`benchmark/markup.py` reads it into the same `Screen` as a `.tsx` file, so the scorers do not know
+the difference:
+
+| in the artboard | read as |
+|---|---|
+| `<x-import component-from-global-scope="Ivi.Button">` | the element `Button`, imported from `@ds/components/Button` |
+| `<dc-import name="Card">` | the element `Card`, a custom component: the file `Card.dc.html` beside the screen or under `components/` |
+| any other tag | raw HTML |
+| `<sc-for>`, `<sc-if>` | nothing: its children stand where it stands |
+| `<helmet>`, `<script>`, `<style>` | nothing |
+| the one `<div>`, `<main>` or `<section>` that holds the whole artboard | nothing: the canvas needs every artboard in one sized box, so the box is the canvas's frame. The page root is a fragment and its children are the box's |
+| `class="…"`, `class-name="…"` | class names; a name with a `{{slot}}` in it is left out |
+| any `style="…"`, on a tag or on an `x-import` | inline CSS |
+| an attribute value, a string of the `text/x-dc` script | a string; a value that is one `{{slot}}` is left out, and a slot inside a value is a hole |
+
+Two rules differ. An artboard exports nothing, so `page_contract` leaves the export check out:
+`value = passed / (2 + number of checked children)`. And `compile_rate` is not applicable.
+
+`skills/claude-design-collect/` downloads a canvas into a trial folder.
 
 ### component_reuse
 
@@ -768,7 +793,8 @@ classDiagram
 
 ### What the parser extracts
 
-`screen.py` walks the tree-sitter TSX tree once and keeps:
+`screen.py` walks the tree-sitter TSX tree once and keeps the fields below. `markup.py` fills the same
+fields from an artboard.
 
 | field | what it is | used by |
 |---|---|---|
@@ -823,7 +849,11 @@ and `pytest` on every push and pull request.
 ## Limits
 
 - **The benchmark reads source.** It does not render a screen, so it says nothing about pixels,
-  overflow, or how a screen looks. A system that exports HTML and no TSX cannot be scored.
+  overflow, or how a screen looks. It reads TSX, and the artboards of a Claude Design canvas. A
+  system that exports any other HTML cannot be scored.
+- **An artboard is scored on fewer rules.** `compile_rate` is not applicable, so nothing scripted
+  says whether a component was given props it accepts. A picture written as `/_blob/<id>` is not
+  checked.
 - **No judgment from a real model is in the repository.** The judged metrics are tested with a
   stand-in for the model. Read the first real judgments by hand before you publish a number.
 - **No run of a task is in the repository.** The repository ships no `runs/` folder and no report

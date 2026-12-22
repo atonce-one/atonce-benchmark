@@ -89,6 +89,8 @@ class Screen:
     default_export: bool
     strings: tuple[str, ...]
     image_sources: frozenset[str]
+    # a Claude Design artboard: it has no exports and is not TypeScript
+    markup: bool = False
 
     @property
     def name(self) -> str:
@@ -108,7 +110,7 @@ class ScreenParser:
         nodes = list(_walk(root))
         exports = [node for node in nodes if node.type == EXPORT_STATEMENT]
         page_root = _page_root(root, nodes, exports)
-        literals = [node for node in nodes if _is_literal(node)]
+        strings, pictures = _literals(nodes)
         return Screen(
             path=path,
             imports=tuple(_import(node) for node in nodes if node.type == IMPORT_STATEMENT or _is_reexport(node)),
@@ -117,9 +119,19 @@ class ScreenParser:
             root_children=tuple(_tag(child) for child in _direct_children(page_root)) if page_root else (),
             named_exports=tuple(name for node in exports for name in _exported_names(node)),
             default_export=any(_exports_default(node) for node in exports),
-            strings=tuple(_literal_text(node) for node in literals),
-            image_sources=frozenset(_literal_text(node) for node in literals if _holds_a_picture(node)),
+            strings=strings,
+            image_sources=pictures,
         )
+
+    def literals(self, source: bytes) -> tuple[tuple[str, ...], frozenset[str]]:
+        """The string literals of a script, and those held by a name that says picture."""
+        return _literals(list(_walk(self._parser.parse(source).root_node)))
+
+
+def _literals(nodes: list[Node]) -> tuple[tuple[str, ...], frozenset[str]]:
+    literals = [node for node in nodes if _is_literal(node)]
+    pictures = frozenset(_literal_text(node) for node in literals if _holds_a_picture(node))
+    return tuple(_literal_text(node) for node in literals), pictures
 
 
 def _walk(node: Node) -> Iterator[Node]:

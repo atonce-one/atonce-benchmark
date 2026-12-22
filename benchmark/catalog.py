@@ -13,6 +13,9 @@ ASSET_FILES_SEGMENT = "/files/"
 COMMENT = "#"
 COMPILED_CSS_PATH = "styles/build.css"
 TSX_SUFFIX = ".tsx"
+# a Claude Design artboard: markup that mounts components, read by benchmark/markup.py
+DC_SUFFIX = ".dc.html"
+SCREEN_SUFFIXES = (TSX_SUFFIX, DC_SUFFIX)
 ROLE_SECTION = "section"
 ROLE_PART = "part"
 ROLE_UNKNOWN = "unknown"
@@ -72,7 +75,8 @@ class DesignSystem:
 def screen_paths(screens_dir: Path) -> list[Path]:
     return sorted(
         path
-        for path in screens_dir.rglob(f"*{TSX_SUFFIX}")
+        for suffix in SCREEN_SUFFIXES
+        for path in screens_dir.rglob(f"*{suffix}")
         if COMPONENTS_DIR not in path.relative_to(screens_dir).parts
     )
 

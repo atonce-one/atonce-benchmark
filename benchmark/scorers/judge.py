@@ -8,7 +8,7 @@ from anthropic import Anthropic, transform_schema
 from anthropic.types import ImageBlockParam, Message
 from pydantic import BaseModel
 
-from benchmark.catalog import TSX_SUFFIX, DesignSystem
+from benchmark.catalog import SCREEN_SUFFIXES, DesignSystem
 from benchmark.scorers.base import Score, Scorer, Scores, ratio
 from benchmark.scorers.judge_config import (
     APPLIES_TO,
@@ -150,7 +150,7 @@ def _key(config: JudgeConfig, system: str, content: list[Block]) -> str:
 
 
 def _content(task: Task, trial_dir: Path, reference: list[Block]) -> list[Block]:
-    files = sorted(trial_dir.rglob(f"*{TSX_SUFFIX}"))
+    files = sorted(path for suffix in SCREEN_SUFFIXES for path in trial_dir.rglob(f"*{suffix}"))
     return [
         text_block(f"<brief>\n{task.prompt}\n</brief>"),
         *(_image(path) for path in task.attachments),
