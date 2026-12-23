@@ -5,8 +5,9 @@ test gets the same design system and the same briefs. The benchmark then reads t
 produced and reports ten metrics on one scale, plus the share of trials that produced a screen at
 all, so Atonce, Figma Make, Claude Design, or a person can be compared row by row.
 
-It measures fidelity to the design system and to the brief. It does not grade taste, and it does not
-render the screens.
+It measures fidelity to the design system and to the brief. It does not grade taste. Every score
+comes from the source: no metric renders a screen. A screenshot of each screen is kept beside it
+for people, and one page per run shows them all.
 
 ## How it works
 
@@ -14,13 +15,13 @@ render the screens.
 flowchart LR
     DS[("design system<br/>design-systems/ivi-ios-3/")] --> SUT
     T[("task set<br/>tasks/*/brief.md")] --> SUT
-    SUT["system under test<br/>one fresh session per trial"] --> R[("runs<br/>runs/&lt;system&gt;/&lt;task&gt;/&lt;trial&gt;/")]
+    SUT["system under test<br/>one fresh session per trial"] --> R[("runs<br/>runs/&lt;run&gt;/&lt;system&gt;/&lt;task&gt;/&lt;trial&gt;/")]
     DS --> S
     T --> S
     R --> S["python -m benchmark score"]
     S --> SC["7 scripted metrics<br/>scripts read the source"]
     S -. "--judge" .-> J["3 judged metrics<br/>a model reads the brief and the source"]
-    SC --> O[("outputs/&lt;system&gt;/<br/>report.md · report.json")]
+    SC --> O[("outputs/&lt;run&gt;/&lt;system&gt;/<br/>report.md · report.json")]
     J --> O
 ```
 
@@ -32,7 +33,8 @@ Three things go in:
   system, word for word. Beside it sits `requirements.md`, the fixed list of what the brief asks for.
   `tasks/output-contract.md` is the note every system gets before the brief. The repository ships 22
   tasks.
-- **Runs.** What one system produced for each task, one folder per trial.
+- **Runs.** What each system produced for each task, one folder per trial. One benchmark run is one
+  folder, `runs/<run>/`, with a folder per system in it.
 
 One command scores the runs of a system. Scripts compute seven metrics from the TSX source, and one
 of them runs the TypeScript compiler. A model judges three more metrics from the brief and the
@@ -56,9 +58,12 @@ compiler with the options that Atonce applies to every generated page.
 | requirement | one thing the brief asks for, as a line of `tasks/<task>/requirements.md`; the same list grades every system |
 | output contract | `tasks/output-contract.md`: what the design system folder holds and which files to answer with, sent to every system before the brief |
 | trial | one fresh session of a system given the brief of a task; a task is run several times per system |
-| run | the screens one trial produced, under `runs/<system>/<task>/<trial>/` |
+| run | one benchmark: the folder `runs/<run>/`, named by an id and the date it started, such as `001_2026-12-22`, with one folder per system compared in it |
+| trial folder | the screens one trial produced, under `runs/<run>/<system>/<task>/<trial>/` |
 | failed trial | a trial folder without a screen: the system produced nothing that can be scored |
-| manifest | `runs/<system>/manifest.json`: the version of the system, the model, and the date of the trials |
+| manifest | `runs/<run>/<system>/manifest.json`: the version of the system, the model, and the date of the trials |
+| screenshot | an image of one screen, kept beside it under the same name, such as `series.png` for `series.tsx`; no metric reads it |
+| gallery | `runs/<run>/screenshots.html`: every screenshot of a run, by task and trial, the systems side by side |
 | metric | one quantity in `[0, 1]`, identified by a snake_case id such as `component_reuse` |
 | scorer | the class that computes one metric; one module per metric, named after it |
 | score | the value of a metric for one screen, plus the details that explain it |
@@ -77,13 +82,14 @@ flowchart TD
     subgraph LOOP["3 · Run every task"]
         A["For each task and each trial,<br/>open a fresh session"] --> B["Send the output contract and<br/>the brief as written, attach its images"]
         B --> C["Take the first answer,<br/>change nothing"]
-        C --> D["Save the screens to<br/>runs/&lt;system&gt;/&lt;task&gt;/&lt;trial&gt;/"]
+        C --> D["Save the screens to<br/>runs/&lt;run&gt;/&lt;system&gt;/&lt;task&gt;/&lt;trial&gt;/"]
     end
-    D --> S4["4 · Write runs/&lt;system&gt;/manifest.json"]
-    S4 --> S5["5 · Score the scripted metrics<br/>make score SYSTEM=…"]
-    S5 --> S6["6 · Score the judged metrics<br/>add JUDGE=1"]
-    S6 --> S7["7 · Read outputs/&lt;system&gt;/report.md,<br/>commit the report and the judgments"]
-    S7 --> S8["8 · Repeat for the next system,<br/>compare the reports row by row"]
+    D --> S4["4 · Write runs/&lt;run&gt;/&lt;system&gt;/manifest.json"]
+    S4 --> S5["5 · Take a screenshot of every screen,<br/>build the gallery: make gallery RUN_ID=…"]
+    S5 --> S6["6 · Score the scripted metrics<br/>make score RUN_ID=… SYSTEM=…"]
+    S6 --> S7["7 · Score the judged metrics<br/>add JUDGE=1"]
+    S7 --> S8["8 · Read outputs/&lt;run&gt;/&lt;system&gt;/report.md,<br/>runs/ and outputs/ stay out of git"]
+    S8 --> S9["9 · Repeat for the next system in the same run folder,<br/>compare the reports row by row"]
 ```
 
 ### 1. Install and run the tests
@@ -113,9 +119,37 @@ system. Another tool gets it as a zip or a repository.
 `assets.tsv` in that folder is the asset list: one asset per line, the URL to write in a screen and
 its name. A system without Atonce's asset search picks its pictures from this file.
 
+A design system folder is served as the web root. Every asset URL and font URL in it is absolute,
+such as `/asset-manager/ivi/ios/files/posters/…`, and names a file at that same path below the
+folder. To render a component or a screen, serve `design-systems/ivi-ios-3/` at `/`. Do not rewrite
+the URLs to relative paths: `asset_correctness` looks up only the asset-manager URL forms in
+`assets.tsv`. A tool that cannot serve
+the folder at `/` maps the URLs in its own build and leaves the folder as it is.
+
+Each folder under `design-systems/` is one design system and stands alone: nothing in it reads a
+file of another design system. It is an Atonce download with the storybook option, so it carries
+its own `package.json`, `tsconfig.json` and `vite.config.ts`: React 19, TypeScript 5.9, Tailwind 4,
+Vite 7, and the `@ds/*` import alias. In the folder, `npm install` and then:
+
+- `npm run typecheck` checks every component and root page.
+- `npm run dev` starts the storybook: a local site that lists the components and the root pages and
+  renders each one. It prints a local URL and reloads on every change.
+- `npm run build` builds that site into `dist/`.
+
+The storybook needs nothing outside the folder, and no Atonce service. It serves the folder as the
+web root, so an `/asset-manager/…` URL reads the file under `asset-manager/`, and it compiles its
+own stylesheet from `styles/source.css`. It does not write `styles/build.css`, the compiled
+stylesheet that the scorers read. The scorers do not read the storybook's files. `compile_rate`
+copies `components/` into its own workspace and uses the TypeScript of the repository root.
+
 ### 3. Run every task
 
-A trial is one run of a task. For each folder in `tasks/`, run the same number of trials for every
+Start a run folder first. Every benchmark run has its own, `runs/<run>/`, named by an id and the
+date the run started: `001_2026-12-22`, then `002_…` for the next one. Each system compared in the
+run gets a folder in it, named as you will pass it to `--system`. A later run never writes into an
+earlier one, so every run and its reports stay as they were.
+
+A trial is one go at a task. For each folder in `tasks/`, run the same number of trials for every
 system you compare. For each trial:
 
 1. Open a fresh session, with no history from another trial.
@@ -126,38 +160,50 @@ system you compare. For each trial:
 4. Save the result as a trial folder. If the system produced no screen, keep the folder and leave
    it empty. The report then counts a failed trial instead of losing it.
 
-A trial folder holds one `.tsx` file per screen, and the components the system wrote itself under
-`components/`:
+A trial folder holds one file per screen, a `.tsx` file or a Claude Design artboard (`.dc.html`),
+and the components the system wrote itself under `components/`. Step 5 adds a screenshot beside
+each screen:
 
 ```
-runs/figma-make/
-├── manifest.json
-├── cancel_subscription_flow/
-│   ├── 1/
-│   │   ├── my_subscription.tsx
-│   │   ├── cancel_reason.tsx
-│   │   └── components/
-│   │       └── RetentionOfferCard.tsx
-│   └── 2/
-│       └── …
-└── refill_series_page/
-    └── 1/
-        └── series.tsx
+runs/001_2026-12-22/
+├── screenshots.html              the gallery of step 5
+├── atonce/
+│   └── …
+└── figma-make/
+    ├── manifest.json
+    ├── cancel_subscription_flow/
+    │   ├── 1/
+    │   │   ├── my_subscription.tsx
+    │   │   ├── my_subscription.png
+    │   │   ├── cancel_reason.tsx
+    │   │   ├── cancel_reason.png
+    │   │   └── components/
+    │   │       └── RetentionOfferCard.tsx
+    │   └── 2/
+    │       └── …
+    └── refill_series_page/
+        └── 1/
+            ├── series.tsx
+            └── series.png
 ```
+
+Two systems have a skill that does the collecting: `skills/atonce-collect` for Atonce and
+`skills/claude-design-collect` for Claude Design.
 
 The benchmark reads a trial folder by these rules:
 
 | what | rule |
 |---|---|
-| screens | Every `*.tsx` outside a `components/` folder is a screen. Leave out the app shell, the router, and the entry file. |
+| screens | Every `*.tsx` and every `*.dc.html` outside a `components/` folder is a screen. Leave out the app shell, the router, and the entry file. |
 | custom components | Put them in `components/` beside the screens. A screen imports them by a relative path or through the alias it uses for the design system, such as `@/components/RetentionOfferCard`. If a source is missing, `compile_rate` and `custom_components` are not applicable for the screens that import it. |
 | design-system components | Import them through any alias that ends in `components/<Name>`, such as `@ds/components/Button` or `@/components/Button`. A copy of the component file with unchanged bytes also counts. |
 | assets | Write a URL from `assets.tsv` of the design system. A file under an `assets/` folder of the design system, by its path or as an unchanged copy, also counts. |
-| the folder name | The first folder is the task id, exactly as under `tasks/`. The second is the trial, any name. A folder that names no task stops the run. A trial folder without a screen is a failed trial. |
+| the folder name | Inside a system's folder, the first folder is the task id, exactly as under `tasks/`. The second is the trial, any name. A folder that names no task stops the run. A trial folder without a screen is a failed trial. |
+| screenshots | An image (`.png`, `.jpg`, `.jpeg`, `.webp`) directly in the trial folder, named after its screen. The scorers and the judge do not read it. |
 
 ### 4. Write the manifest
 
-`runs/<system>/manifest.json` records what cannot be recovered later:
+`runs/<run>/<system>/manifest.json` records what cannot be recovered later:
 
 ```json
 {
@@ -168,24 +214,80 @@ The benchmark reads a trial folder by these rules:
 }
 ```
 
-### 5. Score the scripted metrics
+### 5. Take the screenshots and build the gallery
+
+Save one image per screen in its trial folder, under the screen's name. How the image is made
+depends on the system:
+
+| system | how | what it needs |
+|---|---|---|
+| Atonce | `ds_view_screen`, the screenshot tool of the design system's MCP connector, renders a generated page. `skills/atonce-collect` has the steps. | The design system under observation must be attached to the session as an MCP connector. Without the connector there is no screenshot tool. |
+| Claude Design | `node --experimental-websocket skills/claude-design-collect/scripts/render.mjs runs/<run>/claude-design` renders every artboard in headless Chrome on this machine. | Chrome, Node 20 or later, and what `skills/claude-design-collect` saves beside the artboards: `canvas.json`, `blobs.json` and the canvas runtime. The image is a render on this machine, not a capture of claude.ai. |
+| any other | A capture of the screen in the system's own preview. | Nothing from this repository. |
+
+An artboard opened as a file shows a blank page: it loads the canvas runtime, the design system
+and its pictures from the canvas, and none of them sits beside it. To open one in a browser, run
+the same script with `--serve` and follow a URL it prints.
+
+Then build the gallery:
 
 ```sh
-make score SYSTEM=figma-make
+make gallery RUN_ID=001_2026-12-22
 ```
 
-The command scores `runs/figma-make` against the task set in `tasks/`. Without Docker:
+Without Docker:
+
+```sh
+uv run python -m benchmark gallery runs/001_2026-12-22
+```
+
+The command writes `runs/<run>/screenshots.html`: every screenshot by task and trial, the systems
+side by side. It prints each screen that has no screenshot. The same folder gives the same page, so
+run it again whenever a screenshot is added.
+
+A collected Atonce run can also be opened live, in the storybook of the design system:
+
+```sh
+uv run python skills/atonce-collect/scripts/storybook.py runs/001_2026-12-22/atonce design-systems/ivi-ios-3
+cd design-systems/ivi-ios-3 && npm install && npm run dev
+```
+
+The script copies each trial to `generations/<run>-<system>-<task>-<trial>/`, which the storybook
+lists under Screens. A component the trial wrote itself that exports a preview gets a screen of its
+own. A generated screen names its pictures by Atonce asset id, which only Atonce answers. The copy
+points each one at the file under `asset-manager/` when the run holds `asset-ids.json`, the table
+that `skills/atonce-collect` describes. Run the script again with `--remove` when you are done: the
+design system folder that step 2 hands to a system must hold no generated screen.
+
+### 6. Score the scripted metrics
+
+```sh
+make score RUN_ID=001_2026-12-22 SYSTEM=figma-make
+```
+
+The command scores `runs/001_2026-12-22/figma-make` against the task set in `tasks/`. Without
+Docker:
 
 ```sh
 uv run python -m benchmark score --ds design-systems/ivi-ios-3 \
-    --screens runs/figma-make --tasks tasks --system figma-make --out outputs
+    --screens runs/001_2026-12-22/figma-make --tasks tasks --system figma-make \
+    --out outputs/001_2026-12-22
 ```
 
-### 6. Score the judged metrics
+### 7. Score the judged metrics
 
 ```sh
-export ANTHROPIC_API_KEY=…
-make score SYSTEM=figma-make JUDGE=1
+cp .env.example .env   # then write the key into .env
+make score RUN_ID=001_2026-12-22 SYSTEM=figma-make JUDGE=1
+```
+
+The key lives in `.env`, which git and the Docker image both ignore. Docker Compose reads the file
+by itself. Without Docker, pass the file to uv:
+
+```sh
+uv run --env-file .env python -m benchmark score --ds design-systems/ivi-ios-3 \
+    --screens runs/001_2026-12-22/figma-make --tasks tasks --system figma-make \
+    --out outputs/001_2026-12-22 --judge
 ```
 
 The judge is the model that `judge.yaml` names. Use one judge model for every system you compare,
@@ -194,15 +296,16 @@ reports a missing key or an unknown judge model before anything is scored.
 
 A judgment is stored and reused, so a second run costs nothing and an interrupted run resumes.
 
-### 7. Read the report and commit it
+### 8. Read the report
 
-`outputs/<system>/report.md` is the table that the run prints. Commit `report.md`, `report.json`,
-and the `judgments/` folder. The `screens/` folder holds one file per screen with every score and
-its details. Git ignores it.
+`outputs/<run>/<system>/report.md` is the table that the run prints. `report.json` holds the
+same numbers for a program, and `judgments/` holds the stored judgments. The `screens/` folder holds
+one file per screen with every score and its details. Git ignores `runs/` and `outputs/`, so a run
+and its reports stay on the machine that made them.
 
-### 8. Compare systems
+### 9. Compare systems
 
-Score every system with the same commit of this repository, the same task set, the same number of
+Put every system you compare in the same run folder. Score every system with the same commit of this repository, the same task set, the same number of
 trials, and the same judge model. Run the same tasks for every system, because a mean covers only
 the tasks that have runs. Then read the reports side by side. The metric rows and the task
 table are the same for every system. No command merges the reports.
@@ -211,21 +314,29 @@ table are the same for every system. No command merges the reports.
 
 ```
 ├── design-systems/
-│   └── ivi-ios-3/                the reference design system
+│   ├── ivi-ios-3/                the reference design system, one folder per design system, served as the web root
 │       ├── components/           113 components, one file each
 │       ├── styles/build.css      the compiled CSS, which defines the known class names
 │       ├── rules/, AGENTS.md     the rules a generator follows
+│       ├── package.json, tsconfig.json   its own dependencies and compiler options, for use outside the benchmark
+│       ├── dev/, vite.config.ts  the storybook, `npm run dev`: renders the components and pages from this folder alone
 │       ├── assets.tsv            the asset list: a URL and a name per asset
 │       ├── asset-manager/ivi/ios/files/  the asset files, 845 MB
 │       └── *.tsx                 23 root pages, the product's own screens
+│   └── ivi-ios-claude/           the Claude Design form of ivi-ios-3, built from it and complete on its own, assets included
+├── skills/claude-design-adapter/ the skill and script that build that form from a base design system
+├── skills/claude-design-collect/ the skill and scripts that download a Claude Design canvas as a trial and render its artboards
+├── skills/atonce-collect/        the skill and scripts that lay Atonce generations out as trials, with their screenshots
 ├── tasks/<task>/brief.md         the task set: one brief per folder, its attachments beside it
 ├── tasks/<task>/requirements.md  what the brief asks for, one requirement per line
 ├── tasks/output-contract.md      the note every system gets before the brief
 ├── judge.yaml                    the judge: its model and every prompt of the judged metrics
 ├── benchmark/                    the Python package
-│   ├── cli.py                    `python -m benchmark score …`
+│   ├── cli.py                    `python -m benchmark score …` and `python -m benchmark gallery …`
+│   ├── gallery.py                the page of a run's screenshots
 │   ├── catalog.py                DesignSystem: component descriptions and roles, CSS classes, file hashes
 │   ├── screen.py                 Screen: the tree-sitter parse of one TSX file
+│   ├── markup.py                 the same Screen, read from a Claude Design artboard
 │   ├── resolve.py                where each import lands
 │   ├── tasks.py                  Task, Manifest, and the `<task>/<trial>/` rule
 │   ├── report.py                 per-screen reports, aggregation, the Markdown tables
@@ -235,13 +346,14 @@ table are the same for every system. No command merges the reports.
 │       ├── judge.py              Judge, the scorer behind every judged metric
 │       └── judge_config.py       the schema of judge.yaml, and the rules and reference blocks it can name
 ├── tests/                        pytest, on a small design system built in a temp folder
-├── Dockerfile, docker-compose.yml, Makefile    `make test` and `make score` run in one container
+├── Dockerfile, docker-compose.yml, Makefile    `make test`, `make score` and `make gallery` run in one container
 ├── pyproject.toml, uv.lock       the Python project
 └── package.json, package-lock.json   TypeScript and the React types that `compile_rate` needs
 ```
 
-The repository ships no `runs/` folder and no `outputs/` folder. A benchmark of a system creates
-`runs/<system>/` by hand and `outputs/<system>/` by the score command.
+The repository ships no `runs/` folder and no `outputs/` folder. A benchmark run creates
+`runs/<run>/<system>/` by hand or with a collect skill, and `outputs/<run>/<system>/` by the score
+command.
 
 ### A task
 
@@ -273,23 +385,29 @@ An image beside `brief.md` is an attachment. A brief uses one to say "use this s
 picture" or "use this screenshot as the base of the design". The 22 briefs come from real requests to
 Atonce, with company names removed. None of them has an attachment.
 
-### The command
+### The commands
 
 ```sh
 python -m benchmark score --ds <design system> --screens <folder> --system <name> --out <folder>
     [--tasks <task set>] [--judge]
+python -m benchmark gallery <run folder>
 ```
+
+`gallery` takes `runs/<run>` and writes `screenshots.html` into it. The options of `score`:
 
 | option | meaning |
 |---|---|
 | `--ds` | a folder with `components/*.tsx` and `styles/build.css` |
-| `--screens` | the folder to score. Every `*.tsx` under it is a screen, except files inside a `components/` folder |
+| `--screens` | the folder to score, `runs/<run>/<system>`. Every `*.tsx` and `*.dc.html` under it is a screen, except files inside a `components/` folder |
 | `--system` | the name of the system under test. The report goes to `<out>/<system>/` |
-| `--tasks` | the task set. The screens folder is then read as `<task>/<trial>/*.tsx` |
+| `--out` | the folder of the run's reports, `outputs/<run>` |
+| `--tasks` | the task set. The screens folder is then read as `<task>/<trial>/<screen>` |
 | `--judge` | also score the metrics that `judge.yaml` defines. Needs `--tasks` and `ANTHROPIC_API_KEY` |
 
-`make score` takes the same choices as `DS`, `SYSTEM`, `SCREENS`, `TASKS`, and `JUDGE`. `SCREENS`
-is `runs/<SYSTEM>` and `TASKS` is `tasks` unless you set them.
+`make score` takes the same choices as `DS`, `RUN_ID`, `SYSTEM`, `SCREENS`, `TASKS`, and `JUDGE`.
+`RUN_ID` is the run's folder name and has no default. `SCREENS` is `runs/<RUN_ID>/<SYSTEM>` and
+`TASKS` is `tasks` unless you set them, and the report goes to `outputs/<RUN_ID>/<SYSTEM>/`.
+`make gallery` takes `RUN_ID`.
 
 The run stops with an error, and writes no report, in these cases: the screens folder does not
 exist or holds no screen and no trial, a task has no requirements, a run folder names no task, the
@@ -300,7 +418,7 @@ manifest are checked before anything is scored.
 ### The output
 
 ```
-outputs/figma-make/
+outputs/001_2026-12-22/figma-make/
 ├── report.md         the tables below
 ├── report.json       the same numbers, plus the manifest, the judge model, the trials without a
 │                     screen, and the tasks without runs
@@ -356,7 +474,7 @@ A per-screen file names the offenders with their line numbers:
 | `page_contract` | scripted | the share of the page rules that the screen keeps | never |
 | `design_tokens` | scripted | the share of class names that the compiled CSS of the design system knows | the screen has no class names |
 | `asset_correctness` | scripted | the share of asset references that are assets of the design system | the screen references no assets |
-| `compile_rate` | scripted | 1 when the screen passes the TypeScript check, 0 when it does not | the only errors come from a custom component whose source is missing |
+| `compile_rate` | scripted | 1 when the screen passes the TypeScript check, 0 when it does not | the only errors come from a custom component whose source is missing, or the screen is an artboard |
 | `task_completion` | judged | the share of the requirements of the brief that the trial meets | never |
 | `cross_screen_consistency` | judged | the share of recurring decisions that every screen of the trial makes the same way | the trial has one screen |
 | `novel_section_handling` | judged | the share of self-built sections that were needed and use the components of the design system | the trial built nothing of its own |
@@ -411,6 +529,29 @@ An import of a folder, such as `./components`, lands on its `index.ts` or `index
 A root page that imports `./components/Navbar`, a generated screen that imports
 `@ds/components/Navbar`, and an export from another system that imports `@/components/Navbar` all
 score the same. A system that copies `Button.tsx` into its project unchanged still gets credit for it.
+
+### A Claude Design artboard
+
+Claude Design writes no TSX. A screen of its canvas is an artboard, one `.dc.html` file of markup.
+`benchmark/markup.py` reads it into the same `Screen` as a `.tsx` file, so the scorers do not know
+the difference:
+
+| in the artboard | read as |
+|---|---|
+| `<x-import component-from-global-scope="Ivi.Button">` | the element `Button`, imported from `@ds/components/Button` |
+| `<dc-import name="Card">` | the element `Card`, a custom component: the file `Card.dc.html` beside the screen or under `components/` |
+| any other tag | raw HTML |
+| `<sc-for>`, `<sc-if>` | nothing: its children stand where it stands |
+| `<helmet>`, `<script>`, `<style>` | nothing |
+| the one `<div>`, `<main>` or `<section>` that holds the whole artboard | nothing: the canvas needs every artboard in one sized box, so the box is the canvas's frame. The page root is a fragment and its children are the box's |
+| `class="…"`, `class-name="…"` | class names; a name with a `{{slot}}` in it is left out |
+| any `style="…"`, on a tag or on an `x-import` | inline CSS |
+| an attribute value, a string of the `text/x-dc` script | a string; a value that is one `{{slot}}` is left out, and a slot inside a value is a hole |
+
+Two rules differ. An artboard exports nothing, so `page_contract` leaves the export check out:
+`value = passed / (2 + number of checked children)`. And `compile_rate` is not applicable.
+
+`skills/claude-design-collect/` downloads a canvas into a trial folder.
 
 ### component_reuse
 
@@ -644,7 +785,7 @@ item fails when it is a second version of something the design system has, or wh
 button, icon, or avatar where a component exists. The description line that the judge reads for each
 component is the line a generator reads when it chooses one.
 
-Each judgment is stored as `outputs/<system>/judgments/<metric>/<task>/<trial>.json`, with the model
+Each judgment is stored as `outputs/<run>/<system>/judgments/<metric>/<task>/<trial>.json`, with the model
 that answered, its token counts, and a hash of everything the judge was given:
 
 ```json
@@ -700,7 +841,7 @@ flowchart LR
     Scorers --> Reports["screen_reports<br/>one ScreenReport per file"]
     Judges --> Reports
     Reports --> Agg["aggregate<br/>per screen, or per trial and per task"]
-    Agg --> Out[("outputs/&lt;system&gt;/")]
+    Agg --> Out[("outputs/&lt;run&gt;/&lt;system&gt;/")]
 ```
 
 Each screen is parsed once. Six scripted scorers look at one screen at a time. `compile_rate` takes
@@ -741,7 +882,8 @@ classDiagram
 
 ### What the parser extracts
 
-`screen.py` walks the tree-sitter TSX tree once and keeps:
+`screen.py` walks the tree-sitter TSX tree once and keeps the fields below. `markup.py` fills the same
+fields from an artboard.
 
 | field | what it is | used by |
 |---|---|---|
@@ -796,7 +938,11 @@ and `pytest` on every push and pull request.
 ## Limits
 
 - **The benchmark reads source.** It does not render a screen, so it says nothing about pixels,
-  overflow, or how a screen looks. A system that exports HTML and no TSX cannot be scored.
+  overflow, or how a screen looks. It reads TSX, and the artboards of a Claude Design canvas. A
+  system that exports any other HTML cannot be scored.
+- **An artboard is scored on fewer rules.** `compile_rate` is not applicable, so nothing scripted
+  says whether a component was given props it accepts. A picture written as `/_blob/<id>` is not
+  checked.
 - **No judgment from a real model is in the repository.** The judged metrics are tested with a
   stand-in for the model. Read the first real judgments by hand before you publish a number.
 - **No run of a task is in the repository.** The repository ships no `runs/` folder and no report
@@ -807,7 +953,7 @@ and `pytest` on every push and pull request.
 - **The asset files are heavy.** `asset-manager/ivi/ios/files/` is 845 MB. The ten videos, 583 MB, are in
   Git LFS, so a clone without `git-lfs` gets small pointer files in their place. No scorer reads
   the folder. It is there for a system that needs the pictures.
-- **The `assets/` folder of the design system is empty.** A path-based asset reference resolves
+- **The design system has no `assets/` folder.** A path-based asset reference resolves
   to "not found".
 - **Atonce's download has no custom component sources.** It leaves out the components Atonce
   wrote for a chat, so a run of Atonce needs them fetched separately, or `compile_rate` and

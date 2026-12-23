@@ -1,0 +1,1135 @@
+{
+  "note": "One single-colour icon per club. Watermark removed, fills set to #111111. Club trademarks, local use.",
+  "origin": "https://github.com/FCLOGO/fclogo.top/tree/main/src/data/logos",
+  "count": 188,
+  "logos": [
+    {
+      "club": "AC Milan",
+      "file": "ac-milan.svg",
+      "source": "src/data/logos/FIGC/clubs/013_AC Milan/svg/AC-Milan-v2009-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "AD Ceuta FC",
+      "file": "ad-ceuta-fc.svg",
+      "source": "src/data/logos/RFEF/clubs/046_AD Ceuta FC/svg/AD-Ceuta-FC-v2013-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Alavés",
+      "file": "alaves.svg",
+      "source": "src/data/logos/RFEF/clubs/005_Alavés/svg/Deportivo-Alaves-v2020-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Albacete",
+      "file": "albacete.svg",
+      "source": "src/data/logos/RFEF/clubs/022_Albacete/svg/Albacete-Balompie-v2009-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Aldosivi",
+      "file": "aldosivi.svg",
+      "source": "src/data/logos/AFA/clubs/003_Aldosivi/svg/Club-Atletico-Aldosivi-v0000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Almería",
+      "file": "almeria.svg",
+      "source": "src/data/logos/RFEF/clubs/023_Almería/svg/UD-Almeria-v2015-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Angers",
+      "file": "angers.svg",
+      "source": "src/data/logos/FFF/clubs/002_Angers/svg/Angers-SCO-v2021-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Argentinos Juniors",
+      "file": "argentinos-juniors.svg",
+      "source": "src/data/logos/AFA/clubs/004_Argentinos Juniors/svg/Argentinos-Juniors-v2010-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Arminia Bielefeld",
+      "file": "arminia-bielefeld.svg",
+      "source": "src/data/logos/DFB/clubs/037_Arminia Bielefeld/svg/Arminia-Bielefeld-v2021-mono.svg",
+      "shapes": 13
+    },
+    {
+      "club": "Arsenal",
+      "file": "arsenal.svg",
+      "source": "src/data/logos/theFA/clubs/003_Arsenal/svg/Arsenal-FC-v2002-graph.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Aston Villa",
+      "file": "aston-villa.svg",
+      "source": "src/data/logos/theFA/clubs/005_Aston Villa/svg/Aston-Villa-Football-Club-v2024-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Atalanta",
+      "file": "atalanta.svg",
+      "source": "src/data/logos/FIGC/clubs/003_Atalanta/svg/Atalanta-BC-v1993-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Athletic Bilbao",
+      "file": "athletic-bilbao.svg",
+      "source": "src/data/logos/RFEF/clubs/004_Athletic Bilbao/svg/Athletic-Club-Bilbao-v2008-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Atletico Madrid",
+      "file": "atletico-madrid.svg",
+      "source": "src/data/logos/RFEF/clubs/002_Atletico Madrid/svg/Atletico-Madrid-v2024-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Atlético Tucumán",
+      "file": "atletico-tucuman.svg",
+      "source": "src/data/logos/AFA/clubs/005_Atlético Tucumán/svg/Club-Atletico-Tucuman-v2017-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Augsburg",
+      "file": "augsburg.svg",
+      "source": "src/data/logos/DFB/clubs/003_Augsburg/svg/FC-Augsburg-v2002-mono.svg",
+      "shapes": 59
+    },
+    {
+      "club": "Auxerre",
+      "file": "auxerre.svg",
+      "source": "src/data/logos/FFF/clubs/003_Auxerre/svg/AJ-Auxerre-v2006-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Banfield",
+      "file": "banfield.svg",
+      "source": "src/data/logos/AFA/clubs/006_Banfield/svg/Club-Atletico-Banfield-v0000-mono.svg",
+      "shapes": 6
+    },
+    {
+      "club": "Barcelona",
+      "file": "barcelona.svg",
+      "source": "src/data/logos/RFEF/clubs/006_Barcelona/svg/FC-Barcelona-v2002-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Barracas Central",
+      "file": "barracas-central.svg",
+      "source": "src/data/logos/AFA/clubs/007_Barracas Central/svg/Barracas-Central-v0000-mono.svg",
+      "shapes": 6
+    },
+    {
+      "club": "Bayern Munich",
+      "file": "bayern-munich.svg",
+      "source": "src/data/logos/DFB/clubs/001_Bayern Munich/svg/FC-Bayern-Munchen-v2024-mono.svg",
+      "shapes": 10
+    },
+    {
+      "club": "Belgrano",
+      "file": "belgrano.svg",
+      "source": "src/data/logos/AFA/clubs/008_Belgrano/svg/Club-Atletico-Belgrano-v2010-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Benfica",
+      "file": "benfica.svg",
+      "source": "src/data/logos/FPF/clubs/001_Benfica/svg/Sport-Lisboa-e-Benfica-v1999-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Boca Juniors",
+      "file": "boca-juniors.svg",
+      "source": "src/data/logos/AFA/clubs/001_Boca Juniors/svg/Club-Atletico-Boca-Juniors-v1996-70-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Bochum",
+      "file": "bochum.svg",
+      "source": "src/data/logos/DFB/clubs/016_Bochum/svg/VfL-Bochum-v2000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Bologna",
+      "file": "bologna.svg",
+      "source": "src/data/logos/FIGC/clubs/004_Bologna/svg/Bologna-FC-v2018-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Botafogo",
+      "file": "botafogo.svg",
+      "source": "src/data/logos/CBF/clubs/001_Botafogo/svg/Botafogo-de-Futebol-e-Regatas-v1942-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Bournemouth",
+      "file": "bournemouth.svg",
+      "source": "src/data/logos/theFA/clubs/006_Bournemouth/svg/AFC-Bournemouth-v2013-mono.svg",
+      "shapes": 8
+    },
+    {
+      "club": "Bremen",
+      "file": "bremen.svg",
+      "source": "src/data/logos/DFB/clubs/010_Bremen/svg/SV-Werder-Bremen-v1981-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Brentford",
+      "file": "brentford.svg",
+      "source": "src/data/logos/theFA/clubs/007_Brentford/svg/Brentford-Football-Club-v2017-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Brestois",
+      "file": "brestois.svg",
+      "source": "src/data/logos/FFF/clubs/004_Brestois/svg/Stade-Brestois-29-v2010-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Brighton",
+      "file": "brighton.svg",
+      "source": "src/data/logos/theFA/clubs/008_Brighton/svg/Brighton-Hove-Albion-v2011-mono.svg",
+      "shapes": 23
+    },
+    {
+      "club": "Burgos",
+      "file": "burgos.svg",
+      "source": "src/data/logos/RFEF/clubs/024_Burgos/svg/Burgos-CF-v1994-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Burnley",
+      "file": "burnley.svg",
+      "source": "src/data/logos/theFA/clubs/022_Burnley/svg/Burnley-FC-v2023-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Cádiz",
+      "file": "cadiz.svg",
+      "source": "src/data/logos/RFEF/clubs/025_Cádiz/svg/Cadiz-CF-v2009-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Cagliari",
+      "file": "cagliari.svg",
+      "source": "src/data/logos/FIGC/clubs/005_Cagliari/svg/Cagliari-Calcio-v2015-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Cartagena",
+      "file": "cartagena.svg",
+      "source": "src/data/logos/RFEF/clubs/026_Cartagena/svg/FC-Cartagena-v2003-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Castellón",
+      "file": "castellon.svg",
+      "source": "src/data/logos/RFEF/clubs/027_Castellón/svg/CD-Castellon-v2015-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Celta",
+      "file": "celta.svg",
+      "source": "src/data/logos/RFEF/clubs/007_Celta/svg/RC-Celta-de-Vigo-v2010-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Central Córdoba",
+      "file": "central-cordoba.svg",
+      "source": "src/data/logos/AFA/clubs/009_Central Córdoba/svg/Club-Atletico-Central-Cordoba-v2018-graph.svg",
+      "shapes": 8
+    },
+    {
+      "club": "Chelsea",
+      "file": "chelsea.svg",
+      "source": "src/data/logos/theFA/clubs/001_Chelsea/svg/Chelsea-FC-v2006-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Colón",
+      "file": "colon.svg",
+      "source": "src/data/logos/AFA/clubs/031_Colón/svg/Club-Atletico-Colon-v0000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Como",
+      "file": "como.svg",
+      "source": "src/data/logos/FIGC/clubs/006_Como/svg/Como-1907-v2019-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Córdoba",
+      "file": "cordoba.svg",
+      "source": "src/data/logos/RFEF/clubs/028_Córdoba/svg/Cordoba-CF-v2012-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Cremonese",
+      "file": "cremonese.svg",
+      "source": "src/data/logos/FIGC/clubs/023_Cremonese/svg/US-Cremonese-v1997-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Crystal Palace",
+      "file": "crystal-palace.svg",
+      "source": "src/data/logos/theFA/clubs/009_Crystal Palace/svg/Crystal-Palace-Football-Club-v2022-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Cultural Leonesa",
+      "file": "cultural-leonesa.svg",
+      "source": "src/data/logos/RFEF/clubs/045_Cultural Leonesa/svg/Cultural-Leonesa-v2018-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Darmstadt",
+      "file": "darmstadt.svg",
+      "source": "src/data/logos/DFB/clubs/020_Darmstadt/svg/SV-Darmstadt-98-v2015-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Defensa y Justicia",
+      "file": "defensa-y-justicia.svg",
+      "source": "src/data/logos/AFA/clubs/010_Defensa y Justicia/svg/Defensa-y-Justicia-v0000-mono.svg",
+      "shapes": 6
+    },
+    {
+      "club": "Deportivo Riestra",
+      "file": "deportivo-riestra.svg",
+      "source": "src/data/logos/AFA/clubs/011_Deportivo Riestra/svg/Deportivo-Riestra-v0000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Dortmund",
+      "file": "dortmund.svg",
+      "source": "src/data/logos/DFB/clubs/002_Dortmund/svg/Borussia-Dortmund-v1993-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Düsseldorf",
+      "file": "dusseldorf.svg",
+      "source": "src/data/logos/DFB/clubs/021_Düsseldorf/svg/Fortuna-Dusseldorf-v0000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Dynamo Dresden",
+      "file": "dynamo-dresden.svg",
+      "source": "src/data/logos/DFB/clubs/038_Dynamo Dresden/svg/Dynamo-Dresden-v2011-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Éibar",
+      "file": "eibar.svg",
+      "source": "src/data/logos/RFEF/clubs/042_Éibar/svg/SD-Eibar-v2015-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Eintracht",
+      "file": "eintracht.svg",
+      "source": "src/data/logos/DFB/clubs/033_Eintracht/svg/Eintracht-Braunschweig-v2012-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Elche",
+      "file": "elche.svg",
+      "source": "src/data/logos/RFEF/clubs/030_Elche/svg/Elche-CF-v2012-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Eldense",
+      "file": "eldense.svg",
+      "source": "src/data/logos/RFEF/clubs/031_Eldense/svg/CD-Eldense-v2013-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Elversberg",
+      "file": "elversberg.svg",
+      "source": "src/data/logos/DFB/clubs/029_Elversberg/svg/SV-Elversberg-v2021-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Empoli",
+      "file": "empoli.svg",
+      "source": "src/data/logos/FIGC/clubs/007_Empoli/svg/Empoli-FC-v2021-mono.svg",
+      "shapes": 16
+    },
+    {
+      "club": "Espanyol",
+      "file": "espanyol.svg",
+      "source": "src/data/logos/RFEF/clubs/009_Espanyol/svg/RCD-Espanyol-v2005-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Estudiantes",
+      "file": "estudiantes.svg",
+      "source": "src/data/logos/AFA/clubs/012_Estudiantes/svg/Club-Estudiantes-de-La-Plata-v0000-mono.svg",
+      "shapes": 6
+    },
+    {
+      "club": "Everton",
+      "file": "everton.svg",
+      "source": "src/data/logos/theFA/clubs/010_Everton/svg/Everton-Football-Club-v2014-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "FC Andorra",
+      "file": "fc-andorra.svg",
+      "source": "src/data/logos/RFEF/clubs/044_FC Andorra/svg/FC-Andorra-v2021-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "FC Lorient",
+      "file": "fc-lorient.svg",
+      "source": "src/data/logos/FFF/clubs/019_FC Lorient/svg/FC-Lorient-v2010-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "FC Metz",
+      "file": "fc-metz.svg",
+      "source": "src/data/logos/FFF/clubs/021_FC Metz/svg/FC-Metz-v2021.svg",
+      "shapes": 2
+    },
+    {
+      "club": "Ferrol",
+      "file": "ferrol.svg",
+      "source": "src/data/logos/RFEF/clubs/037_Ferrol/svg/Racing-de-Ferrol-v2016-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Fiorentina",
+      "file": "fiorentina.svg",
+      "source": "src/data/logos/FIGC/clubs/008_Fiorentina/svg/ACF-Fiorentina-v2022-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Flamengo",
+      "file": "flamengo.svg",
+      "source": "src/data/logos/CBF/clubs/002_Flamengo/svg/Clube-de-Regatas-do-Flamengo-v2018-graph.svg",
+      "shapes": 2
+    },
+    {
+      "club": "Fluminense",
+      "file": "fluminense.svg",
+      "source": "src/data/logos/CBF/clubs/003_Fluminense/svg/Fluminense-Football-Club-v2015-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Frankfurt",
+      "file": "frankfurt.svg",
+      "source": "src/data/logos/DFB/clubs/007_Frankfurt/svg/Eintracht-Frankfurt-v1998-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Freiburg",
+      "file": "freiburg.svg",
+      "source": "src/data/logos/DFB/clubs/011_Freiburg/svg/SC-Freiburg-v2008-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Fulham",
+      "file": "fulham.svg",
+      "source": "src/data/logos/theFA/clubs/011_Fulham/svg/Fulham-Football-Club-v2001-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Genoa",
+      "file": "genoa.svg",
+      "source": "src/data/logos/FIGC/clubs/009_Genoa/svg/Genoa-CFC-v2022-mono.svg",
+      "shapes": 4
+    },
+    {
+      "club": "Getafe",
+      "file": "getafe.svg",
+      "source": "src/data/logos/RFEF/clubs/012_Getafe/svg/Getafe-Club-de-Futbol-v2011-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Gijón",
+      "file": "gijon.svg",
+      "source": "src/data/logos/RFEF/clubs/040_Gijón/svg/Real-Sporting-de-Gijon-v2000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Gimnasia LP",
+      "file": "gimnasia-lp.svg",
+      "source": "src/data/logos/AFA/clubs/013_Gimnasia LP/svg/Club-de-Gimnasia-y-Esgrima-La-Plata-v0000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Girona",
+      "file": "girona.svg",
+      "source": "src/data/logos/RFEF/clubs/008_Girona/svg/Girona-Futbol-Club-v2021-mono.svg",
+      "shapes": 25
+    },
+    {
+      "club": "Godoy Cruz",
+      "file": "godoy-cruz.svg",
+      "source": "src/data/logos/AFA/clubs/014_Godoy Cruz/svg/Club-Deportivo-Godoy-Cruz-v0000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Granada",
+      "file": "granada.svg",
+      "source": "src/data/logos/RFEF/clubs/032_Granada/svg/Granada-CF-v2023-mono.svg",
+      "shapes": 3
+    },
+    {
+      "club": "Greuther",
+      "file": "greuther.svg",
+      "source": "src/data/logos/DFB/clubs/026_Greuther/svg/SpVgg-Greuther-Furth-v2017-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Hamburger",
+      "file": "hamburger.svg",
+      "source": "src/data/logos/DFB/clubs/022_Hamburger/svg/Hamburger-SV-v1978-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Hannover",
+      "file": "hannover.svg",
+      "source": "src/data/logos/DFB/clubs/024_Hannover/svg/Hannover-96-v2007-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Heidenheim",
+      "file": "heidenheim.svg",
+      "source": "src/data/logos/DFB/clubs/009_Heidenheim/svg/FC-Heidenheim-v2007-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Hertha",
+      "file": "hertha.svg",
+      "source": "src/data/logos/DFB/clubs/027_Hertha/svg/Hertha-BSC-v2012-mono.svg",
+      "shapes": 10
+    },
+    {
+      "club": "Hoffenheim",
+      "file": "hoffenheim.svg",
+      "source": "src/data/logos/DFB/clubs/008_Hoffenheim/svg/TSG-Hoffenheim-v2014-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Holstein Kiel",
+      "file": "holstein-kiel.svg",
+      "source": "src/data/logos/DFB/clubs/018_Holstein Kiel/svg/Holstein-Kiel-v0000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Huesca",
+      "file": "huesca.svg",
+      "source": "src/data/logos/RFEF/clubs/033_Huesca/svg/SD-Huesca-v2024-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Huracán",
+      "file": "huracan.svg",
+      "source": "src/data/logos/AFA/clubs/015_Huracán/svg/Club-Atletico-Huracan-v2011-mono.svg",
+      "shapes": 2
+    },
+    {
+      "club": "Independiente Rivadavia",
+      "file": "independiente-rivadavia.svg",
+      "source": "src/data/logos/AFA/clubs/017_Independiente Rivadavia/svg/Club-Sportivo-Independiente-Rivadavia-v0000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Independiente",
+      "file": "independiente.svg",
+      "source": "src/data/logos/AFA/clubs/016_Independiente/svg/Club-Atletico-Independiente-v1987-mono.svg",
+      "shapes": 2
+    },
+    {
+      "club": "Instituto",
+      "file": "instituto.svg",
+      "source": "src/data/logos/AFA/clubs/018_Instituto/svg/Instituto-Atletico-Central-Cordoba-v0000-mono.svg",
+      "shapes": 12
+    },
+    {
+      "club": "Intel Milan",
+      "file": "intel-milan.svg",
+      "source": "src/data/logos/FIGC/clubs/002_Intel Milan/svg/FC-Inter-Milan-v2021-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Ipswich",
+      "file": "ipswich.svg",
+      "source": "src/data/logos/theFA/clubs/012_Ipswich/svg/Ipswich-Town-Football-Club-v1995-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Jahn Regensburg",
+      "file": "jahn-regensburg.svg",
+      "source": "src/data/logos/DFB/clubs/035_Jahn Regensburg/svg/SSV-Jahn-Regensburg-v2014-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Juventus",
+      "file": "juventus.svg",
+      "source": "src/data/logos/FIGC/clubs/001_Juventus/svg/Juventus-FC-v2017.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Kaiserslautern",
+      "file": "kaiserslautern.svg",
+      "source": "src/data/logos/DFB/clubs/031_Kaiserslautern/svg/1-FC-Kaiserslautern-v2012-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Karlsruher",
+      "file": "karlsruher.svg",
+      "source": "src/data/logos/DFB/clubs/023_Karlsruher/svg/Karlsruher-SC-v2005-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Köln",
+      "file": "koln.svg",
+      "source": "src/data/logos/DFB/clubs/019_Köln/svg/FC-Koln-v1993-mono.svg",
+      "shapes": 21
+    },
+    {
+      "club": "LaCoruna",
+      "file": "lacoruna.svg",
+      "source": "src/data/logos/RFEF/clubs/029_LaCoruna /svg/Deportivo-de-La-Coruna-v2000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Lanús",
+      "file": "lanus.svg",
+      "source": "src/data/logos/AFA/clubs/019_Lanús/svg/Club-Atletico-Lanus-v2017-mono.svg",
+      "shapes": 2
+    },
+    {
+      "club": "Las Palmas",
+      "file": "las-palmas.svg",
+      "source": "src/data/logos/RFEF/clubs/010_Las Palmas/svg/UD-Las-Palmas-v2011-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Lazio",
+      "file": "lazio.svg",
+      "source": "src/data/logos/FIGC/clubs/011_Lazio/svg/SS-Lazio-v1993-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Le Havre",
+      "file": "le-havre.svg",
+      "source": "src/data/logos/FFF/clubs/005_Le Havre/svg/Le-Havre-AC-v2012-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Lecce",
+      "file": "lecce.svg",
+      "source": "src/data/logos/FIGC/clubs/012_Lecce/svg/US-Lecce-v2001-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Leeds United",
+      "file": "leeds-united.svg",
+      "source": "src/data/logos/theFA/clubs/021_Leeds United/svg/Leeds-United-v2002-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Leganés",
+      "file": "leganes.svg",
+      "source": "src/data/logos/RFEF/clubs/011_Leganés/svg/Club-Deportivo-Leganes-v2014-mono.svg",
+      "shapes": 72
+    },
+    {
+      "club": "Leicester",
+      "file": "leicester.svg",
+      "source": "src/data/logos/theFA/clubs/013_Leicester/svg/Leicester-City-Football-Club-v2010-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Leipzig",
+      "file": "leipzig.svg",
+      "source": "src/data/logos/DFB/clubs/006_Leipzig/svg/RB-Leipzig-v2020-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Lens",
+      "file": "lens.svg",
+      "source": "src/data/logos/FFF/clubs/006_Lens/svg/Racing-Club-de-Lens-v2014-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Levante",
+      "file": "levante.svg",
+      "source": "src/data/logos/RFEF/clubs/034_Levante/svg/Levante-UD-v2010-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Leverkusen",
+      "file": "leverkusen.svg",
+      "source": "src/data/logos/DFB/clubs/004_Leverkusen/svg/Bayer-04-Leverkusen-v2006-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Lille",
+      "file": "lille.svg",
+      "source": "src/data/logos/FFF/clubs/007_Lille/svg/LOSC-Lille-v2018-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Liverpool",
+      "file": "liverpool.svg",
+      "source": "src/data/logos/theFA/clubs/004_Liverpool/svg/Liverpool-Football-Club-v2024-minor.svg",
+      "shapes": 7
+    },
+    {
+      "club": "Lyon",
+      "file": "lyon.svg",
+      "source": "src/data/logos/FFF/clubs/008_Lyon/svg/Olympique-lyonnais-v2022-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Magdeburg",
+      "file": "magdeburg.svg",
+      "source": "src/data/logos/DFB/clubs/032_Magdeburg/svg/1-FC-Magdeburg-v0000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Mainz",
+      "file": "mainz.svg",
+      "source": "src/data/logos/DFB/clubs/013_Mainz/svg/FSV-Mainz-v2018-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Malaga",
+      "file": "malaga.svg",
+      "source": "src/data/logos/RFEF/clubs/035_Malaga/svg/Malaga-CF-v2011-mono.svg",
+      "shapes": 55
+    },
+    {
+      "club": "Mallorca",
+      "file": "mallorca.svg",
+      "source": "src/data/logos/RFEF/clubs/013_Mallorca/svg/Real-Club-Deportivo-Mallorca-v1996-mono.svg",
+      "shapes": 20
+    },
+    {
+      "club": "Man City",
+      "file": "man-city.svg",
+      "source": "src/data/logos/theFA/clubs/002_Man City/svg/Manchester-City-v2016-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Man United",
+      "file": "man-united.svg",
+      "source": "src/data/logos/theFA/clubs/014_Man United/svg/Manchester-United-Football-Club-v1998-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Marseille",
+      "file": "marseille.svg",
+      "source": "src/data/logos/FFF/clubs/009_Marseille/svg/Olympique-de-Marseille-v2004.svg",
+      "shapes": 3
+    },
+    {
+      "club": "Mirandés",
+      "file": "mirandes.svg",
+      "source": "src/data/logos/RFEF/clubs/036_Mirandés/svg/Club-Deportivo-Mirandes-v2010-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Monaco",
+      "file": "monaco.svg",
+      "source": "src/data/logos/FFF/clubs/010_Monaco/svg/AS-Monaco-v2021-mono.svg",
+      "shapes": 20
+    },
+    {
+      "club": "Monchengladbach",
+      "file": "monchengladbach.svg",
+      "source": "src/data/logos/DFB/clubs/014_Monchengladbach/svg/Borussia-Monchengladbach-v1999-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Montpellier",
+      "file": "montpellier.svg",
+      "source": "src/data/logos/FFF/clubs/011_Montpellier/svg/Montpellier-HSC-v2000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Monza",
+      "file": "monza.svg",
+      "source": "src/data/logos/FIGC/clubs/014_Monza/svg/AC-Monza-v2021-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Münster",
+      "file": "munster.svg",
+      "source": "src/data/logos/DFB/clubs/034_Münster/svg/Prussia-Munster-v2015-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Nantes",
+      "file": "nantes.svg",
+      "source": "src/data/logos/FFF/clubs/012_Nantes/svg/Football-Club-de-Nantes-v2019-mono.svg",
+      "shapes": 16
+    },
+    {
+      "club": "Napoli",
+      "file": "napoli.svg",
+      "source": "src/data/logos/FIGC/clubs/015_Napoli/svg/SSC-Napoli-v2024.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Newcastle",
+      "file": "newcastle.svg",
+      "source": "src/data/logos/theFA/clubs/015_Newcastle/svg/Newcastle-United-Football-Club-v1988-mono.svg",
+      "shapes": 31
+    },
+    {
+      "club": "Newell's",
+      "file": "newell-s.svg",
+      "source": "src/data/logos/AFA/clubs/020_Newell's/svg/Club-Atletico-Newells-Old-Boys-v0000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Nice",
+      "file": "nice.svg",
+      "source": "src/data/logos/FFF/clubs/013_Nice/svg/OGC-Nice-v2013-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Nottingham",
+      "file": "nottingham.svg",
+      "source": "src/data/logos/theFA/clubs/016_Nottingham/svg/Nottingham-Forest-Football-Club-v2010.svg",
+      "shapes": 3
+    },
+    {
+      "club": "Nürnberg",
+      "file": "nurnberg.svg",
+      "source": "src/data/logos/DFB/clubs/030_Nürnberg/svg/1-FC-Nurnberg-v2011-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Osasuna",
+      "file": "osasuna.svg",
+      "source": "src/data/logos/RFEF/clubs/014_Osasuna/svg/Club-Atletico-Osasuna-v2004-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Paderborn",
+      "file": "paderborn.svg",
+      "source": "src/data/logos/DFB/clubs/025_Paderborn/svg/SC-Paderborn-07-v1997-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Palmeiras",
+      "file": "palmeiras.svg",
+      "source": "src/data/logos/CBF/clubs/004_Palmeiras/svg/Sociedade-Esportiva-Palmeiras-v1989-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Paris FC",
+      "file": "paris-fc.svg",
+      "source": "src/data/logos/FFF/clubs/020_Paris FC/svg/Paris-FC-v2011-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Paris",
+      "file": "paris.svg",
+      "source": "src/data/logos/FFF/clubs/001_ Paris/svg/Paris-Saint-Germain-v2013-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Parma",
+      "file": "parma.svg",
+      "source": "src/data/logos/FIGC/clubs/016_Parma/svg/Parma-Calcio-1913-v2016-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Pisa",
+      "file": "pisa.svg",
+      "source": "src/data/logos/FIGC/clubs/022_Pisa/svg/Pisa-SC-v2017-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Platense",
+      "file": "platense.svg",
+      "source": "src/data/logos/AFA/clubs/021_Platense/svg/Club-Atletico-Platense-v0000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Porto",
+      "file": "porto.svg",
+      "source": "src/data/logos/FPF/clubs/002_Porto/svg/Futebol-Clube-do-Porto-v2002-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Racing",
+      "file": "racing.svg",
+      "source": "src/data/logos/AFA/clubs/022_Racing/svg/Racing-Club-v2014-mono.svg",
+      "shapes": 4
+    },
+    {
+      "club": "Real Betis",
+      "file": "real-betis.svg",
+      "source": "src/data/logos/RFEF/clubs/016_Real Betis/svg/Real-Betis-v2022-mono.svg",
+      "shapes": 3
+    },
+    {
+      "club": "Real Madrid",
+      "file": "real-madrid.svg",
+      "source": "src/data/logos/RFEF/clubs/001_Real Madrid/svg/Real-Madrid-CF-v2002-mono-fill.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Real Oviedo",
+      "file": "real-oviedo.svg",
+      "source": "src/data/logos/RFEF/clubs/039_Real Oviedo/svg/Real-Oviedo-v2019-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Real Sociedad",
+      "file": "real-sociedad.svg",
+      "source": "src/data/logos/RFEF/clubs/017_Real Sociedad/svg/Real-Sociedad-de-Futbol-v1997-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Real Valladolid",
+      "file": "real-valladolid.svg",
+      "source": "src/data/logos/RFEF/clubs/020_Real Valladolid/svg/Real-Valladolid-Club-de-Futbol-v2024-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Reims",
+      "file": "reims.svg",
+      "source": "src/data/logos/FFF/clubs/014_Reims/svg/Stade-de-Reims-v2020.svg",
+      "shapes": 4
+    },
+    {
+      "club": "Rennais",
+      "file": "rennais.svg",
+      "source": "src/data/logos/FFF/clubs/015_Rennais/svg/Stade-Rennais-v2003-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "River Plate",
+      "file": "river-plate.svg",
+      "source": "src/data/logos/AFA/clubs/002_River Plate/svg/Club-Atletico-River-Plate-v2022-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Roma",
+      "file": "roma.svg",
+      "source": "src/data/logos/FIGC/clubs/017_Roma/svg/AS-Roma-v2016-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Rosario Central",
+      "file": "rosario-central.svg",
+      "source": "src/data/logos/AFA/clubs/023_Rosario Central/svg/Club-Atletico-Rosario-Central-v2024-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Saint-Étienne",
+      "file": "saint-etienne.svg",
+      "source": "src/data/logos/FFF/clubs/017_Saint-Étienne/svg/AS-Saint-Etienne-v2022-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "San Lorenzo",
+      "file": "san-lorenzo.svg",
+      "source": "src/data/logos/AFA/clubs/024_San Lorenzo/svg/Club-Atletico-San-Lorenzo-v2015-graph.svg",
+      "shapes": 8
+    },
+    {
+      "club": "San Martín",
+      "file": "san-martin.svg",
+      "source": "src/data/logos/AFA/clubs/025_San Martín/svg/Club-Atletico-San-Martin-v0000-graph.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Santander",
+      "file": "santander.svg",
+      "source": "src/data/logos/RFEF/clubs/038_Santander/svg/Racing-de-Santander-v2003-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Sarmiento",
+      "file": "sarmiento.svg",
+      "source": "src/data/logos/AFA/clubs/026_Sarmiento/svg/Club-Atletico-Sarmiento-v0000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Sassuolo",
+      "file": "sassuolo.svg",
+      "source": "src/data/logos/FIGC/clubs/021_Sassuolo/svg/US-Sassuolo-Calcio-v2010-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Schalke 04",
+      "file": "schalke-04.svg",
+      "source": "src/data/logos/DFB/clubs/028_Schalke 04/svg/FC-Schalke-04-v1995-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "SD Tenisca",
+      "file": "sd-tenisca.svg",
+      "source": "src/data/logos/RFEF/clubs/003_SD Tenisca/svg/SD-Tenisca-v1979-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Sevilla",
+      "file": "sevilla.svg",
+      "source": "src/data/logos/RFEF/clubs/018_Sevilla/svg/Sevilla-Futbol-Club-v1995-mono.svg",
+      "shapes": 4
+    },
+    {
+      "club": "Southampton",
+      "file": "southampton.svg",
+      "source": "src/data/logos/theFA/clubs/017_Southampton/svg/Southampton-Football-Club-v1995-mono.svg",
+      "shapes": 27
+    },
+    {
+      "club": "SSV Ulm",
+      "file": "ssv-ulm.svg",
+      "source": "src/data/logos/DFB/clubs/036_SSV Ulm/svg/SSV-Ulm-1846-v2012-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "St. Pauli",
+      "file": "st-pauli.svg",
+      "source": "src/data/logos/DFB/clubs/017_St. Pauli/svg/FC-St-Pauli-v2001-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Strasbourg",
+      "file": "strasbourg.svg",
+      "source": "src/data/logos/FFF/clubs/016_Strasbourg/svg/RC-Strasbourg-v2016-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Stuttgart",
+      "file": "stuttgart.svg",
+      "source": "src/data/logos/DFB/clubs/005_Stuttgart/svg/VfB-Stuttgart-v2014-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Sunderland",
+      "file": "sunderland.svg",
+      "source": "src/data/logos/theFA/clubs/023_Sunderland/svg/Sunderland-AFC-v2025-comm-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Talleres",
+      "file": "talleres.svg",
+      "source": "src/data/logos/AFA/clubs/027_Talleres/svg/Club-Atletico-Talleres-v2015-mono.svg",
+      "shapes": 11
+    },
+    {
+      "club": "Tenerife",
+      "file": "tenerife.svg",
+      "source": "src/data/logos/RFEF/clubs/043_Tenerife/svg/CD-Tenerife-v1992-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Tigre",
+      "file": "tigre.svg",
+      "source": "src/data/logos/AFA/clubs/028_Tigre/svg/Club-Atletico-Tigre-v0000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Torino",
+      "file": "torino.svg",
+      "source": "src/data/logos/FIGC/clubs/018_Torino/svg/Torino-FC-v2005-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Tottenham Hotspur",
+      "file": "tottenham.svg",
+      "source": "src/data/logos/theFA/clubs/018_Hotspur/svg/Tottenham-Hotspur-Football-Club-v2024-silh.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Toulouse",
+      "file": "toulouse.svg",
+      "source": "src/data/logos/FFF/clubs/018_Toulouse/svg/Toulouse-FC-v2021-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Udinese",
+      "file": "udinese.svg",
+      "source": "src/data/logos/FIGC/clubs/019_Udinese/svg/Udinese-Calcio-v2010-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Union Berlin",
+      "file": "union-berlin.svg",
+      "source": "src/data/logos/DFB/clubs/015_Union Berlin/svg/FC-Union-Berlin-v1966-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Unión",
+      "file": "union.svg",
+      "source": "src/data/logos/AFA/clubs/029_Unión/svg/Club-Atletico-Union-v2005-mono.svg",
+      "shapes": 3
+    },
+    {
+      "club": "Valencia",
+      "file": "valencia.svg",
+      "source": "src/data/logos/RFEF/clubs/019_Valencia/svg/Valencia-Club-de-Futbol-v2012-mono.svg",
+      "shapes": 3
+    },
+    {
+      "club": "Vallecano",
+      "file": "vallecano.svg",
+      "source": "src/data/logos/RFEF/clubs/015_Vallecano/svg/Rayo-Vallecano-de-Madrid-v2012-mono.svg",
+      "shapes": 7
+    },
+    {
+      "club": "Vélez",
+      "file": "velez.svg",
+      "source": "src/data/logos/AFA/clubs/030_Vélez/svg/Club-Atletico-Velez-Sarsfield-v0000-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Venezia",
+      "file": "venezia.svg",
+      "source": "src/data/logos/FIGC/clubs/020_Venezia/svg/Venezia-FC-v2022-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Verona",
+      "file": "verona.svg",
+      "source": "src/data/logos/FIGC/clubs/010_Verona/svg/Hellas-Verona-v2020.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Villarreal",
+      "file": "villarreal.svg",
+      "source": "src/data/logos/RFEF/clubs/021_Villarreal/svg/Villarreal-Club-de-Futbol-v2009-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "West Ham",
+      "file": "west-ham.svg",
+      "source": "src/data/logos/theFA/clubs/019_West Ham/svg/West-Ham-United-Football-Club-v2016-mono.svg",
+      "shapes": 1
+    },
+    {
+      "club": "Wolfsburg",
+      "file": "wolfsburg.svg",
+      "source": "src/data/logos/DFB/clubs/012_Wolfsburg/svg/VfL-Wolfsburg-v2002-mono.svg",
+      "shapes": 2
+    },
+    {
+      "club": "Wolves",
+      "file": "wolves.svg",
+      "source": "src/data/logos/theFA/clubs/020_Wolves/svg/Wolverhampton-Wanderers-FC-v2002-mono.svg",
+      "shapes": 2
+    },
+    {
+      "club": "Zaragoza",
+      "file": "zaragoza.svg",
+      "source": "src/data/logos/RFEF/clubs/041_Zaragoza/svg/Real-Zaragoza-v2012-mono.svg",
+      "shapes": 1
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from benchmark.catalog import ROLE_PART, ROLE_SECTION, DesignSystem
+from benchmark.markup import parse_screen
 from benchmark.screen import Screen, ScreenParser
 
 
@@ -191,3 +192,56 @@ export function Strings({ id }: { id: string }) {
     assert [item.source for item in screen.imports] == ["./components"]
     assert "https://picsum.example/${}/400" in screen.strings
     assert screen.image_sources == {"https://images.example.com/photo-1?w=400", "https://picsum.example/${}/400"}
+
+
+ARTBOARD = """<!doctype html>
+<html><head><script src="./support.js"></script><script src="ds/ivi/components/bundle.js"></script></head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="flex made-up" style="width: 390px; min-height: 844px;">
+<x-import component-from-global-scope="Ivi.Sticky" side="top">
+<x-import component-from-global-scope="Ivi.Navbar" title="Hi"></x-import>
+</x-import>
+<sc-for list="{{rows}}" as="row">
+<x-import component-from-global-scope="Ivi.PosterShelf" title="{{row.title}}" posters="{{row.posters}}"></x-import>
+</sc-for>
+<div class="mt-2 {{tone}} p-[13px]" style="gap: 4px"><img src="/asset-manager/ivi/ios/files/{{id}}.jpg"></div>
+<x-import component-from-global-scope="Ivi.Missing"></x-import>
+<dc-import name="Card"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() { return { rows: [{ title: 'New', posters: [{ imageSrc: '/asset-manager/ivi/ios/files/a.jpg' }] }] }; }
+}
+</script>
+</body></html>
+"""
+
+
+def test_an_artboard_is_read_as_the_screen_it_draws(tmp_path: Path):
+    path = tmp_path / "home.dc.html"
+    path.write_text(ARTBOARD)
+    (tmp_path / "Card.dc.html").write_text("<x-dc><div></div></x-dc>")
+
+    screen = parse_screen(path, ScreenParser())
+
+    assert screen.markup
+    # the sized box of the canvas is neither the root nor an element; a loop stands for what it repeats
+    assert screen.root_tag == ""
+    assert screen.root_children == ("Sticky", "PosterShelf", "div", "Missing", "Card")
+    assert [element.tag for element in screen.elements] == [
+        "Sticky", "Navbar", "PosterShelf", "div", "img", "Missing", "Card",
+    ]  # fmt: skip
+    assert [item.source for item in screen.imports] == [
+        "@ds/components/Sticky",
+        "@ds/components/Navbar",
+        "@ds/components/PosterShelf",
+        "@ds/components/Missing",
+        "./Card.dc.html",
+    ]
+    assert [(e.classes, e.styled) for e in screen.elements if e.tag == "div"] == [(("mt-2", "p-[13px]"), True)]
+    assert "/asset-manager/ivi/ios/files/a.jpg" in screen.image_sources
+    assert "/asset-manager/ivi/ios/files/${}.jpg" in screen.strings
+    assert "{{row.title}}" not in screen.strings

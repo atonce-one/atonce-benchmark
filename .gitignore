@@ -2,7 +2,11 @@ node_modules/
 .venv/
 __pycache__/
 .pytest_cache/
-outputs/*/screens/
+# a run and its reports stay on the machine that made them
+runs/
+outputs/
 .DS_Store
 # screens a tool generated earlier are never part of a design system here
 design-systems/*/generations/
+# tokens live here and never in git; .env.example names the ones the benchmark reads
+.env

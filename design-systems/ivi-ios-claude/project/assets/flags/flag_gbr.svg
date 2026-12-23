@@ -1,0 +1,20 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_56507_189932)">
+<rect width="40" height="40" fill="#012169"/>
+<rect x="-2.95898" y="5.17773" width="51.7021" height="5.99292" transform="rotate(26.5652 -2.95898 5.17773)" fill="white"/>
+<rect x="-4.29102" y="7.84375" width="28.294" height="2.02366" transform="rotate(26.5652 -4.29102 7.84375)" fill="#C8102E"/>
+<rect x="17.625" y="16.5605" width="28.294" height="2.0177" transform="rotate(26.5652 17.625 16.5605)" fill="#C8102E"/>
+<rect width="51.7021" height="6.02874" transform="matrix(0.894426 -0.447216 -0.447216 -0.894426 -2.29688 34.5283)" fill="white"/>
+<rect width="18.4812" height="1.99332" transform="matrix(0.894426 -0.447216 -0.447216 -0.894426 26.0674 16.9724)" fill="#C8102E"/>
+<rect width="18.4812" height="2.01158" transform="matrix(0.894426 -0.447216 -0.447216 -0.894426 -1.20703 32.8515)" fill="#C8102E"/>
+<rect x="15" width="10" height="40" fill="white"/>
+<rect x="40" y="15" width="10" height="40" transform="rotate(90 40 15)" fill="white"/>
+<rect x="17" width="6" height="40" fill="#C8102E"/>
+<rect x="40" y="17" width="6" height="40" transform="rotate(90 40 17)" fill="#C8102E"/>
+</g>
+<defs>
+<clipPath id="clip0_56507_189932">
+<rect width="40" height="40" fill="white"/>
+</clipPath>
+</defs>
+</svg>
