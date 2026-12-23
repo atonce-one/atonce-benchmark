@@ -1,0 +1,73 @@
+{
+  "key": "1edebe41c550024a8a5423173de4d8842ba18f806817c01529a161659343e3be",
+  "model": "claude-opus-5-6",
+  "input_tokens": 8265,
+  "output_tokens": 1361,
+  "checks": [
+    {
+      "item": "A mobile title detail page in a bento grid layout",
+      "passed": true,
+      "evidence": "Main.dc.html: 390px wide root for the title 'Severance', with a <main> using display: grid, two columns and rounded plate tiles with column and row spans."
+    },
+    {
+      "item": "It uses the design system's components, colors and typography",
+      "passed": true,
+      "evidence": "Main.dc.html mounts Ivi.PlayerAndActions, Ivi.Button, Ivi.RatingPlate, Ivi.Actors, Ivi.PosterApp and others, with color tokens such as var(--color-surface-base-plate), var(--font-sans) and text-title-m/text-body classes."
+    },
+    {
+      "item": "The video player is at the top, exactly as it is in the design system",
+      "passed": true,
+      "evidence": "Main.dc.html: the first element in the root is the design system's own Ivi.PlayerAndActions (variant=\"series\", status-bar-layout=\"compact\"), configured only through props with no restyling or overlay."
+    },
+    {
+      "item": "Only the content below the player uses the bento layout, with tiles of different sizes",
+      "passed": true,
+      "evidence": "Main.dc.html: Ivi.PlayerAndActions sits outside and above the <main> grid; tiles vary between full width (grid-column: span 2), single cell (Ratings, Actions) and a tall tile (Details, grid-row: span 2)."
+    },
+    {
+      "item": "A title and key info tile with the title, year, genres, age rating, duration and the primary Watch action",
+      "passed": true,
+      "evidence": "Main.dc.html section 'Title and key info': h1 'Severance', '2022', AgeBadge '18+', '≈ 50 min per episode', genre badges Drama, Mystery, Sci-Fi & Fantasy, and a full-width Ivi.Button 'Watch'."
+    },
+    {
+      "item": "A ratings tile",
+      "passed": true,
+      "evidence": "Main.dc.html section 'Ratings': three Ivi.RatingPlate items for ivi 8.4, Kinopoisk 8.1 and IMDb 8.7."
+    },
+    {
+      "item": "A synopsis tile",
+      "passed": true,
+      "evidence": "Main.dc.html section 'Synopsis': header plus the paragraph 'Mark leads a team of office workers whose memories have been surgically divided...'."
+    },
+    {
+      "item": "A cast and crew tile with avatars",
+      "passed": true,
+      "evidence": "Main.dc.html section 'Cast and crew': eight Ivi.Actors items with photo-url, including Dan Erickson (Creator) and Adam Scott (Actor)."
+    },
+    {
+      "item": "A seasons and episodes tile, or a trailers and extras tile",
+      "passed": true,
+      "evidence": "Main.dc.html section 'Seasons and episodes': ScrollableTabs with Season 1 and Season 2, and four Ivi.Series episode cards with titles and durations."
+    },
+    {
+      "item": "A facts tile with country, director, audio and subtitle languages, 4K and HDR",
+      "passed": true,
+      "evidence": "Main.dc.html section 'Details': Country USA, Director Ben Stiller, Audio English, Russian, Subtitles English, Russian, and Quality with Ivi.QualityIcon '4k' and 'hdr'."
+    },
+    {
+      "item": "An actions tile with Add to list, Download, Share and Rate",
+      "passed": true,
+      "evidence": "Main.dc.html section 'Actions': four icon Ivi.Button items with the visible labels 'Add to list', 'Download', 'Share' and 'Rate'."
+    },
+    {
+      "item": "A Similar titles tile with posters",
+      "passed": true,
+      "evidence": "Main.dc.html section 'Similar titles': a three-column grid of six Ivi.PosterApp items with image-src, including Fallout, The Last of Us and Squid Game."
+    },
+    {
+      "item": "Consistent gaps and corner radii across the grid",
+      "passed": true,
+      "evidence": "Main.dc.html: <main> sets a single gap of var(--spacing-2), and every tile section uses border-radius: var(--radius-lg) and padding: var(--spacing-3)."
+    }
+  ]
+}

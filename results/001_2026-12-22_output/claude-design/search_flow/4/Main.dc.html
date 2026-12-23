@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search start</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="font-sans" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; transform: translateZ(0); background: var(--color-surface-base-page); color: var(--color-text-base-primary)">
+<x-import component-from-global-scope="Ivi.StatusBar" layout="compact" surface="transparent"></x-import>
+<x-import component-from-global-scope="Ivi.SearchPanel" title="Search" subtitle="Trending searches right now" items="{{ trending }}" placeholder="Films, series and people" spacing-top="{{ n2 }}" spacing-bottom="{{ n3 }}"></x-import>
+<x-import component-from-global-scope="Ivi.Section" spacing-bottom="{{ n8 }}">
+<x-import component-from-global-scope="Ivi.Button" label="Search by voice" size="{{ n48 }}" rounding="pill" full-width="{{ yes }}" icon-mode="withIcon" href="Voice.dc.html" dc-props="{{ secondary }}">
+<x-import dc-slot="icon" component-from-global-scope="Ivi.DefaultIcon" name="voice_search" size="{{ n16 }}" color="currentColor"></x-import>
+</x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="None" spacing-bottom="{{ n3 }}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3)">
+<div style="flex: 1; min-width: 0">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Recent" size="section" arrow-mode="none"></x-import>
+</div>
+<x-import component-from-global-scope="Ivi.Button" label="Clear" size="{{ n32 }}" dc-props="{{ tertiary }}"></x-import>
+</div>
+</x-import>
+<x-import component-from-global-scope="Ivi.CellGroup" side-padding="Default" spacing-bottom="{{ n6 }}">
+<x-import component-from-global-scope="Ivi.Cell" title="Interstellar" size="regular" icon-size="{{ n20 }}" action-type="empty" has-divider="{{ yes }}">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="clock" size="{{ n20 }}" color="currentColor" class="text-icon-base-tertiary"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Cell" title="Korean dramas" size="regular" icon-size="{{ n20 }}" action-type="empty" has-divider="{{ yes }}">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="clock" size="{{ n20 }}" color="currentColor" class="text-icon-base-tertiary"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Cell" title="Ryan Gosling" size="regular" icon-size="{{ n20 }}" action-type="empty">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="clock" size="{{ n20 }}" color="currentColor" class="text-icon-base-tertiary"></x-import>
+</x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom">
+<x-import component-from-global-scope="Ivi.TabBarApp" active-index="{{ n1 }}" animate-on-scroll="{{ no }}" parent-bottom-padding="{{ n0 }}"></x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+yes: true,
+no: false,
+n0: 0,
+n1: 1,
+n2: 2,
+n3: 3,
+n6: 6,
+n8: 8,
+n16: 16,
+n20: 20,
+n32: 32,
+n48: 48,
+secondary: { style: 'secondaryOverlay' },
+tertiary: { style: 'tertiary' },
+trending: [
+{ id: 't1', title: 'Films like Interstellar', genre: 'fantastic' },
+{ id: 't2', title: 'A light comedy for tonight', genre: 'comedy' },
+{ id: 't3', title: 'Detective series to binge', genre: 'detective' },
+{ id: 't4', title: 'Anime for the whole family', genre: 'anime' },
+{ id: 't5', title: 'Thrillers with a twist ending', genre: 'thriller' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

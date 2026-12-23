@@ -1,0 +1,60 @@
+{
+  "screen": "cancel_subscription_flow/3/offer_applied.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.9375,
+      "details": [
+        "custom component: 1",
+        "design system: 15"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": null,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.75,
+      "details": [
+        "not consistent: Navbar title setting on the step screens (my_subscription.tsx, are_you_sure.tsx and reason_picker.tsx set showTitle={false}. retention_offer.tsx and cancel_final.tsx leave it out and fall back to the component default, so the same bar is configured two ways and a match cannot be confirmed.)",
+        "not consistent: Top bar on the finished-outcome states (offer_applied.tsx uses a size=\"large\" style=\"title\" Navbar with a blank title and a close button on the right. The cancelled state in cancel_final.tsx uses the default Navbar with the back button hidden and no close button.)",
+        "not consistent: Primary action button (The primary button is size={48} in the pinned bar on are_you_sure, reason_picker, offer_applied and cancel_final. On retention_offer.tsx the primary \"Get 50% off\" is size={56} inside the CandidateRetentionOffer card, and the pinned bar has no primary button.)",
+        "not consistent: Role and position of the Keep subscription action (\"Keep subscription\" is the primary top button on are_you_sure.tsx and cancel_final.tsx. On reason_picker.tsx it is the secondaryOverlay bottom button, under a primary \"Continue\" that moves the cancellation forward.)",
+        "not consistent: Next payment and Payment method rows (In my_subscription.tsx the 399 ₽ and \"Visa ··· 4790\" values sit in the meta slot, and Next payment uses DefaultIcon \"clock\". In offer_applied.tsx the same rows put the values in the subtitle, and Next payment uses PaymentIcon \"history\".)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.75,
+      "details": [
+        "not built from the design system: CandidateCaptionedPosterShelf (components/CandidateCaptionedPosterShelf.tsx is a titled edge-to-edge sideways row of posters, the job the list gives to PosterShelf ('A titled edge-to-edge shelf of posters'); it only adds a title and caption line under each PosterApp. In are_you_sure.tsx the 'Picked for you' shelf also writes '98% match', '96% match' as plain caption text, although the list has MatchRating for a personal-match percentage.)"
+      ]
+    }
+  }
+}

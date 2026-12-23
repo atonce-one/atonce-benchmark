@@ -1,0 +1,48 @@
+{
+  "key": "f5d539d9f8e46ca7b22071f1dc562bccaa1104ef497204c8497471aa3a3e1ac5",
+  "model": "claude-opus-5-6",
+  "input_tokens": 37822,
+  "output_tokens": 1735,
+  "checks": [
+    {
+      "item": "CandidateRangeFilter",
+      "passed": true,
+      "evidence": "components/CandidateRangeFilter.tsx: a two-handle range slider for Year and Rating. Nothing in the list does this: DropdownFilters is rows with chevrons and SliderButton is a swipe-to-confirm knob. It uses the system's Section and BlockHeader, and only the track, handles and captions are drawn by hand, for which no component exists."
+    },
+    {
+      "item": "CandidateSearchBar",
+      "passed": false,
+      "evidence": "components/CandidateSearchBar.tsx: draws its own pill field with a raw <input type=\"search\"> inside a styled <div>, although the system has Input (a single-line field with an optional icon or button inside). The code comment admits it: \"The field is drawn here with the classes of Input\". The buttons and icons are from the system, but the main field is a redrawn copy."
+    },
+    {
+      "item": "CandidateVoiceListening",
+      "passed": true,
+      "evidence": "components/CandidateVoiceListening.tsx: a listening block with status line, recognised text, waveform and microphone. No listed component covers voice listening or a waveform. The microphone is the system's Button with DefaultIcon name=\"voice_search\" inside Section, and only the waveform and glow are raw SVG."
+    },
+    {
+      "item": "search_filters.tsx: Genre chip block",
+      "passed": false,
+      "evidence": "search_filters.tsx: BlockHeader \"Genre\" over a raw <div className=\"flex flex-wrap gap-2 pt-3\"> of SimpleTile chips. The system already has GenresFilter, a headed row of genre tiles with an icon and a name, so this is a second version of an existing section."
+    },
+    {
+      "item": "search_filters.tsx: Access chip block",
+      "passed": true,
+      "evidence": "search_filters.tsx: <div role=\"group\" aria-label=\"Access\"> only wraps the system's SimpleTile chips (Free, Subscription, Rent) under BlockHeader. No listed section is dedicated to a multi-select access filter, and nothing is redrawn."
+    },
+    {
+      "item": "search_start.tsx: Trending now chip block",
+      "passed": true,
+      "evidence": "search_start.tsx: <div className=\"flex flex-wrap gap-2\"> only arranges SimpleTile chips such as \"Oppenheimer\" and \"Anime\" under BlockHeader \"Trending now\". No listed section is for trending queries, and every chip is a system component."
+    },
+    {
+      "item": "search_results.tsx: People row",
+      "passed": true,
+      "evidence": "search_results.tsx: <div className=\"flex gap-2 overflow-x-auto px-4\"> only arranges the system's PosterUprightBlock cards under BlockHeader \"People\". CastAndCrew is a title's cast shelf, not a group of people search results, and no card is drawn by hand."
+    },
+    {
+      "item": "search_results.tsx: Collections row",
+      "passed": true,
+      "evidence": "search_results.tsx: <div className=\"flex gap-2 overflow-x-auto px-4\"> only arranges SlimPosterBlock type=\"plate\" cards with plateImages under BlockHeader \"Collections\". PosterShelf covers posters, top-10 cards and audio covers, not collection plates, and nothing is redrawn."
+    }
+  ]
+}

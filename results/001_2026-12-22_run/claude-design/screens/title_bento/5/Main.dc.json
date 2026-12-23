@@ -1,0 +1,65 @@
+{
+  "screen": "title_bento/5/Main.dc.html",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.4368932038834951,
+      "details": [
+        "design system: 45",
+        "raw html: 58"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 0.4,
+      "details": [
+        "<main> is a direct child of the page but is not a section",
+        "<div> is a direct child of the page but is not a section",
+        "inline style on 52 element(s), first at L21"
+      ]
+    },
+    "design_tokens": {
+      "value": 1.0,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": null,
+      "details": [
+        "a canvas artboard is markup, not TypeScript"
+      ]
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": null,
+      "details": [
+        "a trial with one screen has nothing to be consistent with"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.5,
+      "details": [
+        "not built from the design system: Main.dc.html: Title and key info tile (Main.dc.html, <section aria-label=\"Title and key info\"> hand-builds the h1 \"Severance\", the year/age/duration row, genre badges and the Watch button. SeriesMetadataAndCta already covers title-page name, genres and watch button, so this is a second version of it, even though it uses AgeBadge, TextBadge and Button inside.)",
+        "not built from the design system: Main.dc.html: Seasons and episodes tile (Main.dc.html, <section aria-label=\"Seasons and episodes\"> assembles BlockHeader, ScrollableTabs (\"Season 1\", \"Season 2\") and a scrolling row of Ivi.Series cards. This rebuilds the SeasonsAndEpisodes section, described as season tabs over a row of episode cards.)",
+        "not built from the design system: Main.dc.html: Cast and crew tile (Main.dc.html, <section aria-label=\"Cast and crew\"> puts a BlockHeader \"Cast & crew\" over a sideways scroll of Ivi.Actors cards. This duplicates the CastAndCrew section, described as a heading over a sideways scroll of Actors cards.)",
+        "not built from the design system: Main.dc.html: Similar titles tile (Main.dc.html, <section aria-label=\"Similar titles\"> puts a BlockHeader over a three-column grid of Ivi.PosterApp. This duplicates the SimilarContent section, described as a heading over a grid of posters.)"
+      ]
+    }
+  }
+}

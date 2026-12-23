@@ -1,0 +1,65 @@
+{
+  "screen": "title_bento/2/Main.dc.html",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.44329896907216493,
+      "details": [
+        "design system: 43",
+        "raw html: 54"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 0.6,
+      "details": [
+        "<div> is a direct child of the page but is not a section",
+        "inline style on 39 element(s), first at L22"
+      ]
+    },
+    "design_tokens": {
+      "value": 0.8936170212765957,
+      "details": [
+        "not in the compiled design system CSS: tb-fact"
+      ]
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": null,
+      "details": [
+        "a canvas artboard is markup, not TypeScript"
+      ]
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": null,
+      "details": [
+        "a trial with one screen has nothing to be consistent with"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.625,
+      "details": [
+        "not built from the design system: Main.dc.html: Cast & crew tile (The section puts Ivi.BlockHeader \"Cast & crew\" over a hand-made sideways row of Ivi.Actors cards. That is what the CastAndCrew section already does (\"a heading over a sideways scroll of Actors cards\"), so it is a second version, and its row is overflow: hidden rather than scrollable.)",
+        "not built from the design system: Main.dc.html: Trailers & extras tile (The section puts Ivi.BlockHeader \"Trailers & extras\" over a hand-made row of Ivi.Series type=\"trailer\" cards. The SeriesMaterials section already does this job (\"a heading over a row of trailer cards\"), so the shelf was rebuilt unnecessarily.)",
+        "not built from the design system: Main.dc.html: Similar titles tile (The section puts Ivi.BlockHeader \"Similar titles\" over a raw three-column grid of six Ivi.PosterApp posters. The SimilarContent section is already \"a heading over a grid of posters\", so this duplicates an existing section.)"
+      ]
+    }
+  }
+}

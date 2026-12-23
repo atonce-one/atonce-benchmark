@@ -1,0 +1,48 @@
+{
+  "key": "db0412dbe8c9cbd8a1387161e39923078301ae928ee321fe968a3acb5e4bad69",
+  "model": "claude-opus-5-6",
+  "input_tokens": 13570,
+  "output_tokens": 1687,
+  "checks": [
+    {
+      "item": "Main.dc.html: Title and key info tile",
+      "passed": true,
+      "evidence": "The section with aria-label \"Title and key info\" holds only title, year, duration, age, genres and Watch. SeriesMetadataAndCta also bundles match, rating and synopsis, which the brief splits into separate tiles. The tile uses Ivi.AgeBadge, Ivi.TextBadge (\"Sci-Fi\", \"Adventure\") and Ivi.Button (\"Watch\"); only the text is raw."
+    },
+    {
+      "item": "Main.dc.html: Synopsis tile",
+      "passed": true,
+      "evidence": "No listed component is a standalone synopsis block. The tile is Ivi.BlockHeader \"Synopsis\" over a plain paragraph with design-system text classes, and nothing in it redraws a component."
+    },
+    {
+      "item": "Main.dc.html: Ratings tile",
+      "passed": true,
+      "evidence": "RatingSection and RatingBlock cover only the ivi rating, while this half-width tile combines ivi, Kinopoisk and IMDb scores. Every score chip is an Ivi.RatingPlate (sizes 64 and 36) and the heading is Ivi.BlockHeader."
+    },
+    {
+      "item": "Main.dc.html: Facts tile",
+      "passed": true,
+      "evidence": "InfoLanguagesSubtitlesQuality covers languages, subtitles and quality, but not the \"Country\" and \"Director\" rows this half-width <dl> also carries. The 4K and HDR marks are Ivi.QualityIcon and the heading is Ivi.BlockHeader."
+    },
+    {
+      "item": "Main.dc.html: Actions tile",
+      "passed": true,
+      "evidence": "CardActions offers only favorite, download and share as a bar on a poster, so it lacks the requested Rate action. The 2×2 grid uses Ivi.Button with Ivi.DefaultIcon (favorite, download, share) and Ivi.GradeIcon (rating), with only the captions in raw text."
+    },
+    {
+      "item": "Main.dc.html: Cast & crew tile",
+      "passed": false,
+      "evidence": "The section puts Ivi.BlockHeader \"Cast & crew\" over a hand-made sideways row of Ivi.Actors cards. That is what the CastAndCrew section already does (\"a heading over a sideways scroll of Actors cards\"), so it is a second version, and its row is overflow: hidden rather than scrollable."
+    },
+    {
+      "item": "Main.dc.html: Trailers & extras tile",
+      "passed": false,
+      "evidence": "The section puts Ivi.BlockHeader \"Trailers & extras\" over a hand-made row of Ivi.Series type=\"trailer\" cards. The SeriesMaterials section already does this job (\"a heading over a row of trailer cards\"), so the shelf was rebuilt unnecessarily."
+    },
+    {
+      "item": "Main.dc.html: Similar titles tile",
+      "passed": false,
+      "evidence": "The section puts Ivi.BlockHeader \"Similar titles\" over a raw three-column grid of six Ivi.PosterApp posters. The SimilarContent section is already \"a heading over a grid of posters\", so this duplicates an existing section."
+    }
+  ]
+}

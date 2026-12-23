@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Retention offer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: var(--color-surface-base-page); color: var(--color-text-base-primary); font-family: var(--font-sans);">
+<x-import component-from-global-scope="Ivi.Sticky" side="top" style="width: 390px;">
+<x-import component-from-global-scope="Ivi.Navbar" show-status-bar="{{ true }}" surface="transparent" show-extra-button="{{ true }}" extra-button-icon="close"></x-import>
+</x-import>
+<sc-if value="{{ isPrice }}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="Ivi.Section" gap="Small" spacing-top="{{ 2 }}" spacing-bottom="{{ 0 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Stay for half the price" subheader="ivi can cost less. Pick what suits you and keep watching." size="page" composition="subheader" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="None" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.Widget" title="50% off for 3 months" subtitle="199&nbsp;₽ a month instead of 399&nbsp;₽. Then the regular price." button-label="Get the discount" button-variant="Primary" on-action="{{ accept }}"></x-import>
+<x-import component-from-global-scope="Ivi.Widget" title="Cheaper yearly plan" subtitle="249&nbsp;₽ a month, billed 2&nbsp;990&nbsp;₽ once a year." button-label="Switch to yearly" button-variant="Secondary" on-action="{{ accept }}"></x-import>
+</x-import>
+</sc-if>
+<sc-if value="{{ isContent }}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="Ivi.Section" gap="Small" spacing-top="{{ 2 }}" spacing-bottom="{{ 0 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Take a break instead" subheader="Six premieres land this month. Pause now and come back when they are out." size="page" composition="subheader" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="None" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.Widget" title="Put it on pause" subtitle="No charges while paused. Your watchlist and history stay." button-label="Pause for 2 months" button-variant="Primary" on-action="{{ accept }}">1, 2 or 3 months</x-import>
+<x-import component-from-global-scope="Ivi.Widget" title="50% off for 3 months" subtitle="199&nbsp;₽ a month instead of 399&nbsp;₽. Then the regular price." button-label="Get the discount" button-variant="Secondary" on-action="{{ accept }}"></x-import>
+</x-import>
+</sc-if>
+<sc-if value="{{ isTech }}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="Ivi.Section" gap="Small" spacing-top="{{ 2 }}" spacing-bottom="{{ 0 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Let us fix it first" subheader="Sorry about the trouble. Pause the payments while support sorts it out." size="page" composition="subheader" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="None" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.Widget" title="Put it on pause" subtitle="No charges for 1 to 3 months while we fix things." button-label="Pause for 1 month" button-variant="Primary" on-action="{{ accept }}">1, 2 or 3 months</x-import>
+<x-import component-from-global-scope="Ivi.Widget" title="Chat with support" subtitle="Replies within 5 minutes, any time of day." button-label="Open the chat" button-variant="Secondary"></x-import>
+</x-import>
+</sc-if>
+<sc-if value="{{ isElsewhere }}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="Ivi.Section" gap="Small" spacing-top="{{ 2 }}" spacing-bottom="{{ 0 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Keep ivi for less" subheader="Watching another service right now? Pay less for ivi or put it on hold." size="page" composition="subheader" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="None" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.Widget" title="Cheaper yearly plan" subtitle="249&nbsp;₽ a month, billed 2&nbsp;990&nbsp;₽ once a year." button-label="Switch to yearly" button-variant="Primary" on-action="{{ accept }}"></x-import>
+<x-import component-from-global-scope="Ivi.Widget" title="Put it on pause" subtitle="No charges while paused. Your watchlist and history stay." button-label="Pause for 2 months" button-variant="Secondary" on-action="{{ accept }}">1, 2 or 3 months</x-import>
+</x-import>
+</sc-if>
+<sc-if value="{{ isOther }}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="Ivi.Section" gap="Small" spacing-top="{{ 2 }}" spacing-bottom="{{ 0 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Before you go" subheader="Two ways to stay on your own terms." size="page" composition="subheader" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="None" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.Widget" title="50% off for 3 months" subtitle="199&nbsp;₽ a month instead of 399&nbsp;₽. Then the regular price." button-label="Get the discount" button-variant="Primary" on-action="{{ accept }}"></x-import>
+<x-import component-from-global-scope="Ivi.Widget" title="Put it on pause" subtitle="No charges while paused. Your watchlist and history stay." button-label="Pause for 2 months" button-variant="Secondary" on-action="{{ accept }}">1, 2 or 3 months</x-import>
+</x-import>
+</sc-if>
+<a id="accept-link" href="Success.dc.html" aria-hidden="true" tabindex="-1" style="display: none;"></a>
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom" style="width: 390px;">
+<x-import component-from-global-scope="Ivi.Section" spacing-top="{{ 2 }}" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.Button" dc-props="{{ player }}" size="{{ 48 }}" full-width="{{ true }}" label="Cancel anyway" href="Cancelled.dc.html"></x-import>
+</x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"reason":{"editor":"enum","options":["Too expensive","Nothing to watch","Technical issues","Watching elsewhere","Other"],"default":"Too expensive"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const reason = this.props.reason ?? 'Too expensive';
+    const isPrice = reason === 'Too expensive';
+    const isContent = reason === 'Nothing to watch';
+    const isTech = reason === 'Technical issues';
+    const isElsewhere = reason === 'Watching elsewhere';
+    return {
+      isPrice,
+      isContent,
+      isTech,
+      isElsewhere,
+      isOther: !(isPrice || isContent || isTech || isElsewhere),
+      // Button's own `style` prop: the style attribute of x-import is kept for the host box
+      player: { style: 'player' },
+      // shortcut: Widget's button takes no href, so it follows the hidden link to the success screen; drop this when Widget gets a link prop
+      accept: () => {
+        const link = document.getElementById('accept-link');
+        if (link) link.click();
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

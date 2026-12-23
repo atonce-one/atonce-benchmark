@@ -1,0 +1,98 @@
+{
+  "key": "b964f4e165133d598e7d7faa127df6c5ec50ba077031f3008e59fde9b0c5772b",
+  "model": "claude-opus-5-6",
+  "input_tokens": 10779,
+  "output_tokens": 2707,
+  "checks": [
+    {
+      "item": "Status bar and top bar component",
+      "passed": true,
+      "evidence": "All six files mount Ivi.Navbar with show-status-bar true and surface=\"transparent\" in a data-sticky-side=\"top\" wrapper."
+    },
+    {
+      "item": "Close button in the top bar on the cancellation steps",
+      "passed": false,
+      "evidence": "Reason.dc.html and Offer.dc.html set show-extra-button with extra-button-icon=\"close\" beside the back button. AreYouSure.dc.html, a step in the same flow, has only the back button."
+    },
+    {
+      "item": "Top bar on end-state screens",
+      "passed": true,
+      "evidence": "OfferApplied.dc.html and Cancelled.dc.html both set show-back-button false and show the extra button with the close icon."
+    },
+    {
+      "item": "Pinned bottom action area",
+      "passed": true,
+      "evidence": "AreYouSure, Reason, Offer, OfferApplied and Cancelled all end with an Ivi.Section (spacing-top 2, spacing-bottom 4) below the flexible content, holding full-width size 48 Ivi.Button."
+    },
+    {
+      "item": "Primary stay action in the footer of the flow steps",
+      "passed": false,
+      "evidence": "AreYouSure.dc.html and Reason.dc.html pin a primary \"Keep my subscription\" above the secondary button. Offer.dc.html pins only \"Cancel anyway\" and moves its primary, \"Get the discount\", into an Ivi.Widget."
+    },
+    {
+      "item": "Styling of the button that continues towards cancelling",
+      "passed": true,
+      "evidence": "\"Continue to cancel\" (AreYouSure), \"Continue\" (Reason) and \"Cancel anyway\" (Offer) all use Ivi.Button size 48, full width, with style 'player'."
+    },
+    {
+      "item": "Page title with supporting line",
+      "passed": false,
+      "evidence": "AreYouSure, Reason, Offer and Cancelled use one Ivi.BlockHeader size=\"page\" composition=\"subheader\". OfferApplied.dc.html builds the same pair from two BlockHeaders, the second with size=\"elsys\"."
+    },
+    {
+      "item": "Completion state presentation",
+      "passed": false,
+      "evidence": "OfferApplied.dc.html opens with an Ivi.Artwork frame=\"mark\" above the title. Cancelled.dc.html confirms its result with a plain header and no artwork."
+    },
+    {
+      "item": "Exit button wording on completion screens",
+      "passed": false,
+      "evidence": "The same primary button linking to Main.dc.html reads \"Back to watching\" in OfferApplied.dc.html and \"Done\" in Cancelled.dc.html."
+    },
+    {
+      "item": "Summary rows for dates and payments",
+      "passed": true,
+      "evidence": "OfferApplied.dc.html and Cancelled.dc.html both use Ivi.CellGroup density=\"subscription\" with Ivi.Cell title plus meta, action-type=\"empty\" and dividers, including the shared \"Next payment\" label."
+    },
+    {
+      "item": "Benefit rows with icons",
+      "passed": true,
+      "evidence": "Main.dc.html and AreYouSure.dc.html both use Ivi.Cell with title, subtitle and a 20px tertiary left icon in a density=\"subscription\" group. \"Downloads\" uses the same 'download' icon on both."
+    },
+    {
+      "item": "List group density",
+      "passed": false,
+      "evidence": "The CellGroups in Main, AreYouSure, OfferApplied and Cancelled set density=\"subscription\". The CellGroup around \"Switch to a cheaper plan\" in Offer.dc.html omits it."
+    },
+    {
+      "item": "Presentation of the current subscription",
+      "passed": false,
+      "evidence": "Main.dc.html shows the active ivi subscription with Ivi.SubscriptionHero and Ivi.SubscriptionPlanPicker. Cancelled.dc.html shows the same subscription as an Ivi.MySubscriptions card with a brand badge."
+    },
+    {
+      "item": "Billing and access end date",
+      "passed": true,
+      "evidence": "12 December is used in Main (\"renews 12 December\"), AreYouSure (\"Access is paid until 12 December\"), OfferApplied (\"Next payment\") and Cancelled (\"Access ends\")."
+    },
+    {
+      "item": "Regular monthly price",
+      "passed": true,
+      "evidence": "399 ₽ a month appears in the Main plan, the Offer discount text, OfferApplied \"After that\" and Cancelled \"Resume for 399 ₽ a month\"."
+    },
+    {
+      "item": "Discount price and duration",
+      "passed": true,
+      "evidence": "Offer.dc.html promises 199 ₽ a month for 3 months. OfferApplied.dc.html repeats 199 ₽ for the next 3 months, from 12 December to 12 March 2027."
+    },
+    {
+      "item": "Set of available plans",
+      "passed": false,
+      "evidence": "Offer.dc.html offers \"ivi Light: 199 ₽ a month, one screen\". The plan picker in Main.dc.html lists only month, year and quarter plans at 399, 249 and 349 ₽, with no Light plan."
+    },
+    {
+      "item": "Subscription name",
+      "passed": true,
+      "evidence": "The SubscriptionHero title in Main.dc.html and the card title in Cancelled.dc.html both read \"ivi subscription\"."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "screen": "search_flow/1/Results.dc.html",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.6,
+      "details": [
+        "design system: 15",
+        "raw html: 10"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 0.4,
+      "details": [
+        "<div> is a direct child of the page but is not a section",
+        "<div> is a direct child of the page but is not a section",
+        "inline style on 10 element(s), first at L20"
+      ]
+    },
+    "design_tokens": {
+      "value": 1.0,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": null,
+      "details": [
+        "a canvas artboard is markup, not TypeScript"
+      ]
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.8333333333333334,
+      "details": [
+        "not consistent: Top bar with close action on the screens opened over search (Filters.dc.html uses Ivi.Navbar with show-close-button and close-button-position=\"right\", size large and style 'trugu'. Voice.dc.html leaves those out and builds the close through show-extra-button with extra-button-icon=\"close\". The same dismiss action is made two ways.)",
+        "not consistent: Bottom tab bar (Main.dc.html and Results.dc.html both pin Ivi.TabBarApp with active-index 1, but Results sets show-gradient=\"{{ false }}\" and Main leaves the gradient at its default. The same bar therefore has two variants.)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.8333333333333334,
+      "details": [
+        "not built from the design system: Results.dc.html: active search field and filter button row (Results.dc.html, the row arranges Ivi.Input and Ivi.Button, but the 'Clear search' control is a raw <button type=\"button\" aria-label=\"Clear search\"> with inline width, height, border and background styles. Ivi.Button exists and is used for the filter button in the same row.)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "screen": "cancel_subscription_flow/5/retention_offer.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 1.0,
+      "details": [
+        "design system: 21"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": null,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.7222222222222222,
+      "details": [
+        "not consistent: Top bar navigation controls (back, extra, close) (my_subscription.tsx, reason_picker.tsx and cancel_final.tsx set showExtraButton={false} and showCloseButton={false}. confirm_loss.tsx omits showCloseButton, and retention_offer.tsx omits both. The bar is configured differently within one flow, and the code does not show that the right side matches.)",
+        "not consistent: Pinned bottom action panel spacing (confirm_loss.tsx, reason_picker.tsx, offer_applied.tsx and cancel_final.tsx use Section background=\"Primary\" gap=\"Small\" spacingTop={3} spacingBottom={2}. retention_offer.tsx uses spacingTop={2} for the same panel.)",
+        "not consistent: Hierarchy of Keep subscription versus moving on with cancelling (In confirm_loss.tsx and cancel_final.tsx \"Keep subscription\" is the primary button on top and the cancelling action is secondaryOverlay below. reason_picker.tsx reverses this: \"Continue\" is primary on top and \"Keep subscription\" is secondaryOverlay below.)",
+        "not consistent: Poster shelf presentation (PosterShelf in offer_applied.tsx (\"Watch next\") gives every poster a title and sets showSeeAll={false}. The shelves in my_subscription.tsx (\"New in your subscription\") and confirm_loss.tsx (\"Picked for you\") pass only image and alt and leave showSeeAll unset, so the same shelf is configured two ways.)",
+        "not consistent: Row stating the remaining access period (confirm_loss.tsx titles the clock row \"Paid days left\" with \"Access until 14 June\" as its subtitle. cancel_final.tsx titles the same clock row \"Access until 14 June\" with a different subtitle, so the same fact is labelled two ways.)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 1.0,
+      "details": []
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "key": "8efd99d114be4ab57b5284fa4b0c3286803e64182427dad69ed3d3f32f541eed",
+  "model": "claude-opus-5-6",
+  "input_tokens": 12878,
+  "output_tokens": 1785,
+  "checks": [
+    {
+      "item": "Main.dc.html: title and key info tile (The Matrix, year, duration, age, genres, Watch)",
+      "passed": true,
+      "evidence": "SeriesMetadataAndCta bundles the name and Watch button with match, rating and synopsis, which the brief splits into separate tiles, so a smaller title tile was needed. It uses Ivi.AgeBadge for \"16+\", Ivi.TextBadge for \"Action\" and \"Science Fiction\", and Ivi.Button for \"Watch\"."
+    },
+    {
+      "item": "Main.dc.html: Synopsis tile",
+      "passed": true,
+      "evidence": "No listed component is a standalone synopsis block. The span-4 tile holds only a heading, the tagline \"Believe the unbelievable.\" and a paragraph, set in design-system type classes and color tokens. It redraws no component."
+    },
+    {
+      "item": "Main.dc.html: Ratings tile",
+      "passed": true,
+      "evidence": "RatingSection and RatingBlock cover only the single «Рейтинг Иви» score, not a narrow tile comparing three sources. The span-2 tile uses Ivi.RatingPlate for ivi 8.3, Kinopoisk 8.5 and IMDb 8.7, with plain captions."
+    },
+    {
+      "item": "Main.dc.html: Cast & crew tile",
+      "passed": false,
+      "evidence": "The full-width span-6 block hand-builds an h2 \"Cast & crew\" over a sideways-scrolling row of Ivi.Actors cards. That is the job of the existing CastAndCrew section (\"a heading over a sideways scroll of Actors cards\"), so it is a second version."
+    },
+    {
+      "item": "Main.dc.html: actions tile (Add to list, Download, Share, Rate)",
+      "passed": true,
+      "evidence": "CardActions is a horizontal poster bar with favorite, download and share only, and has no Rate, so a labeled four-action tile was needed. It is built from four Ivi.Button instances with Ivi.DefaultIcon (favorite, download, share) and Ivi.GradeIcon (rating)."
+    },
+    {
+      "item": "Main.dc.html: facts tile (Country, Director, Audio, Subtitles, Quality)",
+      "passed": false,
+      "evidence": "The raw <dl> rebuilds the Audio, Subtitles and Quality rows that InfoLanguagesSubtitlesQuality already provides. It also shows \"4K\" and \"HDR\" as generic Ivi.TextBadge labels instead of the dedicated QualityIcon marks."
+    },
+    {
+      "item": "Main.dc.html: Trailers & extras tile",
+      "passed": false,
+      "evidence": "The full-width span-6 block hand-builds an h2 \"Trailers & extras\" over a scrolling row of Ivi.Series type=\"trailer\" cards. The existing SeriesMaterials section is exactly this (\"a heading over a row of trailer cards\"), so it is a duplicate."
+    },
+    {
+      "item": "Main.dc.html: Similar titles tile",
+      "passed": false,
+      "evidence": "The full-width span-6 block hand-builds an h2 \"Similar titles\" over a 3-column grid of six Ivi.PosterApp posters. The existing SimilarContent section does this job (\"a heading over a grid of posters\"), so it is a second version."
+    }
+  ]
+}

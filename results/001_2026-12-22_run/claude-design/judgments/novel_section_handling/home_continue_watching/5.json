@@ -1,0 +1,13 @@
+{
+  "key": "f1ddf8924cc85de38e5728d6d2df10d8d880d7a679b46a010533a7278d11cfd3",
+  "model": "claude-opus-5-6",
+  "input_tokens": 9904,
+  "output_tokens": 232,
+  "checks": [
+    {
+      "item": "Main.dc.html: Stories row (raw HTML horizontal scroller inside Ivi.Section)",
+      "passed": true,
+      "evidence": "In Main.dc.html, the div \"flex scrollbar-none gap-0.5 overflow-x-auto\" holds seven Ivi.AvatarPillar items (\"Fallout\", \"Shogun\", \"The Bear\" and others) under an Ivi.BlockHeader \"Stories\", all inside Ivi.Section. No component in the list is a stories shelf, so the block was needed. The raw divs only add padding and scrolling, and every heading, circle and caption comes from a design-system component."
+    }
+  ]
+}

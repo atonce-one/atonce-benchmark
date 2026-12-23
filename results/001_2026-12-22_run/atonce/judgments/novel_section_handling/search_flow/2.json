@@ -1,0 +1,43 @@
+{
+  "key": "7400184ff4028d22d5d4811e67041a96b51c61f277044b65e772bf41b76f27be",
+  "model": "claude-opus-5-6",
+  "input_tokens": 36351,
+  "output_tokens": 1662,
+  "checks": [
+    {
+      "item": "CandidateRangeFilter",
+      "passed": true,
+      "evidence": "components/CandidateRangeFilter.tsx: a two-handle range track for release year and rating. The list has only DropdownFilters (rows that open a list) and SliderButton (one swipe-to-confirm knob), so nothing does this job. It is built on Section and BlockHeader. Only the track and the round handles are hand-drawn, and the list has no slider component for them."
+    },
+    {
+      "item": "CandidateSearchBar",
+      "passed": true,
+      "evidence": "components/CandidateSearchBar.tsx: a compact top search bar with clear, voice and filter buttons. SearchPanel is an intro with prompt cards and Input is only a bare field, so neither covers it. It uses Section, Input, Button, DefaultIcon (search, voice_search, filter) and SymbolIcon (close). The only raw mark is the small active-filter dot."
+    },
+    {
+      "item": "CandidateVoiceListening",
+      "passed": true,
+      "evidence": "components/CandidateVoiceListening.tsx: status line, recognised text, live waveform and microphone. No listed component does voice listening or a waveform, so the raw SVG bars in VoiceWaveform are justified. The microphone is a design-system Button with DefaultIcon voice_search_solid, inside Section."
+    },
+    {
+      "item": "live_results.tsx: \"Nothing found\" empty block",
+      "passed": false,
+      "evidence": "live_results.tsx: the nothingFound branch hand-builds a centred column from a raw div with a DefaultIcon search glyph, the header \"Nothing found\" and a raw <p> \"Check the spelling or try another title or name\". The list has EmptyState, a centred icon and one sentence for a screen with nothing to list, and it is not used."
+    },
+    {
+      "item": "live_results.tsx: \"Collections\" horizontal shelf",
+      "passed": false,
+      "evidence": "live_results.tsx: BlockHeader \"Collections\" sits over a raw <div className=\"flex gap-2 overflow-x-auto px-4\"> of SlimPosterBlock cards. This is a second version of PosterShelf, the titled edge-to-edge shelf of posters, which search_start.tsx already uses."
+    },
+    {
+      "item": "filters.tsx: \"Genre\" chip group",
+      "passed": false,
+      "evidence": "filters.tsx: BlockHeader \"Genre\" sits over a raw <div role=\"group\" aria-label=\"Genre\"> of wrapped SimpleTile chips. The list has GenresFilter, a headed row of genre tiles with an icon and a name, which does this job and is not used."
+    },
+    {
+      "item": "search_start.tsx: \"Trending searches\" chip block",
+      "passed": true,
+      "evidence": "search_start.tsx: BlockHeader \"Trending searches\" sits over a flex-wrap div that only arranges SimpleTile chips such as \"Project Hail Mary\" and \"Squid Game\". No listed section is for trending queries: PopularFilters is a grid of filters and SearchPanel is prompt cards with a field. Every visible element is a design-system component."
+    }
+  ]
+}

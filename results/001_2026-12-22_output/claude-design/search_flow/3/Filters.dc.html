@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search filters</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bg-surface-base-page font-sans text-text-base-primary" style="position: relative; width: 390px; height: 844px; overflow: hidden; transform: translateZ(0)">
+<x-import component-from-global-scope="Ivi.Navbar" dc-props="{{ navbar }}" show-status-bar="{{ true }}" surface="transparent" size="large" title-size="pageLarge" show-title="{{ true }}" title="Filters" show-back-button="{{ false }}" show-close-button="{{ true }}" close-button-position="right"></x-import>
+
+<x-import component-from-global-scope="Ivi.Section" gap="None" spacing-bottom="{{ 2 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Type" size="section" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CategoryTabs" items="{{ typeItems }}" spacing-bottom="{{ 5 }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.GenresFilter" header="Genres" genres="{{ genres }}" spacing-bottom="{{ 5 }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.Section" gap="None" spacing-bottom="{{ 2 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Years" size="section" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CategoryTabs" items="{{ yearItems }}" spacing-bottom="{{ 5 }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.DropdownFilters" items="{{ moreFilters }}" spacing-bottom="{{ 5 }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.Section" gap="None" spacing-bottom="{{ 2 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Price" size="section" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CategoryTabs" items="{{ priceItems }}" spacing-bottom="{{ 5 }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom" z-index="{{ 30 }}" disable-body-padding="{{ true }}">
+<x-import component-from-global-scope="Ivi.Section" gap="Tight" spacing-top="{{ 2 }}" spacing-bottom="{{ 6 }}" background="Primary">
+<x-import component-from-global-scope="Ivi.Button" dc-props="{{ showButton }}" href="Results.dc.html">Show 12 results</x-import>
+<x-import component-from-global-scope="Ivi.Button" dc-props="{{ resetButton }}">Reset filters</x-import>
+</x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+navbar: { style: 'trugu' },
+showButton: { style: 'primary', size: 48, fullWidth: true },
+resetButton: { style: 'player', size: 48, fullWidth: true },
+typeItems: [
+{ label: 'All', status: 'idle', showIcon: false },
+{ label: 'Movies', status: 'selected', showIcon: false },
+{ label: 'Series', status: 'idle', showIcon: false },
+{ label: 'Cartoons', status: 'idle', showIcon: false },
+{ label: 'Shows', status: 'idle', showIcon: false }
+],
+genres: [
+{ title: 'Comedy', genre: 'comedy' },
+{ title: 'Drama', genre: 'drama' },
+{ title: 'Action', genre: 'action' },
+{ title: 'Sci-fi', genre: 'fantastic' },
+{ title: 'Detective', genre: 'detective' },
+{ title: 'Adventure', genre: 'adventure' },
+{ title: 'Horror', genre: 'horror' },
+{ title: 'Melodrama', genre: 'melodrama' }
+],
+yearItems: [
+{ label: '2020–2026', status: 'selected', showIcon: false },
+{ label: '2010–2019', status: 'idle', showIcon: false },
+{ label: '2000–2009', status: 'idle', showIcon: false },
+{ label: '1990–1999', status: 'idle', showIcon: false },
+{ label: 'Before 1990', status: 'idle', showIcon: false }
+],
+moreFilters: [
+{ header: 'ivi rating' },
+{ header: 'Country' }
+],
+priceItems: [
+{ label: 'Free', status: 'idle', showIcon: false },
+{ label: 'Subscription', status: 'selected', showIcon: false },
+{ label: 'Rent', status: 'idle', showIcon: false }
+]
+};
+}
+}
+</script>
+</body>
+</html>

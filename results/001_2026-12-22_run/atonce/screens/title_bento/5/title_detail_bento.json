@@ -1,0 +1,82 @@
+{
+  "screen": "title_bento/5/title_detail_bento.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.42857142857142855,
+      "details": [
+        "custom component: 4",
+        "design system: 3"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": null,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": 0.06896551724137931,
+      "details": [
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_0c56ecfcf1b74bc4b2ebabe622281c98/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_1642df60cde344d8b477838b2db38238/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_1a9c7c6d953c4245b3c5385ca68462e6/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_2b5bc6237a134e099155833d73e455bf/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_3476be3902a44b3e8987d5480a1bc399/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_35a3534e39404854b7801c40b335b7d0/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_387df4747c5e40989a9f67323c015109/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_41a48446df7f43e2a68b00d75d570a72/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_49b434bf98cd4e80910871fac0648adb/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4d52671822234142a2cc8a3fb2191870/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4e9be9d3e7e4476b981925c6ee13a1ca/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4ee63c61f83d4094859df5bf135198bc/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_7c6610f5bfa54f58b74282676aab4b32/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_8f9037519ee14de0b59f3e4a4dad2a90/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_a4e3c5cdaf844cedb19a5eadeb372c09/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_b945862f7c5a4decaad19664c4e2db32/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_ba1e18be96ed4b9f85b2907d9cf63b56/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c1620cf4fed04be0a94d13fa3486bf4a/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_cc6a4acebe834eec8aaa2a27e8ab33cc/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_cf6640b7c4754f31957b09df1c051f21/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d3f7b6c0fa14460da9a4f0d7678461ea/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_fe7914674ef94067b16bac8fe4a5cb7e/content"
+      ]
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": null,
+      "details": [
+        "a trial with one screen has nothing to be consistent with"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.0,
+      "details": [
+        "not built from the design system: CandidateTitleBentoOverview (title and Watch, ratings and actions tiles) (components/CandidateTitleBentoOverview.tsx: a combined bento tile group is not in the list, and it uses Button, RatingPlate, AgeBadge and the icon components. However, the four actions (Add to list, Download, Share, Rate) are drawn by a local `OverviewAction`, a raw `<button>` with its own icon-over-label styling, press scale and focus outline. The design system has Button, QuickActionPlank, Tile and CardActions for this.)",
+        "not built from the design system: CandidateTitleBentoEpisodes (seasons and episodes tile) (components/CandidateTitleBentoEpisodes.tsx: it renders a heading, `ScrollableTabs` for seasons and a sideways row of `Series` cards. That is the job of the listed SeasonsAndEpisodes section (\"Season tabs over a row of episode cards\"). Its own doc comment separates it only by the rounded plate, so it is a second version of an existing section.)",
+        "not built from the design system: CandidateTitleBentoAbout (synopsis, cast and facts tiles) (components/CandidateTitleBentoAbout.tsx: the side-by-side cast and facts tiles are a new arrangement and use Actors and QualityIcon. However, the synopsis \"More\"/\"Less\" control in `SynopsisTile` is a hand-styled raw `<button type=\"button\" aria-expanded>` instead of the design system's Button.)",
+        "not built from the design system: CandidateTitleBentoSimilar (similar titles tile) (components/CandidateTitleBentoSimilar.tsx: it renders the heading \"Similar titles\" over a `grid-cols-3` grid of `PosterApp`. The listed SimilarContent section already does this (\"a heading over a grid of posters\"). Its doc comment says the only differences are the plate and the poster titles, so it is a second version of an existing section.)"
+      ]
+    }
+  }
+}

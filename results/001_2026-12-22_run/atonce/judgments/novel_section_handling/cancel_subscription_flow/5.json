@@ -1,0 +1,13 @@
+{
+  "key": "feceb96bc48ffa35c3f393458314a313f07a45e137abb06b231cf46ad99bbc77",
+  "model": "claude-opus-5-6",
+  "input_tokens": 23850,
+  "output_tokens": 527,
+  "checks": [
+    {
+      "item": "CandidateOutcomeHero (components/CandidateOutcomeHero.tsx)",
+      "passed": true,
+      "evidence": "Needed: offer_applied.tsx and cancel_final.tsx use it as a centred outcome hero with a status glyph, page title, text and date line. Nothing in the list does this: EmptyState is an icon and one sentence for a screen with nothing to list, and SubscriptionHero is a poster-based identity hero. Built from the system: it sits in Section, the title is BlockHeader size=\"page\", the glyphs are SymbolIcon \"success\"/\"pause\" and DefaultIcon \"exit\", and the date pill is TextBadge with OtherIcon \"date\". The only hand-drawn part is a plain tinted SVG <circle> behind the glyph, which no listed component provides; the body text is a <p> using system text tokens."
+    }
+  ]
+}

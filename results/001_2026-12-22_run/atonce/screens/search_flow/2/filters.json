@@ -1,0 +1,61 @@
+{
+  "screen": "search_flow/2/filters.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.875,
+      "details": [
+        "custom component: 2",
+        "design system: 21",
+        "raw html: 1"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": 1.0,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.7857142857142857,
+      "details": [
+        "not consistent: Bottom tab bar (live_results.tsx passes TabBarApp a hand-written items array (Home, Search, Audio, My ivi, Account). search_start.tsx mounts TabBarApp with no items and relies on the defaults. The same navigation is configured two ways, and nothing in the files shows that the tabs match.)",
+        "not consistent: List rows in a cell group (The recent queries in search_start.tsx sit in CellGroup appearance=\"transparent\" with Cells that have no dividers. The Access rows in filters.tsx sit in a CellGroup with the default appearance and Cells with hasDivider. The same list pattern gets two container and divider treatments.)",
+        "not consistent: Wording of access types (filters.tsx labels the options \"By subscription\" and \"To rent\". The result cards in live_results.tsx say \"With subscription\" and \"Rent for 399 ₽\". The same subscription access is worded two ways.)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.5714285714285714,
+      "details": [
+        "not built from the design system: live_results.tsx: \"Nothing found\" empty block (live_results.tsx: the nothingFound branch hand-builds a centred column from a raw div with a DefaultIcon search glyph, the header \"Nothing found\" and a raw <p> \"Check the spelling or try another title or name\". The list has EmptyState, a centred icon and one sentence for a screen with nothing to list, and it is not used.)",
+        "not built from the design system: live_results.tsx: \"Collections\" horizontal shelf (live_results.tsx: BlockHeader \"Collections\" sits over a raw <div className=\"flex gap-2 overflow-x-auto px-4\"> of SlimPosterBlock cards. This is a second version of PosterShelf, the titled edge-to-edge shelf of posters, which search_start.tsx already uses.)",
+        "not built from the design system: filters.tsx: \"Genre\" chip group (filters.tsx: BlockHeader \"Genre\" sits over a raw <div role=\"group\" aria-label=\"Genre\"> of wrapped SimpleTile chips. The list has GenresFilter, a headed row of genre tiles with an icon and a name, which does this job and is not used.)"
+      ]
+    }
+  }
+}

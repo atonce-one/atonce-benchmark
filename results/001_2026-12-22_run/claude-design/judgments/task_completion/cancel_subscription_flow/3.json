@@ -1,0 +1,53 @@
+{
+  "key": "ed179d80c5eb1376a2c26843aac00c91608dd7bdfa3ccd3368d6c80475fd5c50",
+  "model": "claude-opus-5-6",
+  "input_tokens": 14662,
+  "output_tokens": 1424,
+  "checks": [
+    {
+      "item": "The flow has 5 to 6 screens",
+      "passed": true,
+      "evidence": "There are six screen files: Main, Sure, Reason, Offer, Success and Cancelled (.dc.html)."
+    },
+    {
+      "item": "The My subscription screen with a Cancel subscription link",
+      "passed": true,
+      "evidence": "Main.dc.html has a SubscriptionHero titled \"My subscription\" and a Cell \"Cancel subscription\" wrapped in <a href=\"Sure.dc.html\">."
+    },
+    {
+      "item": "An Are you sure screen showing what the person will lose: personal recommendations, downloads and days left",
+      "passed": true,
+      "evidence": "Sure.dc.html has the header \"Are you sure?\" and cells \"Days left\" (badge \"18 days\"), \"Personal recommendations\" and \"Downloads\" (\"7 titles saved for offline viewing\")."
+    },
+    {
+      "item": "The Are you sure screen shows new premieres coming this month, with posters",
+      "passed": true,
+      "evidence": "Sure.dc.html has a PosterShelf \"Premieres this month\" with six poster images and date badges from 14 March to 30 March."
+    },
+    {
+      "item": "A reason picker with the reasons too expensive, nothing to watch, technical issues, watching elsewhere and other",
+      "passed": true,
+      "evidence": "Reason.dc.html has five CheckOption rows with single-select state: \"Too expensive\", \"Nothing to watch\", \"Technical issues\", \"Watching elsewhere\" and \"Other\"."
+    },
+    {
+      "item": "A personalised retention offer based on the reason, for example 50% off for 3 months, a cheaper plan, or a pause for 1 to 3 months",
+      "passed": true,
+      "evidence": "Offer.dc.html switches offers on its `reason` prop. The default \"Too expensive\" shows \"50% off for 3 months\" and \"Cheaper yearly plan\", matching the reason preselected in Reason.dc.html; other reasons have pause or support variants. The Continue link in Reason.dc.html does not pass the picked reason, so the click-through always shows the price variant."
+    },
+    {
+      "item": "The pause confirmation or the offer-applied success state",
+      "passed": true,
+      "evidence": "Success.dc.html shows \"Your discount is on\" by default, with \"Next payment 31 March · 199 ₽\". It also has a \"Subscription paused\" variant."
+    },
+    {
+      "item": "The final Cancel anyway confirmation with the access end date",
+      "passed": true,
+      "evidence": "Cancelled.dc.html, reached from the \"Cancel anyway\" button in Offer.dc.html, shows \"Subscription cancelled\" and the cell \"Access until 31 March\"."
+    },
+    {
+      "item": "The final confirmation carries a soft Come back anytime message",
+      "passed": true,
+      "evidence": "Cancelled.dc.html has a MySubscriptions block with the header \"Come back anytime\" and the text \"Your watchlist, history and ratings will be waiting. Resume in one tap, at the same price.\""
+    }
+  ]
+}

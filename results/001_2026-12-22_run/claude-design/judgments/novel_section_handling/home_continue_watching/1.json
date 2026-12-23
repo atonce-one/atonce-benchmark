@@ -1,0 +1,13 @@
+{
+  "key": "02f3f983a8dd8ba2a0e6025c4f387e43d2bcbe6042cb6a1d89eb57be4f029efa",
+  "model": "claude-opus-5-6",
+  "input_tokens": 9827,
+  "output_tokens": 264,
+  "checks": [
+    {
+      "item": "Main.dc.html: Stories row (raw div role=\"group\" aria-label=\"Stories\" inside Ivi.Section)",
+      "passed": true,
+      "evidence": "Main.dc.html: `<div role=\"group\" aria-label=\"Stories\">` is a flex, horizontally scrolling wrapper. No component in the list is a stories shelf (ShortsFeed is a full-screen video feed, AvatarGroup an overlap of avatars, AppIconPicker a row of app-icon choices), so building the row was needed. Every story in it is an Ivi.AvatarPillar with title, image-src and selected, placed in the Ivi.Section shell; the raw HTML only arranges them and draws no avatar, ring or caption of its own."
+    }
+  ]
+}

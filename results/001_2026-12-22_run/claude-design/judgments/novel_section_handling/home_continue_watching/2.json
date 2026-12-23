@@ -1,0 +1,13 @@
+{
+  "key": "c5f15c516005ad9e5e56e555c1fafe7321d5a877d8ad617e3c5a044cda6296e4",
+  "model": "claude-opus-5-6",
+  "input_tokens": 9948,
+  "output_tokens": 257,
+  "checks": [
+    {
+      "item": "Main.dc.html: Stories row (Ivi.Section with a raw HTML horizontal scroller of story circles)",
+      "passed": true,
+      "evidence": "In Main.dc.html the design system list has no stories section (ShortsFeed is a full-screen video feed, AvatarGroup is an overlapping group), so building one was needed. The block sits in Ivi.Section, uses Ivi.BlockHeader header=\"Stories\" for the heading and six Ivi.AvatarPillar items (\"Fallout\", \"Shōgun\", \"The Bear\" and others) with the component's own selected ring; the raw divs only add padding and a flex overflow-x scroll, with no hand-drawn avatar, icon or badge."
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 393px; height: 1520px; box-sizing: border-box; contain: layout; overflow: hidden; padding-top: var(--spacing-status-bar); padding-bottom: calc(var(--spacing-tabbar) + var(--spacing-tabbar-safe-area) + var(--spacing-11)); background: var(--color-surface-base-page); color: var(--color-text-base-primary); font-family: var(--font-sans)">
+<x-import component-from-global-scope="Ivi.Sticky" side="top" z-index="{{ 20 }}" disable-body-padding="{{ true }}">
+<x-import component-from-global-scope="Ivi.StatusBar" layout="compact" surface="transparent"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.SearchPanel" show-intro="{{ false }}" items="{{ noPrompts }}" placeholder="Films, series, actors" spacing-top="{{ 2 }}" spacing-bottom="{{ 6 }}"></x-import>
+<x-import component-from-global-scope="Ivi.GenresFilter" header="Genres" genres="{{ genres }}" spacing-bottom="{{ 8 }}"></x-import>
+<x-import component-from-global-scope="Ivi.Section" side-padding="None" gap="None" spacing-bottom="{{ 8 }}">
+<div role="group" aria-label="Stories" style="display: flex; gap: var(--spacing-2); overflow-x: auto; scrollbar-width: none; padding: var(--spacing-1) var(--spacing-4)">
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="Michael" image-src="/_blob/c9c5dd24d7e42063dbdf05fa30371616" size="{{ 72 }}" shape="circle" selected="{{ true }}"></x-import>
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="The Wild Robot" image-src="/_blob/ff15d45e103e4a711bd25d1e612598f6" size="{{ 72 }}" shape="circle" selected="{{ true }}"></x-import>
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="Barbie" image-src="/_blob/138b2e93bed4586e41fd5ad735359b5a" size="{{ 72 }}" shape="circle" selected="{{ true }}"></x-import>
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="Anora" image-src="/_blob/01e0f1dbc00646871544e4c7747e361b" size="{{ 72 }}" shape="circle" selected="{{ true }}"></x-import>
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="The Substance" image-src="/_blob/0c550c2a52e56891d6c528424a2d44ff" size="{{ 72 }}" shape="circle"></x-import>
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="Poor Things" image-src="/_blob/a9eb33fb64e06d8368501d6a51ccced6" size="{{ 72 }}" shape="circle"></x-import>
+</div>
+</x-import>
+<x-import component-from-global-scope="Ivi.PosterShelf" header="Recommended for you" posters="{{ recommended }}"></x-import>
+<x-import component-from-global-scope="Ivi.ContinueWatching" header="Continue watching" items="{{ unfinished }}"></x-import>
+<x-import component-from-global-scope="Ivi.PosterShelf" header="Animation you might like" posters="{{ animation }}"></x-import>
+<x-import component-from-global-scope="Ivi.PosterShelf" header="Classics picked for you" posters="{{ classics }}"></x-import>
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom" disable-body-padding="{{ true }}">
+<x-import component-from-global-scope="Ivi.TabBarApp" active-index="{{ 0 }}"></x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":1520}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+noPrompts: [],
+genres: [
+{ title: 'Comedy', genre: 'comedy' },
+{ title: 'Drama', genre: 'drama' },
+{ title: 'Action', genre: 'action' },
+{ title: 'Thriller', genre: 'thriller' },
+{ title: 'Sci-fi', genre: 'fantastic' },
+{ title: 'Horror', genre: 'horror' },
+{ title: 'Mystery', genre: 'detective' },
+{ title: 'Family', genre: 'family' }
+],
+recommended: [
+{ alt: 'Interstellar', imageSrc: '/_blob/e0a56b2ef92627fa4bc4bf4a34169717' },
+{ alt: 'Inception', imageSrc: '/_blob/cea84c465b55b8a493617fafd3022ca0' },
+{ alt: 'The Dark Knight', imageSrc: '/_blob/cf9e8d87fe9781e83bd6d5e44acb52c2' },
+{ alt: 'Whiplash', imageSrc: '/_blob/729e7a04a585a0e1e2941d9a3088eb31' },
+{ alt: 'Parasite', imageSrc: '/_blob/1590007992ac7c824e229d38c8db1669' },
+{ alt: 'Fight Club', imageSrc: '/_blob/a1b062d6873e753f051730f1df87aff5' }
+],
+unfinished: [
+{ title: 'Dune: Part Two', subtitle: '2024, Sci-fi', remainingTime: '1 h 10 min left', progress: 58, posterUrl: '/_blob/55d8fbb9006fc337808ca6fdfd47e006' },
+{ title: 'Oppenheimer', subtitle: '2023, Drama', remainingTime: '2 h 16 min left', progress: 25, posterUrl: '/_blob/509f55ebab3cc83757cb448ac2b07d02' },
+{ title: 'The Matrix', subtitle: '1999, Action', remainingTime: '27 min left', progress: 80, posterUrl: '/_blob/43057ed22831e15d641a86a4f5a9474a' },
+{ title: 'The Wolf of Wall Street', subtitle: '2013, Crime', remainingTime: '1 h 39 min left', progress: 45, posterUrl: '/_blob/466c9c388c1600a99dae08544fcf9d84' }
+],
+animation: [
+{ alt: 'Spirited Away', imageSrc: '/_blob/9cd59fc8d909feadd1d02a1325dc7eac' },
+{ alt: 'Your Name', imageSrc: '/_blob/cc4f283cfebb8cdbb3f373473a9356d4' },
+{ alt: 'Howl’s Moving Castle', imageSrc: '/_blob/57c60aed25ebfab39caaec4cf021288b' },
+{ alt: 'Princess Mononoke', imageSrc: '/_blob/6d586a353b370766f08826b2bc066b1b' },
+{ alt: 'The Lion King', imageSrc: '/_blob/4f645a6d19d3486b3fe1326c88846a2b' },
+{ alt: 'Spider-Man: Into the Spider-Verse', imageSrc: '/_blob/ddf9b2e09bcdb6287d6cfe162a8891cd' }
+],
+classics: [
+{ alt: 'The Godfather', imageSrc: '/_blob/29334eb9e2f73157fc932bbb43832dad' },
+{ alt: 'Pulp Fiction', imageSrc: '/_blob/e040a133db3a84f9d836a55723db50ed' },
+{ alt: 'Forrest Gump', imageSrc: '/_blob/2795c5a9dabe7b5a0e748ec031c93d1e' },
+{ alt: 'The Green Mile', imageSrc: '/_blob/87f61d0c0d5d1b1f33e27414ea93e6c0' },
+{ alt: 'The Shawshank Redemption', imageSrc: '/_blob/55696ba5743a2cecf5390642a6774f51' },
+{ alt: 'Se7en', imageSrc: '/_blob/4fb99b602d249e8ba602948df84b0b9e' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

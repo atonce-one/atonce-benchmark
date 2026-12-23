@@ -1,0 +1,53 @@
+{
+  "key": "eae3eb18dfe0b1a4ade48312fd0cd893ecdfc38450c9126ae9472b7133944c8d",
+  "model": "claude-opus-5-6",
+  "input_tokens": 30408,
+  "output_tokens": 1058,
+  "checks": [
+    {
+      "item": "The flow has 5 to 6 screens",
+      "passed": true,
+      "evidence": "Six screen files: my_subscription.tsx, what_you_lose.tsx, cancel_reason.tsx, retention_offer.tsx, offer_applied.tsx, cancel_confirm.tsx."
+    },
+    {
+      "item": "The My subscription screen with a Cancel subscription link",
+      "passed": true,
+      "evidence": "my_subscription.tsx renders MySubscriptions with header \"My subscription\" and a tertiary Button \"Cancel subscription\" that navigates to what_you_lose."
+    },
+    {
+      "item": "An Are you sure screen showing what the person will lose: personal recommendations, downloads and days left",
+      "passed": true,
+      "evidence": "what_you_lose.tsx has the header \"Are you sure you want to leave?\" and Cells \"Left in your paid period\" (12 days), \"Downloads\" (14 titles) and \"Personal recommendations\" (48 titles)."
+    },
+    {
+      "item": "The Are you sure screen shows new premieres coming this month, with posters",
+      "passed": true,
+      "evidence": "what_you_lose.tsx renders CandidateTitledPosterShelf \"Premieres this month\" with five posters (imageSrc asset URLs) dated 20 to 30 October."
+    },
+    {
+      "item": "A reason picker with the reasons too expensive, nothing to watch, technical issues, watching elsewhere and other",
+      "passed": true,
+      "evidence": "cancel_reason.tsx renders five selectable CheckOption items: \"Too expensive\", \"Nothing to watch\", \"Technical issues\", \"Watching elsewhere\", \"Other\"."
+    },
+    {
+      "item": "A personalised retention offer based on the reason, for example 50% off for 3 months, a cheaper plan, or a pause for 1 to 3 months",
+      "passed": true,
+      "evidence": "retention_offer.tsx maps each entry in REASONS to its own header, subheader and recommended offer order (DISCOUNT, BASIC, PAUSE), switched by the reason CategoryTabs. The choice made in cancel_reason.tsx is not carried over, and the screen always opens on \"Too expensive\", but the offer shown does change with the reason selected on this screen."
+    },
+    {
+      "item": "The pause confirmation or the offer-applied success state",
+      "passed": true,
+      "evidence": "offer_applied.tsx shows CandidateOutcomeHero \"Your discount is applied\" with the new terms; retention_offer.tsx also shows \"Your pause is set\" with the resume date once confirmed."
+    },
+    {
+      "item": "The final Cancel anyway confirmation with the access end date",
+      "passed": true,
+      "evidence": "cancel_confirm.tsx shows the title \"Your access ends on 18 October\" and a \"Cancel anyway\" Button that switches to the \"Subscription cancelled\" state."
+    },
+    {
+      "item": "The final confirmation carries a soft Come back anytime message",
+      "passed": true,
+      "evidence": "cancel_confirm.tsx hero text reads \"Come back anytime, we will be glad to see you.\" and, after cancelling, \"Come back anytime, your watchlist will be waiting.\""
+    }
+  ]
+}

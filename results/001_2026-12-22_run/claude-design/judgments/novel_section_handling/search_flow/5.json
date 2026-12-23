@@ -1,0 +1,48 @@
+{
+  "key": "edb51ad009ed1454c52618ed6ab8ddc4e255f4e6eb3d32dfe38f8aead7a51d59",
+  "model": "claude-opus-5-6",
+  "input_tokens": 15595,
+  "output_tokens": 1993,
+  "checks": [
+    {
+      "item": "Voice.dc.html: animated waveform",
+      "passed": true,
+      "evidence": "Voice.dc.html: the `sc-for` list of 43 `wave-bar` spans. No listed component draws a voice waveform. The bars use design-system tokens (`--color-icon-base-primary`, `--radius-full`, `--spacing-1`) and do not redraw any existing component."
+    },
+    {
+      "item": "Voice.dc.html: listening status and recognised text",
+      "passed": true,
+      "evidence": "Voice.dc.html: the `wave-dot` with \"Listening…\" and the paragraph \"Space films like Interstellar\". No listed component shows a live transcript. The block is only text and a small pulsing dot, styled with system type classes and color tokens."
+    },
+    {
+      "item": "Voice.dc.html: microphone control with caption",
+      "passed": true,
+      "evidence": "Voice.dc.html: a raw flex column centres an `Ivi.Button` (size 64, pill) holding `Ivi.DefaultIcon` `voice_search_solid` above the caption \"Tap to finish\". No listed section covers this, and both the button and the icon are design-system components."
+    },
+    {
+      "item": "Main.dc.html: search field row with voice and filter actions",
+      "passed": true,
+      "evidence": "Main.dc.html: a raw flex row arranges `Ivi.Input` and an icon-only `Ivi.Button`, with `Ivi.DefaultIcon` for search, voice_search and filter. SearchPanel is a prompt-card intro, not a compact field with a filter button. The raw `<a>` only wraps the system voice icon as a link."
+    },
+    {
+      "item": "Main.dc.html: \"Recent\" heading row with Clear action",
+      "passed": true,
+      "evidence": "Main.dc.html: a raw flex row places `Ivi.BlockHeader` \"Recent\" beside `Ivi.Button` \"Clear\", above an `Ivi.CellGroup`. BlockHeader's description lists no text action, and the raw HTML only arranges system components."
+    },
+    {
+      "item": "Main.dc.html: \"Trending searches\" wrapped chips",
+      "passed": true,
+      "evidence": "Main.dc.html: a flex-wrap div holds five `Ivi.SimpleTile` chips such as \"Project Hail Mary\" and \"Zendaya\" under an `Ivi.BlockHeader`. No listed section is for trending queries; PopularFilters is a filter grid and CategoryTabs is a category row. The raw HTML only arranges system chips."
+    },
+    {
+      "item": "Results.dc.html: search field row with clear and filter actions",
+      "passed": true,
+      "evidence": "Results.dc.html: a raw flex row arranges `Ivi.Input` (value \"mi\") and an `Ivi.Button` filter. The raw \"Clear search\" `<button>` is a transparent tap area in the Input's slot, and its visible glyph is `Ivi.SymbolIcon` `close`. No listed section provides this row."
+    },
+    {
+      "item": "Results.dc.html: \"People\" row",
+      "passed": false,
+      "evidence": "Results.dc.html: a raw flex div lays out four `Ivi.Actors` cards (Millie Bobby Brown, Milly Alcock, Michael Byrne, Min Do-yoon) under `Ivi.BlockHeader` \"People\". This rebuilds CastAndCrew, which is already a heading over a sideways scroll of Actors cards, and the hand-made row has no scrolling."
+    }
+  ]
+}

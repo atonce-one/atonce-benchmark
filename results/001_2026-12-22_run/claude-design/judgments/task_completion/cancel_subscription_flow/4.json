@@ -1,0 +1,53 @@
+{
+  "key": "689f2b9e72295fb404700968226f4b8b9459e8a7a07ba02f00e043b3bd46d0f0",
+  "model": "claude-opus-5-6",
+  "input_tokens": 10543,
+  "output_tokens": 1428,
+  "checks": [
+    {
+      "item": "The flow has 5 to 6 screens",
+      "passed": true,
+      "evidence": "There are six screen files: Main, AreYouSure, Reason, Offer, OfferApplied and Cancelled (.dc.html)."
+    },
+    {
+      "item": "The My subscription screen with a Cancel subscription link",
+      "passed": true,
+      "evidence": "Main.dc.html has Ivi.MySubscriptions with header \"My subscription\" and a tertiarySubtle Ivi.Button labelled \"Cancel subscription\" that links to AreYouSure.dc.html."
+    },
+    {
+      "item": "An Are you sure screen showing what the person will lose: personal recommendations, downloads and days left",
+      "passed": true,
+      "evidence": "AreYouSure.dc.html has the header \"Are you sure?\" and a \"You will lose\" CellGroup with the cells \"Personal recommendations\", \"Downloads\" (7 films and episodes) and \"9 days left\"."
+    },
+    {
+      "item": "The Are you sure screen shows new premieres coming this month, with posters",
+      "passed": true,
+      "evidence": "AreYouSure.dc.html has an Ivi.PosterShelf with header \"New premieres this month\" and six posters, each with an imageSrc and a December date badge, such as Project Hail Mary on 19 December."
+    },
+    {
+      "item": "A reason picker with the reasons too expensive, nothing to watch, technical issues, watching elsewhere and other",
+      "passed": true,
+      "evidence": "Reason.dc.html has five Ivi.CheckOption items with single-select state: \"Too expensive\", \"Nothing to watch\", \"Technical issues\", \"Watching elsewhere\" and \"Other\"."
+    },
+    {
+      "item": "A personalised retention offer based on the reason, for example 50% off for 3 months, a cheaper plan, or a pause for 1 to 3 months",
+      "passed": true,
+      "evidence": "Offer.dc.html says \"You said ivi costs too much. Here is an offer just for you\" and shows a 50% off plan at 199 ₽ for 3 months, plus \"Switch to ivi Light\" and \"Pause for 1 to 3 months\". The offer matches the preselected \"Too expensive\" reason, though it is static and does not change for other reasons."
+    },
+    {
+      "item": "The pause confirmation or the offer-applied success state",
+      "passed": true,
+      "evidence": "OfferApplied.dc.html shows \"Your 50% discount is on\" with the next payment on 17 December at 199 ₽ and \"3 of 3 left\" discounted payments."
+    },
+    {
+      "item": "The final Cancel anyway confirmation with the access end date",
+      "passed": true,
+      "evidence": "Cancelled.dc.html, reached from the \"Cancel anyway\" button in Offer.dc.html, shows \"Your subscription is cancelled\" and \"You can keep watching until 17 December\"."
+    },
+    {
+      "item": "The final confirmation carries a soft Come back anytime message",
+      "passed": true,
+      "evidence": "Cancelled.dc.html has a BlockHeader \"Come back anytime\" with the subheader \"Your watchlist, ratings and profiles stay saved, so everything will be just as you left it.\""
+    }
+  ]
+}

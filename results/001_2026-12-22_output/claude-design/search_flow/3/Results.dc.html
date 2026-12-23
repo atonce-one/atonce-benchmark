@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live search results</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bg-surface-base-page font-sans text-text-base-primary" style="position: relative; width: 390px; height: 844px; overflow: hidden; transform: translateZ(0)">
+<x-import component-from-global-scope="Ivi.StatusBar" layout="compact" surface="transparent"></x-import>
+
+<x-import component-from-global-scope="Ivi.Section" spacing-top="{{ 2 }}" spacing-bottom="{{ 4 }}" gap="None">
+<div class="flex items-center gap-2">
+<div class="min-w-0 flex-1">
+<x-import component-from-global-scope="Ivi.Input" rounding="pill" floating-label="{{ false }}" type="search" placeholder="Movies, series and people" default-value="spider" right-side-type="icon">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="search" size="{{ 16 }}" color="currentColor"></x-import>
+<x-import dc-slot="right-side" component-from-global-scope="Ivi.DefaultIcon" name="close_circle" size="{{ 12 }}" bg="light"></x-import>
+</x-import>
+</div>
+<x-import component-from-global-scope="Ivi.Button" dc-props="{{ filterButton }}" href="Filters.dc.html">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="filter" size="{{ 16 }}" color="currentColor" class-name="text-text-base-secondary"></x-import>
+</x-import>
+</div>
+</x-import>
+
+<x-import component-from-global-scope="Ivi.Section" spacing-bottom="{{ 4 }}" gap="Tight">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Titles" size="section" arrow-mode="none"></x-import>
+<x-import component-from-global-scope="Ivi.BroadPosterBlock" loading="eager" poster-image="/_blob/3564ef46a2bf4509e08972e78df2c40d" title="Spider-Man: Across the Spider-Verse" subtitle="2023, USA, Animation" duration="2 h 20 min, 6+" status="subscription" status-text="With subscription"></x-import>
+<x-import component-from-global-scope="Ivi.BroadPosterBlock" loading="eager" poster-image="/_blob/a83b9dd301a4094a4b675f8cd7992596" title="Spider-Man: Into the Spider-Verse" subtitle="2018, USA, Animation" duration="1 h 57 min, 6+" status="default" status-text="Rent from 199 ₽"></x-import>
+</x-import>
+
+<x-import component-from-global-scope="Ivi.Section" gap="None" spacing-bottom="{{ 2 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="People" size="section" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CellGroup" side-padding="Default" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.Cell" title="Tom Holland" subtitle="Actor" size="regular" left-side-type="avatar" has-divider="{{ true }}">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.Avatar" size="esprit" image-src="/_blob/3173f73cc1cabf72e5ec89c25b3326e3" alt="Tom Holland"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Cell" title="Zendaya" subtitle="Actress" size="regular" left-side-type="avatar">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.Avatar" size="esprit" image-src="/_blob/21c5c78445c666726b207e80502011f6" alt="Zendaya"></x-import>
+</x-import>
+</x-import>
+
+<x-import component-from-global-scope="Ivi.Section" gap="None" spacing-bottom="{{ 2 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Collections" size="section" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CellGroup" side-padding="Default" spacing-bottom="{{ 6 }}">
+<x-import component-from-global-scope="Ivi.Cell" title="Spider-Man: all films" subtitle="9 titles" size="regular" icon-size="{{ 20 }}" has-divider="{{ true }}">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="collection" size="{{ 20 }}" color="currentColor" class-name="text-icon-base-tertiary"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Cell" title="Marvel superheroes" subtitle="42 titles" size="regular" icon-size="{{ 20 }}">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="collection" size="{{ 20 }}" color="currentColor" class-name="text-icon-base-tertiary"></x-import>
+</x-import>
+</x-import>
+
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom" disable-body-padding="{{ true }}">
+<x-import component-from-global-scope="Ivi.TabBarApp" active-index="{{ 1 }}" hrefs="{{ tabHrefs }}" animate-on-scroll="{{ false }}" parent-bottom-padding="{{ 0 }}"></x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+filterButton: { style: 'lightBlur', size: 48, rounding: 'pill', paddingX: 'empty', assetOnly: true, assetSize: 'small', ariaLabel: 'Filters' },
+tabHrefs: [null, 'Main.dc.html']
+};
+}
+}
+</script>
+</body>
+</html>

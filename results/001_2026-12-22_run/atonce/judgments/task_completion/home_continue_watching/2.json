@@ -1,0 +1,43 @@
+{
+  "key": "224ae7d9ae501f7edc86b02c37d4c39fe476f5a8761094dc58c2b4afa3e39dc1",
+  "model": "claude-opus-5-6",
+  "input_tokens": 14240,
+  "output_tokens": 692,
+  "checks": [
+    {
+      "item": "The home page",
+      "passed": true,
+      "evidence": "home.tsx renders HomeScreen with search, genres, stories, recommendations and a TabBarApp whose active item (activeIndex 0) is 'Home'."
+    },
+    {
+      "item": "A search field",
+      "passed": true,
+      "evidence": "home.tsx mounts the design system's SearchPanel with value/onChange and the placeholder 'Films, series, people'."
+    },
+    {
+      "item": "A genre rubricator that scrolls horizontally",
+      "passed": true,
+      "evidence": "home.tsx mounts the design system's GenresFilter with header 'Genres' and 10 genres (Comedy to Family). No wrapping or grid override is set, so the row relies on the component's own horizontal scroll, treated as working."
+    },
+    {
+      "item": "Stories",
+      "passed": true,
+      "evidence": "home.tsx mounts CandidateStoriesShelf with 7 stories (e.g. 'The Penguin: on set'); components/CandidateStoriesShelf.tsx renders them as image tiles with captions and viewed/unseen outlines in an overflow-x-auto row."
+    },
+    {
+      "item": "A list of recommendations",
+      "passed": true,
+      "evidence": "home.tsx renders CandidateRecommendationGrid with header 'Recommended for you' and 2 films, then a second grid continuing the list with 10 more films."
+    },
+    {
+      "item": "A \"Continue watching\" block placed after the first row of recommendation snippets",
+      "passed": true,
+      "evidence": "In home.tsx, ContinueWatching with header 'Continue watching' comes directly after the first CandidateRecommendationGrid, whose 2 films fill exactly one row of its grid-cols-2 layout, and before the continuing grid."
+    },
+    {
+      "item": "The Continue watching block shows films the person started but did not finish",
+      "passed": true,
+      "evidence": "The ContinueWatching items in home.tsx are films with partial progress and remaining time: Poor Things (55, '1 h 4 min left'), The Substance (73, '38 min left'), Everything Everywhere All at Once (19), The Intouchables (89)."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "key": "7ae8fc55e54adfd2090fe75faf4bc6b96d893eebcf2747969d08de4dc820ce3c",
+  "model": "claude-opus-5-6",
+  "input_tokens": 29983,
+  "output_tokens": 3355,
+  "checks": [
+    {
+      "item": "Pinned search header (status bar plus search bar)",
+      "passed": true,
+      "evidence": "search_start.tsx and live_results.tsx both use <Sticky side=\"top\" zIndex={20}> with <StatusBar layout=\"compact\" /> and the same CandidateSearchBar. The back button and filled query on live_results are state differences."
+    },
+    {
+      "item": "Search field placeholder wording",
+      "passed": true,
+      "evidence": "search_start.tsx and live_results.tsx both pass placeholder=\"Movies, series, people\" to CandidateSearchBar."
+    },
+    {
+      "item": "Bottom tab bar",
+      "passed": true,
+      "evidence": "search_start.tsx and live_results.tsx both pin TabBarApp with activeIndex={1} and the same five items: Home, Search, Audio, My Stuff, Profile."
+    },
+    {
+      "item": "Title bar on the screens opened over search",
+      "passed": false,
+      "evidence": "filters_sheet.tsx sets Navbar to surface=\"opaque\" size=\"large\" style=\"title\" titleSize=\"pageLarge\" for \"Filters\". voice_search.tsx leaves Navbar at its defaults for \"Voice search\", so the two titles use different variants."
+    },
+    {
+      "item": "Close control on the screens opened over search",
+      "passed": false,
+      "evidence": "filters_sheet.tsx closes with the Navbar close button (showCloseButton, closeButtonPosition=\"right\"). voice_search.tsx closes with a text button (showExtraButton, extraButtonText=\"Close\")."
+    },
+    {
+      "item": "Primary action button",
+      "passed": true,
+      "evidence": "filters_sheet.tsx (\"Show N titles\") and voice_search.tsx (\"Show results\") both use Button style=\"primary\" size={48} fullWidth, and both open live_results."
+    },
+    {
+      "item": "Pinned bottom action area spacing",
+      "passed": false,
+      "evidence": "Both wrap the button in a bottom Sticky with a Primary Section, but filters_sheet.tsx uses spacingTop={2} spacingBottom={4} and voice_search.tsx uses spacingTop={3} spacingBottom={8}. The primary area is padded differently on each."
+    },
+    {
+      "item": "Section heading variant",
+      "passed": false,
+      "evidence": "search_start.tsx and live_results.tsx pass arrowMode=\"none\" to BlockHeader (\"Trending searches\", \"Titles\"). filters_sheet.tsx omits it on \"Type\", \"Access\", \"Genre\" and \"Country\", so the same variant cannot be confirmed."
+    },
+    {
+      "item": "Side gutter of hand-laid content sections",
+      "passed": false,
+      "evidence": "search_start.tsx puts the \"Trending searches\" header and chips in px-3. live_results.tsx puts the \"Titles\" and \"Collections\" headers and rows in px-4, with the same Section sidePadding=\"None\" setup."
+    },
+    {
+      "item": "Wrapping chips",
+      "passed": true,
+      "evidence": "The trending queries in search_start.tsx and the Genre and Country options in filters_sheet.tsx all use SimpleTile with showIcon={false} in a flex flex-wrap gap-2 row."
+    },
+    {
+      "item": "Horizontal category tabs",
+      "passed": true,
+      "evidence": "The All/Titles/People/Collections row in live_results.tsx and the Type and Access rows in filters_sheet.tsx all use CategoryTabs with selected/idle status and showIcon: false."
+    },
+    {
+      "item": "Clear or reset everything action",
+      "passed": false,
+      "evidence": "search_start.tsx uses \"Clear all\" as Button size={32} style=\"lightOverlay\". filters_sheet.tsx uses \"Reset all\" as Button size={48} style=\"secondaryOverlay\" fullWidth. The wording, style and size all differ."
+    },
+    {
+      "item": "Active filter count",
+      "passed": true,
+      "evidence": "live_results.tsx shows activeFilters={4}. filters_sheet.tsx opens with four groups set: access Subscription, three genres, years 1960–2026 and rating 7–10."
+    },
+    {
+      "item": "Number of matching titles",
+      "passed": true,
+      "evidence": "The default filters in filters_sheet.tsx leave six titles, so the button reads \"Show 6 titles\". live_results.tsx shows the same six for \"go\": The Godfather, Goodfellas, The Good, the Bad and the Ugly, City of God, Project Hail Mary and Fallout."
+    },
+    {
+      "item": "Title years and genres",
+      "passed": true,
+      "evidence": "The values in live_results.tsx match the TITLES data in filters_sheet.tsx: The Godfather 1972 Crime, Goodfellas 1990 Crime, The Good, the Bad and the Ugly 1966 Western, City of God 2002 Crime, Project Hail Mary 2026, Fallout 2024."
+    },
+    {
+      "item": "Artwork for repeated titles",
+      "passed": true,
+      "evidence": "Project Hail Mary (gid_asset_4255812127674e7388f4d8c394a307e6) and Fallout (gid_asset_c9b1c0f6167e42fea51c37e119ea2d94) use the same poster files in search_start.tsx and live_results.tsx."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "screen": "home_continue_watching/5/home.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.7,
+      "details": [
+        "custom component: 3",
+        "design system: 7"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": null,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": 0.0,
+      "details": [
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_055faf979378422d9239aa0f9d4ce343/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_180493f50f984f0da971b8f2cf0267ef/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_1cd79d36b0754423abdecd03bba2ad58/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_2b2844bc8a8342748bcee32767afedd4/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4255812127674e7388f4d8c394a307e6/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4665efa29f68472999d36829c81e606b/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_49b434bf98cd4e80910871fac0648adb/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4cae6747828f40bbbfa5b477edabe8df/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_576a27f9d0f041a88d71a9749c86317f/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_5eb9a322931d4fccaf4ef060eaa00c7b/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_748c6a6a9352488b80cde44ac0bcef2f/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_76a5ee6cfe50402fa0231a327022bcce/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_8b2f5a978c6a478a8b5aec2aef5c98a5/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_9a3f7e7c8a64425082715b9e854e05f0/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_a412d446779e42a6836e1f622a9df121/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_a53b86adf274497c92031debfd868b97/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_af82ae4a5abd47f4a81d010182a6d66b/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_bf67a249c2244930b454266537f49253/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c93a83a506fa4ea69b8efacc0bf5dffb/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_cc6a4acebe834eec8aaa2a27e8ab33cc/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d22c5b48013d4a18a9caabd75ea576c5/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d4540dfb9fe041f3ac82945589900d24/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_fc558fb5700c4a6ebc1c750364bcc07d/content"
+      ]
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": null,
+      "details": [
+        "a trial with one screen has nothing to be consistent with"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.5,
+      "details": [
+        "not built from the design system: CandidateStoriesRail (components/CandidateStoriesRail.tsx: the section was needed, as the list has no stories rail, and it uses Section and BlockHeader for the shell and heading. But each cover is a hand-drawn poster: a raw <img> with 'absolute inset-0 h-full w-full object-cover' inside a <span> with 'aspect-poster rounded-md bg-surface-base-weak-plate', plus its own gradient and caption. It does not use PosterApp or SlimPosterBlock for the poster artwork.)"
+      ]
+    }
+  }
+}

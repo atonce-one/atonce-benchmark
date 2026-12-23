@@ -1,0 +1,88 @@
+{
+  "key": "9ae37321b3203cb25f3fbb301a7a6ae21893cad8a9e0d539bb4745e5788f92d7",
+  "model": "claude-opus-5-6",
+  "input_tokens": 9997,
+  "output_tokens": 2674,
+  "checks": [
+    {
+      "item": "Top bar component and pinning",
+      "passed": true,
+      "evidence": "All six files open with Ivi.Sticky side=\"top\" at height 106px holding Ivi.Navbar with show-status-bar true and surface=\"transparent\"."
+    },
+    {
+      "item": "Navigation controls in the top bar by screen role",
+      "passed": true,
+      "evidence": "The flow steps AreYouSure, Reasons and Offer all keep the default back button and add extra-button-icon=\"close\". The two end screens, OfferApplied and Cancelled, both set show-back-button false and keep the same close button."
+    },
+    {
+      "item": "Page heading with subheader on the flow screens",
+      "passed": true,
+      "evidence": "AreYouSure, Reasons, Offer, OfferApplied and Cancelled all use Ivi.BlockHeader size=\"page\" composition=\"subheader-white\" inside Ivi.Section gap=\"Small\"."
+    },
+    {
+      "item": "Pinned bottom button area",
+      "passed": true,
+      "evidence": "AreYouSure, Reasons, Offer, OfferApplied and Cancelled all use Ivi.Sticky side=\"bottom\" with an Ivi.Section (spacing-top 2, spacing-bottom 4) holding full-width size 48 Ivi.Button."
+    },
+    {
+      "item": "Primary action presentation and position",
+      "passed": false,
+      "evidence": "AreYouSure, Reasons, OfferApplied and Cancelled put the primary action in the pinned bottom area as a default full-width Ivi.Button. Offer.dc.html puts its primary action, \"Get the discount\", inside an Ivi.Widget mid-screen and leaves only the grey \"Cancel anyway\" button in the bottom area."
+    },
+    {
+      "item": "Secondary button that continues towards cancelling",
+      "passed": true,
+      "evidence": "\"Continue to cancel\" (AreYouSure), \"Continue\" (Reasons) and \"Cancel anyway\" (Offer) are all full-width size 48 Ivi.Button with style 'player', placed last in the bottom area."
+    },
+    {
+      "item": "Wording of the stay action",
+      "passed": true,
+      "evidence": "AreYouSure and Reasons both label the top bottom-area button \"Keep my subscription\" and link it to Main.dc.html."
+    },
+    {
+      "item": "Icon list row",
+      "passed": true,
+      "evidence": "Main, AreYouSure, Offer, OfferApplied and Cancelled all build rows as Ivi.Cell in Ivi.CellGroup, with title, subtitle, a 20px leftSide icon and has-divider between rows. Informational rows on AreYouSure, OfferApplied and Cancelled all use action-type=\"empty\"."
+    },
+    {
+      "item": "Highlighted message card with a button",
+      "passed": true,
+      "evidence": "Offer (\"50% off for 3 months\") and Cancelled (\"Come back anytime\") both use Ivi.Widget with title, subtitle and button-label. The button is Primary for the main offer and Secondary where the bottom button is already primary."
+    },
+    {
+      "item": "Outcome screen layout (offer applied and cancelled)",
+      "passed": false,
+      "evidence": "OfferApplied.dc.html opens with an Ivi.Artwork frame=\"mark\" above the heading \"Your discount is on\". Cancelled.dc.html, the other completed-outcome screen, has no artwork and starts directly with the heading \"Your subscription is cancelled\"."
+    },
+    {
+      "item": "Regular subscription price",
+      "passed": true,
+      "evidence": "399 ₽ appears in Main's card description and \"Last charge 399 ₽\", in Offer's \"instead of 399 ₽\" and in OfferApplied's \"399 ₽ from 14 April\"."
+    },
+    {
+      "item": "Discount price and duration",
+      "passed": true,
+      "evidence": "Offer states \"50% off for 3 months\" and \"199 ₽ per month\". OfferApplied states \"199 ₽ per month for the next 3 months\" with three charges on 14 January, 14 February and 14 March."
+    },
+    {
+      "item": "Renewal and access end date",
+      "passed": true,
+      "evidence": "14 January is used in Main (\"renews 14 January\"), AreYouSure (\"paid until 14 January\"), Offer (\"next charge on 14 January\"), OfferApplied (first charge) and Cancelled (\"Access until 14 January\")."
+    },
+    {
+      "item": "Days left and its row",
+      "passed": true,
+      "evidence": "AreYouSure says \"8 days left\" and Cancelled says \"8 more days on all your devices\". Both are Ivi.Cell rows with the DefaultIcon \"clock\"."
+    },
+    {
+      "item": "Payment method row",
+      "passed": true,
+      "evidence": "Main and OfferApplied both title the row \"Sber ··· 4790\" with PaymentIcon \"card\". Cancelled repeats the same card number and icon in \"Sber ··· 4790 will not be charged again\"."
+    },
+    {
+      "item": "Cancellation reason carried into the offer",
+      "passed": true,
+      "evidence": "Reasons preselects \"Too expensive\" (sel defaults to 0), and Offer's subheader repeats it: \"You said ivi is too expensive.\""
+    }
+  ]
+}

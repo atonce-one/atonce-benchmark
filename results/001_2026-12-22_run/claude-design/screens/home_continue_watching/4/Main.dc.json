@@ -1,0 +1,60 @@
+{
+  "screen": "home_continue_watching/4/Main.dc.html",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.8260869565217391,
+      "details": [
+        "design system: 19",
+        "raw html: 4"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 0.7272727272727273,
+      "details": [
+        "<div> is a direct child of the page but is not a section",
+        "<div> is a direct child of the page but is not a section",
+        "inline style on 4 element(s), first at L19"
+      ]
+    },
+    "design_tokens": {
+      "value": 1.0,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": null,
+      "details": [
+        "a canvas artboard is markup, not TypeScript"
+      ]
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": null,
+      "details": [
+        "a trial with one screen has nothing to be consistent with"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 1.0,
+      "details": []
+    }
+  }
+}

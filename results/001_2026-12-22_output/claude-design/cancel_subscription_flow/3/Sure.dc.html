@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Are you sure</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: var(--color-surface-base-page); color: var(--color-text-base-primary); font-family: var(--font-sans);">
+<x-import component-from-global-scope="Ivi.Sticky" side="top" style="width: 390px;">
+<x-import component-from-global-scope="Ivi.Navbar" show-status-bar="{{ true }}" surface="transparent" show-extra-button="{{ true }}" extra-button-icon="close"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="Small" spacing-top="{{ 2 }}" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Are you sure?" subheader="You still have 18 days of ivi. After 31&nbsp;March all of this goes away." size="page" composition="subheader" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CellGroup" spacing-bottom="{{ 6 }}">
+<x-import component-from-global-scope="Ivi.Cell" size="regular" title="Days left" subtitle="Access closes on 31&nbsp;March" icon-size="{{ 20 }}" action-type="empty" has-divider="{{ true }}">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="clock" size="{{ 20 }}" color="currentColor" class="text-icon-base-tertiary"></x-import>
+<x-import dc-slot="trailing-view" component-from-global-scope="Ivi.TextBadge" label="18 days" size="small" variant="error"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Cell" size="regular" title="Personal recommendations" subtitle="Picks built from everything you have watched" icon-size="{{ 20 }}" action-type="empty" has-divider="{{ true }}">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="similar" size="{{ 20 }}" color="currentColor" class="text-icon-base-tertiary"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Cell" size="regular" title="Downloads" subtitle="7 titles saved for offline viewing" icon-size="{{ 20 }}" action-type="empty">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="download" size="{{ 20 }}" color="currentColor" class="text-icon-base-tertiary"></x-import>
+</x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.PosterShelf" header="Premieres this month" posters="{{ premieres }}" spacing-bottom="{{ 4 }}"></x-import>
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom" style="width: 390px;">
+<x-import component-from-global-scope="Ivi.Section" gap="Tight" spacing-top="{{ 2 }}" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.Button" size="{{ 48 }}" full-width="{{ true }}" label="Keep my subscription" href="Main.dc.html"></x-import>
+<x-import component-from-global-scope="Ivi.Button" dc-props="{{ player }}" size="{{ 48 }}" full-width="{{ true }}" label="Continue to cancel" href="Reason.dc.html"></x-import>
+</x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      // Button's own `style` prop: the style attribute of x-import is kept for the host box
+      player: { style: 'player' },
+      premieres: [
+        { imageSrc: '/_blob/eab3a74f78f6b2fc89a9166540ac5292', alt: 'Project Hail Mary (2026)', textBadgeText: '14\u00A0March', textBadgeVariant: 'brand', ageValue: '12+' },
+        { imageSrc: '/_blob/98503417fdb21f7d101751a561fc21a0', alt: 'Michael (2026)', textBadgeText: '19\u00A0March', textBadgeVariant: 'brand', ageValue: '12+' },
+        { imageSrc: '/_blob/d9305b8743bd5989edc14fb7825ef443', alt: 'The Super Mario Galaxy Movie (2026)', textBadgeText: '21\u00A0March', textBadgeVariant: 'brand', ageValue: '6+' },
+        { imageSrc: '/_blob/1a27f40152852c308dde30c22fa25725', alt: 'Remarkably Bright Creatures (2026)', textBadgeText: '26\u00A0March', textBadgeVariant: 'brand', ageValue: '12+' },
+        { imageSrc: '/_blob/5ea45f17995b9c802c8f23b0d8c1703b', alt: 'Swapped (2026)', textBadgeText: '28\u00A0March', textBadgeVariant: 'brand', ageValue: '6+' },
+        { imageSrc: '/_blob/ed8a3c8ffa37cae0f48d524162ab40b2', alt: 'The Punisher: One Last Kill (2026)', textBadgeText: '30\u00A0March', textBadgeVariant: 'brand', ageValue: '18+' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

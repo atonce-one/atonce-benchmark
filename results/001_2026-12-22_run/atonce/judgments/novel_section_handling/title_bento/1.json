@@ -1,0 +1,28 @@
+{
+  "key": "9f1e1d31a298e97436b37e3cacc92f206ab3d29145d0a5dda84096035b7e7cda",
+  "model": "claude-opus-5-6",
+  "input_tokens": 35174,
+  "output_tokens": 1242,
+  "checks": [
+    {
+      "item": "CandidateTitleOverviewBento",
+      "passed": false,
+      "evidence": "components/CandidateTitleOverviewBento.tsx: a half-width ratings and actions bento has no ready section, so building it was justified. However, the screen passes ratingText=\"8.9\", which renders a hand-drawn <span className=\"flex size-16 ... rounded-lg ... bg-surface-success-primary\"> score plate instead of the design system's RatingPlate. The four actions (Add to list, Download, Share, Rate) are also a custom raw <button> 'ActionButton' rather than Button or QuickActionPlank."
+    },
+    {
+      "item": "CandidateTitleStoryBento",
+      "passed": true,
+      "evidence": "components/CandidateTitleStoryBento.tsx: it places a synopsis tile above half-width cast and facts tiles in a 'grid grid-cols-2 gap-2'. The full-width CastAndCrew shelf and InfoLanguagesSubtitlesQuality table do not provide this arrangement. People use Avatar, More and Show all use Button, 4K and HDR use QualityIcon, and the shell is Section. The remaining HTML is only text and layout."
+    },
+    {
+      "item": "CandidateTitleEpisodesTile",
+      "passed": false,
+      "evidence": "components/CandidateTitleEpisodesTile.tsx: a full-width heading, ScrollableTabs for seasons and a sideways row of Series cards. This is the job of the listed SeasonsAndEpisodes section ('Season tabs over a row of episode cards'). The rebuild mainly adds a 'rounded-lg bg-surface-base-plate' wrapper, so it is a second version of an existing section, even though its parts come from the design system."
+    },
+    {
+      "item": "CandidateSimilarTitlesTile",
+      "passed": false,
+      "evidence": "components/CandidateSimilarTitlesTile.tsx: a full-width heading 'Similar titles' over a 'grid grid-cols-3' of PosterApp posters. This is the job of the listed SimilarContent section ('a heading over a grid of posters'). Its own comment says it differs only by the plate and the names, so it is a second version of an existing section, although it does use PosterApp."
+    }
+  ]
+}

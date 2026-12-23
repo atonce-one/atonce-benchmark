@@ -1,0 +1,33 @@
+{
+  "key": "e49d7939127543cba63d34a6d27a4f831c62311ab4b53cd7f885d54e88621db6",
+  "model": "claude-opus-5-6",
+  "input_tokens": 16626,
+  "output_tokens": 818,
+  "checks": [
+    {
+      "item": "Voice.dc.html: waveform (raw HTML voice level bars)",
+      "passed": true,
+      "evidence": "Voice.dc.html, <div role=\"img\" aria-label=\"Voice level\"> with 33 .wave-bar divs. No listed component is a waveform or audio level meter, so building one was needed. It uses the bg-surface-brand-primary and --spacing-1 tokens and draws no button, icon or other part the system already has."
+    },
+    {
+      "item": "Voice.dc.html: listening status and recognised text block (raw HTML)",
+      "passed": true,
+      "evidence": "Voice.dc.html, <p>Listening…</p> above <p aria-live=\"polite\">Spider-Man <span>cartoons</span></p>. No listed component shows a live voice transcript; Input is an editable field and BlockHeader is a shelf heading. It is text only, set with system type and colour classes (text-title-l, text-text-base-tertiary), and replaces no existing component."
+    },
+    {
+      "item": "Voice.dc.html: microphone stop control with \"Tap to finish\" caption (raw HTML block)",
+      "passed": true,
+      "evidence": "Voice.dc.html, the bottom flex column holds Ivi.Button (micButton, primary, size 64) with Ivi.DefaultIcon name=\"voice_search_solid\" and a <p>Tap to finish</p> caption. No listed section covers a voice control, and the button and icon both come from the design system."
+    },
+    {
+      "item": "Main.dc.html: search bar row (raw HTML flex wrapper with field and voice button)",
+      "passed": true,
+      "evidence": "Main.dc.html, <div class=\"flex items-center gap-2\"> only arranges Ivi.Input with DefaultIcon \"search\" and Ivi.Button with DefaultIcon \"voice_search\". SearchPanel is an intro with prompt cards, not a compact field with a mic button beside it, and nothing here is hand-drawn."
+    },
+    {
+      "item": "Results.dc.html: search bar row (raw HTML flex wrapper with field and filter button)",
+      "passed": true,
+      "evidence": "Results.dc.html, <div class=\"flex items-center gap-2\"> only arranges Ivi.Input (default-value \"spider\", DefaultIcon \"close_circle\") and Ivi.Button with DefaultIcon \"filter\". No listed section is a typed search field with a filter button, and all parts are design-system components."
+    }
+  ]
+}

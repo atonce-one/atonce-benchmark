@@ -1,0 +1,73 @@
+{
+  "key": "48a06761a699ceb8b98b6cc2959a94ddb6adc1d2eee8934c895b2deb1bb105a9",
+  "model": "claude-opus-5-6",
+  "input_tokens": 10257,
+  "output_tokens": 2593,
+  "checks": [
+    {
+      "item": "Status bar at the top of every screen",
+      "passed": true,
+      "evidence": "Main.dc.html and Results.dc.html mount Ivi.StatusBar with layout=\"compact\" surface=\"transparent\". Filters.dc.html and Voice.dc.html show the system status bar through Ivi.Navbar with show-status-bar true and surface=\"transparent\"."
+    },
+    {
+      "item": "Title bar with close button on the overlay screens",
+      "passed": true,
+      "evidence": "Filters.dc.html and Voice.dc.html use Ivi.Navbar with identical props: size=\"large\", title-size=\"pageLarge\", style 'title', no back button, and close-button-position=\"right\". Only the title text changes."
+    },
+    {
+      "item": "Search field",
+      "passed": true,
+      "evidence": "Main.dc.html and Results.dc.html both use Ivi.Input with rounding=\"pill\", type=\"search\", a 16px search icon and the placeholder \"Films, series and people\". The trailing mic changes to a clear button only because text has been typed."
+    },
+    {
+      "item": "Filter button beside the search field",
+      "passed": true,
+      "evidence": "Main.dc.html and Results.dc.html both use Ivi.Button in style 'lightBlur', size 48, pill rounding, with the 16px 'filter' icon and a link to Filters.dc.html."
+    },
+    {
+      "item": "Bottom tab bar",
+      "passed": false,
+      "evidence": "Main.dc.html and Results.dc.html both pin Ivi.TabBarApp in Ivi.Sticky with active-index 1. Results.dc.html sets show-gradient=\"{{ false }}\" and Main.dc.html leaves it at the default, so the same bar is configured two ways."
+    },
+    {
+      "item": "Section heading style",
+      "passed": false,
+      "evidence": "Main.dc.html (\"Recent\", \"Trending searches\") and Filters.dc.html (\"Type\", \"Year\") use Ivi.BlockHeader size=\"body-large-medium-relaxed\". Results.dc.html (\"Titles\", \"People\", \"Collections\") uses size=\"section\"."
+    },
+    {
+      "item": "Icon list rows",
+      "passed": true,
+      "evidence": "Recent queries in Main.dc.html and collections in Results.dc.html both use Ivi.Cell inside Ivi.CellGroup, with a 20px leading DefaultIcon in text-icon-base-tertiary and dividers between rows. The medium size in Results.dc.html carries a subtitle that the query rows do not have."
+    },
+    {
+      "item": "Primary action style",
+      "passed": true,
+      "evidence": "\"Show results\" in Filters.dc.html and the mic button in Voice.dc.html (\"Finish and search\") both use Ivi.Button with style 'primary'. The round shape in Voice.dc.html belongs to an icon-only mic control."
+    },
+    {
+      "item": "Page canvas and base styling",
+      "passed": true,
+      "evidence": "All four files use the same 390x844 root with class font-sans, background var(--color-surface-base-page) and text var(--color-text-base-primary)."
+    },
+    {
+      "item": "Availability wording",
+      "passed": true,
+      "evidence": "The Filters.dc.html chips read \"Subscription\" and \"Rent or buy\". The Results.dc.html title statuses read \"By subscription\" and \"Rent or buy\", which keeps the same categories and terms."
+    },
+    {
+      "item": "Repeated film \"Michael\" and its artwork",
+      "passed": true,
+      "evidence": "The popular shelf in Main.dc.html and the first title in Results.dc.html both pair \"Michael\" with the same poster, /_blob/222e7312e3343e4b93370318fe199cdf."
+    },
+    {
+      "item": "Selected filters carried between the filters sheet and the results",
+      "passed": false,
+      "evidence": "Filters.dc.html selects Subscription and 2020–2026, and \"Show results\" links to Results.dc.html. That screen lists \"Michael\" as \"Rent or buy\" and \"Miracle in Cell No. 7\" from 2019, and its filter button shows no active state."
+    },
+    {
+      "item": "Naming of the voice search and filters destinations",
+      "passed": true,
+      "evidence": "The mic link in Main.dc.html is labelled \"Voice search\", matching the Voice.dc.html title. The filter buttons in Main.dc.html and Results.dc.html are labelled \"Filters\", matching the Filters.dc.html title."
+    }
+  ]
+}

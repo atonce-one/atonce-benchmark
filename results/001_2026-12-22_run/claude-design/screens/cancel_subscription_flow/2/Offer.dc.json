@@ -1,0 +1,69 @@
+{
+  "screen": "cancel_subscription_flow/2/Offer.dc.html",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.8181818181818182,
+      "details": [
+        "design system: 9",
+        "raw html: 2"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 0.4,
+      "details": [
+        "<div> is a direct child of the page but is not a section",
+        "<div> is a direct child of the page but is not a section",
+        "inline style on 2 element(s), first at L19"
+      ]
+    },
+    "design_tokens": {
+      "value": null,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": null,
+      "details": [
+        "a canvas artboard is markup, not TypeScript"
+      ]
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.5555555555555556,
+      "details": [
+        "not consistent: Close button in the top bar on the cancellation steps (Reason.dc.html and Offer.dc.html set show-extra-button with extra-button-icon=\"close\" beside the back button. AreYouSure.dc.html, a step in the same flow, has only the back button.)",
+        "not consistent: Primary stay action in the footer of the flow steps (AreYouSure.dc.html and Reason.dc.html pin a primary \"Keep my subscription\" above the secondary button. Offer.dc.html pins only \"Cancel anyway\" and moves its primary, \"Get the discount\", into an Ivi.Widget.)",
+        "not consistent: Page title with supporting line (AreYouSure, Reason, Offer and Cancelled use one Ivi.BlockHeader size=\"page\" composition=\"subheader\". OfferApplied.dc.html builds the same pair from two BlockHeaders, the second with size=\"elsys\".)",
+        "not consistent: Completion state presentation (OfferApplied.dc.html opens with an Ivi.Artwork frame=\"mark\" above the title. Cancelled.dc.html confirms its result with a plain header and no artwork.)",
+        "not consistent: Exit button wording on completion screens (The same primary button linking to Main.dc.html reads \"Back to watching\" in OfferApplied.dc.html and \"Done\" in Cancelled.dc.html.)",
+        "not consistent: List group density (The CellGroups in Main, AreYouSure, OfferApplied and Cancelled set density=\"subscription\". The CellGroup around \"Switch to a cheaper plan\" in Offer.dc.html omits it.)",
+        "not consistent: Presentation of the current subscription (Main.dc.html shows the active ivi subscription with Ivi.SubscriptionHero and Ivi.SubscriptionPlanPicker. Cancelled.dc.html shows the same subscription as an Ivi.MySubscriptions card with a brand badge.)",
+        "not consistent: Set of available plans (Offer.dc.html offers \"ivi Light: 199 ₽ a month, one screen\". The plan picker in Main.dc.html lists only month, year and quarter plans at 399, 249 and 349 ₽, with no Light plan.)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": null,
+      "details": [
+        "the judge found nothing to check"
+      ]
+    }
+  }
+}

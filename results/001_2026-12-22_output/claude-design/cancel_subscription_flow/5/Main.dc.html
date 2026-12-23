@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My subscription</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; transform: translate(0px, 0px); display: flex; flex-direction: column; background: var(--color-surface-base-page); color: var(--color-text-base-primary); font-family: var(--font-sans)">
+<x-import component-from-global-scope="Ivi.Sticky" side="top" style="position: relative; width: 100%; height: 106px">
+<x-import component-from-global-scope="Ivi.Navbar" show-status-bar="{{ true }}" surface="transparent"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.MySubscriptions" header="My subscription" cards="{{ cards }}" spacing-bottom="{{ 6 }}"></x-import>
+<x-import component-from-global-scope="Ivi.CellGroup" title="Payment" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.Cell" title="Sber ··· 4790" subtitle="Payment method" icon-size="{{ 20 }}" has-divider="{{ true }}">
+<x-import dc-slot="leftSide" component-from-global-scope="Ivi.PaymentIcon" name="card" size="{{ 20 }}"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Cell" title="Billing history" subtitle="Last charge 399 ₽ on 14 December" icon-size="{{ 20 }}">
+<x-import dc-slot="leftSide" component-from-global-scope="Ivi.ListIcon" name="invoice" size="{{ 20 }}"></x-import>
+</x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Section" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.Button" label="Cancel subscription" size="{{ 48 }}" full-width="{{ true }}" href="AreYouSure.dc.html" dc-props="{{ quiet }}"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom" style="position: relative; width: 100%">
+<x-import component-from-global-scope="Ivi.TabBarApp" variant="indicatorOnly"></x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      quiet: { style: 'tertiarySubtle' },
+      cards: [{
+        title: 'ivi',
+        description: '399 ₽ per month. Films, series and cartoons without ads on 5 devices.',
+        status: 'active',
+        statusText: 'active, renews 14 January',
+        subscriptionBadges: [{ brand: 'ivi', style: 'brand' }],
+        textBadges: ['Films', 'Series', 'Kids'],
+        showButton: true,
+        buttonText: 'Change plan',
+        buttonStyle: 'player'
+      }]
+    };
+  }
+}
+</script>
+</body>
+</html>

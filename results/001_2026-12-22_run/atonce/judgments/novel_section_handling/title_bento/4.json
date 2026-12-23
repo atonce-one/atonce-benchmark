@@ -1,0 +1,28 @@
+{
+  "key": "df408f198054c188667d7c6e456aa2c94757ef0eb42042b8d953b3188c8e1c17",
+  "model": "claude-opus-5-6",
+  "input_tokens": 28246,
+  "output_tokens": 1121,
+  "checks": [
+    {
+      "item": "CandidateBentoGrid",
+      "passed": true,
+      "evidence": "components/CandidateBentoGrid.tsx: a two-column `grid grid-cols-2` with one shared gap, wrapped in the design system's `Section`. No listed component lays out a bento grid (Section is only a spacing shell, QuickActionGrid holds only action planks). It draws no controls or surfaces of its own."
+    },
+    {
+      "item": "CandidateBentoTile",
+      "passed": false,
+      "evidence": "components/CandidateBentoTile.tsx: a half/full-span bento plate is needed, since BrickTile is fixed-size and Widget is an offer with a button. But the synopsis expander is a hand-drawn `<button type=\"button\" ... className=\"-my-2 flex h-10 min-w-10 ... text-callout font-medium\">` showing `moreLabel`/`lessLabel`, not the design system's `Button`. It is used on the screen's Synopsis tile with \"More\"/\"Less\"."
+    },
+    {
+      "item": "CandidateFactList",
+      "passed": true,
+      "evidence": "components/CandidateFactList.tsx: a stacked label/value `<dl>` for Country, Director, Audio, Subtitles and Quality inside a half-width tile. InfoLanguagesSubtitlesQuality is a section-level table covering only languages, subtitles and quality, with no country or director. The 4K and HDR marks use the design system's `TextBadge`, and the rest is plain text in system tokens."
+    },
+    {
+      "item": "CandidateRatingSummary",
+      "passed": true,
+      "evidence": "components/CandidateRatingSummary.tsx: a read-only stack of ivi, Kinopoisk and IMDb scores with vote counts. RatingBlock and RatingSection cover only the single «Рейтинг Иви» score, so no listed component does this job. Every score chip is the design system's `RatingPlate` (size 64 for the lead, 36 for the others), with only text labels around it."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сериал — Фоллаут</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 393px; min-height: 2620px; box-sizing: border-box; background: var(--color-surface-base-page); color: var(--color-text-base-primary)">
+<x-import component-from-global-scope="Ivi.PlayerAndActions" style="position: relative" status-bar-layout="compact" variant="series" is-favorite="{{ favorite }}" on-favorite-click="{{ toggleFavorite }}" on-back="{{ noop }}" slides="{{ slides }}" poster-src="/_blob/15dfe84558129841efcffb81a1bbae05" progress="{{ progress }}"></x-import>
+<x-import component-from-global-scope="Ivi.SeriesMetadataAndCta" layout="detail" match-percent="{{ matchPercent }}" title="Фоллаут" overline="Сериал" rating="8,1" meta="{{ meta }}" genres="{{ genres }}" description="Спустя двести лет после ядерной войны Люси покидает безопасное Убежище&nbsp;33, чтобы найти похищенного отца. На&nbsp;поверхности её ждут радиоактивная пустошь, рыцари Братства Стали и&nbsp;охотник за&nbsp;головами по&nbsp;прозвищу Гуль." cta-title="Смотреть" cta-subtitle="Сезон 1, серия 1"></x-import>
+<x-import component-from-global-scope="Ivi.SeasonsAndEpisodes" notification-text="{{ notifyText }}" on-notify="{{ toggleNotify }}" layout="detail" seasons="{{ seasons }}" active-index="{{ activeSeason }}" episodes="{{ episodes }}"></x-import>
+<x-import component-from-global-scope="Ivi.CastAndCrew" layout="detail" header="Актёры и&nbsp;создатели" people="{{ people }}"></x-import>
+<x-import component-from-global-scope="Ivi.RatingSection" layout="detail" rating="{{ rating }}" spectacularity="{{ spectacularity }}"></x-import>
+<x-import component-from-global-scope="Ivi.InfoLanguagesSubtitlesQuality" layout="detail" languages="Английский, русский" subtitles="Английский, русский" qualities="{{ qualities }}"></x-import>
+<x-import component-from-global-scope="Ivi.SeriesMaterials" layout="detail" header="Трейлеры и&nbsp;материалы" materials="{{ materials }}"></x-import>
+<x-import component-from-global-scope="Ivi.SimilarContent" layout="detail" header="Похожие" posters="{{ posters }}"></x-import>
+<x-import component-from-global-scope="Ivi.Sticky" style="position: relative" side="bottom"><x-import component-from-global-scope="Ivi.TabBarApp" active-index="{{ activeTab }}" show-gradient="{{ yes }}"></x-import></x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":2620}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+if (!this.page) {
+// ivi iOS asset (group Rich Titles) -> its copy on this canvas
+const A = {
+'fallout/player/01_player.jpg': '/_blob/15dfe84558129841efcffb81a1bbae05',
+'fallout/episodes/s01e01_the_end.jpg': '/_blob/e2cb8de8ab6095d17707ce587d9e82ae',
+'fallout/episodes/s01e02_the_target.jpg': '/_blob/18b062785fc68ab3607e6682642b6a2c',
+'fallout/episodes/s01e03_the_head.jpg': '/_blob/34609c59596057f225f3c611c06add66',
+'fallout/episodes/s01e04_the_ghouls.jpg': '/_blob/ca78ce2c9c9c8dc6b831a54907b6a0e3',
+'fallout/episodes/s01e05_the_past.jpg': '/_blob/1bb013cd146a335b2faf30d33084e964',
+'fallout/episodes/s01e06_the_trap.jpg': '/_blob/5b1627c5f586085007d89720cc05923e',
+'fallout/episodes/s01e07_the_radio.jpg': '/_blob/f24742849cf8b95296b1e120c46b139f',
+'fallout/episodes/s01e08_the_beginning.jpg': '/_blob/c39e71f02bf925a271710c3c2867cf67',
+'fallout/cast/01_graham_wagner.jpg': '/_blob/e6b5e4e359e8ee7ae915177e87bf51d6',
+'fallout/cast/02_ella_purnell.jpg': '/_blob/9fbe264c19852dfd0acc1a7924dcef74',
+'fallout/cast/03_aaron_moten.jpg': '/_blob/3a1dd49fd46b8149bf5fbfad6cf2521b',
+'fallout/cast/04_mois_s_arias.jpg': '/_blob/265b63ea526309637975364c35cd6ab1',
+'fallout/cast/05_frances_turner.jpg': '/_blob/81ff0f7e8b72e61728ca4194cf0a4e5d',
+'fallout/cast/06_kyle_maclachlan.jpg': '/_blob/733ff6ed50490e0c402f5c985654df67',
+'fallout/cast/07_walton_goggins.jpg': '/_blob/4f075e5ee26f6603edb5dc7098d93c90',
+'fallout/cast/08_leslie_uggams.jpg': '/_blob/05900038c93ea01ba7c3c2dc3067e5f4',
+'fallout/extras/01_trailer.jpg': '/_blob/87c88705e7ef0ca7bfd97d782387251c',
+'fallout/extras/02_teaser.jpg': '/_blob/93ede1c7868cd65378162d0226215157',
+'fallout/extras/03_behind_the_scenes.jpg': '/_blob/d96a46686fd59586c4ea86c040abe9ab',
+'fallout/extras/04_deleted_scene.jpg': '/_blob/310476217c55561b65a4d560aefab353',
+'the_last_of_us/poster/01_main.jpg': '/_blob/fa19afa023afd450a16ea0903beed5c0',
+'severance/poster/01_main.jpg': '/_blob/ca32b14eb3de06c38074933eadb696f2',
+'squid_game/poster/01_main.jpg': '/_blob/b528d511699be8ab8f37aa5d9bd07f9d',
+'the_penguin/poster/01_main.jpg': '/_blob/707e1de158fa6b8f7c3664f848ba42a3',
+'dune_part_two/poster/01_main.jpg': '/_blob/986c04424dd9bca3d5fa46f0058e93e4',
+'the_matrix/poster/01_main.jpg': '/_blob/2b5ed2c4b4d511019b702bdc07d91f80',
+'shogun/poster/01_main.jpg': '/_blob/0baf990c0db06772ad8d21dffb8bdd92',
+'wednesday/poster/01_main.jpg': '/_blob/855a52ef7dad048fd6fda5b389fcab49',
+'breaking_bad/poster/01_main.jpg': '/_blob/a1e43db30289a1db0ea56b4b6d7254b2',
+'everything_everywhere_all_at_once/poster/01_main.jpg': '/_blob/b4ebae6f6e63f43e5c0253f0473216d9',
+'oppenheimer/poster/01_main.jpg': '/_blob/9d2924967328d79c3550e7c7032976a5',
+'poor_things/poster/01_main.jpg': '/_blob/3ea6301efbc9100abed84e273969faca'
+};
+this.page = {
+slides: [
+{ posterSrc: A['fallout/player/01_player.jpg'] },
+{ posterSrc: A['fallout/episodes/s01e01_the_end.jpg'] },
+{ posterSrc: A['fallout/episodes/s01e02_the_target.jpg'] },
+{ posterSrc: A['fallout/episodes/s01e03_the_head.jpg'] },
+{ posterSrc: A['fallout/episodes/s01e04_the_ghouls.jpg'] }
+],
+progress: 30,
+matchPercent: 91,
+meta: ['2024', '18+', '2\u00A0сезона'],
+genres: ['Фантастика', 'Приключения', 'Драма'],
+seasons: [
+{ id: 's1', title: 'Сезон 1' },
+{ id: 's2', title: 'Сезон 2' }
+],
+activeSeason: 0,
+episodes: [
+{ posterUrl: A['fallout/episodes/s01e01_the_end.jpg'], title: 'Серия 1. Конец', duration: '1\u00A0ч 14\u00A0мин', isCurrent: true },
+{ posterUrl: A['fallout/episodes/s01e02_the_target.jpg'], title: 'Серия 2. Цель', duration: '1\u00A0ч 5\u00A0мин' },
+{ posterUrl: A['fallout/episodes/s01e03_the_head.jpg'], title: 'Серия 3. Голова', duration: '57\u00A0мин' },
+{ posterUrl: A['fallout/episodes/s01e04_the_ghouls.jpg'], title: 'Серия 4. Гули', duration: '49\u00A0мин' },
+{ posterUrl: A['fallout/episodes/s01e05_the_past.jpg'], title: 'Серия 5. Прошлое', duration: '45\u00A0мин' },
+{ posterUrl: A['fallout/episodes/s01e06_the_trap.jpg'], title: 'Серия 6. Ловушка', duration: '59\u00A0мин' },
+{ posterUrl: A['fallout/episodes/s01e07_the_radio.jpg'], title: 'Серия 7. Радио', duration: '59\u00A0мин' },
+{ posterUrl: A['fallout/episodes/s01e08_the_beginning.jpg'], title: 'Серия 8. Начало', duration: '1\u00A0ч 1\u00A0мин' }
+],
+people: [
+{ name: 'Грэм', surname: 'Вагнер', quantity: 'Создатель', photoUrl: A['fallout/cast/01_graham_wagner.jpg'] },
+{ name: 'Элла', surname: 'Пернелл', quantity: 'Актриса', photoUrl: A['fallout/cast/02_ella_purnell.jpg'] },
+{ name: 'Аарон', surname: 'Мотен', quantity: 'Актёр', photoUrl: A['fallout/cast/03_aaron_moten.jpg'] },
+{ name: 'Мойзес', surname: 'Ариас', quantity: 'Актёр', photoUrl: A['fallout/cast/04_mois_s_arias.jpg'] },
+{ name: 'Фрэнсис', surname: 'Тёрнер', quantity: 'Актриса', photoUrl: A['fallout/cast/05_frances_turner.jpg'] },
+{ name: 'Кайл', surname: 'Маклахлен', quantity: 'Актёр', photoUrl: A['fallout/cast/06_kyle_maclachlan.jpg'] },
+{ name: 'Уолтон', surname: 'Гоггинс', quantity: 'Актёр', photoUrl: A['fallout/cast/07_walton_goggins.jpg'] },
+{ name: 'Лесли', surname: 'Аггамс', quantity: 'Актриса', photoUrl: A['fallout/cast/08_leslie_uggams.jpg'] }
+],
+rating: 8.1,
+spectacularity: 8.6,
+qualities: ['4K', 'Full HD', '5.1'],
+materials: [
+{ posterUrl: A['fallout/extras/01_trailer.jpg'], title: 'Трейлер', duration: '3\u00A0мин' },
+{ posterUrl: A['fallout/extras/02_teaser.jpg'], title: 'Тизер', duration: '1\u00A0мин' },
+{ posterUrl: A['fallout/extras/03_behind_the_scenes.jpg'], title: 'Со съёмок', duration: '6\u00A0мин' },
+{ posterUrl: A['fallout/extras/04_deleted_scene.jpg'], title: 'Удалённая сцена', duration: '2\u00A0мин' }
+],
+posters: [
+{ imageSrc: A['the_last_of_us/poster/01_main.jpg'], textBadgeText: 'Оригинал', textBadgeVariant: 'error' },
+{ imageSrc: A['severance/poster/01_main.jpg'], textBadgeText: 'Хит', textBadgeVariant: 'brand' },
+{ imageSrc: A['squid_game/poster/01_main.jpg'] },
+{ imageSrc: A['the_penguin/poster/01_main.jpg'] },
+{ imageSrc: A['dune_part_two/poster/01_main.jpg'] },
+{ imageSrc: A['the_matrix/poster/01_main.jpg'] },
+{ imageSrc: A['shogun/poster/01_main.jpg'] },
+{ imageSrc: A['wednesday/poster/01_main.jpg'] },
+{ imageSrc: A['breaking_bad/poster/01_main.jpg'] },
+{ imageSrc: A['everything_everywhere_all_at_once/poster/01_main.jpg'] },
+{ imageSrc: A['oppenheimer/poster/01_main.jpg'] },
+{ imageSrc: A['poor_things/poster/01_main.jpg'] }
+],
+activeTab: 0,
+yes: true,
+noop: () => {}
+};
+}
+return Object.assign({}, this.page, {
+favorite: !!s.favorite,
+toggleFavorite: () => this.setState({ favorite: !s.favorite }),
+notifyText: s.notify ? 'Уведомления включены' : 'Сообщить о\u00A0новых сериях',
+toggleNotify: () => this.setState({ notify: !s.notify })
+});
+}
+}
+</script>
+</body>
+</html>

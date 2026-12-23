@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live search results</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="font-sans" style="width: 390px; height: 1280px; box-sizing: border-box; position: relative; overflow: hidden; transform: translateZ(0); background: var(--color-surface-base-page); color: var(--color-text-base-primary)">
+<x-import component-from-global-scope="Ivi.StatusBar" layout="compact" surface="transparent"></x-import>
+<x-import component-from-global-scope="Ivi.SearchPanel" show-intro="{{ no }}" items="{{ empty }}" default-value="in" placeholder="Films, series and people" spacing-top="{{ n2 }}" spacing-bottom="{{ n6 }}"></x-import>
+<x-import component-from-global-scope="Ivi.CategoryTabs" items="{{ groups }}" spacing-bottom="{{ n6 }}"></x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="Small" spacing-bottom="{{ n6 }}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3)">
+<div style="flex: 1; min-width: 0">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Titles" size="section" arrow-mode="none"></x-import>
+</div>
+<x-import component-from-global-scope="Ivi.Button" label="Filters" size="{{ n32 }}" icon-mode="withIcon" href="Filters.dc.html" dc-props="{{ secondary }}">
+<x-import dc-slot="icon" component-from-global-scope="Ivi.DefaultIcon" name="filter" size="{{ n16 }}" color="currentColor"></x-import>
+</x-import>
+</div>
+<x-import component-from-global-scope="Ivi.BroadPosterBlock" poster-image="/_blob/00e05676946fe836393921ff051408ea" title="Inception" subtitle="2010, USA, sci-fi, thriller" duration="2&nbsp;h 28&nbsp;min, 12+" status="subscription" status-text="By subscription"></x-import>
+<x-import component-from-global-scope="Ivi.BroadPosterBlock" poster-image="/_blob/f378d764a34a9d22ff55c843c6bbcf4c" title="Interstellar" subtitle="2014, USA, sci-fi, drama" duration="2&nbsp;h 49&nbsp;min, 12+" status="default" status-text="Free"></x-import>
+<x-import component-from-global-scope="Ivi.BroadPosterBlock" poster-image="/_blob/4397403275a146277911d3312527af60" title="The Intouchables" subtitle="2011, France, comedy, drama" duration="1&nbsp;h 52&nbsp;min, 16+" status="preorder" status-text="Rent from 199&nbsp;₽"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CastAndCrew" header="People" people="{{ people }}"></x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="Small" side-padding="None" spacing-bottom="{{ n8 }}">
+<div class="px-4">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Collections" size="section" arrow-mode="none"></x-import>
+</div>
+<div class="flex gap-2 overflow-x-auto px-4 scrollbar-none">
+<x-import component-from-global-scope="Ivi.SlimPosterBlock" type="plate" plate-content="posters" plate-images="{{ sciFi }}" title="Mind-bending sci-fi" subtitle="24 films" class="shrink-0"></x-import>
+<x-import component-from-global-scope="Ivi.SlimPosterBlock" type="plate" plate-content="posters" plate-images="{{ trueStories }}" title="Inspiring true stories" subtitle="18 films" class="shrink-0"></x-import>
+<x-import component-from-global-scope="Ivi.SlimPosterBlock" type="plate" plate-content="posters" plate-images="{{ thrillers }}" title="Spine-chilling thrillers" subtitle="31 films" class="shrink-0"></x-import>
+</div>
+</x-import>
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom">
+<x-import component-from-global-scope="Ivi.TabBarApp" active-index="{{ n1 }}" animate-on-scroll="{{ no }}" parent-bottom-padding="{{ n0 }}"></x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1280}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+no: false,
+empty: [],
+n0: 0,
+n1: 1,
+n2: 2,
+n6: 6,
+n8: 8,
+n16: 16,
+n32: 32,
+secondary: { style: 'secondaryOverlay' },
+groups: [
+{ label: 'All', status: 'selected', showIcon: false },
+{ label: 'Titles', status: 'idle', showIcon: false },
+{ label: 'People', status: 'idle', showIcon: false },
+{ label: 'Collections', status: 'idle', showIcon: false }
+],
+people: [
+{ name: 'Inbar', surname: 'Lavi', quantity: 'Actress', photoUrl: '/_blob/d594d7b6709ecb0fe34b794edf96c664' },
+{ name: 'Inde', surname: 'Navarrette', quantity: 'Actress', photoUrl: '/_blob/23fca64b0c9fb38f74db7e0e62743905' },
+{ name: 'Vin', surname: 'Diesel', quantity: 'Actor', photoUrl: '/_blob/52aac314c30d7b22630a8ff94df6628c' },
+{ name: 'Angelina', surname: 'Jolie', quantity: 'Actress', photoUrl: '/_blob/2678fc5189a665ad86619bbec950f1bb' },
+{ name: 'Finn', surname: 'Little', quantity: 'Actor', photoUrl: '/_blob/b98e78d1a8d00b9f0660b8e2580363aa' },
+{ name: 'Denzel', surname: 'Washington', quantity: 'Actor', photoUrl: '/_blob/5c569bff1e39cc67a0b3d23a1d2ceb19' }
+],
+sciFi: ['/_blob/d5689d1f10fbb4b9cf2100aca1fdb3b2', '/_blob/00e05676946fe836393921ff051408ea', '/_blob/f378d764a34a9d22ff55c843c6bbcf4c'],
+trueStories: ['/_blob/c4d9fdff474d1ee9e8eadc7f3be39f1f', '/_blob/d0d33a2a3bfd0c07af8714d2a1eeaa1a', '/_blob/4397403275a146277911d3312527af60'],
+thrillers: ['/_blob/333c6e76fd6f6ea5aa8681cdb0ad805d', '/_blob/9cd77288bae85933d0c9e09b4fe7d19b', '/_blob/348185cf7b4b4e2d4f68bc744e056271']
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search filters</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="font-sans" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; transform: translateZ(0); background: var(--color-surface-base-page); color: var(--color-text-base-primary)">
+<x-import component-from-global-scope="Ivi.Navbar" show-status-bar="{{ yes }}" surface="transparent" size="large" title-size="pageLarge" show-title="{{ yes }}" title="Filters" show-back-button="{{ no }}" show-close-button="{{ yes }}" close-button-position="right" dc-props="{{ navStyle }}"></x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="None" spacing-bottom="{{ n2 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Type" size="section" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CategoryTabs" spacing-bottom="{{ n5 }}" items="{{ typeItems }}" on-item-click="{{ pickType }}"></x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="None" spacing-bottom="{{ n2 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="How to watch" size="section" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CategoryTabs" spacing-bottom="{{ n5 }}" items="{{ accessItems }}" on-item-click="{{ pickAccess }}"></x-import>
+<x-import component-from-global-scope="Ivi.GenresFilter" header="Genre" spacing-bottom="{{ n5 }}" genres="{{ genres }}"></x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="None" spacing-bottom="{{ n2 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Years" size="section" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CategoryTabs" spacing-bottom="{{ n5 }}" items="{{ yearItems }}" on-item-click="{{ pickYears }}"></x-import>
+<x-import component-from-global-scope="Ivi.DropdownFilters" spacing-top="{{ n1 }}" spacing-bottom="{{ n8 }}" items="{{ rows }}"></x-import>
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom" z-index="{{ n30 }}">
+<x-import component-from-global-scope="Ivi.Section" gap="Tight" spacing-top="{{ n2 }}" spacing-bottom="{{ n4 }}" background="Primary">
+<x-import component-from-global-scope="Ivi.Button" label="Show 128 results" size="{{ n48 }}" full-width="{{ yes }}" href="Results.dc.html" dc-props="{{ primary }}"></x-import>
+<x-import component-from-global-scope="Ivi.Button" label="Reset" size="{{ n48 }}" full-width="{{ yes }}" on-click="{{ reset }}" dc-props="{{ player }}"></x-import>
+</x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const picked = this.state || {};
+const chips = (labels, on) => labels.map((label, i) => ({ label: label, status: i === on ? 'selected' : 'idle', showIcon: false }));
+return {
+yes: true,
+no: false,
+n1: 1,
+n2: 2,
+n4: 4,
+n5: 5,
+n8: 8,
+n30: 30,
+n48: 48,
+navStyle: { style: 'title' },
+primary: { style: 'primary' },
+player: { style: 'player' },
+typeItems: chips(['All', 'Films', 'Series', 'Cartoons', 'Anime'], picked.type ?? 1),
+pickType: (i) => this.setState({ type: i }),
+accessItems: chips(['Free', 'Subscription', 'Rent'], picked.access ?? 1),
+pickAccess: (i) => this.setState({ access: i }),
+yearItems: chips(['2020–2026', '2010–2019', '2000–2009', '1990–1999', 'Before 1990'], picked.years ?? 0),
+pickYears: (i) => this.setState({ years: i }),
+reset: () => this.setState({ type: 0, access: -1, years: -1 }),
+genres: [
+{ title: 'Comedy', genre: 'comedy' },
+{ title: 'Drama', genre: 'drama' },
+{ title: 'Action', genre: 'action' },
+{ title: 'Sci-fi', genre: 'fantastic' },
+{ title: 'Thriller', genre: 'thriller' },
+{ title: 'Horror', genre: 'horror' }
+],
+rows: [{ header: 'ivi rating' }, { header: 'Country' }]
+};
+}
+}
+</script>
+</body>
+</html>

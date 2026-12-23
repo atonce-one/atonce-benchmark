@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 393px; height: 1500px; box-sizing: border-box; padding-top: var(--spacing-status-bar); padding-bottom: calc(var(--spacing-tabbar) + var(--spacing-tabbar-safe-area)); background: var(--color-surface-base-page); color: var(--color-text-base-primary); font-family: var(--font-sans)">
+
+<x-import component-from-global-scope="Ivi.Sticky" side="top" z-index="{{ n20 }}" disable-body-padding="{{ yes }}">
+<x-import component-from-global-scope="Ivi.StatusBar" layout="compact" surface="transparent"></x-import>
+</x-import>
+
+<x-import component-from-global-scope="Ivi.SearchPanel" show-intro="{{ no }}" items="{{ none }}" placeholder="Films, series and people" spacing-top="{{ n2 }}" spacing-bottom="{{ n6 }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.GenresFilter" header="Genres" genres="{{ genres }}" spacing-bottom="{{ n8 }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.Section" side-padding="None" gap="Small" spacing-bottom="{{ n8 }}">
+<div class="px-4">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Stories" size="body-large-medium-relaxed" composition="plain" arrow-mode="none"></x-import>
+</div>
+<div class="-my-1 flex scrollbar-none gap-0.5 overflow-x-auto overscroll-x-contain py-1">
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="Fallout" image-src="/_blob/55e695ba6c1689e8109a19e828145f1a" size="{{ n72 }}" shape="circle" selected="{{ yes }}"></x-import>
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="Shogun" image-src="/_blob/90fd4bbaa1544c81de1bbba2e8585586" size="{{ n72 }}" shape="circle" selected="{{ yes }}"></x-import>
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="The Bear" image-src="/_blob/e0099f93d7d341078302efb52c69c2d8" size="{{ n72 }}" shape="circle" selected="{{ yes }}"></x-import>
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="Severance" image-src="/_blob/ff6706ad2c0c1fdd456ede650114f3f5" size="{{ n72 }}" shape="circle" selected="{{ yes }}"></x-import>
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="Wednesday" image-src="/_blob/19fffd3b6d8838fd18177646458135d0" size="{{ n72 }}" shape="circle" selected="{{ yes }}"></x-import>
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="Squid Game" image-src="/_blob/5e38b05cc237ecaebd8c3addb3eb0a64" size="{{ n72 }}" shape="circle"></x-import>
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="The Last of Us" image-src="/_blob/625a51d9ea6c8587ea29c959441bc189" size="{{ n72 }}" shape="circle"></x-import>
+</div>
+</x-import>
+
+<x-import component-from-global-scope="Ivi.PosterShelf" header="Recommended for you" posters="{{ picks }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.ContinueWatching" header="Continue watching" items="{{ watching }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.PosterShelf" header="Because you watched Se7en" posters="{{ thrillers }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.PosterShelf" header="Animation picks for you" posters="{{ animation }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom" z-index="{{ n10 }}" disable-body-padding="{{ yes }}">
+<x-import component-from-global-scope="Ivi.TabBarApp" active-index="{{ n0 }}" animate-on-scroll="{{ no }}" parent-bottom-padding="{{ n0 }}"></x-import>
+</x-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() {
+const poster = (id, alt, ageValue, extra) => Object.assign({ imageSrc: '/_blob/' + id, alt: alt, ageValue: ageValue }, extra);
+return {
+yes: true, no: false, none: [],
+n0: 0, n2: 2, n6: 6, n8: 8, n10: 10, n20: 20, n72: 72,
+genres: [
+{ title: 'Comedy', genre: 'comedy' },
+{ title: 'Drama', genre: 'drama' },
+{ title: 'Action', genre: 'action' },
+{ title: 'Thriller', genre: 'thriller' },
+{ title: 'Sci-Fi', genre: 'fantastic' },
+{ title: 'Fantasy', genre: 'fantasy' },
+{ title: 'Horror', genre: 'horror' },
+{ title: 'Detective', genre: 'detective' },
+{ title: 'Adventure', genre: 'adventure' },
+{ title: 'Anime', genre: 'anime' },
+{ title: 'Family', genre: 'family' },
+{ title: 'Documentary', genre: 'documentary' }
+],
+picks: [
+poster('91da65b15e9ecff16bf6834acf2225fe', 'Interstellar', '12+'),
+poster('e4173dd8c1d751b1aa0207f9ddbdd166', 'The Dark Knight', '16+'),
+poster('b93d5f0b0eb5b81cca3b16562adc921d', 'Whiplash', '16+', { subscriptionBadgeBrand: 'ivi', subscriptionBadgeStyle: 'brand' }),
+poster('ab713bc465c0cb42c02d82ed05b0c0ee', 'Parasite', '18+'),
+poster('66e997e7043cd0e4edf9ca8b995fd82c', 'Forrest Gump', '12+'),
+poster('0d2cf57ca57b023e9ac8d77cd2c9651c', 'The Green Mile', '16+')
+],
+watching: [
+{ posterUrl: '/_blob/d5fb9e47ca9070393a4fa1d8e445be61', title: 'Dune: Part Two', subtitle: '2024, Sci-Fi', remainingTime: '48 min left', progress: 71 },
+{ posterUrl: '/_blob/7f3a68bd208b088b13c191779ffee546', title: 'Oppenheimer', subtitle: '2023, Drama', remainingTime: '1 h 52 min left', progress: 38 },
+{ posterUrl: '/_blob/e4fcfba329b386a70d0fb4b15748cb16', title: 'Poor Things', subtitle: '2023, Comedy', remainingTime: '25 min left', progress: 82 },
+{ posterUrl: '/_blob/7a41ea8297eccd7831c64df9e21d6430', title: 'The Matrix', subtitle: '1999, Action', remainingTime: '1 h 11 min left', progress: 48 }
+],
+thrillers: [
+poster('ac493455a7ff86efa1cdc0767b762c6e', 'Fight Club', '18+'),
+poster('e8de7f025c59e1126f4a47eb6cfbe8a2', 'The Silence of the Lambs', '18+'),
+poster('714b570c60ae92977c05c6c4edc1fb21', 'Oldboy', '18+'),
+poster('7f46364f54431ca93fc109dade8c3d4a', 'Pulp Fiction', '18+'),
+poster('1515b951563a987797c0dfe050e0fed5', 'Goodfellas', '18+'),
+poster('143a34e4333471c765699890437d1e91', 'Psycho', '16+')
+],
+animation: [
+poster('c864e7431979a5f33e34bcd2425b4718', 'Spirited Away', '6+'),
+poster('53ac8d20d3e4214ebdb8577358badd85', 'Your Name', '12+'),
+poster('02879f89b0eec2c3478767033af28fbf', 'Howl\u2019s Moving Castle', '6+'),
+poster('771f2b5212a1b33603e7300bb57a8cae', 'Princess Mononoke', '12+'),
+poster('c44cc31eac4d9badffe931f6c2071966', 'Spider-Man: Into the Spider-Verse', '6+'),
+poster('45059368456c4353c15f572034fa62f1', 'The Lion King', '0+')
+]
+};
+}
+}
+</script>
+</body>
+</html>

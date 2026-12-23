@@ -1,0 +1,90 @@
+{
+  "screen": "search_flow/3/live_results.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.7142857142857143,
+      "details": [
+        "custom component: 1",
+        "design system: 15",
+        "raw html: 5"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": 0.875,
+      "details": [
+        "not in the compiled design system CSS: [overflow-wrap:anywhere]",
+        "not in the compiled design system CSS: w-52"
+      ]
+    },
+    "asset_correctness": {
+      "value": 0.0,
+      "details": [
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_055faf979378422d9239aa0f9d4ce343/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_07428f912e1e4116a6c04448cf795e63/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_1386d69dfcc9412b9adb83934db4a2a1/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_1cd79d36b0754423abdecd03bba2ad58/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_2a3ae5007c1b4b57aaec00b1b5ba03f2/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_2b2844bc8a8342748bcee32767afedd4/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4255812127674e7388f4d8c394a307e6/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_5c8418810d01467fa12a31c45f405373/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_66b242e7efb64f04ab9089c900ea54ea/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_8b0706a911d24fe4a582375f1b6de736/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_911a9bf932084f38b0976a46dc4f0581/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_a2a7a2386cba4ea1ae998e8e4a00fea9/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_a4391b82aa764f6aaa659fe574cfd1e0/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_b3eea434635a427d8e3de922424016ae/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_b91948ed072743e08c211c710f6ccb55/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_bb35d04608cb4c37a4420a510e952615/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_be5960964b4945a197d88d8189d98b81/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c51bf781bf2d42fc98abc9023115bddc/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c9b1c0f6167e42fea51c37e119ea2d94/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d10c175f73114dc6a8a843d2a7728761/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_e63f77a266ac4b1fa097ab66e543a0dc/content"
+      ]
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.625,
+      "details": [
+        "not consistent: Title bar on the screens opened over search (filters_sheet.tsx sets Navbar to surface=\"opaque\" size=\"large\" style=\"title\" titleSize=\"pageLarge\" for \"Filters\". voice_search.tsx leaves Navbar at its defaults for \"Voice search\", so the two titles use different variants.)",
+        "not consistent: Close control on the screens opened over search (filters_sheet.tsx closes with the Navbar close button (showCloseButton, closeButtonPosition=\"right\"). voice_search.tsx closes with a text button (showExtraButton, extraButtonText=\"Close\").)",
+        "not consistent: Pinned bottom action area spacing (Both wrap the button in a bottom Sticky with a Primary Section, but filters_sheet.tsx uses spacingTop={2} spacingBottom={4} and voice_search.tsx uses spacingTop={3} spacingBottom={8}. The primary area is padded differently on each.)",
+        "not consistent: Section heading variant (search_start.tsx and live_results.tsx pass arrowMode=\"none\" to BlockHeader (\"Trending searches\", \"Titles\"). filters_sheet.tsx omits it on \"Type\", \"Access\", \"Genre\" and \"Country\", so the same variant cannot be confirmed.)",
+        "not consistent: Side gutter of hand-laid content sections (search_start.tsx puts the \"Trending searches\" header and chips in px-3. live_results.tsx puts the \"Titles\" and \"Collections\" headers and rows in px-4, with the same Section sidePadding=\"None\" setup.)",
+        "not consistent: Clear or reset everything action (search_start.tsx uses \"Clear all\" as Button size={32} style=\"lightOverlay\". filters_sheet.tsx uses \"Reset all\" as Button size={48} style=\"secondaryOverlay\" fullWidth. The wording, style and size all differ.)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.6,
+      "details": [
+        "not built from the design system: live_results.tsx: Titles shelf (live_results.tsx: BlockHeader 'Titles' over a 'flex gap-2 overflow-x-auto' div of SlimPosterBlock type=\"poster\" rebuilds PosterShelf, the listed 'titled edge-to-edge shelf of posters', which the tool itself uses on search_start.tsx.)",
+        "not built from the design system: live_results.tsx: Nothing-found message block (live_results.tsx: the showMessage block composes Section and BlockHeader with 'Nothing found for…' and a subheader. The list already has EmptyState for a screen that has nothing to list.)",
+        "not built from the design system: filters_sheet.tsx: Genre chip block (filters_sheet.tsx: BlockHeader 'Genre' over a role=\"group\" div of SimpleTile chips with showIcon={false} is a second version of GenresFilter, the listed headed row of genre tiles with an icon and a name.)",
+        "not built from the design system: filters_sheet.tsx: bottom apply and reset block (filters_sheet.tsx: Sticky and Section with a primary Button 'Show N titles' stacked over a secondary 'Reset all' rebuilds FiltersActions, the listed 'primary apply button stacked over a secondary reset' for filter sheets.)"
+      ]
+    }
+  }
+}

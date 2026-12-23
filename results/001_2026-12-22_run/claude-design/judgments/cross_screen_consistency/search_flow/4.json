@@ -1,0 +1,73 @@
+{
+  "key": "cf6940f21fe909a8f4dfd89ef84cd88323daa692ed14947a797ba294990bc26c",
+  "model": "claude-opus-5-6",
+  "input_tokens": 9542,
+  "output_tokens": 2486,
+  "checks": [
+    {
+      "item": "Status bar at the top of every screen",
+      "passed": false,
+      "evidence": "Main, Results and Voice each mount Ivi.StatusBar with layout=\"compact\" surface=\"transparent\". Filters.dc.html instead gets its status bar from Ivi.Navbar show-status-bar, with no compact layout set, so the same chrome is made two ways and a match cannot be confirmed."
+    },
+    {
+      "item": "Search field component and placeholder",
+      "passed": true,
+      "evidence": "Main, Results and the dimmed backdrop in Voice all use Ivi.SearchPanel with placeholder=\"Films, series and people\". Results only changes the state, with default-value=\"in\" and the intro hidden."
+    },
+    {
+      "item": "Bottom tab bar and how it is pinned",
+      "passed": true,
+      "evidence": "Main.dc.html and Results.dc.html both wrap Ivi.TabBarApp in Ivi.Sticky side=\"bottom\" with the same active-index n1, animate-on-scroll no and parent-bottom-padding n0."
+    },
+    {
+      "item": "Sheet presentation for overlay steps",
+      "passed": false,
+      "evidence": "Voice.dc.html uses Ivi.Sheet over the dimmed search start screen. Filters.dc.html, which the brief calls a sheet, is a full-height page with an Ivi.Navbar title and no Ivi.Sheet or backdrop."
+    },
+    {
+      "item": "Dismissing an overlay",
+      "passed": false,
+      "evidence": "Filters.dc.html closes with a Navbar close button on the right (show-close-button, close-button-position=\"right\"). Voice.dc.html closes with a tertiary text button labelled \"Cancel\" at the bottom and has no close icon."
+    },
+    {
+      "item": "Section headings",
+      "passed": true,
+      "evidence": "The headings \"Recent\" (Main), \"Titles\" and \"Collections\" (Results), and \"Type\", \"How to watch\" and \"Years\" (Filters) all use Ivi.BlockHeader size=\"section\" arrow-mode=\"none\". \"People\" and \"Genre\" use the header prop of their own system blocks."
+    },
+    {
+      "item": "Section heading row with a trailing action",
+      "passed": true,
+      "evidence": "\"Recent\" with \"Clear\" in Main and \"Titles\" with \"Filters\" in Results use the same flex row: space-between, gap var(--spacing-3), a BlockHeader on the left and a size 32 Ivi.Button on the right."
+    },
+    {
+      "item": "Selectable chip row",
+      "passed": true,
+      "evidence": "Results.dc.html (All, Titles, People, Collections) and Filters.dc.html (Type, How to watch, Years) all use Ivi.CategoryTabs with selected/idle status and showIcon false."
+    },
+    {
+      "item": "Secondary button with icon and label",
+      "passed": false,
+      "evidence": "Both use style secondaryOverlay with a 16 px icon, but \"Search by voice\" in Main.dc.html sets rounding=\"pill\" while \"Filters\" in Results.dc.html sets no rounding, so the same button variant has two shape settings."
+    },
+    {
+      "item": "Low-emphasis clear, reset and cancel action",
+      "passed": false,
+      "evidence": "\"Clear\" in Main and \"Cancel\" in Voice use style tertiary, but \"Reset\" in Filters.dc.html uses style player at full width and size 48. Clearing content therefore has two treatments."
+    },
+    {
+      "item": "Trending searches content",
+      "passed": true,
+      "evidence": "Main.dc.html and the backdrop in Voice.dc.html carry the same title \"Search\", the subtitle \"Trending searches right now\" and the same five trending items, t1 to t5, in the same order."
+    },
+    {
+      "item": "Access model wording (free, subscription, rent)",
+      "passed": true,
+      "evidence": "The Filters.dc.html chips \"Free\", \"Subscription\" and \"Rent\" match the Results.dc.html card statuses \"Free\", \"By subscription\" and \"Rent from 199 ₽\"."
+    },
+    {
+      "item": "Repeated film and person names",
+      "passed": true,
+      "evidence": "\"Interstellar\" is written the same in Main's recent and trending lists and on the Results card. \"Ryan Gosling\" in Main's recent list matches the recognised text \"Films with Ryan Gosling\" in Voice."
+    }
+  ]
+}

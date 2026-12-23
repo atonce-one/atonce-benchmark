@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice search, listening</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.vs .min-h-dvh{min-height:100%}
+@keyframes vs-wave{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+.vs-bar{animation:vs-wave .9s ease-in-out infinite alternate}
+@media (prefers-reduced-motion: reduce){.vs-bar{animation:none}}
+</style>
+</helmet>
+<div class="font-sans vs" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; transform: translateZ(0); background: var(--color-surface-base-page); color: var(--color-text-base-primary)">
+<x-import component-from-global-scope="Ivi.Sheet" style="position: absolute; inset: 0">
+<div dc-slot="top" style="height: 344px; overflow: hidden">
+<x-import component-from-global-scope="Ivi.StatusBar" layout="compact" surface="transparent"></x-import>
+<div class="opacity-48" inert="" style="pointer-events: none">
+<x-import component-from-global-scope="Ivi.SearchPanel" title="Search" subtitle="Trending searches right now" items="{{ trending }}" placeholder="Films, series and people" spacing-top="{{ n2 }}" spacing-bottom="{{ n3 }}"></x-import>
+</div>
+</div>
+<x-import component-from-global-scope="Ivi.Section" gap="None" spacing-top="{{ n6 }}" spacing-bottom="{{ n10 }}">
+<div class="flex flex-col items-center text-center gap-8">
+<div class="flex w-full flex-col items-center gap-2">
+<span class="text-body text-text-base-tertiary">Listening…</span>
+<p class="text-title-m font-bold" style="margin: 0; min-height: 64px">Films with Ryan <span class="text-text-base-tertiary">Gosling</span></p>
+</div>
+<div aria-hidden="true" style="display: flex; align-items: center; justify-content: center; gap: var(--spacing-1); height: var(--spacing-16)">
+<sc-for list="{{ bars }}" as="bar" hint-placeholder-count="29">
+<span class="vs-bar" style="display: block; width: var(--spacing-1); height: {{ bar.h }}; border-radius: var(--radius-full); background: var(--color-icon-base-primary); animation-delay: {{ bar.delay }}"></span>
+</sc-for>
+</div>
+<div class="flex flex-col items-center gap-3">
+<x-import component-from-global-scope="Ivi.Button" size="{{ n64 }}" rounding="pill" icon-mode="onlyIcon" asset-size="xlarge" dc-props="{{ mic }}">
+<x-import dc-slot="icon" component-from-global-scope="Ivi.DefaultIcon" name="voice_search_solid" size="{{ n32 }}" color="currentColor"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Button" label="Cancel" size="{{ n40 }}" href="Main.dc.html" dc-props="{{ tertiary }}"></x-import>
+</div>
+</div>
+</x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const heights = [10, 16, 24, 14, 32, 44, 28, 52, 36, 20, 48, 60, 40, 24, 56, 34, 18, 46, 58, 30, 14, 38, 50, 22, 10, 28, 16, 8, 12];
+return {
+n2: 2,
+n3: 3,
+n6: 6,
+n10: 10,
+n32: 32,
+n40: 40,
+n64: 64,
+mic: { style: 'primary', ariaLabel: 'Stop listening' },
+tertiary: { style: 'tertiary' },
+bars: heights.map((h, i) => ({ h: h + 'px', delay: '-' + ((i % 7) * 0.13).toFixed(2) + 's' })),
+trending: [
+{ id: 't1', title: 'Films like Interstellar', genre: 'fantastic' },
+{ id: 't2', title: 'A light comedy for tonight', genre: 'comedy' },
+{ id: 't3', title: 'Detective series to binge', genre: 'detective' },
+{ id: 't4', title: 'Anime for the whole family', genre: 'anime' },
+{ id: 't5', title: 'Thrillers with a twist ending', genre: 'thriller' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

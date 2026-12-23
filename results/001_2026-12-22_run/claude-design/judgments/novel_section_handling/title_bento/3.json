@@ -1,0 +1,48 @@
+{
+  "key": "f28ee4b532c6567d99d5142550604a7587af7c73422c5930cc3062970031aef7",
+  "model": "claude-opus-5-6",
+  "input_tokens": 13362,
+  "output_tokens": 1914,
+  "checks": [
+    {
+      "item": "Main.dc.html: title and key info tile",
+      "passed": true,
+      "evidence": "The tile holds the h1 \"Severance\", year, seasons, duration, genres and Watch. SeriesMetadataAndCta bundles match, rating and synopsis, which the brief splits into separate tiles, so a custom tile was needed. It uses Ivi.AgeBadge, Ivi.TextBadge for the genres and Ivi.Button for \"Watch\"; only plain text is raw."
+    },
+    {
+      "item": "Main.dc.html: Ratings tile",
+      "passed": false,
+      "evidence": "The \"Ratings\" section hand-builds an Ivi.RatingPlate beside a raw \"ivi rating\" caption. That is the score plate and caption pair that RatingBlock and RatingSection already provide. The IMDb and Kinopoisk plates are extra, but the main ivi rating is a second version of an existing component."
+    },
+    {
+      "item": "Main.dc.html: Actions tile (Add to list, Download, Share, Rate)",
+      "passed": false,
+      "evidence": "The four actions are raw <button type=\"button\"> elements with their own background, radius and padding. The design system has Button, QuickActionPlank (with an icon) and QuickActionGrid for this. Only the glyphs (Ivi.DefaultIcon, Ivi.GradeIcon) come from the system."
+    },
+    {
+      "item": "Main.dc.html: Synopsis tile",
+      "passed": true,
+      "evidence": "The \"Synopsis\" section is a heading and one paragraph (\"Mark leads a team of office workers...\"). No listed component is a standalone synopsis tile, and nothing in it redraws a design-system part."
+    },
+    {
+      "item": "Main.dc.html: Facts tile",
+      "passed": false,
+      "evidence": "The raw <dl> rebuilds the \"Audio\", \"Subtitles\" and \"Quality\" rows by hand. InfoLanguagesSubtitlesQuality is the system's title-page table for exactly those rows. Country, Director and Creator are additions, and Ivi.QualityIcon is used, but half the tile duplicates an existing section."
+    },
+    {
+      "item": "Main.dc.html: Cast and crew tile",
+      "passed": false,
+      "evidence": "The \"Cast and crew\" section is a raw h2 over an overflow-x scroll row of Ivi.Actors cards. This is the same job as the CastAndCrew section (a heading over a sideways scroll of Actors cards), rebuilt by hand."
+    },
+    {
+      "item": "Main.dc.html: Seasons and episodes tile",
+      "passed": false,
+      "evidence": "The full-width (span 6) \"Seasons and episodes\" section assembles Ivi.ScrollableTabs over a scroll row of Ivi.Series cards. This recreates SeasonsAndEpisodes (season tabs over a row of episode cards) instead of using it."
+    },
+    {
+      "item": "Main.dc.html: Similar titles tile",
+      "passed": false,
+      "evidence": "The full-width (span 6) \"Similar titles\" section is a raw h2 over a three-column grid of Ivi.PosterApp. SimilarContent already provides a heading over a grid of posters, so this is a second version of it."
+    }
+  ]
+}

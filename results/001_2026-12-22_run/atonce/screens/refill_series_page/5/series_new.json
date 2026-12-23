@@ -1,0 +1,92 @@
+{
+  "screen": "refill_series_page/5/series_new.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 1.0,
+      "details": [
+        "design system: 10"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": null,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": 0.0,
+      "details": [
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_1759604780e64b0083ac9766c7daaab4/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_312dde3d047341c69b67e37234716aba/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_312fd29ec9b44446896b09da5f393655/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_3842dfc098dc4e49b6d7b39d6f3b3c5e/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_41a48446df7f43e2a68b00d75d570a72/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4255812127674e7388f4d8c394a307e6/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_5bf2553c56e24cc4bbda541d405524b8/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_5eb9a322931d4fccaf4ef060eaa00c7b/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_6bd942e5fff0424a9fb20989b25b1ae8/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_70a41a05c4764c87a242411b5ec54971/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_73193e03d52a463b8d0d1e3aa5d26bd7/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_7cd2ed404e0c456880c1ee8d58926884/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_7fd2e09fd3b54d3f8c3d1ebdbbeff956/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_830938206e044c2c8e466b47b908cdfa/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_8b2f5a978c6a478a8b5aec2aef5c98a5/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_9061655cf26e475793be0b7f21526b85/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_937aec45561243b8b44effed6785c160/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_9626c3c0ffd5462f8ac86c0ffbc6cbab/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_9707661f1bd848418e79413db543bf21/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_9df12993c00e447b836fa8d52ba257a2/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_abc88562e27c4125bb30623c384722dd/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_ae4e5107048c4f9c89b15e729c33977e/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_aef7f77deb4d4683ad90d15d99d05ca8/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_af039aa6dc30416e8f708bcd990fc5a0/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_b3df8f843fc241e8b89640726dd9e4dd/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_b3eea434635a427d8e3de922424016ae/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c1f44c0130244d4081c82dc9363007e6/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c7d1da713b5344bf9f76afcea3b4c2e3/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c7ef3b77110d4839b6d4d0808abdae7e/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c8f626a73f9e4f91a220563e7de783fa/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d10c175f73114dc6a8a843d2a7728761/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d163372905984186a09bf555242fe192/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d3535c2efc7d42b0a65b076d2edcde1c/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_f04b9642ba0c4adf9c502b86d4179dc8/content"
+      ]
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 0.875,
+      "details": [
+        "not met: It is the page of a different series: a new title, year and age rating (In series_new.tsx, SeriesMetadataAndCta has a new title \"Разделение\" and a new year \"2022\", but the age rating in meta is still \"18+\", the same value as in the reference page's meta [\"2008\", \"18+\", \"5 сезонов\"].)"
+      ]
+    },
+    "cross_screen_consistency": {
+      "value": null,
+      "details": [
+        "a trial with one screen has nothing to be consistent with"
+      ]
+    },
+    "novel_section_handling": {
+      "value": null,
+      "details": [
+        "the trial built nothing of its own"
+      ]
+    }
+  }
+}

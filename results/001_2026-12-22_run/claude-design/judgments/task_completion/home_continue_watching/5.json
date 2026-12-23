@@ -1,0 +1,43 @@
+{
+  "key": "6a24227e6b5953d94c89d98b0d1216ec848fd32cccb8d20f2aa37a15c66f067b",
+  "model": "claude-opus-5-6",
+  "input_tokens": 4716,
+  "output_tokens": 736,
+  "checks": [
+    {
+      "item": "The home page",
+      "passed": true,
+      "evidence": "Main.dc.html (title \"Home\") renders a full mobile page with StatusBar, SearchPanel, GenresFilter, Stories, poster shelves and Ivi.TabBarApp with active-index 0."
+    },
+    {
+      "item": "A search field",
+      "passed": true,
+      "evidence": "Main.dc.html mounts Ivi.SearchPanel with placeholder \"Films, series and people\" near the top of the page."
+    },
+    {
+      "item": "A genre rubricator that scrolls horizontally",
+      "passed": true,
+      "evidence": "Main.dc.html mounts the design system's Ivi.GenresFilter with header \"Genres\" and 12 genres (Comedy to Documentary) on a 393px wide screen; taken as a working horizontal genre strip."
+    },
+    {
+      "item": "Stories",
+      "passed": true,
+      "evidence": "Main.dc.html has an Ivi.Section with BlockHeader \"Stories\" and an overflow-x-auto row of seven circular Ivi.AvatarPillar items (Fallout, Shogun, The Bear and others), five of them marked selected."
+    },
+    {
+      "item": "A list of recommendations",
+      "passed": true,
+      "evidence": "Main.dc.html shows Ivi.PosterShelf \"Recommended for you\" with six posters, plus the shelves \"Because you watched Se7en\" and \"Animation picks for you\"."
+    },
+    {
+      "item": "A \"Continue watching\" block placed after the first row of recommendation snippets",
+      "passed": true,
+      "evidence": "In Main.dc.html, Ivi.ContinueWatching with header \"Continue watching\" comes directly after the first PosterShelf \"Recommended for you\" and before the shelf \"Because you watched Se7en\"."
+    },
+    {
+      "item": "The Continue watching block shows films the person started but did not finish",
+      "passed": true,
+      "evidence": "The watching array in Main.dc.html lists four films with partial progress and remaining time: Dune: Part Two (71, \"48 min left\"), Oppenheimer (38, \"1 h 52 min left\"), Poor Things (82, \"25 min left\") and The Matrix (48, \"1 h 11 min left\")."
+    }
+  ]
+}

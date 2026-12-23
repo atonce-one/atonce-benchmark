@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice search, listening</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@keyframes voice-wave{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.voice-bar{animation:voice-wave 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.voice-bar{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; box-sizing: border-box; width: 390px; height: 844px; overflow: hidden; transform: translateZ(0); background: var(--color-surface-base-page); color: var(--color-text-base-primary); font-family: var(--font-sans)">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end">
+<x-import component-from-global-scope="Ivi.Sheet">
+<x-import component-from-global-scope="Ivi.Section" gap="Wide" spacing-top="{{ s2 }}" spacing-bottom="{{ s5 }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-2); text-align: center">
+<p class="m-0 text-body font-medium text-text-base-secondary">Listening…</p>
+<p class="m-0 text-title-s font-bold text-text-base-primary" style="min-height: 56px">Show me comedies with Margot <span class="text-text-base-tertiary">Robbie</span></p>
+</div>
+<div role="img" aria-label="Sound level of your voice" style="display: flex; align-items: center; justify-content: center; gap: var(--spacing-1); height: 72px">
+<sc-for list="{{ bars }}" as="bar" hint-placeholder-count="31">
+<span class="voice-bar" style="flex: none; width: 4px; height: {{ bar.height }}; border-radius: var(--radius-full); background: var(--color-surface-brand-primary); animation-delay: {{ bar.delay }}"></span>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-3)">
+<x-import component-from-global-scope="Ivi.Button" size="{{ n64 }}" rounding="pill" icon-mode="onlyIcon" asset-size="xlarge" icon="{{ mic }}" ariaLabel="Stop listening"></x-import>
+<p class="m-0 text-caption text-text-base-tertiary">Tap the microphone when you are done</p>
+</div>
+</x-import>
+</x-import>
+</div>
+<div aria-hidden="true" inert="true" style="position: absolute; top: 54px; left: 0; right: 0; z-index: 1; height: 350px; overflow: hidden; opacity: 0.4; pointer-events: none">
+<x-import component-from-global-scope="Ivi.SearchPanel" show-intro="{{ no }}" items="{{ none }}" placeholder="Films, series and people" spacing-top="{{ s2 }}" spacing-bottom="{{ s6 }}"></x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="None" spacing-bottom="{{ s3 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Recent searches" size="body-large-medium-relaxed"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CellGroup" spacing-bottom="{{ zero }}">
+<x-import component-from-global-scope="Ivi.Cell" size="regular" title="The Matrix" icon-size="{{ n20 }}" left-side="{{ clock }}" trailing-view="{{ removeMatrix }}" action-type="empty" has-divider="{{ yes }}"></x-import>
+<x-import component-from-global-scope="Ivi.Cell" size="regular" title="Margot Robbie" icon-size="{{ n20 }}" left-side="{{ clock }}" trailing-view="{{ removeRobbie }}" action-type="empty" has-divider="{{ yes }}"></x-import>
+<x-import component-from-global-scope="Ivi.Cell" size="regular" title="Spider-Man" icon-size="{{ n20 }}" left-side="{{ clock }}" trailing-view="{{ removeSpider }}" action-type="empty" has-divider="{{ yes }}"></x-import>
+<x-import component-from-global-scope="Ivi.Cell" size="regular" title="Anime films" icon-size="{{ n20 }}" left-side="{{ clock }}" trailing-view="{{ removeAnime }}" action-type="empty"></x-import>
+</x-import>
+</div>
+<x-import component-from-global-scope="Ivi.StatusBar" layout="compact" surface="transparent"></x-import>
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom"><x-import component-from-global-scope="Ivi.TabBarApp" variant="indicatorOnly"></x-import></x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const R = window.React;
+const I = window.Ivi || {};
+// Slot props (leftSide, trailingView, icon) take a React node, so the system's own icons and buttons are built here.
+const el = (name, props) => (R && I[name] ? R.createElement(I[name], props) : null);
+const tint = { color: 'currentColor', className: 'text-icon-base-tertiary' };
+const remove = (query) => el('Button', {
+style: 'tertiary',
+size: 32,
+iconMode: 'onlyIcon',
+icon: el('SymbolIcon', Object.assign({ name: 'close', size: 16 }, tint)),
+ariaLabel: 'Remove ' + query + ' from recent searches'
+});
+const levels = [10, 18, 28, 16, 34, 48, 30, 56, 40, 64, 44, 72, 52, 68, 58, 72, 60, 66, 46, 70, 38, 58, 30, 48, 22, 36, 16, 26, 12, 18, 10];
+return {
+yes: true,
+no: false,
+none: [],
+zero: 0,
+s2: 2,
+s3: 3,
+s5: 5,
+s6: 6,
+n20: 20,
+n64: 64,
+mic: el('DefaultIcon', { name: 'voice_search_solid', size: 32, color: 'currentColor' }),
+clock: el('DefaultIcon', Object.assign({ name: 'clock', size: 20 }, tint)),
+removeMatrix: remove('The Matrix'),
+removeRobbie: remove('Margot Robbie'),
+removeSpider: remove('Spider-Man'),
+removeAnime: remove('Anime films'),
+// Negative delays start each bar at a different point of the same loop.
+bars: levels.map((level, i) => ({ height: level + 'px', delay: '-' + ((i % 7) * 0.17).toFixed(2) + 's' }))
+};
+}
+}
+</script>
+</body>
+</html>

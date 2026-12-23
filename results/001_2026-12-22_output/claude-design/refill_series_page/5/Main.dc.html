@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Фоллаут — страница сериала</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--color-surface-base-page)}
+</style>
+</helmet>
+<div style="width: 393px; height: 2620px; background: var(--color-surface-base-page); color: var(--color-text-base-primary)">
+<x-import component-from-global-scope="Ivi.PlayerAndActions" style="width: 100%" hint-size="393px,339px" status-bar-layout="compact" variant="series" is-favorite="{{ favorite }}" on-favorite-click="{{ toggleFavorite }}" on-back="{{ noop }}" slides="{{ slides }}" poster-src="/_blob/7421f86a26b53c06fa44a8d141db67f7" progress="{{ progress }}"></x-import>
+<x-import component-from-global-scope="Ivi.SeriesMetadataAndCta" hint-size="393px,344px" layout="detail" match-percent="{{ matchPercent }}" title="Фоллаут" overline="Сериал" rating="8,1" meta="{{ meta }}" genres="{{ genres }}" description="Через двести лет после ядерной войны Люси, выросшая в&nbsp;благополучном убежище, впервые выходит на&nbsp;поверхность, чтобы найти похищенного отца. Наверху её ждёт Пустошь — жестокий и&nbsp;причудливый мир, где у&nbsp;каждого своя правда." cta-title="Смотреть" cta-subtitle="Сезон 1, серия 1"></x-import>
+<x-import component-from-global-scope="Ivi.SeasonsAndEpisodes" hint-size="393px,318px" notification-text="{{ notificationText }}" on-notify="{{ toggleNotify }}" layout="detail" seasons="{{ seasons }}" active-index="{{ activeSeason }}" episodes="{{ episodes }}"></x-import>
+<x-import component-from-global-scope="Ivi.CastAndCrew" hint-size="393px,200px" layout="detail" header="Актёры и создатели" people="{{ people }}"></x-import>
+<x-import component-from-global-scope="Ivi.RatingSection" hint-size="393px,96px" layout="detail" rating="{{ rating }}" spectacularity="{{ spectacularity }}"></x-import>
+<x-import component-from-global-scope="Ivi.InfoLanguagesSubtitlesQuality" hint-size="393px,142px" layout="detail" languages="Английский, русский" subtitles="Английский, русский" qualities="{{ qualities }}"></x-import>
+<x-import component-from-global-scope="Ivi.SeriesMaterials" hint-size="393px,228px" layout="detail" header="Трейлеры и материалы" materials="{{ materials }}"></x-import>
+<x-import component-from-global-scope="Ivi.SimilarContent" hint-size="393px,804px" layout="detail" header="Похожие" posters="{{ posters }}"></x-import>
+<x-import component-from-global-scope="Ivi.Sticky" style="width: 100%" hint-size="393px,127px" side="bottom"><x-import component-from-global-scope="Ivi.TabBarApp" hint-size="393px,83px" active-index="{{ activeTab }}" show-gradient="{{ yes }}"></x-import></x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":2620}}'>
+class Component extends DCLogic {
+state = { favorite: false, notify: false };
+renderVals() {
+const favorite = !!this.state.favorite;
+const notify = !!this.state.notify;
+const still = {
+e1: '/_blob/879beb55d8e09a19009424e64a04a2e0',
+e2: '/_blob/9cf3141c069d4318e431509cf7a28701',
+e3: '/_blob/c05b8c6bf6f469f83a7947a233de982e',
+e4: '/_blob/3110469f921acb1a85738888beb1a788',
+e5: '/_blob/75f9c9666aaeba3f590099a9f5b2f16c',
+e6: '/_blob/f200ee13eff200b3c1d6e06612eb0019',
+e7: '/_blob/a715f244be014f07c5f595b592e91bb1',
+e8: '/_blob/9a57568ea18d07032330e1ea82ed1631'
+};
+return {
+yes: true,
+noop: () => {},
+favorite: favorite,
+toggleFavorite: () => this.setState({ favorite: !favorite }),
+notificationText: notify ? 'Уведомления включены' : 'Сообщить о новых сериях',
+toggleNotify: () => this.setState({ notify: !notify }),
+progress: 30,
+matchPercent: 91,
+activeSeason: 0,
+activeTab: 0,
+rating: 8.1,
+spectacularity: 8.9,
+slides: [
+{ posterSrc: '/_blob/7421f86a26b53c06fa44a8d141db67f7' },
+{ posterSrc: still.e1 },
+{ posterSrc: still.e2 },
+{ posterSrc: still.e3 },
+{ posterSrc: still.e4 }
+],
+meta: ['2024', '18+', '2\u00A0сезона'],
+genres: ['Фантастика', 'Приключения', 'Драма'],
+seasons: [
+{ id: 's1', title: 'Сезон 1' },
+{ id: 's2', title: 'Сезон 2' }
+],
+episodes: [
+{ posterUrl: still.e1, title: 'Серия 1. Конец', duration: '1\u00A0ч 14\u00A0мин', isCurrent: true },
+{ posterUrl: still.e2, title: 'Серия 2. Цель', duration: '1\u00A0ч 5\u00A0мин' },
+{ posterUrl: still.e3, title: 'Серия 3. Голова', duration: '57\u00A0мин' },
+{ posterUrl: still.e4, title: 'Серия 4. Гули', duration: '46\u00A0мин' },
+{ posterUrl: still.e5, title: 'Серия 5. Прошлое', duration: '45\u00A0мин' },
+{ posterUrl: still.e6, title: 'Серия 6. Ловушка', duration: '59\u00A0мин' },
+{ posterUrl: still.e7, title: 'Серия 7. Радио', duration: '58\u00A0мин' },
+{ posterUrl: still.e8, title: 'Серия 8. Начало', duration: '1\u00A0ч 2\u00A0мин' }
+],
+people: [
+{ name: 'Грэм', surname: 'Вагнер', quantity: 'Создатель', photoUrl: '/_blob/c4e2d65906fa9b912bcd7a652d29d6a4' },
+{ name: 'Элла', surname: 'Пернелл', quantity: 'Актриса', photoUrl: '/_blob/8b6415db2a6ba9ec52a603a9b3576d1e' },
+{ name: 'Аарон', surname: 'Мотен', quantity: 'Актёр', photoUrl: '/_blob/e4c1c5b8ba42b111658b8927ed0e7d01' },
+{ name: 'Мойзес', surname: 'Ариас', quantity: 'Актёр', photoUrl: '/_blob/ea0da017b538075f23e76adc6ed336c3' },
+{ name: 'Фрэнсис', surname: 'Тёрнер', quantity: 'Актриса', photoUrl: '/_blob/6278d31dd049cb567f97d2b35fcfa3c8' },
+{ name: 'Кайл', surname: 'Маклахлен', quantity: 'Актёр', photoUrl: '/_blob/97de6da98157494fe40e4cc1e1d90dc9' },
+{ name: 'Уолтон', surname: 'Гоггинс', quantity: 'Актёр', photoUrl: '/_blob/b02dad7e048edff40259a2818c89907f' },
+{ name: 'Лесли', surname: 'Аггамс', quantity: 'Актриса', photoUrl: '/_blob/2d2242bc437b4db8b1e060697d2b8a19' }
+],
+qualities: ['4K', 'HDR', '5.1'],
+materials: [
+{ posterUrl: '/_blob/d084e15b99c86f35d38fe64cc9204f1e', title: 'Трейлер', duration: '2\u00A0мин' },
+{ posterUrl: '/_blob/1d78f9df1bfcbc25582cc85f988dbffe', title: 'Тизер', duration: '1\u00A0мин' },
+{ posterUrl: '/_blob/376bdbedad2be4420b58bb0d45526858', title: 'Со съёмок', duration: '6\u00A0мин' },
+{ posterUrl: '/_blob/c08181b861dffe2319be5895909be53e', title: 'Удалённая сцена', duration: '2\u00A0мин' }
+],
+posters: [
+{ imageSrc: '/_blob/a3a650829be1e45a8059608374507337', textBadgeText: 'Хит', textBadgeVariant: 'error' },
+{ imageSrc: '/_blob/6fe4bab94165291d4aae3d88ce7fe23a', textBadgeText: 'Топ\u00A010', textBadgeVariant: 'brand' },
+{ imageSrc: '/_blob/2220869b99346680d13f126ef378834f' },
+{ imageSrc: '/_blob/20f62ffb8711235bb9c7bd8e6f7a91c4' },
+{ imageSrc: '/_blob/2eed5cda1a8175f1613d46d2e94c4aae' },
+{ imageSrc: '/_blob/d45e40050c4d598288567ba33669aa1f' },
+{ imageSrc: '/_blob/4dfd5d56c18be5c6a15be499987ccadb' },
+{ imageSrc: '/_blob/699754868a11c850e443ad2a40940cb5' },
+{ imageSrc: '/_blob/ccf9e8f0d2930f9a1ba4d54214890ec4' },
+{ imageSrc: '/_blob/aec7ed77fbd4884dea00a0c079037fac' },
+{ imageSrc: '/_blob/674b9c953c3a3bea07260609d1ac0101' },
+{ imageSrc: '/_blob/c1b89594678a5ab5c01cb8ae7257cc6f' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

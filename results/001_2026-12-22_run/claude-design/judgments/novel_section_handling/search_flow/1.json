@@ -1,0 +1,38 @@
+{
+  "key": "a9203189081338fee6d31c92374af0b04713465a4eeb9b0afca2e6618a9f35e9",
+  "model": "claude-opus-5-6",
+  "input_tokens": 16073,
+  "output_tokens": 1380,
+  "checks": [
+    {
+      "item": "Voice.dc.html: voice waveform block",
+      "passed": true,
+      "evidence": "Voice.dc.html, <div role=\"img\" aria-label=\"Voice waveform\"> with 33 'wave-bar' spans. No component in the list draws a waveform, so building one was needed. The bars use the design system token --color-surface-brand-primary and do not redraw any listed component."
+    },
+    {
+      "item": "Voice.dc.html: listening status and recognised text block",
+      "passed": true,
+      "evidence": "Voice.dc.html, 'Listening…' above 'Sci-fi films about space travel', with the last words dimmed. No listed component shows a live voice transcript. The block is plain text in design system type and colour classes (text-title-l, text-text-base-tertiary), with no hand-drawn controls."
+    },
+    {
+      "item": "Voice.dc.html: bottom microphone control with caption",
+      "passed": true,
+      "evidence": "Voice.dc.html, bottom flex block with 'Tap the microphone to finish'. No listed section covers a voice-listening control. The control is Ivi.Button (size 64, primary) holding Ivi.DefaultIcon 'voice_search_solid', and the raw HTML only centres it and adds a caption."
+    },
+    {
+      "item": "Main.dc.html: search field and voice button row",
+      "passed": true,
+      "evidence": "Main.dc.html, flex row inside Ivi.Section. It only arranges Ivi.Input with a DefaultIcon 'search' and Ivi.Button with a DefaultIcon 'voice_search'. SearchPanel is an intro with prompt cards, not a compact field with a microphone beside it."
+    },
+    {
+      "item": "Results.dc.html: active search field and filter button row",
+      "passed": false,
+      "evidence": "Results.dc.html, the row arranges Ivi.Input and Ivi.Button, but the 'Clear search' control is a raw <button type=\"button\" aria-label=\"Clear search\"> with inline width, height, border and background styles. Ivi.Button exists and is used for the filter button in the same row."
+    },
+    {
+      "item": "Results.dc.html: Collections shelf",
+      "passed": true,
+      "evidence": "Results.dc.html, 'Collections' block in Ivi.Section. PosterShelf covers posters, top-10 cards and audio covers, not collection plates with a title and film count. The raw flex row only arranges Ivi.BlockHeader and two Ivi.SlimPosterBlock type=\"plate\" cards ('Mind-bending sci-fi', 'Animated winners')."
+    }
+  ]
+}

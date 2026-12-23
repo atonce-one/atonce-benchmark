@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search start</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div class="font-sans" style="position: relative; transform: translateZ(0); width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: var(--color-surface-base-page); color: var(--color-text-base-primary)">
+<x-import component-from-global-scope="Ivi.StatusBar" layout="compact" surface="transparent"></x-import>
+
+<x-import component-from-global-scope="Ivi.Section" spacing-top="{{ 2 }}" spacing-bottom="{{ 5 }}" gap="None">
+<div style="display: flex; align-items: flex-start; gap: var(--spacing-2)">
+<div style="flex: 1 1 0; min-width: 0">
+<x-import component-from-global-scope="Ivi.Input" dc-props="{{ searchField }}" rounding="pill" floating-label="{{ false }}" type="search" placeholder="Films, series and people">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="search" size="{{ 16 }}" color="currentColor"></x-import>
+<a dc-slot="right-side" href="Voice.dc.html" aria-label="Voice search" style="display: flex; align-items: center; justify-content: center; padding: calc(var(--spacing) * 3.5); margin: calc(var(--spacing) * -3.5)">
+<x-import component-from-global-scope="Ivi.DefaultIcon" name="voice_search" size="{{ 16 }}" color="currentColor"></x-import>
+</a>
+</x-import>
+</div>
+<x-import component-from-global-scope="Ivi.Button" dc-props="{{ filterButton }}" size="{{ 48 }}" rounding="pill" padding-x="empty" asset-only="{{ true }}" asset-size="small" href="Filters.dc.html">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="filter" size="{{ 16 }}" color="currentColor" class="text-text-base-secondary"></x-import>
+</x-import>
+</div>
+</x-import>
+
+<x-import component-from-global-scope="Ivi.Section" spacing-bottom="{{ 6 }}" gap="Small">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3)">
+<div style="flex: 1 1 0; min-width: 0">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Recent" size="body-large-medium-relaxed" arrow-mode="none"></x-import>
+</div>
+<x-import component-from-global-scope="Ivi.Button" dc-props="{{ clearButton }}" size="{{ 32 }}" label="Clear"></x-import>
+</div>
+<x-import component-from-global-scope="Ivi.CellGroup" spacing-bottom="{{ 0 }}">
+<x-import component-from-global-scope="Ivi.Cell" title="Interstellar" size="regular" action-type="empty" icon-size="{{ 20 }}" has-divider="{{ true }}">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="clock" size="{{ 20 }}" color="currentColor" class="text-icon-base-tertiary"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Cell" title="Tom Hanks" size="regular" action-type="empty" icon-size="{{ 20 }}" has-divider="{{ true }}">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="clock" size="{{ 20 }}" color="currentColor" class="text-icon-base-tertiary"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Cell" title="Korean thrillers" size="regular" action-type="empty" icon-size="{{ 20 }}">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="clock" size="{{ 20 }}" color="currentColor" class="text-icon-base-tertiary"></x-import>
+</x-import>
+</x-import>
+</x-import>
+
+<x-import component-from-global-scope="Ivi.Section" spacing-bottom="{{ 6 }}" gap="Small">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Trending searches" size="body-large-medium-relaxed" arrow-mode="none"></x-import>
+<div style="display: flex; flex-wrap: wrap; gap: var(--spacing-2)">
+<x-import component-from-global-scope="Ivi.SimpleTile" label="Project Hail Mary" show-icon="{{ false }}"></x-import>
+<x-import component-from-global-scope="Ivi.SimpleTile" label="The Wild Robot" show-icon="{{ false }}"></x-import>
+<x-import component-from-global-scope="Ivi.SimpleTile" label="Michael" show-icon="{{ false }}"></x-import>
+<x-import component-from-global-scope="Ivi.SimpleTile" label="Zendaya" show-icon="{{ false }}"></x-import>
+<x-import component-from-global-scope="Ivi.SimpleTile" label="Spider-Verse" show-icon="{{ false }}"></x-import>
+</div>
+</x-import>
+
+<x-import component-from-global-scope="Ivi.PosterShelf" header="Popular this week" posters="{{ popular }}" spacing-bottom="{{ 8 }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom" disable-body-padding="{{ true }}" stack-children="{{ false }}">
+<x-import component-from-global-scope="Ivi.TabBarApp" active-index="{{ 1 }}" animate-on-scroll="{{ false }}" parent-bottom-padding="{{ 0 }}"></x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+searchField: { ariaLabel: 'Search' },
+filterButton: { style: 'lightBlur', ariaLabel: 'Filters' },
+clearButton: { style: 'tertiarySubtle' },
+popular: [
+{ imageSrc: '/_blob/73cdb06816b23254fec0761b09e2a6af', alt: 'Project Hail Mary' },
+{ imageSrc: '/_blob/222e7312e3343e4b93370318fe199cdf', alt: 'Michael' },
+{ imageSrc: '/_blob/36736b57ac394c680976a25d01e41bfb', alt: 'The Wild Robot' },
+{ imageSrc: '/_blob/2e1343a31ac5715a1767673eb4e5d28d', alt: 'The Super Mario Galaxy Movie' },
+{ imageSrc: '/_blob/c7e1bc368ebe6cdd8b72535f277ea0dc', alt: 'Spider-Man: Across the Spider-Verse' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

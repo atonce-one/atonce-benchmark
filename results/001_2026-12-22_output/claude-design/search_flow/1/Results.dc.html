@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live results</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="font-sans" style="width:390px; height:1000px; box-sizing:border-box; position:relative; overflow:hidden; display:flex; flex-direction:column; background:var(--color-surface-base-page); color:var(--color-text-base-primary); transform:translateZ(0)">
+  <x-import component-from-global-scope="Ivi.StatusBar" layout="compact" surface="transparent"></x-import>
+
+  <div style="flex:1 1 auto; min-height:0; overflow:hidden">
+    <x-import component-from-global-scope="Ivi.Section" spacing-top="{{ 2 }}" spacing-bottom="{{ 6 }}">
+      <div style="display:flex; align-items:center; gap:var(--spacing-2)">
+        <div style="flex:1 1 0; min-width:0">
+          <x-import component-from-global-scope="Ivi.Input" dc-props="{{ searchField }}" rounding="pill" floating-label="{{ false }}" type="search" placeholder="Films, series and people" default-value="in">
+            <x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="search" size="{{ 16 }}" color="currentColor"></x-import>
+            <button dc-slot="right-side" type="button" aria-label="Clear search" style="display:flex; flex:none; align-items:center; justify-content:center; width:24px; height:24px; margin:0; padding:0; border:0; background:transparent; color:var(--color-icon-base-tertiary); cursor:pointer">
+              <x-import component-from-global-scope="Ivi.SymbolIcon" name="close" size="{{ 16 }}" color="currentColor"></x-import>
+            </button>
+          </x-import>
+        </div>
+        <div style="flex:none">
+          <x-import component-from-global-scope="Ivi.Button" dc-props="{{ filterButton }}" size="{{ 48 }}" rounding="pill" padding-x="empty" asset-only="{{ true }}" asset-size="small">
+            <x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="filter" size="{{ 16 }}" color="currentColor" class="text-text-base-secondary"></x-import>
+          </x-import>
+        </div>
+      </div>
+    </x-import>
+
+    <x-import component-from-global-scope="Ivi.CategoryTabs" items="{{ groups }}" spacing-bottom="{{ 6 }}"></x-import>
+
+    <x-import component-from-global-scope="Ivi.PosterShelf" header="Titles" posters="{{ titles }}" spacing-bottom="{{ 4 }}"></x-import>
+
+    <x-import component-from-global-scope="Ivi.CastAndCrew" header="People" people="{{ people }}"></x-import>
+
+    <x-import component-from-global-scope="Ivi.Section" gap="Small" spacing-bottom="{{ 0 }}" side-padding="None">
+      <div style="padding:0 var(--spacing-4)">
+        <x-import component-from-global-scope="Ivi.BlockHeader" header="Collections" size="section" arrow-mode="none"></x-import>
+      </div>
+      <div style="display:flex; gap:var(--spacing-2); overflow-x:auto; padding:0 var(--spacing-4)">
+        <div style="flex:none">
+          <x-import component-from-global-scope="Ivi.SlimPosterBlock" type="plate" title="Mind-bending sci-fi" subtitle="24 films" plate-content="posters" plate-images="{{ sciFiCollection }}"></x-import>
+        </div>
+        <div style="flex:none">
+          <x-import component-from-global-scope="Ivi.SlimPosterBlock" type="plate" title="Animated winners" subtitle="18 films" plate-content="posters" plate-images="{{ animatedCollection }}"></x-import>
+        </div>
+      </div>
+    </x-import>
+  </div>
+
+  <div style="flex:none; position:relative">
+    <x-import component-from-global-scope="Ivi.TabBarApp" active-index="{{ 1 }}" show-gradient="{{ false }}" animate-on-scroll="{{ false }}" parent-bottom-padding="{{ 0 }}"></x-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      searchField: { ariaLabel: 'Search' },
+      filterButton: { style: 'lightBlur', ariaLabel: 'Filters' },
+      groups: [
+        { label: 'All', status: 'selected', showIcon: false },
+        { label: 'Titles', status: 'idle', showIcon: false },
+        { label: 'People', status: 'idle', showIcon: false },
+        { label: 'Collections', status: 'idle', showIcon: false }
+      ],
+      titles: [
+        { imageSrc: '/_blob/ef9cee4b4d7e2d8b4cdc1f6680af9311', alt: 'Inception', ageValue: '12+' },
+        { imageSrc: '/_blob/80c39e6f6ab13f2b0d60ce61a6418015', alt: 'Interstellar', ageValue: '12+' },
+        { imageSrc: '/_blob/ec54f1fe9532797445e9094778e4777f', alt: 'Avengers: Infinity War', ageValue: '16+' },
+        { imageSrc: '/_blob/bfe1d021d9667480b1892a810708d64b', alt: 'The Intouchables', ageValue: '16+' },
+        { imageSrc: '/_blob/75e7afebef3fda0f92d7464a03d809a7', alt: 'Spider-Man: Into the Spider-Verse', ageValue: '6+' }
+      ],
+      people: [
+        { name: 'Inbar', surname: 'Lavi', quantity: 'Actress', photoUrl: '/_blob/7bc4abf19d6ec9fce43d7eee1ae55091' },
+        { name: 'Inde', surname: 'Navarrette', quantity: 'Actress', photoUrl: '/_blob/22dbcc614dca000becc39729a2ea6ac0' },
+        { name: 'Vin', surname: 'Diesel', quantity: 'Actor', photoUrl: '/_blob/baf11d8bc8d9ab0ca1966b0b061a57d6' },
+        { name: 'Angelina', surname: 'Jolie', quantity: 'Actress', photoUrl: '/_blob/acf1e3c7bb604ee87cbf50ae0b4535bc' },
+        { name: 'Ryan', surname: 'Gosling', quantity: 'Actor', photoUrl: '/_blob/7e08a58abe1c53d45ff6e5c73c78f4ba' }
+      ],
+      sciFiCollection: [
+        '/_blob/ef9cee4b4d7e2d8b4cdc1f6680af9311',
+        '/_blob/80c39e6f6ab13f2b0d60ce61a6418015',
+        '/_blob/231522a1e566a053eba8ae0ac5af92b8'
+      ],
+      animatedCollection: [
+        '/_blob/75e7afebef3fda0f92d7464a03d809a7',
+        '/_blob/8ef2a24380aae16508ba749774367d6a',
+        '/_blob/bf9f331ca4b2d4c0204faa659a92345d'
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

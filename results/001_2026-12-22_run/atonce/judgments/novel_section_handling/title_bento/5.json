@@ -1,0 +1,28 @@
+{
+  "key": "e8cf9c05c0cdb560a6eaa5f44088155b2c98b26f30208a2b6471336ca0714661",
+  "model": "claude-opus-5-6",
+  "input_tokens": 32615,
+  "output_tokens": 1293,
+  "checks": [
+    {
+      "item": "CandidateTitleBentoOverview (title and Watch, ratings and actions tiles)",
+      "passed": false,
+      "evidence": "components/CandidateTitleBentoOverview.tsx: a combined bento tile group is not in the list, and it uses Button, RatingPlate, AgeBadge and the icon components. However, the four actions (Add to list, Download, Share, Rate) are drawn by a local `OverviewAction`, a raw `<button>` with its own icon-over-label styling, press scale and focus outline. The design system has Button, QuickActionPlank, Tile and CardActions for this."
+    },
+    {
+      "item": "CandidateTitleBentoEpisodes (seasons and episodes tile)",
+      "passed": false,
+      "evidence": "components/CandidateTitleBentoEpisodes.tsx: it renders a heading, `ScrollableTabs` for seasons and a sideways row of `Series` cards. That is the job of the listed SeasonsAndEpisodes section (\"Season tabs over a row of episode cards\"). Its own doc comment separates it only by the rounded plate, so it is a second version of an existing section."
+    },
+    {
+      "item": "CandidateTitleBentoAbout (synopsis, cast and facts tiles)",
+      "passed": false,
+      "evidence": "components/CandidateTitleBentoAbout.tsx: the side-by-side cast and facts tiles are a new arrangement and use Actors and QualityIcon. However, the synopsis \"More\"/\"Less\" control in `SynopsisTile` is a hand-styled raw `<button type=\"button\" aria-expanded>` instead of the design system's Button."
+    },
+    {
+      "item": "CandidateTitleBentoSimilar (similar titles tile)",
+      "passed": false,
+      "evidence": "components/CandidateTitleBentoSimilar.tsx: it renders the heading \"Similar titles\" over a `grid-cols-3` grid of `PosterApp`. The listed SimilarContent section already does this (\"a heading over a grid of posters\"). Its doc comment says the only differences are the plate and the poster titles, so it is a second version of an existing section."
+    }
+  ]
+}

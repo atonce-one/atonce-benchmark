@@ -1,0 +1,7 @@
+{
+  "key": "d230d0a1abd3c1ee33c3ba79cccd0191fc75f8f1efebc45a60cde961af019fbf",
+  "model": "claude-opus-5-6",
+  "input_tokens": 15812,
+  "output_tokens": 152,
+  "checks": []
+}

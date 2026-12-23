@@ -1,0 +1,48 @@
+{
+  "key": "6a54ce8988268a51e3bec4777004fd15fe9d4b72946001b59ebc86c577fe7513",
+  "model": "claude-opus-5-6",
+  "input_tokens": 9097,
+  "output_tokens": 1173,
+  "checks": [
+    {
+      "item": "The page keeps the sections of the design system's `series` page, in the same order",
+      "passed": true,
+      "evidence": "series_new.tsx renders PlayerAndActions, SeriesMetadataAndCta, SeasonsAndEpisodes, CastAndCrew, RatingSection, InfoLanguagesSubtitlesQuality, SeriesMaterials, SimilarContent and Sticky/TabBarApp, in the same order as series.tsx."
+    },
+    {
+      "item": "It uses the same components as the `series` page, with no new components and no new sections",
+      "passed": true,
+      "evidence": "series_new.tsx imports the same ten components as series.tsx, all from @ds/components. It adds no components/ files and no extra sections."
+    },
+    {
+      "item": "It adds no styling of its own",
+      "passed": true,
+      "evidence": "series_new.tsx has no className, style attribute, CSS or wrapper elements. The layout props (layout=\"detail\", statusBarLayout=\"compact\", showGradient) match the reference."
+    },
+    {
+      "item": "It is the page of a different series: a new title, year and age rating",
+      "passed": false,
+      "evidence": "In series_new.tsx, SeriesMetadataAndCta has a new title \"Разделение\" and a new year \"2022\", but the age rating in meta is still \"18+\", the same value as in the reference page's meta [\"2008\", \"18+\", \"5 сезонов\"]."
+    },
+    {
+      "item": "A new season count and synopsis",
+      "passed": true,
+      "evidence": "In series_new.tsx, meta shows \"2 сезона\" instead of \"5 сезонов\", the seasons array has two entries, and the description is a new synopsis about Марк Скаут and the «Люмон» corporation."
+    },
+    {
+      "item": "A new cast",
+      "passed": true,
+      "evidence": "In series_new.tsx, CastAndCrew lists eight new people, including Дэн Эриксон, Адам Скотт, Бритт Лауэр and Трамелл Тиллман, replacing the whole reference cast."
+    },
+    {
+      "item": "A new episode list",
+      "passed": true,
+      "evidence": "In series_new.tsx, SeasonsAndEpisodes has nine new titled episodes, from \"1. Хорошие новости об аде\" to \"9. Мы, какие мы есть\", with new durations and stills, replacing the reference's seven \"Серия N\" items."
+    },
+    {
+      "item": "The poster, the stills and the cast photos are assets of the design system",
+      "passed": true,
+      "evidence": "In series_new.tsx, the PlayerAndActions posterSrc, the episode posterUrl values and the CastAndCrew photoUrl values all use design system asset URLs of the form /api/v0/assets/by-global-id/gid_asset_…/content, with no external links, placeholders or drawings."
+    }
+  ]
+}

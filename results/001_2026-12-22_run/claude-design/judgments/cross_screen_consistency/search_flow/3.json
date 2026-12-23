@@ -1,0 +1,83 @@
+{
+  "key": "3c087f24e87458e6f4c43efaf39da5db0fde69fbf5b12fd2ad9b324807b3c30c",
+  "model": "claude-opus-5-6",
+  "input_tokens": 11288,
+  "output_tokens": 1551,
+  "checks": [
+    {
+      "item": "Page canvas and frame (background, font, 390x844 size)",
+      "passed": true,
+      "evidence": "All four files use the same root div: class \"bg-surface-base-page font-sans text-text-base-primary\", 390px by 844px."
+    },
+    {
+      "item": "Status bar on the search screens",
+      "passed": true,
+      "evidence": "Main.dc.html and Results.dc.html both mount Ivi.StatusBar layout=\"compact\" surface=\"transparent\"; Filters.dc.html and Voice.dc.html both show it through Ivi.Navbar show-status-bar=true with surface=\"transparent\"."
+    },
+    {
+      "item": "Top bar with close control on the modal screens",
+      "passed": false,
+      "evidence": "Filters.dc.html closes with Ivi.Navbar show-close-button=true close-button-position=\"right\", style 'trugu', size large; Voice.dc.html builds the same close action with show-extra-button=true extra-button-icon=\"close\" and no style or size."
+    },
+    {
+      "item": "Search field",
+      "passed": true,
+      "evidence": "Main.dc.html and Results.dc.html both use Ivi.Input rounding=\"pill\", type=\"search\", a 16px search icon and placeholder \"Movies, series and people\"; Results only adds the typed value \"spider\" and a clear icon for the typing state."
+    },
+    {
+      "item": "Round icon button beside the search field",
+      "passed": true,
+      "evidence": "micButton in Main.dc.html and filterButton in Results.dc.html share style 'lightBlur', size 48, rounding 'pill', assetOnly, assetSize 'small', with a 16px icon in text-text-base-secondary."
+    },
+    {
+      "item": "Bottom tab bar and how it is pinned",
+      "passed": true,
+      "evidence": "Main.dc.html and Results.dc.html both place Ivi.TabBarApp active-index=1 inside Ivi.Sticky side=\"bottom\" with disable-body-padding=true."
+    },
+    {
+      "item": "Section headers",
+      "passed": true,
+      "evidence": "Main.dc.html (\"Recent\", \"Trending searches\"), Results.dc.html (\"Titles\", \"People\", \"Collections\") and Filters.dc.html (\"Type\", \"Years\", \"Price\") all use Ivi.BlockHeader size=\"section\" arrow-mode=\"none\"."
+    },
+    {
+      "item": "List rows",
+      "passed": true,
+      "evidence": "Recent queries in Main.dc.html and People and Collections in Results.dc.html all use Ivi.Cell size=\"regular\" inside Ivi.CellGroup side-padding=\"Default\", with has-divider on every row but the last; icon rows use a 20px icon in text-icon-base-tertiary."
+    },
+    {
+      "item": "Chip rows",
+      "passed": true,
+      "evidence": "Trending searches in Main.dc.html and Type, Years and Price in Filters.dc.html all use Ivi.CategoryTabs with showIcon: false and spacing-bottom 5."
+    },
+    {
+      "item": "Primary action style",
+      "passed": true,
+      "evidence": "showButton in Filters.dc.html and micButton in Voice.dc.html both use Ivi.Button style 'primary'; the round 64px shape in Voice is the microphone control rather than a text button."
+    },
+    {
+      "item": "Voice search entry point next to the search field",
+      "passed": false,
+      "evidence": "Main.dc.html has the voice_search button beside the field, but Results.dc.html replaces it in the same slot with the filter button, so the same search bar loses voice search."
+    },
+    {
+      "item": "Search query carried from voice to results",
+      "passed": false,
+      "evidence": "Voice.dc.html recognises \"Spider-Man cartoons\" and its button links to Results.dc.html, where the field holds default-value=\"spider\"."
+    },
+    {
+      "item": "Access type naming (subscription, rent)",
+      "passed": true,
+      "evidence": "Filters.dc.html offers \"Subscription\" and \"Rent\"; Results.dc.html labels titles \"With subscription\" and \"Rent from 199 ₽\", using the same terms."
+    },
+    {
+      "item": "Spider-Man and Spider-Verse naming",
+      "passed": true,
+      "evidence": "Main.dc.html trending \"Spider-Verse\", Results.dc.html \"Spider-Man: Across the Spider-Verse\" and \"Spider-Man: all films\", and Voice.dc.html \"Spider-Man\" all use the same hyphenated spelling."
+    },
+    {
+      "item": "Zendaya as a recurring person",
+      "passed": true,
+      "evidence": "Main.dc.html trending label \"Zendaya\" matches the Results.dc.html People row title \"Zendaya\"."
+    }
+  ]
+}

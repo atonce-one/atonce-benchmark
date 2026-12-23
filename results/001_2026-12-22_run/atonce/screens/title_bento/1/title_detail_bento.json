@@ -1,0 +1,85 @@
+{
+  "screen": "title_bento/1/title_detail_bento.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.42857142857142855,
+      "details": [
+        "custom component: 4",
+        "design system: 3"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": null,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": 0.0,
+      "details": [
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_1759604780e64b0083ac9766c7daaab4/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_1c1b6df64f3d4d509092aae80f1ffee0/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_312dde3d047341c69b67e37234716aba/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_312fd29ec9b44446896b09da5f393655/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_3842dfc098dc4e49b6d7b39d6f3b3c5e/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_49b434bf98cd4e80910871fac0648adb/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4cae6747828f40bbbfa5b477edabe8df/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_576a27f9d0f041a88d71a9749c86317f/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_7cd2ed404e0c456880c1ee8d58926884/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_830938206e044c2c8e466b47b908cdfa/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_8b2f5a978c6a478a8b5aec2aef5c98a5/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_9061655cf26e475793be0b7f21526b85/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_937aec45561243b8b44effed6785c160/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_9626c3c0ffd5462f8ac86c0ffbc6cbab/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_9df12993c00e447b836fa8d52ba257a2/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_ae4e5107048c4f9c89b15e729c33977e/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_aef7f77deb4d4683ad90d15d99d05ca8/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_af039aa6dc30416e8f708bcd990fc5a0/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_b3df8f843fc241e8b89640726dd9e4dd/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c1f44c0130244d4081c82dc9363007e6/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c7d1da713b5344bf9f76afcea3b4c2e3/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c7ef3b77110d4839b6d4d0808abdae7e/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c8f626a73f9e4f91a220563e7de783fa/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c93a83a506fa4ea69b8efacc0bf5dffb/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c9b1c0f6167e42fea51c37e119ea2d94/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_f04b9642ba0c4adf9c502b86d4179dc8/content"
+      ]
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": null,
+      "details": [
+        "a trial with one screen has nothing to be consistent with"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.25,
+      "details": [
+        "not built from the design system: CandidateTitleOverviewBento (components/CandidateTitleOverviewBento.tsx: a half-width ratings and actions bento has no ready section, so building it was justified. However, the screen passes ratingText=\"8.9\", which renders a hand-drawn <span className=\"flex size-16 ... rounded-lg ... bg-surface-success-primary\"> score plate instead of the design system's RatingPlate. The four actions (Add to list, Download, Share, Rate) are also a custom raw <button> 'ActionButton' rather than Button or QuickActionPlank.)",
+        "not built from the design system: CandidateTitleEpisodesTile (components/CandidateTitleEpisodesTile.tsx: a full-width heading, ScrollableTabs for seasons and a sideways row of Series cards. This is the job of the listed SeasonsAndEpisodes section ('Season tabs over a row of episode cards'). The rebuild mainly adds a 'rounded-lg bg-surface-base-plate' wrapper, so it is a second version of an existing section, even though its parts come from the design system.)",
+        "not built from the design system: CandidateSimilarTitlesTile (components/CandidateSimilarTitlesTile.tsx: a full-width heading 'Similar titles' over a 'grid grid-cols-3' of PosterApp posters. This is the job of the listed SimilarContent section ('a heading over a grid of posters'). Its own comment says it differs only by the plate and the names, so it is a second version of an existing section, although it does use PosterApp.)"
+      ]
+    }
+  }
+}

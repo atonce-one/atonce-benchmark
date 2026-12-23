@@ -1,0 +1,58 @@
+{
+  "key": "597048c9382272009b14bdaa9c92dfd6a31323c12674c17651da7303b0a18983",
+  "model": "claude-opus-5-6",
+  "input_tokens": 40155,
+  "output_tokens": 2360,
+  "checks": [
+    {
+      "item": "CandidateRangeSlider",
+      "passed": true,
+      "evidence": "components/CandidateRangeSlider.tsx: a two-thumb range track for Year and Rating. The list has no range slider; SliderButton is only a swipe-to-confirm knob. The track and thumbs have no design-system equivalent, and the component draws no button, icon or badge of its own."
+    },
+    {
+      "item": "CandidateSearchBar",
+      "passed": true,
+      "evidence": "components/CandidateSearchBar.tsx: a query row with back, clear, microphone and a filters button with a count. SearchPanel is an intro with prompt cards, and Input alone is only a field. It is composed from Section, Input, Button, ArrowIcon, DefaultIcon, SymbolIcon and TextBadge."
+    },
+    {
+      "item": "CandidateSearchQueryRow",
+      "passed": false,
+      "evidence": "components/CandidateSearchQueryRow.tsx: the remove control is a hand-styled raw <button> around SymbolIcon 'close', not the design system's Button, which supports assetOnly and is used that way in CandidateSearchBar. The recent row (clock icon, title, subtitle, trailing action) also largely repeats Cell, a full-width list row with an icon, subtitle and button."
+    },
+    {
+      "item": "CandidateVoiceListening",
+      "passed": true,
+      "evidence": "components/CandidateVoiceListening.tsx: listening status, recognised text and an animated waveform. No listed component covers voice search or a waveform. The microphone and Search controls use Button, the glyph uses DefaultIcon and the shell uses Section; only the waveform and glow are raw SVG."
+    },
+    {
+      "item": "filters.tsx: Genre chip group",
+      "passed": false,
+      "evidence": "filters.tsx: <div role=\"group\" aria-label=\"Genre\"> wraps SimpleTile chips under a BlockHeader. The design system already has GenresFilter, a headed row of genre tiles with an icon and a name, so this is a second version of an existing section."
+    },
+    {
+      "item": "filters.tsx: Country chip group",
+      "passed": true,
+      "evidence": "filters.tsx: <div role=\"group\" aria-label=\"Country\"> only arranges SimpleTile chips under a BlockHeader. No listed section is a country filter; Countries is a single flag tile and 'not a text filter row'."
+    },
+    {
+      "item": "search_results.tsx: Titles results list",
+      "passed": true,
+      "evidence": "search_results.tsx: <div className=\"flex flex-col gap-4\"> only stacks BroadPosterBlock rows under a BlockHeader. The nearest section, DownloadsList, is for downloaded titles with size, not search results."
+    },
+    {
+      "item": "search_results.tsx: Collections shelf",
+      "passed": true,
+      "evidence": "search_results.tsx: <div className=\"flex gap-2 overflow-x-auto px-4\"> only arranges SlimPosterBlock type=\"plate\" cards under a BlockHeader. PosterShelf is described for posters, top-10 cards and audio covers, not collection plates."
+    },
+    {
+      "item": "search_results.tsx: empty and no-results message",
+      "passed": false,
+      "evidence": "search_results.tsx: a raw <p role=\"status\"> shows 'Nothing found for…' and 'Start typing a title…'. The design system has EmptyState, a centred icon and one sentence for a screen with nothing to list, and it is not used."
+    },
+    {
+      "item": "search_start.tsx: 'Popular in search now' poster shelf",
+      "passed": false,
+      "evidence": "search_start.tsx: a hand-built <div className=\"flex gap-2 overflow-x-auto px-4 pb-6\"> of SlimPosterBlock type=\"poster\" under BlockHeader 'Popular in search now'. This repeats PosterShelf, a titled edge-to-edge shelf of posters."
+    }
+  ]
+}

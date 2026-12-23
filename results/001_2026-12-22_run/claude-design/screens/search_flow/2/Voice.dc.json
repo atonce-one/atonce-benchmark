@@ -1,0 +1,65 @@
+{
+  "screen": "search_flow/2/Voice.dc.html",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.5833333333333334,
+      "details": [
+        "design system: 14",
+        "raw html: 10"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 0.5,
+      "details": [
+        "<div> is a direct child of the page but is not a section",
+        "<div> is a direct child of the page but is not a section",
+        "inline style on 7 element(s), first at L21"
+      ]
+    },
+    "design_tokens": {
+      "value": 0.9230769230769231,
+      "details": [
+        "not in the compiled design system CSS: voice-bar"
+      ]
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": null,
+      "details": [
+        "a canvas artboard is markup, not TypeScript"
+      ]
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.6666666666666666,
+      "details": [
+        "not consistent: Status bar at the top of every screen (Main.dc.html, Results.dc.html and Voice.dc.html mount Ivi.StatusBar with layout=\"compact\" surface=\"transparent\". Filters.dc.html instead gets its status bar from Ivi.Navbar show-status-bar, with no matching layout or surface set.)",
+        "not consistent: Bottom tab bar (Main.dc.html and Results.dc.html both pin Ivi.TabBarApp in Ivi.Sticky side=\"bottom\" with active-index 1. Results sets show-gradient to no and Main leaves it at the default, so the same bar is configured two ways.)",
+        "not consistent: Sheet container and header (Voice.dc.html uses Ivi.Sheet anchored to the bottom over the dimmed search screen, with no title or close button. Filters.dc.html, which the brief calls a sheet, is a full-screen page with an Ivi.Navbar titled \"Filters\" and a close icon, and no Ivi.Sheet.)",
+        "not consistent: Section heading style (Main.dc.html \"Recent searches\" and Filters.dc.html \"Type\", \"Years\" and \"How to watch\" use Ivi.BlockHeader size=\"body-large-medium-relaxed\". Results.dc.html \"Titles\" and \"Collections\" use size=\"section\".)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 1.0,
+      "details": []
+    }
+  }
+}

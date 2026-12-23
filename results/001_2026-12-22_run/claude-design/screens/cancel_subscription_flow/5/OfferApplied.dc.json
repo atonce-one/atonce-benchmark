@@ -1,0 +1,60 @@
+{
+  "screen": "cancel_subscription_flow/5/OfferApplied.dc.html",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 1.0,
+      "details": [
+        "design system: 15"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 0.8571428571428571,
+      "details": [
+        "inline style on 2 element(s), first at L18"
+      ]
+    },
+    "design_tokens": {
+      "value": null,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": null,
+      "details": [
+        "a canvas artboard is markup, not TypeScript"
+      ]
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.875,
+      "details": [
+        "not consistent: Primary action presentation and position (AreYouSure, Reasons, OfferApplied and Cancelled put the primary action in the pinned bottom area as a default full-width Ivi.Button. Offer.dc.html puts its primary action, \"Get the discount\", inside an Ivi.Widget mid-screen and leaves only the grey \"Cancel anyway\" button in the bottom area.)",
+        "not consistent: Outcome screen layout (offer applied and cancelled) (OfferApplied.dc.html opens with an Ivi.Artwork frame=\"mark\" above the heading \"Your discount is on\". Cancelled.dc.html, the other completed-outcome screen, has no artwork and starts directly with the heading \"Your subscription is cancelled\".)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": null,
+      "details": [
+        "the trial built nothing of its own"
+      ]
+    }
+  }
+}

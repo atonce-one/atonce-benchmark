@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reason for leaving</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: var(--color-surface-base-page); color: var(--color-text-base-primary); font-family: var(--font-sans);">
+<x-import component-from-global-scope="Ivi.Sticky" side="top" style="width: 390px;">
+<x-import component-from-global-scope="Ivi.Navbar" show-status-bar="{{ true }}" surface="transparent" show-extra-button="{{ true }}" extra-button-icon="close"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="Small" spacing-top="{{ 2 }}" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Why are you leaving?" subheader="Your answer helps us find a better option for you" size="page" composition="subheader" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="Tight" spacing-bottom="{{ 8 }}">
+<x-import component-from-global-scope="Ivi.CheckOption" label="Too expensive" checked="{{ isPrice }}" on-change="{{ pickPrice }}"></x-import>
+<x-import component-from-global-scope="Ivi.CheckOption" label="Nothing to watch" checked="{{ isContent }}" on-change="{{ pickContent }}"></x-import>
+<x-import component-from-global-scope="Ivi.CheckOption" label="Technical issues" checked="{{ isTech }}" on-change="{{ pickTech }}"></x-import>
+<x-import component-from-global-scope="Ivi.CheckOption" label="Watching elsewhere" checked="{{ isElsewhere }}" on-change="{{ pickElsewhere }}"></x-import>
+<x-import component-from-global-scope="Ivi.CheckOption" label="Other" checked="{{ isOther }}" on-change="{{ pickOther }}"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom" style="width: 390px;">
+<x-import component-from-global-scope="Ivi.Section" gap="Tight" spacing-top="{{ 2 }}" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.Button" size="{{ 48 }}" full-width="{{ true }}" label="Keep my subscription" href="Main.dc.html"></x-import>
+<x-import component-from-global-scope="Ivi.Button" dc-props="{{ player }}" size="{{ 48 }}" full-width="{{ true }}" label="Continue" href="Offer.dc.html"></x-import>
+</x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { picked: 'price' };
+
+  renderVals() {
+    const picked = this.state.picked;
+    // one reason at a time: checking another row moves the mark, unchecking clears it
+    const pick = (id) => (checked) => this.setState({ picked: checked ? id : null });
+    return {
+      // Button's own `style` prop: the style attribute of x-import is kept for the host box
+      player: { style: 'player' },
+      isPrice: picked === 'price',
+      isContent: picked === 'content',
+      isTech: picked === 'tech',
+      isElsewhere: picked === 'elsewhere',
+      isOther: picked === 'other',
+      pickPrice: pick('price'),
+      pickContent: pick('content'),
+      pickTech: pick('tech'),
+      pickElsewhere: pick('elsewhere'),
+      pickOther: pick('other')
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "key": "c2069d52f35de8fb2cab9fc2a999d90de2a3255b930796d4fc72a0ad2eaa22bd",
+  "model": "claude-opus-5-6",
+  "input_tokens": 4639,
+  "output_tokens": 723,
+  "checks": [
+    {
+      "item": "The home page",
+      "passed": true,
+      "evidence": "Main.dc.html is titled 'Home' and renders a full mobile home screen with search, genres, stories, shelves, and Ivi.TabBarApp with active-index homeTab = 0."
+    },
+    {
+      "item": "A search field",
+      "passed": true,
+      "evidence": "Main.dc.html mounts Ivi.SearchPanel with placeholder 'Films, series, actors' near the top of the screen."
+    },
+    {
+      "item": "A genre rubricator that scrolls horizontally",
+      "passed": true,
+      "evidence": "Main.dc.html mounts the design system's Ivi.GenresFilter with header 'Genres' and 8 genres (Comedy, Drama, Thriller, Sci-fi and others), the system's genre strip component, taken as working."
+    },
+    {
+      "item": "Stories",
+      "passed": true,
+      "evidence": "Main.dc.html has a div role='group' aria-label='Stories' with overflow-x: auto containing six circular Ivi.AvatarPillar items (Barbie, Anora, The Substance, Severance, Fallout, The Bear), four with the selected ring."
+    },
+    {
+      "item": "A list of recommendations",
+      "passed": true,
+      "evidence": "Main.dc.html has Ivi.PosterShelf 'Recommended for you' with five posters, followed by the shelves 'Dark thrillers', 'More like Dune: Part Two' and 'All-time classics'."
+    },
+    {
+      "item": "A \"Continue watching\" block placed after the first row of recommendation snippets",
+      "passed": true,
+      "evidence": "In Main.dc.html, Ivi.ContinueWatching with header 'Continue watching' comes directly after the first PosterShelf 'Recommended for you' and before the 'Dark thrillers' shelf."
+    },
+    {
+      "item": "The Continue watching block shows films the person started but did not finish",
+      "passed": true,
+      "evidence": "The continueWatching items in Main.dc.html are films with partial progress and time left: Oppenheimer (60, '1 h 12 min left'), Dune: Part Two (71, '48 min left'), Parasite (29, '1 h 35 min left'), Poor Things (84, '22 min left')."
+    }
+  ]
+}

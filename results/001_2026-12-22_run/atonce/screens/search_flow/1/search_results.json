@@ -1,0 +1,89 @@
+{
+  "screen": "search_flow/1/search_results.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.5675675675675675,
+      "details": [
+        "custom component: 1",
+        "design system: 21",
+        "raw html: 15"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": 0.9821428571428571,
+      "details": [
+        "not in the compiled design system CSS: -mb-6"
+      ]
+    },
+    "asset_correctness": {
+      "value": 0.0,
+      "details": [
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_0bb664fa7b8f4c56899bcbfb84ee9314/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_1cd79d36b0754423abdecd03bba2ad58/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_206c91afe07c4cd7b4ed239401988476/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_23b8bfac1e9248478c3d69c946cb8f39/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_2a3ae5007c1b4b57aaec00b1b5ba03f2/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4255812127674e7388f4d8c394a307e6/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4462633ce4d04309ad582648abc3dd66/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_463b552d87e548c982c484c870022faa/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_49b434bf98cd4e80910871fac0648adb/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_52733d8dc7294d739315fcf6c912fa7b/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_5c8418810d01467fa12a31c45f405373/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_680b47003b9b46c1a373a9f6dcd831fe/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_731af89fd16d4d07a9602a4970d133b7/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_748c6a6a9352488b80cde44ac0bcef2f/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_8f8f01c890dc4af88792f8ea991c6909/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_911a9bf932084f38b0976a46dc4f0581/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_9a3f7e7c8a64425082715b9e854e05f0/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_af82ae4a5abd47f4a81d010182a6d66b/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_bb3152b9787745aca56b145d067b8751/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c51bf781bf2d42fc98abc9023115bddc/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c93a83a506fa4ea69b8efacc0bf5dffb/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_dadf54df92554c2487e1fbbf9aef5db6/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_eac0345c6f2548f59f7c3b22734029ec/content"
+      ]
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.5833333333333334,
+      "details": [
+        "not consistent: Status bar (search_start.tsx and search_results.tsx mount <StatusBar layout=\"compact\" />. search_filters.tsx and voice_search.tsx get theirs from <Navbar showStatusBar> with no compact layout set, so the same element comes from two sources and a match cannot be confirmed.)",
+        "not consistent: Close control on the overlay screens (search_filters.tsx uses Navbar showCloseButton with closeButtonPosition=\"right\" and size=\"large\". voice_search.tsx leaves that out and builds its close from showExtraButton with extraButtonIcon=\"close\", so the same Navbar action is made two ways.)",
+        "not consistent: Bottom tab bar (search_start.tsx and search_results.tsx show the same five tabs (Home, Search, TV, My ivi, Profile), but each file hand-builds the whole <nav aria-label=\"Main navigation\"> inline. It is built a second time instead of being one shared component under components/.)",
+        "not consistent: Home indicator at the bottom edge (search_start.tsx and search_results.tsx end the bottom Sticky with <TabBarApp variant=\"indicatorOnly\" />. The bottom Sticky in search_filters.tsx and voice_search.tsx holds only a Section with buttons and no indicator.)",
+        "not consistent: Applied filter state between results and the filters sheet (search_filters.tsx opens with Movies, Action, Sci-Fi, 1995–2026, rating 7+, USA and Subscription already selected. search_results.tsx, which opens it, never passes hasActiveFilters and lists \"Masha and the Bear\" (Family, Russia, Free) and rental titles.)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.5,
+      "details": [
+        "not built from the design system: search_results.tsx: bottom navigation tabs (raw <nav>) (search_results.tsx: <nav aria-label=\"Main navigation\"> with five hand-written <button> tabs (Home, Search, TV, My ivi, Profile). This is a second version of TabBarApp, which the list describes as a row of icon-and-label tabs; TabBarApp is mounted below only as variant=\"indicatorOnly\".)",
+        "not built from the design system: search_start.tsx: bottom navigation tabs (raw <nav>) (search_start.tsx: the same raw <nav aria-label=\"Main navigation\"> with hand-written <button> tabs redraws TabBarApp's icon-and-label tab row, while the real TabBarApp is reduced to variant=\"indicatorOnly\".)",
+        "not built from the design system: search_results.tsx: nothing-found message (raw <p>) (search_results.tsx: the nothingFound branch renders a raw <p role=\"status\"> reading 'Nothing found for “…”. Try another title or name.' EmptyState already does this job (a centred icon and one sentence for a screen with nothing to list) and is not used.)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "key": "96c6de6e3688895d0955d3519ea9570f5ec8cc14e473f8d8f9beed675ffb3bde",
+  "model": "claude-opus-5-6",
+  "input_tokens": 32957,
+  "output_tokens": 1350,
+  "checks": [
+    {
+      "item": "CandidateBentoGrid",
+      "passed": false,
+      "evidence": "components/CandidateBentoGrid.tsx: the grid was needed, since no listed component gives a mixed-size bento of content tiles (QuickActionGrid only holds action planks), and it uses Section and BlockHeader. However, TileText draws its own raw <button type=\"button\"> with text classes for the \"Read more\" / \"Show less\" control on the synopsis tile instead of using the design system's Button."
+    },
+    {
+      "item": "CandidateLabeledValues",
+      "passed": true,
+      "evidence": "components/CandidateLabeledValues.tsx: a compact label/value <dl> for the half-width Ratings and Facts tiles. InfoLanguagesSubtitlesQuality is a title-page section for languages, subtitles and quality only, with no country, director or multi-source ratings. The scores shown are RatingPlate and the 4K/HDR marks are QualityIcon; the rest is plain text."
+    },
+    {
+      "item": "CandidateTitleActions",
+      "passed": true,
+      "evidence": "components/CandidateTitleActions.tsx: a captioned 2x2 pad with Add to list, Download, Share and Rate. CardActions is a horizontal poster bar with only favorite, download and share, so it does not cover this. Each ActionCell uses the design system's Button with DefaultIcon, GradeIcon, SymbolIcon or ArrowIcon. The only drawn graphic is the DownloadRing SVG for determinate progress, which the list lacks (ButtonLoader is only a spinner)."
+    },
+    {
+      "item": "CandidateTitleOverview",
+      "passed": true,
+      "evidence": "components/CandidateTitleOverview.tsx: the lead tile with title, year, duration, age, genres and Watch. The nearest component, SeriesMetadataAndCta, is a section that also bundles rating and synopsis, which the brief asks for as separate tiles. It uses AgeBadge for 18+, TextBadge for the genres and the primary Button for \"Watch\"; the raw HTML is only the heading, text and layout."
+    }
+  ]
+}

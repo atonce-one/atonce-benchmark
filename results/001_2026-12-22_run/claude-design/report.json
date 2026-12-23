@@ -1,0 +1,186 @@
+{
+  "system": "claude-design",
+  "screens": 65,
+  "judge_model": "claude-opus-5-6",
+  "manifest": {
+    "version": "Claude Design canvas with the `ivi iOS` design system that skills/claude-design-adapter builds from design-systems/ivi-ios-3",
+    "model": "claude-fable-5-2",
+    "date": "2026-12-22",
+    "notes": "Each trial is a fresh Claude Code agent that made a new Design canvas, installed the design system and got the brief of tasks/<task>/brief.md exactly, with no follow-up. tasks/output-contract.md was not sent: it asks for .tsx files, which a canvas cannot hold. The agent had no way to render the canvas, so its own check was reading only. Collected with skills/claude-design-collect."
+  },
+  "tasks": {
+    "cancel_subscription_flow": {
+      "category": "flow",
+      "trials": 5,
+      "metrics": {
+        "trial_success": 1.0,
+        "component_reuse": 0.9572522048786904,
+        "import_resolution": 1.0,
+        "custom_components": 1.0,
+        "page_contract": 0.7951839826839827,
+        "design_tokens": 1.0,
+        "asset_correctness": null,
+        "compile_rate": null,
+        "task_completion": 1.0,
+        "cross_screen_consistency": 0.716010101010101,
+        "novel_section_handling": 1.0
+      }
+    },
+    "home_continue_watching": {
+      "category": "screen",
+      "trials": 5,
+      "metrics": {
+        "trial_success": 1.0,
+        "component_reuse": 0.905484726308525,
+        "import_resolution": 1.0,
+        "custom_components": 1.0,
+        "page_contract": 0.8939393939393939,
+        "design_tokens": 1.0,
+        "asset_correctness": null,
+        "compile_rate": null,
+        "task_completion": 1.0,
+        "cross_screen_consistency": null,
+        "novel_section_handling": 1.0
+      }
+    },
+    "refill_series_page": {
+      "category": "refill",
+      "trials": 5,
+      "metrics": {
+        "trial_success": 1.0,
+        "component_reuse": 1.0,
+        "import_resolution": 1.0,
+        "custom_components": 1.0,
+        "page_contract": 0.9454545454545454,
+        "design_tokens": null,
+        "asset_correctness": 0.0,
+        "compile_rate": null,
+        "task_completion": 0.925,
+        "cross_screen_consistency": null,
+        "novel_section_handling": null
+      }
+    },
+    "search_flow": {
+      "category": "flow",
+      "trials": 5,
+      "metrics": {
+        "trial_success": 1.0,
+        "component_reuse": 0.7556651779118951,
+        "import_resolution": 1.0,
+        "custom_components": 1.0,
+        "page_contract": 0.7690277777777778,
+        "design_tokens": 0.9424694164143705,
+        "asset_correctness": 0.0,
+        "compile_rate": null,
+        "task_completion": 1.0,
+        "cross_screen_consistency": 0.7369230769230769,
+        "novel_section_handling": 0.9416666666666667
+      }
+    },
+    "title_bento": {
+      "category": "screen",
+      "trials": 5,
+      "metrics": {
+        "trial_success": 1.0,
+        "component_reuse": 0.3721126085449831,
+        "import_resolution": 1.0,
+        "custom_components": 1.0,
+        "page_contract": 0.42,
+        "design_tokens": 0.9787234042553191,
+        "asset_correctness": null,
+        "compile_rate": null,
+        "task_completion": 1.0,
+        "cross_screen_consistency": null,
+        "novel_section_handling": 0.5
+      }
+    }
+  },
+  "tasks_without_runs": [
+    "bank_promo_hub",
+    "continue_watching_devices",
+    "crypto_payment_flow",
+    "downloads_carrier_banner",
+    "kids_profile_flow",
+    "player_controls_overlay",
+    "premieres_calendar",
+    "referral_flow",
+    "refill_actor_page",
+    "refill_catalog_documentaries",
+    "refill_home_rails",
+    "refill_offer_season",
+    "refill_search_results",
+    "region_unavailable",
+    "rent_or_buy_flow",
+    "tv_sign_in_flow",
+    "year_recap_stories"
+  ],
+  "trials_without_a_screen": [],
+  "metrics": {
+    "trial_success": {
+      "mean": 1.0,
+      "coverage": 1.0,
+      "scored": 65,
+      "not_applicable": 0
+    },
+    "component_reuse": {
+      "mean": 0.7981029435288187,
+      "coverage": 1.0,
+      "scored": 65,
+      "not_applicable": 0
+    },
+    "import_resolution": {
+      "mean": 1.0,
+      "coverage": 1.0,
+      "scored": 65,
+      "not_applicable": 0
+    },
+    "custom_components": {
+      "mean": 1.0,
+      "coverage": 1.0,
+      "scored": 65,
+      "not_applicable": 0
+    },
+    "page_contract": {
+      "mean": 0.76472113997114,
+      "coverage": 1.0,
+      "scored": 65,
+      "not_applicable": 0
+    },
+    "design_tokens": {
+      "mean": 0.9802982051674224,
+      "coverage": 0.4461538461538462,
+      "scored": 29,
+      "not_applicable": 36
+    },
+    "asset_correctness": {
+      "mean": 0.0,
+      "coverage": 0.03076923076923077,
+      "scored": 2,
+      "not_applicable": 63
+    },
+    "compile_rate": {
+      "mean": null,
+      "coverage": 0.0,
+      "scored": 0,
+      "not_applicable": 65
+    },
+    "task_completion": {
+      "mean": 0.985,
+      "coverage": 1.0,
+      "scored": 65,
+      "not_applicable": 0
+    },
+    "cross_screen_consistency": {
+      "mean": 0.7264665889665889,
+      "coverage": 0.7692307692307693,
+      "scored": 50,
+      "not_applicable": 15
+    },
+    "novel_section_handling": {
+      "mean": 0.8604166666666666,
+      "coverage": 0.5538461538461539,
+      "scored": 36,
+      "not_applicable": 29
+    }
+  }
+}

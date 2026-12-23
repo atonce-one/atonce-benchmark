@@ -1,0 +1,61 @@
+{
+  "screen": "cancel_subscription_flow/4/cancel_confirm.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.9444444444444444,
+      "details": [
+        "custom component: 1",
+        "design system: 17"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": null,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.7222222222222222,
+      "details": [
+        "not consistent: Top bar on finished/outcome states (offer_applied.tsx and the confirmed state of retention_offer.tsx set showNavigation={false}. The cancelled state in cancel_confirm.tsx only sets showBackButton={false}, so an empty navigation row stays.)",
+        "not consistent: Keep subscription action (The label is the same, but it is the style=\"primary\" top button in what_you_lose.tsx and cancel_confirm.tsx, and the style=\"secondaryOverlay\" lower button in cancel_reason.tsx.)",
+        "not consistent: Details list under an outcome message (offer_applied.tsx (\"Your new terms\") and cancel_confirm.tsx (\"What happens next\") use a titled CellGroup with a 20px leftSide icon per row. The pause and Basic confirmations in retention_offer.tsx have no group title and no icons.)",
+        "not consistent: Next charge row (my_subscription.tsx and retention_offer.tsx put the date in the subtitle and the amount in meta (\"18 October\" / \"399 ₽\"). offer_applied.tsx puts the card in the subtitle and the date in meta, and uses the card icon where my_subscription uses the payment icon.)",
+        "not consistent: Control for choosing the leaving reason (cancel_reason.tsx shows the five reasons as a stack of CheckOption rows. retention_offer.tsx shows the same single choice again as CategoryTabs variant=\"feed\" chips.)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.3333333333333333,
+      "details": [
+        "not built from the design system: CandidateRetentionOfferPicker (components/CandidateRetentionOfferPicker.tsx: a vertical list mixing a discount, a cheaper plan and a pause with durations is a fair gap, since SubscriptionPlanPicker is only a rail of tariffs. But the '1 month / 2 months / 3 months' chips are hand-drawn raw <button> elements with their own 'rounded-md bg-surface-base-elevated' styling, although the system has SimpleTile (compact chip with a label) and Button. Only Section, SymbolIcon and TextBadge are reused.)",
+        "not built from the design system: CandidateTitledPosterShelf (components/CandidateTitledPosterShelf.tsx: a heading over a sideways row of posters, used for 'Premieres this month' and 'Picked for you'. The system already has PosterShelf, 'a titled edge-to-edge shelf of posters'. This rebuilds that shelf with its own scroller to add a title and date under each PosterApp, so it is a second version of an existing section, even though it uses BlockHeader and PosterApp inside.)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "screen": "cancel_subscription_flow/1/reason_picker.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 1.0,
+      "details": [
+        "design system: 17"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": null,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.7894736842105263,
+      "details": [
+        "not consistent: Back bar configuration on the flow steps (are_you_sure.tsx and cancel_confirm.tsx set showExtraButton={false} and showCloseButton={false} on the Navbar. reason_picker.tsx and retention_offer.tsx use the same back bar but omit both props, so matching right-side controls cannot be confirmed.)",
+        "not consistent: 'Keep my subscription' action styling and position (It is the first button with style=\"primary\" in are_you_sure.tsx and cancel_confirm.tsx, but the second button with style=\"secondaryOverlay\" in reason_picker.tsx.)",
+        "not consistent: 'Cancel anyway' / continue-cancelling action styling ('Cancel anyway' is style=\"tertiary\" in retention_offer.tsx but style=\"secondaryOverlay\" in cancel_confirm.tsx. The step forward is also secondaryOverlay in are_you_sure.tsx and primary 'Continue' in reason_picker.tsx.)",
+        "not consistent: Closing button on the completed states (Both buttons end the flow and open my_subscription, but offer_applied.tsx labels it 'Done' while the cancelled state in cancel_confirm.tsx labels it 'Back to my subscription'.)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.5,
+      "details": [
+        "not built from the design system: CandidatePauseOffer (components/CandidatePauseOffer.tsx: it redraws the plate, title, subtitle and action button that Widget already provides with optional content, and retention_offer.tsx uses Widget for the two sibling offers. The heading is a raw <h2>/<p> instead of BlockHeader. The 1/2/3 month choice is hand-drawn raw <button role=\"radio\"> pills instead of system tab, chip or option parts such as ScrollableTabs or CheckOption. Only Section and the final Button come from the system.)",
+        "not built from the design system: CandidatePremiereShelf (components/CandidatePremiereShelf.tsx: its own description, 'A titled edge-to-edge shelf of upcoming premieres', nearly repeats PosterShelf ('A titled edge-to-edge shelf of posters'). It rebuilds the heading and sideways poster scroll with a custom <ul> row, adding only a date badge and caption lines. It does use BlockHeader and PosterApp inside, but it is a second version of a shelf the design system already has.)"
+      ]
+    }
+  }
+}

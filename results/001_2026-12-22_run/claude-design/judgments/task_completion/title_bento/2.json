@@ -1,0 +1,73 @@
+{
+  "key": "e4591733913711d854881af7167b0cd403594b7f0b639cbe7fed232ef8b57a19",
+  "model": "claude-opus-5-6",
+  "input_tokens": 8549,
+  "output_tokens": 1688,
+  "checks": [
+    {
+      "item": "A mobile title detail page in a bento grid layout",
+      "passed": true,
+      "evidence": "Main.dc.html: 393px-wide artboard with a two-column CSS grid (repeat(2, minmax(0, 1fr))) of rounded tiles for the title \"Dune: Part Two\", some spanning two columns and Facts spanning two rows."
+    },
+    {
+      "item": "It uses the design system's components, colors and typography",
+      "passed": true,
+      "evidence": "Main.dc.html: mounts Ivi.PlayerAndActions, Section, Button, BlockHeader, RatingPlate, Actors, Series and PosterApp. Colors use tokens such as var(--color-surface-base-plate), and text uses classes such as text-title-m, text-body and text-caption."
+    },
+    {
+      "item": "The video player is at the top, exactly as it is in the design system",
+      "passed": true,
+      "evidence": "Main.dc.html: the first element in the screen is the design system's own Ivi.PlayerAndActions, configured only through props (variant=\"series\", slides, poster-src, progress), with no overrides or redrawn parts."
+    },
+    {
+      "item": "Only the content below the player uses the bento layout, with tiles of different sizes",
+      "passed": true,
+      "evidence": "Main.dc.html: the grid sits inside Ivi.Section after the full-width player. Title, Synopsis, Cast, Trailers and Similar tiles use grid-column: span 2, Ratings and Actions are single cells, and Facts uses grid-row: span 2."
+    },
+    {
+      "item": "A title and key info tile with the title, year, genres, age rating, duration and the primary Watch action",
+      "passed": true,
+      "evidence": "Main.dc.html, \"Title and key info\" section: h1 \"Dune: Part Two\", \"2024 · 2 h 47 min\", AgeBadge \"12+\", TextBadges \"Sci-Fi\" and \"Adventure\", and a full-width Ivi.Button labelled \"Watch\"."
+    },
+    {
+      "item": "A ratings tile",
+      "passed": true,
+      "evidence": "Main.dc.html, \"Ratings\" section: RatingPlate components for ivi (8.1, \"214K votes\"), Kinopoisk (8.3) and IMDb (8.5)."
+    },
+    {
+      "item": "A synopsis tile",
+      "passed": true,
+      "evidence": "Main.dc.html: section with BlockHeader \"Synopsis\" and a full paragraph beginning \"Follow the mythic journey of Paul Atreides\"."
+    },
+    {
+      "item": "A cast and crew tile with avatars",
+      "passed": true,
+      "evidence": "Main.dc.html, \"Cast & crew\" section: Ivi.Actors items with photo-url for Timothée Chalamet, Zendaya, Rebecca Ferguson and others, plus Denis Villeneuve as \"Director\" without a photo."
+    },
+    {
+      "item": "A seasons and episodes tile, or a trailers and extras tile",
+      "passed": true,
+      "evidence": "Main.dc.html, \"Trailers & extras\" section: four Ivi.Series cards titled \"Trailer\", \"Teaser\", \"Behind the scenes\" and \"Deleted scene\", with durations."
+    },
+    {
+      "item": "A facts tile with country, director, audio and subtitle languages, 4K and HDR",
+      "passed": true,
+      "evidence": "Main.dc.html, \"Facts\" section: Country \"United States\", Director \"Denis Villeneuve\", Audio and Subtitles \"English, Russian\", and Quality with QualityIcon \"4k\" and \"hdr\"."
+    },
+    {
+      "item": "An actions tile with Add to list, Download, Share and Rate",
+      "passed": true,
+      "evidence": "Main.dc.html, \"Actions\" section: four icon Ivi.Button components with visible labels \"Add to list\", \"Download\", \"Share\" and \"Rate\"."
+    },
+    {
+      "item": "A Similar titles tile with posters",
+      "passed": true,
+      "evidence": "Main.dc.html, \"Similar titles\" section: six Ivi.PosterApp components with image-src values, including Interstellar, Inception and The Matrix, in a three-column grid."
+    },
+    {
+      "item": "Consistent gaps and corner radii across the grid",
+      "passed": true,
+      "evidence": "Main.dc.html: the bento grid uses a single gap of var(--spacing-2), and every tile section has border-radius: var(--radius-lg) and padding: var(--spacing-4)."
+    }
+  ]
+}

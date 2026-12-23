@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Severance, title page</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="font-sans" style="width: 393px; height: 2060px; box-sizing: border-box; background: var(--color-surface-base-page); color: var(--color-text-base-primary);">
+
+<x-import component-from-global-scope="Ivi.PlayerAndActions" pinned="{{no}}" status-bar-layout="compact" variant="series" slides="{{slides}}" poster-src="/_blob/205591e8fd8099e874554197329e0e99" progress="{{progress}}" is-favorite="{{fav}}" on-favorite-click="{{toggleFav}}" on-back="{{noop}}" hint-size="393px,339px"></x-import>
+
+<main style="box-sizing: border-box; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--spacing-2); padding: var(--spacing-5) var(--spacing-4) var(--spacing-8);">
+
+<section aria-label="Title and key info" style="grid-column: span 12; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-4); background: var(--color-surface-base-plate); border-radius: var(--radius-lg);">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1);">
+<p class="text-caption font-medium text-text-base-tertiary" style="margin: 0;">Series</p>
+<h1 class="text-title-l font-bold text-text-base-primary" style="margin: 0;">Severance</h1>
+</div>
+<div class="text-body font-regular text-text-base-secondary" style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2);">
+<span>2022</span>
+<span>2 seasons</span>
+<span>50 min</span>
+<x-import component-from-global-scope="Ivi.AgeBadge" age="18+" hint-size="28px,16px"></x-import>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--spacing-2);">
+<x-import component-from-global-scope="Ivi.TextBadge" label="Drama" variant="selected" size="medium" padding-x="narrow" rounding="square" hint-size="52px,20px"></x-import>
+<x-import component-from-global-scope="Ivi.TextBadge" label="Mystery" variant="selected" size="medium" padding-x="narrow" rounding="square" hint-size="61px,20px"></x-import>
+<x-import component-from-global-scope="Ivi.TextBadge" label="Sci-Fi" variant="selected" size="medium" padding-x="narrow" rounding="square" hint-size="46px,20px"></x-import>
+</div>
+<x-import component-from-global-scope="Ivi.Button" label="Watch" secondary-text="Season 1, episode 1" size="{{n48}}" text-align="center" full-width="{{yes}}" on-click="{{noop}}" hint-size="100%,48px"></x-import>
+</section>
+
+<section aria-labelledby="ratings-h" style="grid-column: span 5; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-4); background: var(--color-surface-base-plate); border-radius: var(--radius-lg);">
+<h2 id="ratings-h" class="text-caption font-medium text-text-base-tertiary" style="margin: 0;">Ratings</h2>
+<div style="display: flex; align-items: center; gap: var(--spacing-2);">
+<x-import component-from-global-scope="Ivi.RatingPlate" rating="{{ratingIvi}}" size="64" source="ivi" hint-size="64px,64px"></x-import>
+<div style="display: flex; flex-direction: column; min-width: 0;">
+<span class="text-body font-medium text-text-base-primary">ivi</span>
+<span class="text-caption font-regular text-text-base-tertiary">rating</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2); margin-top: auto;">
+<div style="display: flex; align-items: center; gap: var(--spacing-2);">
+<x-import component-from-global-scope="Ivi.RatingPlate" rating="{{ratingKp}}" size="36" source="kinopoisk" hint-size="36px,36px"></x-import>
+<span class="text-caption font-regular text-text-base-secondary">Kinopoisk</span>
+</div>
+<div style="display: flex; align-items: center; gap: var(--spacing-2);">
+<x-import component-from-global-scope="Ivi.RatingPlate" rating="{{ratingImdb}}" size="36" source="imdb" hint-size="36px,36px"></x-import>
+<span class="text-caption font-regular text-text-base-secondary">IMDb</span>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="synopsis-h" style="grid-column: span 7; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-4); background: var(--color-surface-base-plate); border-radius: var(--radius-lg);">
+<h2 id="synopsis-h" class="text-caption font-medium text-text-base-tertiary" style="margin: 0;">Synopsis</h2>
+<p class="text-callout font-regular text-text-base-primary" style="margin: 0;">Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.</p>
+</section>
+
+<section aria-label="Actions" style="grid-column: span 12; min-width: 0; box-sizing: border-box; padding: var(--spacing-4); background: var(--color-surface-base-plate); border-radius: var(--radius-lg);">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));">
+<div style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-2); min-width: 0;">
+<x-import component-from-global-scope="Ivi.Button" sc-camel-style="secondaryOverlay" size="{{n48}}" icon-mode="onlyIcon" asset-size="medium" sc-camel-aria-label="Add to list" sc-camel-aria-pressed="{{fav}}" on-click="{{toggleFav}}" hint-size="48px,48px">
+<x-import dc-slot="icon" component-from-global-scope="Ivi.DefaultIcon" name="{{favIcon}}" size="{{n20}}"></x-import>
+</x-import>
+<span class="text-caption font-regular text-text-base-secondary">Add to list</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-2); min-width: 0;">
+<x-import component-from-global-scope="Ivi.Button" sc-camel-style="secondaryOverlay" size="{{n48}}" icon-mode="onlyIcon" asset-size="medium" sc-camel-aria-label="Download" on-click="{{noop}}" hint-size="48px,48px">
+<x-import dc-slot="icon" component-from-global-scope="Ivi.DefaultIcon" name="download" size="{{n20}}"></x-import>
+</x-import>
+<span class="text-caption font-regular text-text-base-secondary">Download</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-2); min-width: 0;">
+<x-import component-from-global-scope="Ivi.Button" sc-camel-style="secondaryOverlay" size="{{n48}}" icon-mode="onlyIcon" asset-size="medium" sc-camel-aria-label="Share" on-click="{{noop}}" hint-size="48px,48px">
+<x-import dc-slot="icon" component-from-global-scope="Ivi.DefaultIcon" name="share" size="{{n20}}"></x-import>
+</x-import>
+<span class="text-caption font-regular text-text-base-secondary">Share</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-2); min-width: 0;">
+<x-import component-from-global-scope="Ivi.Button" sc-camel-style="secondaryOverlay" size="{{n48}}" icon-mode="onlyIcon" asset-size="medium" sc-camel-aria-label="Rate" on-click="{{noop}}" hint-size="48px,48px">
+<x-import dc-slot="icon" component-from-global-scope="Ivi.GradeIcon" name="rating" size="{{n20}}"></x-import>
+</x-import>
+<span class="text-caption font-regular text-text-base-secondary">Rate</span>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="episodes-h" style="grid-column: span 12; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-4); background: var(--color-surface-base-plate); border-radius: var(--radius-lg); overflow: hidden;">
+<h2 id="episodes-h" class="text-caption font-medium text-text-base-tertiary" style="margin: 0;">Seasons and episodes</h2>
+<x-import component-from-global-scope="Ivi.ScrollableTabs" tabs="{{seasons}}" size="small" show-arrows="{{no}}" sc-camel-aria-label="Seasons" hint-size="100%,32px"></x-import>
+<div class="scrollbar-none" style="display: flex; gap: var(--spacing-3); overflow-x: auto; margin-right: calc(-1 * var(--spacing-4)); padding-right: var(--spacing-4);">
+<div style="flex: none;">
+<x-import component-from-global-scope="Ivi.Series" type="series" poster-url="/_blob/621d227bcd7376365c999d4c81b0be04" title="Episode 1" description="Good News About Hell" duration="57 min" is-current="{{yes}}" hint-size="176px,178px"></x-import>
+</div>
+<div style="flex: none;">
+<x-import component-from-global-scope="Ivi.Series" type="series" poster-url="/_blob/659696c6eaf2bbf17dee9fa1a880e6d9" title="Episode 2" description="Half Loop" duration="53 min" hint-size="176px,178px"></x-import>
+</div>
+<div style="flex: none;">
+<x-import component-from-global-scope="Ivi.Series" type="series" poster-url="/_blob/1b51900727504ebe8b6a75aa3b5ea623" title="Episode 3" description="In Perpetuity" duration="55 min" hint-size="176px,178px"></x-import>
+</div>
+<div style="flex: none;">
+<x-import component-from-global-scope="Ivi.Series" type="series" poster-url="/_blob/5b0868efc4cfd86200d35a56a780d0bc" title="Episode 4" description="The You You Are" duration="46 min" hint-size="176px,178px"></x-import>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="cast-h" style="grid-column: span 7; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-4); background: var(--color-surface-base-plate); border-radius: var(--radius-lg);">
+<h2 id="cast-h" class="text-caption font-medium text-text-base-tertiary" style="margin: 0;">Cast and crew</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-4) var(--spacing-2); justify-items: start;">
+<x-import component-from-global-scope="Ivi.Actors" name="Dan" surname="Erickson" quantity="Creator" photo-url="/_blob/1f09ca0758e6b0fd7b88331ab6c2a86f" hint-size="72px,128px"></x-import>
+<x-import component-from-global-scope="Ivi.Actors" name="Adam" surname="Scott" quantity="Actor" photo-url="/_blob/a6dde155816cf65eeb0e3b635d4fb902" hint-size="72px,128px"></x-import>
+<x-import component-from-global-scope="Ivi.Actors" name="Britt" surname="Lower" quantity="Actress" photo-url="/_blob/9e86fc9f9aaca24132f0cf71a30d621b" hint-size="72px,128px"></x-import>
+<x-import component-from-global-scope="Ivi.Actors" name="Tramell" surname="Tillman" quantity="Actor" photo-url="/_blob/37a12b691d148f8400c4bb15d1558359" hint-size="72px,128px"></x-import>
+</div>
+</section>
+
+<section aria-labelledby="facts-h" style="grid-column: span 5; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-4); background: var(--color-surface-base-plate); border-radius: var(--radius-lg);">
+<h2 id="facts-h" class="text-caption font-medium text-text-base-tertiary" style="margin: 0;">Facts</h2>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: var(--spacing-3);">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-0_5);">
+<dt class="text-caption font-regular text-text-base-tertiary">Country</dt>
+<dd class="text-callout font-regular text-text-base-primary" style="margin: 0;">USA</dd>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-0_5);">
+<dt class="text-caption font-regular text-text-base-tertiary">Director</dt>
+<dd class="text-callout font-regular text-text-base-primary" style="margin: 0;">Ben Stiller</dd>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-0_5);">
+<dt class="text-caption font-regular text-text-base-tertiary">Audio</dt>
+<dd class="text-callout font-regular text-text-base-primary" style="margin: 0;">English, Russian</dd>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-0_5);">
+<dt class="text-caption font-regular text-text-base-tertiary">Subtitles</dt>
+<dd class="text-callout font-regular text-text-base-primary" style="margin: 0;">English, Russian</dd>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1);">
+<dt class="text-caption font-regular text-text-base-tertiary">Quality</dt>
+<dd style="margin: 0; display: flex; gap: var(--spacing-1);">
+<x-import component-from-global-scope="Ivi.TextBadge" label="4K" variant="selected" size="medium" padding-x="narrow" rounding="square" hint-size="28px,20px"></x-import>
+<x-import component-from-global-scope="Ivi.TextBadge" label="HDR" variant="selected" size="medium" padding-x="narrow" rounding="square" hint-size="38px,20px"></x-import>
+</dd>
+</div>
+</dl>
+</section>
+
+<section aria-labelledby="similar-h" style="grid-column: span 12; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-4); background: var(--color-surface-base-plate); border-radius: var(--radius-lg);">
+<h2 id="similar-h" class="text-caption font-medium text-text-base-tertiary" style="margin: 0;">Similar titles</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-3) var(--spacing-2);">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2); min-width: 0;">
+<x-import component-from-global-scope="Ivi.PosterApp" image-src="/_blob/2fa02caf8c9cd8f7781c0202c3ba4fdc" alt="Fallout" width="{{posterW}}" hint-size="104px,160px"></x-import>
+<span class="text-caption font-regular text-text-base-primary" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Fallout</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2); min-width: 0;">
+<x-import component-from-global-scope="Ivi.PosterApp" image-src="/_blob/ee69b839577c14b68121a624a99f81cb" alt="Succession" width="{{posterW}}" hint-size="104px,160px"></x-import>
+<span class="text-caption font-regular text-text-base-primary" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Succession</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2); min-width: 0;">
+<x-import component-from-global-scope="Ivi.PosterApp" image-src="/_blob/2cf9ed49fc11a214e6050e1a8f9f0b51" alt="The Last of Us" width="{{posterW}}" hint-size="104px,160px"></x-import>
+<span class="text-caption font-regular text-text-base-primary" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">The Last of Us</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2); min-width: 0;">
+<x-import component-from-global-scope="Ivi.PosterApp" image-src="/_blob/2689a3a6cb2352ab8c2541f4959df2fa" alt="Squid Game" width="{{posterW}}" hint-size="104px,160px"></x-import>
+<span class="text-caption font-regular text-text-base-primary" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Squid Game</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2); min-width: 0;">
+<x-import component-from-global-scope="Ivi.PosterApp" image-src="/_blob/2e1706a44b48b1c75786ac14855d8e9a" alt="Breaking Bad" width="{{posterW}}" hint-size="104px,160px"></x-import>
+<span class="text-caption font-regular text-text-base-primary" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Breaking Bad</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2); min-width: 0;">
+<x-import component-from-global-scope="Ivi.PosterApp" image-src="/_blob/f0afac82b717dfde99f23a2f01b22c08" alt="The White Lotus" width="{{posterW}}" hint-size="104px,160px"></x-import>
+<span class="text-caption font-regular text-text-base-primary" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">The White Lotus</span>
+</div>
+</div>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":2060}}'>
+class Component extends DCLogic {
+renderVals() {
+const fav = !!this.state.fav;
+return {
+yes: true,
+no: false,
+n20: 20,
+n48: 48,
+progress: 30,
+posterW: 104,
+ratingIvi: 8.4,
+ratingKp: 8.1,
+ratingImdb: 8.7,
+fav: fav,
+favIcon: fav ? 'favorite_remove' : 'favorite',
+toggleFav: () => this.setState({ fav: !fav }),
+noop: () => {},
+slides: [
+{ posterSrc: '/_blob/205591e8fd8099e874554197329e0e99' },
+{ posterSrc: '/_blob/621d227bcd7376365c999d4c81b0be04' },
+{ posterSrc: '/_blob/659696c6eaf2bbf17dee9fa1a880e6d9' },
+{ posterSrc: '/_blob/1b51900727504ebe8b6a75aa3b5ea623' },
+{ posterSrc: '/_blob/5b0868efc4cfd86200d35a56a780d0bc' }
+],
+seasons: [
+{ id: 'season-1', title: 'Season 1' },
+{ id: 'season-2', title: 'Season 2' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

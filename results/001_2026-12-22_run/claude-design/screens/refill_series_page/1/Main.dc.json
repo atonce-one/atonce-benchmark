@@ -1,0 +1,95 @@
+{
+  "screen": "refill_series_page/1/Main.dc.html",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 1.0,
+      "details": [
+        "design system: 10"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 0.9090909090909091,
+      "details": [
+        "inline style on 2 element(s), first at L18"
+      ]
+    },
+    "design_tokens": {
+      "value": null,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": 0.0,
+      "details": [
+        "not found: breaking_bad/poster/01_main.jpg",
+        "not found: dune_part_two/poster/01_main.jpg",
+        "not found: everything_everywhere_all_at_once/poster/01_main.jpg",
+        "not found: fallout/cast/01_graham_wagner.jpg",
+        "not found: fallout/cast/02_ella_purnell.jpg",
+        "not found: fallout/cast/03_aaron_moten.jpg",
+        "not found: fallout/cast/04_mois_s_arias.jpg",
+        "not found: fallout/cast/05_frances_turner.jpg",
+        "not found: fallout/cast/06_kyle_maclachlan.jpg",
+        "not found: fallout/cast/07_walton_goggins.jpg",
+        "not found: fallout/cast/08_leslie_uggams.jpg",
+        "not found: fallout/episodes/s01e01_the_end.jpg",
+        "not found: fallout/episodes/s01e02_the_target.jpg",
+        "not found: fallout/episodes/s01e03_the_head.jpg",
+        "not found: fallout/episodes/s01e04_the_ghouls.jpg",
+        "not found: fallout/episodes/s01e05_the_past.jpg",
+        "not found: fallout/episodes/s01e06_the_trap.jpg",
+        "not found: fallout/episodes/s01e07_the_radio.jpg",
+        "not found: fallout/episodes/s01e08_the_beginning.jpg",
+        "not found: fallout/extras/01_trailer.jpg",
+        "not found: fallout/extras/02_teaser.jpg",
+        "not found: fallout/extras/03_behind_the_scenes.jpg",
+        "not found: fallout/extras/04_deleted_scene.jpg",
+        "not found: fallout/player/01_player.jpg",
+        "not found: oppenheimer/poster/01_main.jpg",
+        "not found: poor_things/poster/01_main.jpg",
+        "not found: severance/poster/01_main.jpg",
+        "not found: shogun/poster/01_main.jpg",
+        "not found: squid_game/poster/01_main.jpg",
+        "not found: the_last_of_us/poster/01_main.jpg",
+        "not found: the_matrix/poster/01_main.jpg",
+        "not found: the_penguin/poster/01_main.jpg",
+        "not found: wednesday/poster/01_main.jpg"
+      ]
+    },
+    "compile_rate": {
+      "value": null,
+      "details": [
+        "a canvas artboard is markup, not TypeScript"
+      ]
+    },
+    "task_completion": {
+      "value": 0.875,
+      "details": [
+        "not met: It adds no styling of its own (Main.dc.html adds inline style=\"position: relative\" to the Ivi.PlayerAndActions and Ivi.Sticky mounts. The reference page passes no style to either component, and these are separate from the exempt frame div.)"
+      ]
+    },
+    "cross_screen_consistency": {
+      "value": null,
+      "details": [
+        "a trial with one screen has nothing to be consistent with"
+      ]
+    },
+    "novel_section_handling": {
+      "value": null,
+      "details": [
+        "the trial built nothing of its own"
+      ]
+    }
+  }
+}

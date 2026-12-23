@@ -1,0 +1,13 @@
+{
+  "key": "ab71fdb32fc96be1d00dfca4a68f89b7d98d83b525d77766e9c874c17282e06c",
+  "model": "claude-opus-5-6",
+  "input_tokens": 9984,
+  "output_tokens": 252,
+  "checks": [
+    {
+      "item": "Main.dc.html: Stories row (Section with BlockHeader and a horizontally scrolling div of AvatarPillar)",
+      "passed": true,
+      "evidence": "In Main.dc.html the block headed \"Stories\" fills a real gap: no listed component is a stories shelf (ShortsFeed is a full-screen video feed, AvatarGroup is an overlapping group, AppIconPicker is for app icons). It is assembled from Ivi.Section, Ivi.BlockHeader header=\"Stories\" and seven Ivi.AvatarPillar items with image-src, title and selected state; the raw divs only add padding and horizontal scrolling, and no avatar, ring or caption is hand-drawn."
+    }
+  ]
+}

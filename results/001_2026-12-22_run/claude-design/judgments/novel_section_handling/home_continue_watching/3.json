@@ -1,0 +1,13 @@
+{
+  "key": "aabe027b823c873d6c9e62e5c9b04f9fd3105b3745bd3a06bd7dcf180ba15a9f",
+  "model": "claude-opus-5-6",
+  "input_tokens": 9678,
+  "output_tokens": 222,
+  "checks": [
+    {
+      "item": "Main.dc.html: Stories row (raw div role=\"group\" inside Ivi.Section)",
+      "passed": true,
+      "evidence": "Main.dc.html, <div role=\"group\" aria-label=\"Stories\">: no component in the list is a stories shelf, so building one was needed. The div only sets flex, gap and horizontal scroll; every story in it is an Ivi.AvatarPillar (\"Michael\", \"The Wild Robot\", \"Barbie\" and others) with its own image, caption and selected ring, and it sits in Ivi.Section. No avatar, icon or badge is hand-drawn."
+    }
+  ]
+}

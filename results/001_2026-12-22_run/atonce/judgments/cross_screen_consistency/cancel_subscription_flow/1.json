@@ -1,0 +1,103 @@
+{
+  "key": "8734b120cb1040bb5b91a355ee7a88c6cbdf9da081848e83fa88d903433894d4",
+  "model": "claude-opus-5-6",
+  "input_tokens": 30833,
+  "output_tokens": 3508,
+  "checks": [
+    {
+      "item": "Status bar and top bar pinned the same way",
+      "passed": true,
+      "evidence": "All six screens open with <Sticky side=\"top\"> around a Navbar with showStatusBar, surface=\"opaque\" and size=\"small\". Only the root title (my_subscription.tsx) and the hidden navigation (offer_applied.tsx) vary by role."
+    },
+    {
+      "item": "Back bar configuration on the flow steps",
+      "passed": false,
+      "evidence": "are_you_sure.tsx and cancel_confirm.tsx set showExtraButton={false} and showCloseButton={false} on the Navbar. reason_picker.tsx and retention_offer.tsx use the same back bar but omit both props, so matching right-side controls cannot be confirmed."
+    },
+    {
+      "item": "Pinned bottom action area",
+      "passed": true,
+      "evidence": "are_you_sure, reason_picker, retention_offer, offer_applied and cancel_confirm all use <Sticky side=\"bottom\"> with Section background=\"Primary\" gap=\"Small\" spacingTop={2} spacingBottom={4}."
+    },
+    {
+      "item": "Primary action button",
+      "passed": true,
+      "evidence": "The main button is Button style=\"primary\" size={48} fullWidth everywhere: 'Keep my subscription' in are_you_sure.tsx, 'Continue' in reason_picker.tsx, 'Done' in offer_applied.tsx, 'Resume subscription' in my_subscription.tsx."
+    },
+    {
+      "item": "'Keep my subscription' action styling and position",
+      "passed": false,
+      "evidence": "It is the first button with style=\"primary\" in are_you_sure.tsx and cancel_confirm.tsx, but the second button with style=\"secondaryOverlay\" in reason_picker.tsx."
+    },
+    {
+      "item": "'Cancel anyway' / continue-cancelling action styling",
+      "passed": false,
+      "evidence": "'Cancel anyway' is style=\"tertiary\" in retention_offer.tsx but style=\"secondaryOverlay\" in cancel_confirm.tsx. The step forward is also secondaryOverlay in are_you_sure.tsx and primary 'Continue' in reason_picker.tsx."
+    },
+    {
+      "item": "Page heading with subheader on the flow steps",
+      "passed": true,
+      "evidence": "are_you_sure.tsx, reason_picker.tsx and retention_offer.tsx all use BlockHeader size=\"page\" composition=\"subheader\" arrowMode=\"none\" in a Section with spacingTop={2}."
+    },
+    {
+      "item": "Information rows grouped on a plate",
+      "passed": true,
+      "evidence": "my_subscription, are_you_sure, retention_offer, offer_applied and cancel_confirm all use CellGroup appearance=\"plate\" sidePadding=\"Default\" with Cell size=\"regular\". Informational rows share 20px left icons and actionType=\"empty\"."
+    },
+    {
+      "item": "Days-left countdown (CandidateAccessCountdown) reused",
+      "passed": true,
+      "evidence": "are_you_sure.tsx and cancel_confirm.tsx both mount CandidateAccessCountdown with daysLeft={8}, totalDays={31}, 'days left', 'Access ends on 12 June' and the 12 May to 12 June bar."
+    },
+    {
+      "item": "Outcome hero (CandidateOutcomeHero) reused",
+      "passed": true,
+      "evidence": "offer_applied.tsx uses CandidateOutcomeHero for discount, plan and pause results. cancel_confirm.tsx uses the same component with tone=\"farewell\" for the question and the cancelled state."
+    },
+    {
+      "item": "Closing button on the completed states",
+      "passed": false,
+      "evidence": "Both buttons end the flow and open my_subscription, but offer_applied.tsx labels it 'Done' while the cancelled state in cancel_confirm.tsx labels it 'Back to my subscription'."
+    },
+    {
+      "item": "Billing rows for price, next charge and payment method",
+      "passed": true,
+      "evidence": "my_subscription.tsx and offer_applied.tsx use the same Cell titles 'Price', 'Next charge' and 'Payment method', with the same PaymentIcon names payment, history and card."
+    },
+    {
+      "item": "Access end and renewal date",
+      "passed": true,
+      "evidence": "12 June is used throughout: 'renews on 12 June' in my_subscription.tsx, 'On 12 June you'll lose access' in are_you_sure.tsx, 'works until 12 June' in offer_applied.tsx and 'until 12 June' in cancel_confirm.tsx."
+    },
+    {
+      "item": "Plan and offer prices",
+      "passed": true,
+      "evidence": "399 ₽ regular, 199 ₽ discounted and 249 ₽ Basic match across retention_offer.tsx, offer_applied.tsx and getPlanView in my_subscription.tsx."
+    },
+    {
+      "item": "Discount length and end date",
+      "passed": true,
+      "evidence": "retention_offer.tsx says '50% off for 3 months' with 399 ₽ from 12 September. offer_applied.tsx says 'Then 399 ₽ a month from 12 September' and my_subscription.tsx says '50% off until 12 September'."
+    },
+    {
+      "item": "Pause lengths and resume dates",
+      "passed": true,
+      "evidence": "1, 2 and 3 months map to 12 July, 12 August and 12 September in the retention_offer.tsx options, RESUME_DATE in offer_applied.tsx and RESUME_DATES in my_subscription.tsx."
+    },
+    {
+      "item": "Payment card",
+      "passed": true,
+      "evidence": "'Card ··· 4790' appears identically in my_subscription.tsx, offer_applied.tsx (CARD) and cancel_confirm.tsx ('No further charges' row)."
+    },
+    {
+      "item": "Plan names",
+      "passed": true,
+      "evidence": "'ivi Premium' is the plan in my_subscription.tsx, offer_applied.tsx and cancel_confirm.tsx. 'ivi Basic' is the cheaper plan in retention_offer.tsx, offer_applied.tsx and my_subscription.tsx."
+    },
+    {
+      "item": "Cancellation reason labels",
+      "passed": true,
+      "evidence": "The five CheckOption labels in reason_picker.tsx ('Too expensive', 'Nothing to watch', 'Technical issues', 'Watching elsewhere', 'Other') match the REASONS labels shown in the 'Your reason' row of retention_offer.tsx."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "key": "e80a76fbd6bd73aff88dcdc71fd477f1bf7d79d60652249261d09ab65bdeb91b",
+  "model": "claude-opus-5-6",
+  "input_tokens": 31013,
+  "output_tokens": 3281,
+  "checks": [
+    {
+      "item": "Status bar and pinned opaque top area",
+      "passed": true,
+      "evidence": "All four screens pin the top with Sticky side=\"top\" and an opaque status bar. search_start.tsx and live_results.tsx use <StatusBar surface=\"opaque\" />, while filters.tsx and voice_search.tsx use Navbar surface=\"opaque\" showStatusBar."
+    },
+    {
+      "item": "Search bar component",
+      "passed": true,
+      "evidence": "search_start.tsx and live_results.tsx both mount the tool's own CandidateSearchBar under the StatusBar. Both use the placeholder \"Movies, series, people\", filtersActive, and the same voice and filter actions. Only the query value differs, as the brief asks."
+    },
+    {
+      "item": "Top bar with close button on the overlay screens",
+      "passed": true,
+      "evidence": "filters.tsx and voice_search.tsx use the same Navbar: size=\"large\", style=\"title\", surface=\"opaque\", no back button, showCloseButton and closeButtonPosition=\"right\". Only the title text differs (\"Filters\" and a blank)."
+    },
+    {
+      "item": "Bottom tab bar",
+      "passed": false,
+      "evidence": "live_results.tsx passes TabBarApp a hand-written items array (Home, Search, Audio, My ivi, Account). search_start.tsx mounts TabBarApp with no items and relies on the defaults. The same navigation is configured two ways, and nothing in the files shows that the tabs match."
+    },
+    {
+      "item": "Pinned primary action at the bottom",
+      "passed": true,
+      "evidence": "filters.tsx (\"Show N titles\") and voice_search.tsx (\"Show results\") both use Button style=\"primary\" size={48} fullWidth. Each sits in Sticky side=\"bottom\" with a Section background=\"Primary\" spacingTop={3} spacingBottom={8}."
+    },
+    {
+      "item": "Secondary action button style",
+      "passed": true,
+      "evidence": "\"Clear history\" in search_start.tsx, \"Clear search\" in the live_results.tsx empty state and \"Reset all\" in filters.tsx all use Button style=\"secondaryOverlay\". The inline list footer action uses the smaller size 32."
+    },
+    {
+      "item": "Section headings",
+      "passed": true,
+      "evidence": "BlockHeader composition=\"plain\" arrowMode=\"none\" is used for \"Recent\" and \"Trending searches\" (search_start.tsx), \"Titles\" and \"Collections\" (live_results.tsx), and \"Type\", \"Genre\", \"Country\" and \"Access\" (filters.tsx). CandidateRangeFilter uses it as well."
+    },
+    {
+      "item": "Wrapping chips",
+      "passed": true,
+      "evidence": "Trending searches in search_start.tsx and Genre in filters.tsx both use SimpleTile showIcon={false} in a \"flex flex-wrap gap-2\" container. The selected status appears only where a filter is chosen."
+    },
+    {
+      "item": "Single-choice category tabs",
+      "passed": true,
+      "evidence": "The All/Titles/People/Collections switch in live_results.tsx and the Type row in filters.tsx both use CategoryTabs with showIcon: false, selected/idle statuses and \"All\" as the first item."
+    },
+    {
+      "item": "List rows in a cell group",
+      "passed": false,
+      "evidence": "The recent queries in search_start.tsx sit in CellGroup appearance=\"transparent\" with Cells that have no dividers. The Access rows in filters.tsx sit in a CellGroup with the default appearance and Cells with hasDivider. The same list pattern gets two container and divider treatments."
+    },
+    {
+      "item": "Wording of access types",
+      "passed": false,
+      "evidence": "filters.tsx labels the options \"By subscription\" and \"To rent\". The result cards in live_results.tsx say \"With subscription\" and \"Rent for 399 ₽\". The same subscription access is worded two ways."
+    },
+    {
+      "item": "Artwork and names of repeated titles",
+      "passed": true,
+      "evidence": "Project Hail Mary, The Super Mario Galaxy Movie and Inception have the same names and the same asset ids in the search_start.tsx PosterShelf and the live_results.tsx TITLES (for example gid_asset_4255812127674e7388f4d8c394a307e6)."
+    },
+    {
+      "item": "Applied filters, result count and title facts",
+      "passed": true,
+      "evidence": "The default filters in filters.tsx match three catalogue titles, so the button reads \"Show 3 titles\". live_results.tsx shows the same three for \"ma\": Spider-Man, Super Mario Galaxy and Project Hail Mary. Their years (2023, 2026, 2026) and ratings (8.6, 7.4, 8.4) agree in both files."
+    },
+    {
+      "item": "Repeated person and collection names",
+      "passed": true,
+      "evidence": "\"Matt Damon\" is a recent query in search_start.tsx, a person in live_results.tsx and part of the phrase in voice_search.tsx. \"Mafia classics\" is a recent query in search_start.tsx and a collection in live_results.tsx. The spelling is identical throughout."
+    }
+  ]
+}

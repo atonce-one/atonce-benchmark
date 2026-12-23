@@ -1,0 +1,23 @@
+{
+  "key": "812933643c9c9fb015739467744ee175949a4ac59e45cb46a2ba7bf53a512d76",
+  "model": "claude-opus-5-6",
+  "input_tokens": 14880,
+  "output_tokens": 1181,
+  "checks": [
+    {
+      "item": "Voice.dc.html: animated waveform",
+      "passed": true,
+      "evidence": "Voice.dc.html: the `sc-for` list of 29 `vs-bar` spans draws the waveform the brief asks for. No listed component is a waveform or audio visualiser. The bars use design-system tokens (`--color-icon-base-primary`, `--radius-full`, `--spacing-1`) and do not redraw any listed component."
+    },
+    {
+      "item": "Voice.dc.html: listening status and recognised text block, with mic and cancel controls",
+      "passed": true,
+      "evidence": "Voice.dc.html: \"Listening…\" and \"Films with Ryan Gosling\" are raw text in design-system type and colour classes. No listed component shows a live voice transcript. The block sits inside Ivi.Sheet and Ivi.Section, and its mic and \"Cancel\" controls are Ivi.Button, with Ivi.DefaultIcon `voice_search_solid` for the mic."
+    },
+    {
+      "item": "Results.dc.html: Collections shelf (raw horizontal scroll row)",
+      "passed": true,
+      "evidence": "Results.dc.html: the `flex gap-2 overflow-x-auto` div under the \"Collections\" BlockHeader only arranges three Ivi.SlimPosterBlock `type=\"plate\"` cards, such as \"Mind-bending sci-fi\", \"24 films\". PosterShelf is described for posters, top-10 cards or audio covers, not collection plates, and nothing in the row is hand-drawn."
+    }
+  ]
+}

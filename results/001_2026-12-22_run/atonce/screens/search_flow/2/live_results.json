@@ -1,0 +1,77 @@
+{
+  "screen": "search_flow/2/live_results.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.72,
+      "details": [
+        "custom component: 1",
+        "design system: 18",
+        "raw html: 6"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": 1.0,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": 0.0,
+      "details": [
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_1cd79d36b0754423abdecd03bba2ad58/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_206c91afe07c4cd7b4ed239401988476/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4255812127674e7388f4d8c394a307e6/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4462633ce4d04309ad582648abc3dd66/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_52733d8dc7294d739315fcf6c912fa7b/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_680b47003b9b46c1a373a9f6dcd831fe/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_748c6a6a9352488b80cde44ac0bcef2f/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_76084a5936cd436aaf43db96c2210a65/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_7eeb01db3b16499995e3523e32c3593a/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_9c9207e866884bc6bfb40fd316c34884/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_b3eea434635a427d8e3de922424016ae/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_b5a8234bf1b54a93a97cbebb934a2050/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c8e2e1d8974c4786801dac0ffc3725cd/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d509636368774e5d85bfbe7502aaec4d/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_e6cba30cee754e2b8cd15c7babf9dc58/content"
+      ]
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.7857142857142857,
+      "details": [
+        "not consistent: Bottom tab bar (live_results.tsx passes TabBarApp a hand-written items array (Home, Search, Audio, My ivi, Account). search_start.tsx mounts TabBarApp with no items and relies on the defaults. The same navigation is configured two ways, and nothing in the files shows that the tabs match.)",
+        "not consistent: List rows in a cell group (The recent queries in search_start.tsx sit in CellGroup appearance=\"transparent\" with Cells that have no dividers. The Access rows in filters.tsx sit in a CellGroup with the default appearance and Cells with hasDivider. The same list pattern gets two container and divider treatments.)",
+        "not consistent: Wording of access types (filters.tsx labels the options \"By subscription\" and \"To rent\". The result cards in live_results.tsx say \"With subscription\" and \"Rent for 399 ₽\". The same subscription access is worded two ways.)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.5714285714285714,
+      "details": [
+        "not built from the design system: live_results.tsx: \"Nothing found\" empty block (live_results.tsx: the nothingFound branch hand-builds a centred column from a raw div with a DefaultIcon search glyph, the header \"Nothing found\" and a raw <p> \"Check the spelling or try another title or name\". The list has EmptyState, a centred icon and one sentence for a screen with nothing to list, and it is not used.)",
+        "not built from the design system: live_results.tsx: \"Collections\" horizontal shelf (live_results.tsx: BlockHeader \"Collections\" sits over a raw <div className=\"flex gap-2 overflow-x-auto px-4\"> of SlimPosterBlock cards. This is a second version of PosterShelf, the titled edge-to-edge shelf of posters, which search_start.tsx already uses.)",
+        "not built from the design system: filters.tsx: \"Genre\" chip group (filters.tsx: BlockHeader \"Genre\" sits over a raw <div role=\"group\" aria-label=\"Genre\"> of wrapped SimpleTile chips. The list has GenresFilter, a headed row of genre tiles with an icon and a name, which does this job and is not used.)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "key": "e16eae93288a9b55b2cd2b628ea29a373f7a2db01ca3bd955f269a549ae53fab",
+  "model": "claude-opus-5-6",
+  "input_tokens": 8712,
+  "output_tokens": 1482,
+  "checks": [
+    {
+      "item": "The page keeps the sections of the design system's `series` page, in the same order",
+      "passed": true,
+      "evidence": "Main.dc.html mounts PlayerAndActions, SeriesMetadataAndCta, SeasonsAndEpisodes, CastAndCrew, RatingSection, InfoLanguagesSubtitlesQuality, SeriesMaterials, SimilarContent, then Sticky with TabBarApp. This is the same order as series.tsx."
+    },
+    {
+      "item": "It uses the same components as the `series` page, with no new components and no new sections",
+      "passed": true,
+      "evidence": "Every x-import in Main.dc.html is an Ivi.* component already used in series.tsx. There is no dc-import, no components/ file and no extra section."
+    },
+    {
+      "item": "It adds no styling of its own",
+      "passed": true,
+      "evidence": "Main.dc.html has only a body margin/background reset using a design system token, the sized canvas frame div, and width: 100% on two mounts. No section or component is restyled."
+    },
+    {
+      "item": "It is the page of a different series: a new title, year and age rating",
+      "passed": false,
+      "evidence": "In Main.dc.html the title is new (\"Фоллаут\") and so is the year (\"2024\"), but the age rating in meta is still \"18+\", the same value as in series.tsx."
+    },
+    {
+      "item": "A new season count and synopsis",
+      "passed": true,
+      "evidence": "Main.dc.html meta shows \"2 сезона\" with two season tabs, where the reference has \"5 сезонов\". The description is a new synopsis about Люси leaving the vault for the Пустошь."
+    },
+    {
+      "item": "A new cast",
+      "passed": true,
+      "evidence": "The people array in Main.dc.html lists Грэм Вагнер, Элла Пернелл, Аарон Мотен, Мойзес Ариас, Фрэнсис Тёрнер, Кайл Маклахлен, Уолтон Гоггинс and Лесли Аггамс. None of them are in the reference cast."
+    },
+    {
+      "item": "A new episode list",
+      "passed": true,
+      "evidence": "The episodes array in Main.dc.html has eight new entries, from \"Серия 1. Конец\" to \"Серия 8. Начало\", with new durations and stills. The reference has seven generic episodes."
+    },
+    {
+      "item": "The poster, the stills and the cast photos are assets of the design system",
+      "passed": true,
+      "evidence": "In Main.dc.html poster-src, the still.e1–e8 values and every photoUrl use project-hosted asset URLs (/_blob/…), with a distinct photo per cast member. None is an external link, a placeholder or a drawing."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Subscription cancelled</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; transform: translateZ(0); display: flex; flex-direction: column; background: var(--color-surface-base-page); color: var(--color-text-base-primary); font-family: var(--font-sans)">
+<div data-sticky-side="top" style="flex: none">
+<x-import component-from-global-scope="Ivi.Navbar" show-status-bar="{{ true }}" surface="transparent" show-back-button="{{ false }}" show-extra-button="{{ true }}" extra-button-icon="close"></x-import>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden">
+<x-import component-from-global-scope="Ivi.Section" gap="Small" spacing-top="{{ n2 }}" spacing-bottom="{{ n4 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Subscription cancelled" subheader="No more charges. Everything works until 12&nbsp;December" size="page" composition="subheader" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CellGroup" density="subscription" spacing-bottom="{{ n8 }}">
+<x-import component-from-global-scope="Ivi.Cell" title="Access ends" meta="12&nbsp;December" action-type="empty" has-divider="{{ true }}"></x-import>
+<x-import component-from-global-scope="Ivi.Cell" title="Next payment" meta="None" action-type="empty"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.MySubscriptions" header="Come back anytime" cards="{{ cards }}" spacing-bottom="{{ n0 }}"></x-import>
+</div>
+<x-import component-from-global-scope="Ivi.Section" spacing-top="{{ n2 }}" spacing-bottom="{{ n4 }}">
+<x-import component-from-global-scope="Ivi.Button" label="Done" size="48" full-width="{{ true }}" href="Main.dc.html"></x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+n0: 0, n2: 2, n4: 4, n8: 8,
+cards: [
+{
+title: 'ivi subscription',
+description: 'Your watchlist, history and profiles stay saved.',
+status: 'active',
+statusText: 'active until 12\u00A0December',
+subscriptionBadges: [{ brand: 'ivi', style: 'brand' }],
+buttonText: 'Resume for 399\u00A0₽ a month',
+buttonStyle: 'player'
+}
+]
+};
+}
+}
+</script>
+</body>
+</html>

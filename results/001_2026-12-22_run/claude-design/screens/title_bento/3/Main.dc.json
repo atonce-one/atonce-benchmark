@@ -1,0 +1,68 @@
+{
+  "screen": "title_bento/3/Main.dc.html",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.3017241379310345,
+      "details": [
+        "design system: 35",
+        "raw html: 81"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 0.2,
+      "details": [
+        "<div> is a direct child of the page but is not a section",
+        "<main> is a direct child of the page but is not a section",
+        "<div> is a direct child of the page but is not a section",
+        "inline style on 73 element(s), first at L19"
+      ]
+    },
+    "design_tokens": {
+      "value": 1.0,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": null,
+      "details": [
+        "a canvas artboard is markup, not TypeScript"
+      ]
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": null,
+      "details": [
+        "a trial with one screen has nothing to be consistent with"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.25,
+      "details": [
+        "not built from the design system: Main.dc.html: Ratings tile (The \"Ratings\" section hand-builds an Ivi.RatingPlate beside a raw \"ivi rating\" caption. That is the score plate and caption pair that RatingBlock and RatingSection already provide. The IMDb and Kinopoisk plates are extra, but the main ivi rating is a second version of an existing component.)",
+        "not built from the design system: Main.dc.html: Actions tile (Add to list, Download, Share, Rate) (The four actions are raw <button type=\"button\"> elements with their own background, radius and padding. The design system has Button, QuickActionPlank (with an icon) and QuickActionGrid for this. Only the glyphs (Ivi.DefaultIcon, Ivi.GradeIcon) come from the system.)",
+        "not built from the design system: Main.dc.html: Facts tile (The raw <dl> rebuilds the \"Audio\", \"Subtitles\" and \"Quality\" rows by hand. InfoLanguagesSubtitlesQuality is the system's title-page table for exactly those rows. Country, Director and Creator are additions, and Ivi.QualityIcon is used, but half the tile duplicates an existing section.)",
+        "not built from the design system: Main.dc.html: Cast and crew tile (The \"Cast and crew\" section is a raw h2 over an overflow-x scroll row of Ivi.Actors cards. This is the same job as the CastAndCrew section (a heading over a sideways scroll of Actors cards), rebuilt by hand.)",
+        "not built from the design system: Main.dc.html: Seasons and episodes tile (The full-width (span 6) \"Seasons and episodes\" section assembles Ivi.ScrollableTabs over a scroll row of Ivi.Series cards. This recreates SeasonsAndEpisodes (season tabs over a row of episode cards) instead of using it.)",
+        "not built from the design system: Main.dc.html: Similar titles tile (The full-width (span 6) \"Similar titles\" section is a raw h2 over a three-column grid of Ivi.PosterApp. SimilarContent already provides a heading over a grid of posters, so this is a second version of it.)"
+      ]
+    }
+  }
+}

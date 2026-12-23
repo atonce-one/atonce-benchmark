@@ -1,0 +1,28 @@
+{
+  "key": "28861ff7d85ba13657b246c611872357cc2f1e3cb8a4e131df654cab48422416",
+  "model": "claude-opus-5-6",
+  "input_tokens": 36171,
+  "output_tokens": 1374,
+  "checks": [
+    {
+      "item": "CandidateAccessCountdown",
+      "passed": true,
+      "evidence": "components/CandidateAccessCountdown.tsx: a plate with a large days-left number, the access end date and a bar of the paid period used. Nothing in the list does this: StorageUsageBar is a storage meter and SubscriptionCard is a bundle card. It is built from Section, BlockHeader and SymbolIcon (warning). Only the number and the thin progress bar are hand-drawn, and the list has no generic progress bar."
+    },
+    {
+      "item": "CandidateOutcomeHero",
+      "passed": true,
+      "evidence": "components/CandidateOutcomeHero.tsx: a centred icon, title and text for the success, pause and farewell states. The closest component, EmptyState, is only for a screen with nothing to list, and SubscriptionHero is a poster-based identity hero. It uses Section, BlockHeader and the system glyphs SymbolIcon, PaymentIcon, OtherIcon and DefaultIcon. Only the round tinted backing is custom."
+    },
+    {
+      "item": "CandidatePauseOffer",
+      "passed": false,
+      "evidence": "components/CandidatePauseOffer.tsx: it redraws the plate, title, subtitle and action button that Widget already provides with optional content, and retention_offer.tsx uses Widget for the two sibling offers. The heading is a raw <h2>/<p> instead of BlockHeader. The 1/2/3 month choice is hand-drawn raw <button role=\"radio\"> pills instead of system tab, chip or option parts such as ScrollableTabs or CheckOption. Only Section and the final Button come from the system."
+    },
+    {
+      "item": "CandidatePremiereShelf",
+      "passed": false,
+      "evidence": "components/CandidatePremiereShelf.tsx: its own description, 'A titled edge-to-edge shelf of upcoming premieres', nearly repeats PosterShelf ('A titled edge-to-edge shelf of posters'). It rebuilds the heading and sideways poster scroll with a custom <ul> row, adding only a date badge and caption lines. It does use BlockHeader and PosterApp inside, but it is a second version of a shelf the design system already has."
+    }
+  ]
+}

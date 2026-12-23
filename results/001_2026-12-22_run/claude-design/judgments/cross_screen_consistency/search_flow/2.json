@@ -1,0 +1,68 @@
+{
+  "key": "e7fcf1e2ace22348f1a2aaa8ed9cc0a6f3da939da2a68f6a39a87d72679a648f",
+  "model": "claude-opus-5-6",
+  "input_tokens": 9545,
+  "output_tokens": 2329,
+  "checks": [
+    {
+      "item": "Status bar at the top of every screen",
+      "passed": false,
+      "evidence": "Main.dc.html, Results.dc.html and Voice.dc.html mount Ivi.StatusBar with layout=\"compact\" surface=\"transparent\". Filters.dc.html instead gets its status bar from Ivi.Navbar show-status-bar, with no matching layout or surface set."
+    },
+    {
+      "item": "Search field",
+      "passed": true,
+      "evidence": "Main.dc.html, Results.dc.html and Voice.dc.html (behind the sheet) all use Ivi.SearchPanel with show-intro off and the placeholder \"Films, series and people\". Results only adds the typed value \"ma\", which the brief asks for."
+    },
+    {
+      "item": "Bottom tab bar",
+      "passed": false,
+      "evidence": "Main.dc.html and Results.dc.html both pin Ivi.TabBarApp in Ivi.Sticky side=\"bottom\" with active-index 1. Results sets show-gradient to no and Main leaves it at the default, so the same bar is configured two ways."
+    },
+    {
+      "item": "Home indicator replacing the tab bar on overlay screens",
+      "passed": true,
+      "evidence": "Filters.dc.html and Voice.dc.html both end with Ivi.TabBarApp variant=\"indicatorOnly\" inside Ivi.Sticky side=\"bottom\"."
+    },
+    {
+      "item": "Sheet container and header",
+      "passed": false,
+      "evidence": "Voice.dc.html uses Ivi.Sheet anchored to the bottom over the dimmed search screen, with no title or close button. Filters.dc.html, which the brief calls a sheet, is a full-screen page with an Ivi.Navbar titled \"Filters\" and a close icon, and no Ivi.Sheet."
+    },
+    {
+      "item": "Section heading style",
+      "passed": false,
+      "evidence": "Main.dc.html \"Recent searches\" and Filters.dc.html \"Type\", \"Years\" and \"How to watch\" use Ivi.BlockHeader size=\"body-large-medium-relaxed\". Results.dc.html \"Titles\" and \"Collections\" use size=\"section\"."
+    },
+    {
+      "item": "List row with leading icon",
+      "passed": true,
+      "evidence": "The recent queries in Main.dc.html and Voice.dc.html and the collections in Results.dc.html all use Ivi.Cell size=\"regular\" in Ivi.CellGroup, with a 20px DefaultIcon in text-icon-base-tertiary and dividers between rows."
+    },
+    {
+      "item": "Recent searches content",
+      "passed": true,
+      "evidence": "Main.dc.html and Voice.dc.html show the same four queries in the same order (The Matrix, Margot Robbie, Spider-Man, Anime films), with the same clock icon and the same tertiary close button."
+    },
+    {
+      "item": "Facts for a repeated title (The Super Mario Galaxy Movie)",
+      "passed": true,
+      "evidence": "Main.dc.html trending and Results.dc.html use the same name, the same poster /_blob/27e18f6373c4f885e4a5e85c9e0ffc20 and the same 6+ age rating."
+    },
+    {
+      "item": "Margot Robbie's name across the flow",
+      "passed": true,
+      "evidence": "The name is the same in the recent query in Main.dc.html, the People entry in Results.dc.html (name 'Margot', surname 'Robbie') and the recognised text \"Show me comedies with Margot Robbie\" in Voice.dc.html."
+    },
+    {
+      "item": "Access model wording (subscription, rent)",
+      "passed": true,
+      "evidence": "The Filters.dc.html chips read \"Subscription\" and \"Rent\". The Results.dc.html statuses read \"By subscription\" and \"Rent from 399 ₽\", using the same terms."
+    },
+    {
+      "item": "Genre names",
+      "passed": true,
+      "evidence": "Filters.dc.html offers \"Sci-fi\" and \"Action\", and the Results.dc.html subtitle for The Matrix reads \"1999, USA, sci-fi, action\", so the same genre terms are used."
+    }
+  ]
+}

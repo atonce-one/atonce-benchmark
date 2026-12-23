@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live search results</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; box-sizing: border-box; width: 390px; height: 844px; overflow: hidden; transform: translateZ(0); background: var(--color-surface-base-page); color: var(--color-text-base-primary); font-family: var(--font-sans)">
+<x-import component-from-global-scope="Ivi.StatusBar" layout="compact" surface="transparent"></x-import>
+<x-import component-from-global-scope="Ivi.SearchPanel" show-intro="{{ no }}" items="{{ none }}" default-value="ma" placeholder="Films, series and people" spacing-top="{{ s2 }}" spacing-bottom="{{ s3 }}"></x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="Small" spacing-bottom="{{ s4 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Titles" size="section"></x-import>
+<x-import component-from-global-scope="Ivi.BroadPosterBlock" poster-image="/_blob/a7aa3dcb7c126ebec0223da0f9637821" title="The Matrix" subtitle="1999, USA, sci-fi, action" duration="2 h 16 min, 16+" status="subscription" status-text="By subscription"></x-import>
+<x-import component-from-global-scope="Ivi.BroadPosterBlock" poster-image="/_blob/27e18f6373c4f885e4a5e85c9e0ffc20" title="The Super Mario Galaxy Movie" subtitle="2026, USA, animation, family" duration="1 h 38 min, 6+" status="default" status-text="Rent from 399 ₽"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CastAndCrew" layout="detail" header="People" people="{{ people }}"></x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="None" spacing-bottom="{{ s3 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Collections" size="section"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CellGroup" spacing-bottom="{{ zero }}">
+<x-import component-from-global-scope="Ivi.Cell" size="regular" title="Marvel universe" meta="34 titles" icon-size="{{ n20 }}" left-side="{{ collection }}" has-divider="{{ yes }}"></x-import>
+<x-import component-from-global-scope="Ivi.Cell" size="regular" title="Mafia classics" meta="18 titles" icon-size="{{ n20 }}" left-side="{{ collection }}"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom"><x-import component-from-global-scope="Ivi.TabBarApp" active-index="{{ one }}" show-gradient="{{ no }}" animate-on-scroll="{{ no }}" parent-bottom-padding="{{ zero }}"></x-import></x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const R = window.React;
+const I = window.Ivi || {};
+// The leftSide slot takes a React node, so the system's own icon is built here.
+const el = (name, props) => (R && I[name] ? R.createElement(I[name], props) : null);
+return {
+yes: true,
+no: false,
+none: [],
+zero: 0,
+one: 1,
+s2: 2,
+s3: 3,
+s4: 4,
+n20: 20,
+collection: el('DefaultIcon', { name: 'collection', size: 20, color: 'currentColor', className: 'text-icon-base-tertiary' }),
+people: [
+{ name: 'Matt', surname: 'Damon', quantity: 'Actor', photoUrl: '/_blob/1ee0b8d698a68cf4da38ad2b00675011' },
+{ name: 'Margot', surname: 'Robbie', quantity: 'Actress', photoUrl: '/_blob/606992e9b1f5c8611ea80523a5aac3d6' },
+{ name: 'Emma', surname: 'Thompson', quantity: 'Actress', photoUrl: '/_blob/ab2e2bae16f1c7ad28effde8b94abd36' },
+{ name: 'Uma', surname: 'Thurman', quantity: 'Actress', photoUrl: '/_blob/a55641fe36378586ee3ce5a94227c8c2' },
+{ name: 'Morgan', surname: 'Freeman', quantity: 'Actor', photoUrl: '/_blob/1dbcf8dbb5141ac64ccd4c06aaf1ab78' },
+{ name: 'Gary', surname: 'Oldman', quantity: 'Actor', photoUrl: '/_blob/acf67958e469a2bc8d2f2f37adce4ec2' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

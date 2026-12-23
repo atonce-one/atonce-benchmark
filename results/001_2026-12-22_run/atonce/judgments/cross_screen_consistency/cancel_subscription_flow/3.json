@@ -1,0 +1,108 @@
+{
+  "key": "58e28287ffb14ff2b13c28bfae81a3914250190f591a1ceab93b51720fb3d273",
+  "model": "claude-opus-5-6",
+  "input_tokens": 33439,
+  "output_tokens": 3417,
+  "checks": [
+    {
+      "item": "Status bar and top bar pinning",
+      "passed": true,
+      "evidence": "All six screens open with <Sticky side=\"top\"> holding a Navbar with showStatusBar and surface=\"opaque\"."
+    },
+    {
+      "item": "Back control on the step screens",
+      "passed": true,
+      "evidence": "my_subscription, are_you_sure, reason_picker, retention_offer and cancel_final (before cancelling) all use Navbar showBackButton with backButtonText=\"Back\"."
+    },
+    {
+      "item": "Navbar title setting on the step screens",
+      "passed": false,
+      "evidence": "my_subscription.tsx, are_you_sure.tsx and reason_picker.tsx set showTitle={false}. retention_offer.tsx and cancel_final.tsx leave it out and fall back to the component default, so the same bar is configured two ways and a match cannot be confirmed."
+    },
+    {
+      "item": "Top bar on the finished-outcome states",
+      "passed": false,
+      "evidence": "offer_applied.tsx uses a size=\"large\" style=\"title\" Navbar with a blank title and a close button on the right. The cancelled state in cancel_final.tsx uses the default Navbar with the back button hidden and no close button."
+    },
+    {
+      "item": "Pinned bottom action bar",
+      "passed": true,
+      "evidence": "are_you_sure, reason_picker, retention_offer, offer_applied and cancel_final all use <Sticky side=\"bottom\"> with Section background=\"Primary\" gap=\"Small\" spacingTop={3} spacingBottom={6}. my_subscription has the TabBarApp instead, as the root screen outside the flow."
+    },
+    {
+      "item": "Primary action button",
+      "passed": false,
+      "evidence": "The primary button is size={48} in the pinned bar on are_you_sure, reason_picker, offer_applied and cancel_final. On retention_offer.tsx the primary \"Get 50% off\" is size={56} inside the CandidateRetentionOffer card, and the pinned bar has no primary button."
+    },
+    {
+      "item": "Secondary action button",
+      "passed": true,
+      "evidence": "\"Continue cancelling\" (are_you_sure, retention_offer), \"Keep subscription\" (reason_picker), \"Change offer\" (offer_applied) and \"Cancel anyway\" (cancel_final) are all style=\"secondaryOverlay\" size={48} fullWidth."
+    },
+    {
+      "item": "Role and position of the Keep subscription action",
+      "passed": false,
+      "evidence": "\"Keep subscription\" is the primary top button on are_you_sure.tsx and cancel_final.tsx. On reason_picker.tsx it is the secondaryOverlay bottom button, under a primary \"Continue\" that moves the cancellation forward."
+    },
+    {
+      "item": "Page heading on the step screens",
+      "passed": true,
+      "evidence": "are_you_sure, reason_picker, retention_offer and cancel_final all use BlockHeader size=\"page\" composition=\"subheader\" in a Section with spacingTop={2} spacingBottom={5}."
+    },
+    {
+      "item": "Grouped list rows",
+      "passed": true,
+      "evidence": "my_subscription, retention_offer, offer_applied and cancel_final all build rows from a titled CellGroup sidePadding=\"Default\" with Cell, a 20px left icon and dividers. Tappable rows use actionType=\"shevron\" and informational rows use \"empty\"."
+    },
+    {
+      "item": "Next payment and Payment method rows",
+      "passed": false,
+      "evidence": "In my_subscription.tsx the 399 ₽ and \"Visa ··· 4790\" values sit in the meta slot, and Next payment uses DefaultIcon \"clock\". In offer_applied.tsx the same rows put the values in the subtitle, and Next payment uses PaymentIcon \"history\"."
+    },
+    {
+      "item": "Captioned poster shelf",
+      "passed": true,
+      "evidence": "CandidateCaptionedPosterShelf is used for \"New in your subscription\" on my_subscription.tsx and for \"Coming this October\" and \"Picked for you\" on are_you_sure.tsx, each with a title and one caption line."
+    },
+    {
+      "item": "Days-left meter",
+      "passed": true,
+      "evidence": "are_you_sure.tsx and cancel_final.tsx both mount CandidateDaysLeftMeter with daysLeft={12}, totalDays={30}, \"Left in your paid period\" and \"Access until\" 18 October."
+    },
+    {
+      "item": "Outcome hero for a finished action",
+      "passed": true,
+      "evidence": "offer_applied.tsx (discount, plan and pause) and the cancelled state of cancel_final.tsx both reuse CandidateOutcomeHero, with the tone changed to suit the outcome."
+    },
+    {
+      "item": "Period end and renewal date",
+      "passed": true,
+      "evidence": "18 October is the renewal date on my_subscription, the access end on are_you_sure and cancel_final, and the offer start on retention_offer and offer_applied."
+    },
+    {
+      "item": "Current subscription price",
+      "passed": true,
+      "evidence": "399 ₽ appears as the next payment on my_subscription, the old price on retention_offer, the regular price on offer_applied and the payment not taken on cancel_final."
+    },
+    {
+      "item": "Discount offer terms",
+      "passed": true,
+      "evidence": "retention_offer.tsx gives 199 ₽ per month for 3 months, then 399 ₽ from 18 January 2027. The discount outcome in offer_applied.tsx repeats the same figures and date."
+    },
+    {
+      "item": "Cheaper plan name and price",
+      "passed": true,
+      "evidence": "The plan is \"ivi Light\" at 249 ₽ per month from 18 October in both retention_offer.tsx and the plan outcome in offer_applied.tsx."
+    },
+    {
+      "item": "Pause lengths and resume dates",
+      "passed": true,
+      "evidence": "retention_offer.tsx choices resume on 18 November, 18 December and 18 January 2027. The PAUSES map in offer_applied.tsx has the same three dates for 1, 2 and 3 months."
+    },
+    {
+      "item": "Downloads that will be lost",
+      "passed": true,
+      "evidence": "are_you_sure.tsx says \"3 titles will stop playing after 18 October\" and lists three. cancel_final.tsx says \"Downloads stop playing\" with \"3 titles, after 18 October\"."
+    }
+  ]
+}

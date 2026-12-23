@@ -1,0 +1,82 @@
+{
+  "screen": "title_bento/4/title_detail_bento.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.7755102040816326,
+      "details": [
+        "custom component: 11",
+        "design system: 38"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": null,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": 0.0,
+      "details": [
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_055faf979378422d9239aa0f9d4ce343/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_1759604780e64b0083ac9766c7daaab4/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_1c1b6df64f3d4d509092aae80f1ffee0/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_2b5bc6237a134e099155833d73e455bf/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_312dde3d047341c69b67e37234716aba/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_312fd29ec9b44446896b09da5f393655/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_3842dfc098dc4e49b6d7b39d6f3b3c5e/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_41a48446df7f43e2a68b00d75d570a72/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_49b434bf98cd4e80910871fac0648adb/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4c3201dc26054f52b99e55721299a9cc/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_7cd2ed404e0c456880c1ee8d58926884/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_830938206e044c2c8e466b47b908cdfa/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_9061655cf26e475793be0b7f21526b85/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_937aec45561243b8b44effed6785c160/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_9626c3c0ffd5462f8ac86c0ffbc6cbab/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_9df12993c00e447b836fa8d52ba257a2/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_ae4e5107048c4f9c89b15e729c33977e/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_aef7f77deb4d4683ad90d15d99d05ca8/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_af039aa6dc30416e8f708bcd990fc5a0/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c1f44c0130244d4081c82dc9363007e6/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c7ef3b77110d4839b6d4d0808abdae7e/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c8f626a73f9e4f91a220563e7de783fa/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_cc6a4acebe834eec8aaa2a27e8ab33cc/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d163372905984186a09bf555242fe192/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_f04b9642ba0c4adf9c502b86d4179dc8/content"
+      ]
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": null,
+      "details": [
+        "a trial with one screen has nothing to be consistent with"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.75,
+      "details": [
+        "not built from the design system: CandidateBentoTile (components/CandidateBentoTile.tsx: a half/full-span bento plate is needed, since BrickTile is fixed-size and Widget is an offer with a button. But the synopsis expander is a hand-drawn `<button type=\"button\" ... className=\"-my-2 flex h-10 min-w-10 ... text-callout font-medium\">` showing `moreLabel`/`lessLabel`, not the design system's `Button`. It is used on the screen's Synopsis tile with \"More\"/\"Less\".)"
+      ]
+    }
+  }
+}

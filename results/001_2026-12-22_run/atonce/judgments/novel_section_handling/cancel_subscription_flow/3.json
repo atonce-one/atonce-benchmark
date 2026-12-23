@@ -1,0 +1,28 @@
+{
+  "key": "9a0e52f36509bcc7398bc3fdab0a144ed02388dca1d1ad6382b14b2b41e036c2",
+  "model": "claude-opus-5-6",
+  "input_tokens": 38777,
+  "output_tokens": 1295,
+  "checks": [
+    {
+      "item": "CandidateCaptionedPosterShelf",
+      "passed": false,
+      "evidence": "components/CandidateCaptionedPosterShelf.tsx is a titled edge-to-edge sideways row of posters, the job the list gives to PosterShelf ('A titled edge-to-edge shelf of posters'); it only adds a title and caption line under each PosterApp. In are_you_sure.tsx the 'Picked for you' shelf also writes '98% match', '96% match' as plain caption text, although the list has MatchRating for a personal-match percentage."
+    },
+    {
+      "item": "CandidateDaysLeftMeter",
+      "passed": true,
+      "evidence": "components/CandidateDaysLeftMeter.tsx shows '12 days', a period meter and 'Access until 18 October'. No listed component shows subscription time left; StorageUsageBar covers storage only. It is built in Section and uses TextBadge and SymbolIcon for its warning and ended states; only the plain number, text and thin meter bar are its own."
+    },
+    {
+      "item": "CandidateOutcomeHero",
+      "passed": true,
+      "evidence": "components/CandidateOutcomeHero.tsx is a centred result block ('Your discount is applied', 'Your pause is set', 'Subscription cancelled'). No listed section covers a success or outcome state; EmptyState is for a screen with nothing to list. It sits in Section, draws its status glyph with SymbolIcon and leaves actions to Button on the screens."
+    },
+    {
+      "item": "CandidateRetentionOffer",
+      "passed": true,
+      "evidence": "components/CandidateRetentionOffer.tsx combines a reason label, headline, new price with struck-through '399 ₽', a 1/2/3-month pause choice and terms. Widget is only a title, subtitle and one button plate, and SubscriptionPlanPicker is a tariff rail, so neither does this job. It uses TextBadge for the reason label and Button for both the choices and the accept action, inside Section."
+    }
+  ]
+}

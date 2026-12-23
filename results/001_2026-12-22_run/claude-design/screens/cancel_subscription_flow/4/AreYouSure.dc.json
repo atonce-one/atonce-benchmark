@@ -1,0 +1,61 @@
+{
+  "screen": "cancel_subscription_flow/4/AreYouSure.dc.html",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 1.0,
+      "details": [
+        "design system: 16"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 0.8571428571428571,
+      "details": [
+        "inline style on 2 element(s), first at L18"
+      ]
+    },
+    "design_tokens": {
+      "value": 1.0,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": null,
+      "details": [
+        "a canvas artboard is markup, not TypeScript"
+      ]
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.7222222222222222,
+      "details": [
+        "not consistent: Top bar surface variant (Main.dc.html mounts Ivi.Navbar with no surface prop. AreYouSure, Reason, Offer, OfferApplied and Cancelled all set surface=\"transparent\".)",
+        "not consistent: Page title with supporting line (AreYouSure, Reason, Offer and Cancelled use one Ivi.BlockHeader size=\"page\" composition=\"subheader\". OfferApplied.dc.html builds the same title and line from two BlockHeaders, the second at size=\"body-large-medium-relaxed\", with gap=\"Tight\" instead of \"Small\".)",
+        "not consistent: Completion state layout (OfferApplied.dc.html opens with an Ivi.Artwork frame=\"mark\" above the title and summarises in a CellGroup. Cancelled.dc.html, also an end-of-flow confirmation, has no artwork and starts directly with a BlockHeader.)",
+        "not consistent: Exit button wording on the end screens (The single closing button linking to Main.dc.html reads \"Back to watching\" in OfferApplied.dc.html and \"Done\" in Cancelled.dc.html.)",
+        "not consistent: Icon-plus-text information lines (Offer.dc.html hand-builds two rows from <div class=\"flex items-center gap-3\">, a DefaultIcon in text-base-primary and a BlockHeader. AreYouSure.dc.html presents similar non-tappable icon facts, including the same clock icon, as Ivi.Cell rows with tertiary icons.)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 1.0,
+      "details": []
+    }
+  }
+}

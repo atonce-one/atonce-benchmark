@@ -1,0 +1,13 @@
+{
+  "key": "88b3ed32a10ac4a0ac55522463fc0ec204325df1bd3d6bbed4c49b6dd9e2770e",
+  "model": "claude-opus-5-6",
+  "input_tokens": 15581,
+  "output_tokens": 638,
+  "checks": [
+    {
+      "item": "Offer.dc.html: offer terms block (two raw HTML icon-and-text rows under the plan picker)",
+      "passed": true,
+      "evidence": "Offer.dc.html: two `<div class=\"flex items-center gap-3\">` rows inside Ivi.Section hold '3 months of ivi for 199 ₽ a month instead of 399 ₽' and 'From 17 March it is 399 ₽ a month again. Cancel anytime'. The raw divs and spans only arrange design-system parts: the glyphs are Ivi.DefaultIcon ('certificate', 'clock') and the text is Ivi.BlockHeader. Nothing is hand-drawn. No listed section is meant for plain offer terms; Cell is the closest, but it is a list row for settings-style panels."
+    }
+  ]
+}

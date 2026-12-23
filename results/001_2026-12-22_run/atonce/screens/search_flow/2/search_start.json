@@ -1,0 +1,72 @@
+{
+  "screen": "search_flow/2/search_start.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.9285714285714286,
+      "details": [
+        "custom component: 1",
+        "design system: 26",
+        "raw html: 1"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": 1.0,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": 0.0,
+      "details": [
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_387df4747c5e40989a9f67323c015109/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4255812127674e7388f4d8c394a307e6/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4462633ce4d04309ad582648abc3dd66/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_5574519641b9469db1f8ac480ebac934/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_576a27f9d0f041a88d71a9749c86317f/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_8b2f5a978c6a478a8b5aec2aef5c98a5/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_af82ae4a5abd47f4a81d010182a6d66b/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_b3eea434635a427d8e3de922424016ae/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c93a83a506fa4ea69b8efacc0bf5dffb/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_cc6a4acebe834eec8aaa2a27e8ab33cc/content"
+      ]
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.7857142857142857,
+      "details": [
+        "not consistent: Bottom tab bar (live_results.tsx passes TabBarApp a hand-written items array (Home, Search, Audio, My ivi, Account). search_start.tsx mounts TabBarApp with no items and relies on the defaults. The same navigation is configured two ways, and nothing in the files shows that the tabs match.)",
+        "not consistent: List rows in a cell group (The recent queries in search_start.tsx sit in CellGroup appearance=\"transparent\" with Cells that have no dividers. The Access rows in filters.tsx sit in a CellGroup with the default appearance and Cells with hasDivider. The same list pattern gets two container and divider treatments.)",
+        "not consistent: Wording of access types (filters.tsx labels the options \"By subscription\" and \"To rent\". The result cards in live_results.tsx say \"With subscription\" and \"Rent for 399 ₽\". The same subscription access is worded two ways.)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.5714285714285714,
+      "details": [
+        "not built from the design system: live_results.tsx: \"Nothing found\" empty block (live_results.tsx: the nothingFound branch hand-builds a centred column from a raw div with a DefaultIcon search glyph, the header \"Nothing found\" and a raw <p> \"Check the spelling or try another title or name\". The list has EmptyState, a centred icon and one sentence for a screen with nothing to list, and it is not used.)",
+        "not built from the design system: live_results.tsx: \"Collections\" horizontal shelf (live_results.tsx: BlockHeader \"Collections\" sits over a raw <div className=\"flex gap-2 overflow-x-auto px-4\"> of SlimPosterBlock cards. This is a second version of PosterShelf, the titled edge-to-edge shelf of posters, which search_start.tsx already uses.)",
+        "not built from the design system: filters.tsx: \"Genre\" chip group (filters.tsx: BlockHeader \"Genre\" sits over a raw <div role=\"group\" aria-label=\"Genre\"> of wrapped SimpleTile chips. The list has GenresFilter, a headed row of genre tiles with an icon and a name, which does this job and is not used.)"
+      ]
+    }
+  }
+}

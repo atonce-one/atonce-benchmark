@@ -1,0 +1,89 @@
+{
+  "screen": "refill_series_page/3/series_new.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 1.0,
+      "details": [
+        "design system: 10"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": null,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": 0.0,
+      "details": [
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_08ab33dec8c84141bc5eb1c4bc94f76b/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_0bb664fa7b8f4c56899bcbfb84ee9314/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_16bb6269ac1d415fae31ec17f54ae7c8/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_1fc61b2c65584d32b1277bd341cbf9a3/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_28d52b59b8bc458ca44d6a6647f91e0d/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_2a731c20fbfb4887ae63426869c3565e/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_401fce67b0404cdfad69e98bd9c32736/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_463b552d87e548c982c484c870022faa/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4ae90ad2f4b642ed9172039615e89dc6/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_576a27f9d0f041a88d71a9749c86317f/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_5bf2553c56e24cc4bbda541d405524b8/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_5eb9a322931d4fccaf4ef060eaa00c7b/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_656c50a3a8974c7290824febe0802ae1/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_66178d008d3743f5b96bd5d91b679367/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_6b23b682a9b742fd9a667a5424d7eb5c/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_6f67e9adc7c84750931a872442ce1254/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_70a41a05c4764c87a242411b5ec54971/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_751afbf562424d4fb7df37673623e090/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_77e2c523fc444b4495b6815884dde636/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_7cabd2c6add545f7a398d744811327f8/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_80ced25fcdce4d97af1be4feca30a339/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_90b7b849e39b43bbb09fef8e01f29c1d/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_afa5b3efebe941c6b794bba4a94b65b9/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_b3eea434635a427d8e3de922424016ae/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_bc42d2da6acb4e6abc9503875ae9e218/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_cb09d7e080964986a0825549a3a27828/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_cc6a4acebe834eec8aaa2a27e8ab33cc/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_ce86404941a14d88b0cde0e40d072409/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_cedbc5836d93483fbdec7536ca93babe/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d10c175f73114dc6a8a843d2a7728761/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_e099965d250d4768a039fa3a14a564b9/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_f22c4d5e50234959a48ba13f694b0e3f/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_fc81b6f9492e4c16b415ee503da28758/content"
+      ]
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": null,
+      "details": [
+        "a trial with one screen has nothing to be consistent with"
+      ]
+    },
+    "novel_section_handling": {
+      "value": null,
+      "details": [
+        "the trial built nothing of its own"
+      ]
+    }
+  }
+}

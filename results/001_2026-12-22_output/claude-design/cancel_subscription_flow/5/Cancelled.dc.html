@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Subscription cancelled</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; transform: translate(0px, 0px); display: flex; flex-direction: column; background: var(--color-surface-base-page); color: var(--color-text-base-primary); font-family: var(--font-sans)">
+<x-import component-from-global-scope="Ivi.Sticky" side="top" style="position: relative; width: 100%; height: 106px">
+<x-import component-from-global-scope="Ivi.Navbar" show-status-bar="{{ true }}" surface="transparent" show-back-button="{{ false }}" show-extra-button="{{ true }}" extra-button-icon="close"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="Small" spacing-top="{{ 2 }}" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Your subscription is cancelled" subheader="Thank you for being with ivi. You can keep watching until your paid period ends." size="page" composition="subheader-white"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CellGroup" spacing-bottom="{{ 2 }}">
+<x-import component-from-global-scope="Ivi.Cell" title="Access until 14 January" subtitle="8 more days on all your devices" icon-size="{{ 20 }}" action-type="empty" has-divider="{{ true }}">
+<x-import dc-slot="leftSide" component-from-global-scope="Ivi.DefaultIcon" name="clock" size="{{ 20 }}"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Cell" title="No more charges" subtitle="Sber ··· 4790 will not be charged again" icon-size="{{ 20 }}" action-type="empty">
+<x-import dc-slot="leftSide" component-from-global-scope="Ivi.PaymentIcon" name="card" size="{{ 20 }}"></x-import>
+</x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Widget" title="Come back anytime" subtitle="Your profile, watchlist and history will be waiting for you." button-label="Resume subscription" button-variant="Secondary"></x-import>
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom" style="position: relative; width: 100%">
+<x-import component-from-global-scope="Ivi.Section" spacing-top="{{ 2 }}" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.Button" label="Back to my subscription" size="{{ 48 }}" full-width="{{ true }}" href="Main.dc.html"></x-import>
+</x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

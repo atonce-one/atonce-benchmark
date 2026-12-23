@@ -1,0 +1,43 @@
+{
+  "key": "ae5e66ea177928fb88a9ac61bb1a6feefe326a975b64bca95221041774d8452a",
+  "model": "claude-opus-5-6",
+  "input_tokens": 30155,
+  "output_tokens": 702,
+  "checks": [
+    {
+      "item": "The flow has 4 screens",
+      "passed": true,
+      "evidence": "Four screen files are present: search_start.tsx, live_results.tsx, filters_sheet.tsx and voice_search.tsx."
+    },
+    {
+      "item": "Search start with recent queries and trending searches",
+      "passed": true,
+      "evidence": "search_start.tsx renders a CellGroup headed \"Recent searches\" with items such as Goodfellas and Breaking Bad, and a \"Trending searches\" section with SimpleTile items such as Squid Game and Spider-Man."
+    },
+    {
+      "item": "Live results while typing, grouped into titles, people and collections",
+      "passed": true,
+      "evidence": "live_results.tsx starts with the query 'go' in CandidateSearchBar, refilters through onChange={setQuery} and useMemo, and renders the groups \"Titles\", \"People\" (CastAndCrew) and \"Collections\", each with matches."
+    },
+    {
+      "item": "The filters sheet with type, genre, year range, rating and country",
+      "passed": true,
+      "evidence": "filters_sheet.tsx renders \"Type\" CategoryTabs, \"Genre\" SimpleTiles, CandidateRangeSlider blocks for \"Release year\" and \"Rating\", and \"Country\" SimpleTiles."
+    },
+    {
+      "item": "The filters include free, subscription or rent",
+      "passed": true,
+      "evidence": "filters_sheet.tsx has an \"Access\" block whose CategoryTabs are built from ACCESS = ['Free', 'Subscription', 'Rent']."
+    },
+    {
+      "item": "The voice search listening state with a waveform",
+      "passed": true,
+      "evidence": "voice_search.tsx mounts CandidateVoiceListening with listening initially true and the status \"Listening…\"; the component draws an animated 51-bar SVG waveform."
+    },
+    {
+      "item": "The voice search state shows the recognised text",
+      "passed": true,
+      "evidence": "voice_search.tsx passes confirmedText=\"good crime movies\" and partialText=\"from the nineties\", which CandidateVoiceListening renders as visible text above the waveform."
+    }
+  ]
+}

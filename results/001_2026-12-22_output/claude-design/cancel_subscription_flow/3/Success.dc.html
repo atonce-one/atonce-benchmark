@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Offer applied</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: var(--color-surface-base-page); color: var(--color-text-base-primary); font-family: var(--font-sans);">
+<x-import component-from-global-scope="Ivi.Sticky" side="top" style="width: 390px;">
+<x-import component-from-global-scope="Ivi.Navbar" show-status-bar="{{ true }}" surface="transparent" show-back-button="{{ false }}" show-extra-button="{{ true }}" extra-button-icon="close"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Artwork" image-src="/_blob/64d213bc6ae32e03421834d690d868d3" alt="" frame="mark" spacing-top="{{ 4 }}" spacing-bottom="{{ 2 }}"></x-import>
+<sc-if value="{{ isDiscount }}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="Ivi.Section" gap="Tight" spacing-bottom="{{ 6 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Your discount is on" size="page" arrow-mode="none"></x-import>
+<x-import component-from-global-scope="Ivi.BlockHeader" header="The next 3 payments are 199&nbsp;₽ a month. From 30&nbsp;June it is 399&nbsp;₽ again." size="body-large-medium-relaxed" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CellGroup" spacing-bottom="{{ 6 }}">
+<x-import component-from-global-scope="Ivi.Cell" size="regular" title="Next payment" meta="31&nbsp;March · 199&nbsp;₽" action-type="empty" has-divider="{{ true }}"></x-import>
+<x-import component-from-global-scope="Ivi.Cell" size="regular" title="Regular price returns" meta="30&nbsp;June" action-type="empty"></x-import>
+</x-import>
+</sc-if>
+<sc-if value="{{ isPause }}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="Ivi.Section" gap="Tight" spacing-bottom="{{ 6 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Subscription paused" size="page" arrow-mode="none"></x-import>
+<x-import component-from-global-scope="Ivi.BlockHeader" header="No charges for 2 months. Your watchlist, history and ratings stay." size="body-large-medium-relaxed" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CellGroup" spacing-bottom="{{ 6 }}">
+<x-import component-from-global-scope="Ivi.Cell" size="regular" title="Paused from" meta="31&nbsp;March" action-type="empty" has-divider="{{ true }}"></x-import>
+<x-import component-from-global-scope="Ivi.Cell" size="regular" title="Resumes" meta="31&nbsp;May · 399&nbsp;₽" action-type="empty"></x-import>
+</x-import>
+</sc-if>
+<sc-if value="{{ isYearly }}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="Ivi.Section" gap="Tight" spacing-bottom="{{ 6 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Yearly plan is on" size="page" arrow-mode="none"></x-import>
+<x-import component-from-global-scope="Ivi.BlockHeader" header="It works out at 249&nbsp;₽ a month. The monthly plan ends on 31&nbsp;March." size="body-large-medium-relaxed" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CellGroup" spacing-bottom="{{ 6 }}">
+<x-import component-from-global-scope="Ivi.Cell" size="regular" title="Next payment" meta="31&nbsp;March · 2&nbsp;990&nbsp;₽" action-type="empty" has-divider="{{ true }}"></x-import>
+<x-import component-from-global-scope="Ivi.Cell" size="regular" title="Then renews" meta="31&nbsp;March 2027" action-type="empty"></x-import>
+</x-import>
+</sc-if>
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom" style="width: 390px;">
+<x-import component-from-global-scope="Ivi.Section" spacing-top="{{ 2 }}" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.Button" size="{{ 48 }}" full-width="{{ true }}" label="Keep watching" href="Main.dc.html"></x-import>
+</x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"outcome":{"editor":"enum","options":["Discount applied","Subscription paused","Yearly plan"],"default":"Discount applied"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const outcome = this.props.outcome ?? 'Discount applied';
+    const isPause = outcome === 'Subscription paused';
+    const isYearly = outcome === 'Yearly plan';
+    return { isPause, isYearly, isDiscount: !(isPause || isYearly) };
+  }
+}
+</script>
+</body>
+</html>

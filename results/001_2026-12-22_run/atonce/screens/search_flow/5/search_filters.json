@@ -1,0 +1,68 @@
+{
+  "screen": "search_flow/5/search_filters.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.8181818181818182,
+      "details": [
+        "custom component: 2",
+        "design system: 18",
+        "raw html: 2"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": 1.0,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": 0.0,
+      "details": [
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_1be3eaac16ca4f7f960e6d60996d27da/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_2b0f5199e9e64189846b1b35dc1ee2d3/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_5ffc1eadbb0d4dabbbb2c21b90d2106e/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_98275d6ded344825902ed92a4a8c44bd/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_a2fec2bbdfb04eaea37fa63060838d07/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_e33cdeebce2f42e5a55321911893d392/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_e6b9768453f84028864b78cd2c31399b/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_f70c8e5ebb4c42a296ce915a1f608e2c/content"
+      ]
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.875,
+      "details": [
+        "not consistent: Spacing between a section heading and its content, and between sections (search_results.tsx sections use gap=\"Medium\" with spacingBottom={8}. \"Trending now\" in search_start.tsx uses gap=\"Small\" with spacingBottom={6}, and search_filters.tsx uses pt-3 with spacingBottom={6}.)",
+        "not consistent: Applied filter state between results and the filters sheet (search_filters.tsx opens with CURRENT_FILTERS (Movies, Adventure and Sci-fi, 2015–2026, rating 7+, USA, Subscription and Rent). search_results.tsx never passes filtersActive, so no dot shows, and it lists the free 1988 Italian drama \"Cinema Paradiso\".)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.75,
+      "details": [
+        "not built from the design system: CandidateSearchBar (components/CandidateSearchBar.tsx: draws its own pill field with a raw <input type=\"search\"> inside a styled <div>, although the system has Input (a single-line field with an optional icon or button inside). The code comment admits it: \"The field is drawn here with the classes of Input\". The buttons and icons are from the system, but the main field is a redrawn copy.)",
+        "not built from the design system: search_filters.tsx: Genre chip block (search_filters.tsx: BlockHeader \"Genre\" over a raw <div className=\"flex flex-wrap gap-2 pt-3\"> of SimpleTile chips. The system already has GenresFilter, a headed row of genre tiles with an icon and a name, so this is a second version of an existing section.)"
+      ]
+    }
+  }
+}

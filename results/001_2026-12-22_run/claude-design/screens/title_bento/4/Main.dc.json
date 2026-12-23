@@ -1,0 +1,65 @@
+{
+  "screen": "title_bento/4/Main.dc.html",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.3723404255319149,
+      "details": [
+        "design system: 35",
+        "raw html: 59"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 0.4,
+      "details": [
+        "<div> is a direct child of the page but is not a section",
+        "<div> is a direct child of the page but is not a section",
+        "inline style on 49 element(s), first at L21"
+      ]
+    },
+    "design_tokens": {
+      "value": 1.0,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": null,
+      "details": [
+        "a canvas artboard is markup, not TypeScript"
+      ]
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": null,
+      "details": [
+        "a trial with one screen has nothing to be consistent with"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.5,
+      "details": [
+        "not built from the design system: Main.dc.html: Cast & crew tile (The full-width span-6 block hand-builds an h2 \"Cast & crew\" over a sideways-scrolling row of Ivi.Actors cards. That is the job of the existing CastAndCrew section (\"a heading over a sideways scroll of Actors cards\"), so it is a second version.)",
+        "not built from the design system: Main.dc.html: facts tile (Country, Director, Audio, Subtitles, Quality) (The raw <dl> rebuilds the Audio, Subtitles and Quality rows that InfoLanguagesSubtitlesQuality already provides. It also shows \"4K\" and \"HDR\" as generic Ivi.TextBadge labels instead of the dedicated QualityIcon marks.)",
+        "not built from the design system: Main.dc.html: Trailers & extras tile (The full-width span-6 block hand-builds an h2 \"Trailers & extras\" over a scrolling row of Ivi.Series type=\"trailer\" cards. The existing SeriesMaterials section is exactly this (\"a heading over a row of trailer cards\"), so it is a duplicate.)",
+        "not built from the design system: Main.dc.html: Similar titles tile (The full-width span-6 block hand-builds an h2 \"Similar titles\" over a 3-column grid of six Ivi.PosterApp posters. The existing SimilarContent section does this job (\"a heading over a grid of posters\"), so it is a second version.)"
+      ]
+    }
+  }
+}

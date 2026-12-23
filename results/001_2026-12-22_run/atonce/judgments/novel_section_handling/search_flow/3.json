@@ -1,0 +1,58 @@
+{
+  "key": "d95603058b19a6d38df34020c24c864253680bbcc8b5a812c2a956d470240844",
+  "model": "claude-opus-5-6",
+  "input_tokens": 35321,
+  "output_tokens": 2079,
+  "checks": [
+    {
+      "item": "CandidateRangeSlider",
+      "passed": true,
+      "evidence": "components/CandidateRangeSlider.tsx: a two-handle track for year and rating. The list has no range slider: DropdownFilters only opens rows and SliderButton is swipe-to-confirm. It uses Section and BlockHeader, and hand-draws only the track and round handles, which have no design-system equivalent."
+    },
+    {
+      "item": "CandidateSearchBar",
+      "passed": true,
+      "evidence": "components/CandidateSearchBar.tsx: a top bar with back, search field, clear, voice and a filter counter. Navbar carries a title and SearchPanel is an intro with prompt cards, so neither does this job. It is built from Input, Button, ArrowIcon, DefaultIcon, SymbolIcon and TextBadge."
+    },
+    {
+      "item": "CandidateVoiceListening",
+      "passed": true,
+      "evidence": "components/CandidateVoiceListening.tsx: status line, recognised text, live waveform and microphone. No listed component covers a listening state or waveform. The microphone is the system Button with DefaultIcon 'voice_search_solid', and raw SVG is used only for the wave and glow."
+    },
+    {
+      "item": "search_start.tsx: Trending searches chip block",
+      "passed": true,
+      "evidence": "search_start.tsx: a 'flex flex-wrap gap-2' div under BlockHeader 'Trending searches' only arranges SimpleTile chips. No listed section offers a wrapping cloud of search queries: CategoryTabs is a sideways category row and PopularFilters is a two-column filter grid."
+    },
+    {
+      "item": "live_results.tsx: Titles shelf",
+      "passed": false,
+      "evidence": "live_results.tsx: BlockHeader 'Titles' over a 'flex gap-2 overflow-x-auto' div of SlimPosterBlock type=\"poster\" rebuilds PosterShelf, the listed 'titled edge-to-edge shelf of posters', which the tool itself uses on search_start.tsx."
+    },
+    {
+      "item": "live_results.tsx: Collections shelf",
+      "passed": true,
+      "evidence": "live_results.tsx: BlockHeader 'Collections' over a scrolling div of SlimPosterBlock type=\"collection\". PosterShelf covers posters, top-10 cards and audio covers, not collection cards, and the raw HTML only arranges design-system parts."
+    },
+    {
+      "item": "live_results.tsx: Nothing-found message block",
+      "passed": false,
+      "evidence": "live_results.tsx: the showMessage block composes Section and BlockHeader with 'Nothing found for…' and a subheader. The list already has EmptyState for a screen that has nothing to list."
+    },
+    {
+      "item": "filters_sheet.tsx: Genre chip block",
+      "passed": false,
+      "evidence": "filters_sheet.tsx: BlockHeader 'Genre' over a role=\"group\" div of SimpleTile chips with showIcon={false} is a second version of GenresFilter, the listed headed row of genre tiles with an icon and a name."
+    },
+    {
+      "item": "filters_sheet.tsx: Country chip block",
+      "passed": true,
+      "evidence": "filters_sheet.tsx: BlockHeader 'Country' over a flex-wrap div of selectable SimpleTile chips. Countries is a single flag tile and 'not a text filter row', and no country filter section is listed. The div only arranges system chips."
+    },
+    {
+      "item": "filters_sheet.tsx: bottom apply and reset block",
+      "passed": false,
+      "evidence": "filters_sheet.tsx: Sticky and Section with a primary Button 'Show N titles' stacked over a secondary 'Reset all' rebuilds FiltersActions, the listed 'primary apply button stacked over a secondary reset' for filter sheets."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Retention offer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; transform: translateZ(0); padding-top: 106px; padding-bottom: 72px; background: var(--color-surface-base-page); color: var(--color-text-base-primary); font-family: var(--font-sans)">
+<x-import component-from-global-scope="Ivi.Sticky" side="top" disable-body-padding="{{ true }}" stack-children="{{ false }}">
+<x-import component-from-global-scope="Ivi.Navbar" show-status-bar="{{ true }}" surface="transparent" show-extra-button="{{ true }}" extra-button-icon="close"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="Small" spacing-top="{{ 2 }}" spacing-bottom="{{ 0 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Too expensive? Stay for half the price" subheader="An offer picked for your answer" size="page" composition="subheader" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Widget" title="50% off for 3 months" subtitle="{{ offerText }}" button-label="Get the discount" button-variant="Primary">
+<span>Starts with your next payment on 12&nbsp;December</span>
+</x-import>
+<x-import component-from-global-scope="Ivi.CellGroup" title="Other ways to stay" spacing-top="{{ 6 }}" spacing-bottom="{{ 0 }}">
+<x-import component-from-global-scope="Ivi.Cell" title="Switch to the yearly plan" subtitle="{{ yearlyText }}" icon-size="{{ 20 }}" has-divider="{{ true }}">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.PaymentIcon" name="discount" size="{{ 20 }}" color="currentColor" class="text-icon-base-tertiary"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Cell" title="Pause for 1 to 3 months" subtitle="No payments, your history and watchlist stay" icon-size="{{ 20 }}">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="clock" size="{{ 20 }}" color="currentColor" class="text-icon-base-tertiary"></x-import>
+</x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom" disable-body-padding="{{ true }}" stack-children="{{ false }}">
+<x-import component-from-global-scope="Ivi.Section" gap="Tight" spacing-top="{{ 2 }}" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.Button" dc-props="{{ player }}" size="{{ 48 }}" full-width="{{ true }}" label="Cancel anyway"></x-import>
+</x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+player: { style: 'player' },
+offerText: '199\u00a0₽ a month instead of 399\u00a0₽. Then the regular price.',
+yearlyText: '249\u00a0₽ a month, billed 2\u00a0990\u00a0₽ once a year'
+};
+}
+}
+</script>
+</body>
+</html>

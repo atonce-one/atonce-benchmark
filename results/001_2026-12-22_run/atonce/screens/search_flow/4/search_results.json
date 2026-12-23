@@ -1,0 +1,80 @@
+{
+  "screen": "search_flow/4/search_results.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.7368421052631579,
+      "details": [
+        "custom component: 1",
+        "design system: 14",
+        "raw html: 4"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": 1.0,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": 0.0,
+      "details": [
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_1386d69dfcc9412b9adb83934db4a2a1/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_182e4876147d4be189580fc0bfcb2a47/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_28676e6d91e8489fac5884b9947d26dc/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_2a3ae5007c1b4b57aaec00b1b5ba03f2/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_463b552d87e548c982c484c870022faa/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4665efa29f68472999d36829c81e606b/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_5574519641b9469db1f8ac480ebac934/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_5c8418810d01467fa12a31c45f405373/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_66b242e7efb64f04ab9089c900ea54ea/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_6bd942e5fff0424a9fb20989b25b1ae8/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_731af89fd16d4d07a9602a4970d133b7/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_76a5ee6cfe50402fa0231a327022bcce/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_911a9bf932084f38b0976a46dc4f0581/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_b3eea434635a427d8e3de922424016ae/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_b91948ed072743e08c211c710f6ccb55/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_bb3152b9787745aca56b145d067b8751/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d22c5b48013d4a18a9caabd75ea576c5/content"
+      ]
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.75,
+      "details": [
+        "not consistent: Status bar treatment and pinning (search_start.tsx pins <StatusBar layout=\"compact\" /> with no surface set, while search_results.tsx pins the same bar with surface=\"opaque\". filters.tsx and voice_search.tsx draw it through Navbar showStatusBar, with surface \"opaque\" on one and \"transparent\" on the other.)",
+        "not consistent: Primary action button (filters.tsx uses Button style=\"primary\" size={48} for \"Show results\" inside a Sticky bottom bar. The \"Search\" button on voice_search.tsx (CandidateVoiceListening) is style=\"white\" size={56} and sits in the section flow, not pinned.)",
+        "not consistent: Section headings (search_start.tsx, search_results.tsx and part of filters.tsx use BlockHeader size=\"section\" arrowMode=\"none\". In filters.tsx the sibling groups \"Year\" and \"Rating\" are headed by CandidateRangeSlider's own text-body font-medium label, and \"Access\" by the CellGroup title.)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.6,
+      "details": [
+        "not built from the design system: CandidateSearchQueryRow (components/CandidateSearchQueryRow.tsx: the remove control is a hand-styled raw <button> around SymbolIcon 'close', not the design system's Button, which supports assetOnly and is used that way in CandidateSearchBar. The recent row (clock icon, title, subtitle, trailing action) also largely repeats Cell, a full-width list row with an icon, subtitle and button.)",
+        "not built from the design system: filters.tsx: Genre chip group (filters.tsx: <div role=\"group\" aria-label=\"Genre\"> wraps SimpleTile chips under a BlockHeader. The design system already has GenresFilter, a headed row of genre tiles with an icon and a name, so this is a second version of an existing section.)",
+        "not built from the design system: search_results.tsx: empty and no-results message (search_results.tsx: a raw <p role=\"status\"> shows 'Nothing found for…' and 'Start typing a title…'. The design system has EmptyState, a centred icon and one sentence for a screen with nothing to list, and it is not used.)",
+        "not built from the design system: search_start.tsx: 'Popular in search now' poster shelf (search_start.tsx: a hand-built <div className=\"flex gap-2 overflow-x-auto px-4 pb-6\"> of SlimPosterBlock type=\"poster\" under BlockHeader 'Popular in search now'. This repeats PosterShelf, a titled edge-to-edge shelf of posters.)"
+      ]
+    }
+  }
+}

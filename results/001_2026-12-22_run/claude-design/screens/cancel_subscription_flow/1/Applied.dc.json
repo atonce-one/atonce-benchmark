@@ -1,0 +1,62 @@
+{
+  "screen": "cancel_subscription_flow/1/Applied.dc.html",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 1.0,
+      "details": [
+        "design system: 12"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": null,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": null,
+      "details": [
+        "a canvas artboard is markup, not TypeScript"
+      ]
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.7,
+      "details": [
+        "not consistent: Wording of the button that continues the cancellation (The same step-forward action under \"Keep my subscription\" reads \"Continue to cancel\" in Sure.dc.html but only \"Continue\" in Reasons.dc.html.)",
+        "not consistent: Page title with supporting text (Sure, Reasons, Offer and Cancelled use one BlockHeader size=\"page\" with composition=\"subheader\". Applied.dc.html builds the supporting text as a second BlockHeader of size \"body-large-medium-relaxed\" in a Tight section.)",
+        "not consistent: Completion state layout (Applied.dc.html opens with an Ivi.Artwork mark above \"Discount applied\". Cancelled.dc.html, the other end state, has no artwork and starts directly with the \"Subscription cancelled\" header.)",
+        "not consistent: Grouping of icon rows (density and group title) (Main and Sure set CellGroup density=\"subscription\", while Offer's group of the same icon rows omits it. Sure's title \"You will lose\" is title-placement=\"inside\" with an error tone, but Offer's \"Other ways to stay\" uses the default title.)",
+        "not consistent: Card showing the user's subscription (Main.dc.html shows the current plan through Ivi.SubscriptionPlanPicker with price-led plan cards. Cancelled.dc.html shows the same subscription through a different component, Ivi.MySubscriptions, with an 'ivi' titled card and brand badge.)",
+        "not consistent: What happens to personal recommendations after cancelling (Sure.dc.html lists \"Personal recommendations\" under \"You will lose\" and says \"all of this goes away\". Cancelled.dc.html says \"Your watchlist, history and recommendations are saved\".)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": null,
+      "details": [
+        "the judge found nothing to check"
+      ]
+    }
+  }
+}

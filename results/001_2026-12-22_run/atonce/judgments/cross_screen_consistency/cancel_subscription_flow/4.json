@@ -1,0 +1,98 @@
+{
+  "key": "f034cab4d2894cc0e3455c257e6620cc8f8c5201350ed49a73c737a30db33f46",
+  "model": "claude-opus-5-6",
+  "input_tokens": 30108,
+  "output_tokens": 2968,
+  "checks": [
+    {
+      "item": "Top bar with status bar, pinned to the top",
+      "passed": true,
+      "evidence": "All six screens wrap Navbar in <Sticky side=\"top\"> with showStatusBar, surface=\"opaque\" and size=\"small\". Steps with a way back share backButtonText=\"Back\"."
+    },
+    {
+      "item": "Top bar on finished/outcome states",
+      "passed": false,
+      "evidence": "offer_applied.tsx and the confirmed state of retention_offer.tsx set showNavigation={false}. The cancelled state in cancel_confirm.tsx only sets showBackButton={false}, so an empty navigation row stays."
+    },
+    {
+      "item": "Pinned bottom action bar",
+      "passed": true,
+      "evidence": "what_you_lose, cancel_reason, retention_offer, offer_applied and cancel_confirm all use <Sticky side=\"bottom\"> with Section background=\"Primary\" gap=\"Small\" spacingTop={3} spacingBottom={8}."
+    },
+    {
+      "item": "Primary and secondary button styling in the action bar",
+      "passed": true,
+      "evidence": "The top button is always style=\"primary\" size={48} fullWidth (Keep subscription, Continue, Get 50% off, Done). The one below is always style=\"secondaryOverlay\" size={48} fullWidth."
+    },
+    {
+      "item": "Keep subscription action",
+      "passed": false,
+      "evidence": "The label is the same, but it is the style=\"primary\" top button in what_you_lose.tsx and cancel_confirm.tsx, and the style=\"secondaryOverlay\" lower button in cancel_reason.tsx."
+    },
+    {
+      "item": "Bottom tab bar on account-level states",
+      "passed": true,
+      "evidence": "my_subscription.tsx and the cancelled state of cancel_confirm.tsx both pin TabBarApp with activeIndex={3} in a bottom Sticky."
+    },
+    {
+      "item": "Page heading on the flow's question steps",
+      "passed": true,
+      "evidence": "what_you_lose, cancel_reason and retention_offer all use BlockHeader size=\"page\" composition=\"subheader\" arrowMode=\"none\" with a title and one supporting line."
+    },
+    {
+      "item": "Outcome message (CandidateOutcomeHero)",
+      "passed": true,
+      "evidence": "The self-written CandidateOutcomeHero is reused in offer_applied.tsx, the confirmed state of retention_offer.tsx and cancel_confirm.tsx, each with title, highlight and text. Only the tone changes."
+    },
+    {
+      "item": "Details list under an outcome message",
+      "passed": false,
+      "evidence": "offer_applied.tsx (\"Your new terms\") and cancel_confirm.tsx (\"What happens next\") use a titled CellGroup with a 20px leftSide icon per row. The pause and Basic confirmations in retention_offer.tsx have no group title and no icons."
+    },
+    {
+      "item": "Next charge row",
+      "passed": false,
+      "evidence": "my_subscription.tsx and retention_offer.tsx put the date in the subtitle and the amount in meta (\"18 October\" / \"399 ₽\"). offer_applied.tsx puts the card in the subtitle and the date in meta, and uses the card icon where my_subscription uses the payment icon."
+    },
+    {
+      "item": "Titled poster shelf (CandidateTitledPosterShelf)",
+      "passed": true,
+      "evidence": "The self-written shelf is used for \"Premieres this month\" and \"Picked for you\" in what_you_lose.tsx and again for premieres in offer_applied.tsx. It is not rebuilt anywhere."
+    },
+    {
+      "item": "Premiere titles, dates and age ratings",
+      "passed": true,
+      "evidence": "what_you_lose.tsx and offer_applied.tsx list the same five premieres with the same images and dates, from Project Hail Mary on 20 October to The Bear: Season 5 on 30 October."
+    },
+    {
+      "item": "Control for choosing the leaving reason",
+      "passed": false,
+      "evidence": "cancel_reason.tsx shows the five reasons as a stack of CheckOption rows. retention_offer.tsx shows the same single choice again as CategoryTabs variant=\"feed\" chips."
+    },
+    {
+      "item": "Wording of the leaving reasons",
+      "passed": true,
+      "evidence": "Both cancel_reason.tsx and REASONS in retention_offer.tsx use \"Too expensive\", \"Nothing to watch\", \"Technical issues\", \"Watching elsewhere\" and \"Other\", in the same order."
+    },
+    {
+      "item": "Regular and discounted prices",
+      "passed": true,
+      "evidence": "The regular price is 399 ₽ in my_subscription, retention_offer and offer_applied. The discount is 199 ₽ for 3 months in both retention_offer.tsx and offer_applied.tsx."
+    },
+    {
+      "item": "Renewal and access end date with days left",
+      "passed": true,
+      "evidence": "18 October is the renewal date in my_subscription and the access end date in what_you_lose and cancel_confirm. It is also the start or charge date in retention_offer and offer_applied. \"12 days\" matches in what_you_lose and cancel_confirm."
+    },
+    {
+      "item": "Date the discount ends",
+      "passed": true,
+      "evidence": "The DISCOUNT text in retention_offer.tsx says \"From 18 January 2027, 399 ₽ per month\". offer_applied.tsx shows \"Regular price returns\" on 18 January 2027 at 399 ₽ per month."
+    },
+    {
+      "item": "Payment card details",
+      "passed": true,
+      "evidence": "my_subscription.tsx shows \"Mir card\" with \"··· 4790\" and offer_applied.tsx shows \"Mir card ··· 4790\"."
+    }
+  ]
+}

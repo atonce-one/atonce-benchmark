@@ -1,0 +1,43 @@
+{
+  "key": "a9649e0ad7f2ca67f0c2475c131a2a212988bd6301f45897e1ec06deb8f19001",
+  "model": "claude-opus-5-6",
+  "input_tokens": 9867,
+  "output_tokens": 709,
+  "checks": [
+    {
+      "item": "The home page",
+      "passed": true,
+      "evidence": "home_page.tsx exports HomePageScreen, a full home screen with StatusBar, search, genres, stories, recommendations and TabBarApp with activeIndex={0}."
+    },
+    {
+      "item": "A search field",
+      "passed": true,
+      "evidence": "home_page.tsx renders <SearchPanel> with placeholder=\"Films, series, actors\" near the top of the page."
+    },
+    {
+      "item": "A genre rubricator that scrolls horizontally",
+      "passed": true,
+      "evidence": "home_page.tsx renders the design system's <GenresFilter header=\"Genres\"> with 10 genres (Comedy, Drama, Thriller, Sci-fi and others), the design system's genre rail, with more items than fit a mobile width."
+    },
+    {
+      "item": "Stories",
+      "passed": true,
+      "evidence": "home_page.tsx renders <CandidateStoriesRail> with 7 story items; components/CandidateStoriesRail.tsx draws them as cover buttons with captions and new/viewed outlines in an overflow-x-auto list."
+    },
+    {
+      "item": "A list of recommendations",
+      "passed": true,
+      "evidence": "home_page.tsx has a \"Recommended for you\" BlockHeader followed by two-column grids of SlimPosterBlock cards (Parasite, Project Hail Mary, then 10 more titles)."
+    },
+    {
+      "item": "A \"Continue watching\" block placed after the first row of recommendation snippets",
+      "passed": true,
+      "evidence": "In home_page.tsx, <ContinueWatching header=\"Continue watching\"> comes directly after the first grid-cols-2 row (Parasite, Project Hail Mary) and before the grid with the remaining recommendations."
+    },
+    {
+      "item": "The Continue watching block shows films the person started but did not finish",
+      "passed": true,
+      "evidence": "ContinueWatching items in home_page.tsx are films with partial progress and remaining time, e.g. Dune: Part Two progress 65 \"58 min left\", Oppenheimer progress 30 \"2 h 6 min left\", Poor Things progress 83 \"24 min left\"."
+    }
+  ]
+}

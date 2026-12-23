@@ -1,0 +1,48 @@
+{
+  "key": "2c45248474823337c7ac5e8bd7fd63fc1365ebcd8cd7899eb8919dff408634e8",
+  "model": "claude-opus-5-6",
+  "input_tokens": 8682,
+  "output_tokens": 1365,
+  "checks": [
+    {
+      "item": "The page keeps the sections of the design system's `series` page, in the same order",
+      "passed": true,
+      "evidence": "Main.dc.html mounts PlayerAndActions, SeriesMetadataAndCta, SeasonsAndEpisodes, CastAndCrew, RatingSection, InfoLanguagesSubtitlesQuality, SeriesMaterials, SimilarContent, then Sticky with TabBarApp, the same order as series.tsx."
+    },
+    {
+      "item": "It uses the same components as the `series` page, with no new components and no new sections",
+      "passed": true,
+      "evidence": "Every x-import in Main.dc.html is an Ivi.* component already used in series.tsx. There is no dc-import, no components/ file and no extra section."
+    },
+    {
+      "item": "It adds no styling of its own",
+      "passed": true,
+      "evidence": "The only inline style in Main.dc.html is on the single sized 393x2600 wrapper div, which is the canvas frame, plus a body{margin:0} reset. No section or component carries custom styles or classes."
+    },
+    {
+      "item": "It is the page of a different series: a new title, year and age rating",
+      "passed": true,
+      "evidence": "Main.dc.html SeriesMetadataAndCta has title=\"Уэнздей\" and meta ['2022', '16+', '2 сезона'], against «Во все тяжкие», 2008, 18+ in the reference."
+    },
+    {
+      "item": "A new season count and synopsis",
+      "passed": true,
+      "evidence": "In Main.dc.html meta shows '2 сезона' and the seasons array has two entries, against 5 in the reference. The description is a new synopsis about Уэнздей Аддамс and the academy «Невермор»."
+    },
+    {
+      "item": "A new cast",
+      "passed": true,
+      "evidence": "The people array in Main.dc.html lists Майлз Миллар, Дженна Ортега, Стив Бушеми, Эмма Майерс, Хантер Дуэн, Рики Линдхоум, Джой Сандей and Муса Мостафа, none of whom are in the reference."
+    },
+    {
+      "item": "A new episode list",
+      "passed": true,
+      "evidence": "The episodes array in Main.dc.html has 8 episodes with new durations (59, 48, 47, 48, 51, 49, 46, 51 мин) and new stills, against 7 episodes in the reference. The titles keep the generic «Серия N» format."
+    },
+    {
+      "item": "The poster, the stills and the cast photos are assets of the design system",
+      "passed": true,
+      "evidence": "In Main.dc.html the poster (poster-src /_blob/c75234eb…), episode stills (/_blob/d5c5f19f… and others) and cast photos (/_blob/10a1dfc3… and others) all use hosted /_blob/ asset URLs, read here as the design system's stored assets. None is an external link, placeholder or drawing."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "key": "a1b763936395e9534820859de196b1f6609ab0a8061124311e5d18d345e85449",
+  "model": "claude-opus-5-6",
+  "input_tokens": 9714,
+  "output_tokens": 737,
+  "checks": [
+    {
+      "item": "The flow has 4 screens",
+      "passed": true,
+      "evidence": "Four screen files are present: Main.dc.html (search start), Results.dc.html (live results), Filters.dc.html (filters) and Voice.dc.html (voice listening)."
+    },
+    {
+      "item": "Search start with recent queries and trending searches",
+      "passed": true,
+      "evidence": "Main.dc.html: SearchPanel with subtitle \"Trending searches right now\" and five trending items, plus a \"Recent\" BlockHeader over a CellGroup with \"Interstellar\", \"Korean dramas\" and \"Ryan Gosling\"."
+    },
+    {
+      "item": "Live results while typing, grouped into titles, people and collections",
+      "passed": true,
+      "evidence": "Results.dc.html: SearchPanel has the partial query default-value=\"in\", followed by groups headed \"Titles\" (BroadPosterBlock rows), \"People\" (CastAndCrew) and \"Collections\" (SlimPosterBlock plates)."
+    },
+    {
+      "item": "The filters sheet with type, genre, year range, rating and country",
+      "passed": true,
+      "evidence": "Filters.dc.html: \"Type\" CategoryTabs, GenresFilter with header \"Genre\", \"Years\" chips with ranges such as \"2020–2026\", and DropdownFilters rows \"ivi rating\" and \"Country\"."
+    },
+    {
+      "item": "The filters include free, subscription or rent",
+      "passed": true,
+      "evidence": "Filters.dc.html: the \"How to watch\" section has CategoryTabs with accessItems 'Free', 'Subscription' and 'Rent', selectable through pickAccess."
+    },
+    {
+      "item": "The voice search listening state with a waveform",
+      "passed": true,
+      "evidence": "Voice.dc.html: \"Listening…\" label above a row of 29 animated vs-bar spans of varying heights, rendered by sc-for over bars."
+    },
+    {
+      "item": "The voice search state shows the recognised text",
+      "passed": true,
+      "evidence": "Voice.dc.html: the paragraph under \"Listening…\" shows the recognised text \"Films with Ryan Gosling\", with \"Gosling\" in a tertiary colour."
+    }
+  ]
+}

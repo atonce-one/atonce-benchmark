@@ -1,0 +1,108 @@
+{
+  "key": "ca807fe2aaeaa89eab07cfbcdcd84f9721435c1e3766d8b938e4486d61e711a8",
+  "model": "claude-opus-5-6",
+  "input_tokens": 10474,
+  "output_tokens": 3074,
+  "checks": [
+    {
+      "item": "Top bar with status bar, pinned to the top",
+      "passed": true,
+      "evidence": "All six files mount Ivi.Navbar with show-status-bar true and surface=\"transparent\" inside Ivi.Sticky side=\"top\"."
+    },
+    {
+      "item": "Back and close controls in the top bar across the flow",
+      "passed": true,
+      "evidence": "Sure, Reasons and Offer all keep back and add extra-button-icon=\"close\". The two end states, Applied and Cancelled, both set show-back-button false and keep the same close icon."
+    },
+    {
+      "item": "Pinned bottom button area",
+      "passed": true,
+      "evidence": "Sure, Reasons, Offer, Applied and Cancelled all use Ivi.Sticky side=\"bottom\" with a Section (gap Tight, spacing-top 2, spacing-bottom 4) holding full-width size 48 Ivi.Button."
+    },
+    {
+      "item": "Primary action styling",
+      "passed": true,
+      "evidence": "\"Keep my subscription\" (Sure, Reasons), \"Keep watching\" (Applied) and \"Done\" (Cancelled) use style 'primary'. Offer's \"Get the discount\" uses the Widget's button-variant=\"Primary\"."
+    },
+    {
+      "item": "Wording of the stay action",
+      "passed": true,
+      "evidence": "Sure.dc.html and Reasons.dc.html both label the top button \"Keep my subscription\"."
+    },
+    {
+      "item": "Styling of the button that continues the cancellation",
+      "passed": true,
+      "evidence": "Sure \"Continue to cancel\", Reasons \"Continue\" and Offer \"Cancel anyway\" all use Ivi.Button style 'player', size 48, full width, as the lowest button."
+    },
+    {
+      "item": "Wording of the button that continues the cancellation",
+      "passed": false,
+      "evidence": "The same step-forward action under \"Keep my subscription\" reads \"Continue to cancel\" in Sure.dc.html but only \"Continue\" in Reasons.dc.html."
+    },
+    {
+      "item": "Page title with supporting text",
+      "passed": false,
+      "evidence": "Sure, Reasons, Offer and Cancelled use one BlockHeader size=\"page\" with composition=\"subheader\". Applied.dc.html builds the supporting text as a second BlockHeader of size \"body-large-medium-relaxed\" in a Tight section."
+    },
+    {
+      "item": "Completion state layout",
+      "passed": false,
+      "evidence": "Applied.dc.html opens with an Ivi.Artwork mark above \"Discount applied\". Cancelled.dc.html, the other end state, has no artwork and starts directly with the \"Subscription cancelled\" header."
+    },
+    {
+      "item": "List row with a leading icon",
+      "passed": true,
+      "evidence": "Main, Sure and Offer all use Ivi.Cell with a size 20 icon in the left-side slot, class text-icon-base-tertiary, and has-divider between rows."
+    },
+    {
+      "item": "Grouping of icon rows (density and group title)",
+      "passed": false,
+      "evidence": "Main and Sure set CellGroup density=\"subscription\", while Offer's group of the same icon rows omits it. Sure's title \"You will lose\" is title-placement=\"inside\" with an error tone, but Offer's \"Other ways to stay\" uses the default title."
+    },
+    {
+      "item": "Read-only fact rows on the end states",
+      "passed": true,
+      "evidence": "Applied (\"Next payment\", \"Regular price returns\") and Cancelled (\"Access until\", \"Days left\") both use Ivi.Cell in a CellGroup with the value in meta and action-type=\"empty\"."
+    },
+    {
+      "item": "Card showing the user's subscription",
+      "passed": false,
+      "evidence": "Main.dc.html shows the current plan through Ivi.SubscriptionPlanPicker with price-led plan cards. Cancelled.dc.html shows the same subscription through a different component, Ivi.MySubscriptions, with an 'ivi' titled card and brand badge."
+    },
+    {
+      "item": "Regular monthly price",
+      "passed": true,
+      "evidence": "399 ₽ appears in Main's month plan, Offer's \"instead of 399 ₽\", Applied's regularPrice and Cancelled's \"Resume for 399 ₽ a month\"."
+    },
+    {
+      "item": "Discount price and duration",
+      "passed": true,
+      "evidence": "Offer states \"50% off for 3 months\" at \"199 ₽ a month\". Applied repeats \"199 ₽ a month for the next 3 months\", with the regular price returning on 12 March 2027, three months after 12 December."
+    },
+    {
+      "item": "Yearly plan price",
+      "passed": true,
+      "evidence": "Main's year plan shows 249 ₽ a month, billed 2 990 ₽ once a year. Offer's yearlyText gives the same figures and wording."
+    },
+    {
+      "item": "Renewal and access end date",
+      "passed": true,
+      "evidence": "12 December is used in Main (\"renews\"), Sure (\"Paid until\"), Offer (\"next payment on\"), Applied (\"Next payment\") and Cancelled (\"Access until\")."
+    },
+    {
+      "item": "Days left count",
+      "passed": true,
+      "evidence": "Sure's header says \"Leave with 8 days left?\" and Cancelled's \"Days left\" row shows 8."
+    },
+    {
+      "item": "What happens to personal recommendations after cancelling",
+      "passed": false,
+      "evidence": "Sure.dc.html lists \"Personal recommendations\" under \"You will lose\" and says \"all of this goes away\". Cancelled.dc.html says \"Your watchlist, history and recommendations are saved\"."
+    },
+    {
+      "item": "Chosen reason carried into the offer",
+      "passed": true,
+      "evidence": "Reasons.dc.html preselects \"Too expensive\" (picked defaults to 0), and Offer.dc.html's header repeats it as \"Too expensive? Stay for half the price\"."
+    }
+  ]
+}

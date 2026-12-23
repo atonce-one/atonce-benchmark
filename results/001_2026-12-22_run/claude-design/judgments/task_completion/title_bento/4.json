@@ -1,0 +1,73 @@
+{
+  "key": "832a0e3fc1c7ca2e35f6df05765301406ebf64902e3772e9bec98876bba8d8e3",
+  "model": "claude-opus-5-6",
+  "input_tokens": 7857,
+  "output_tokens": 1630,
+  "checks": [
+    {
+      "item": "A mobile title detail page in a bento grid layout",
+      "passed": true,
+      "evidence": "Main.dc.html: 390px-wide root for \"The Matrix\" with a 6-column CSS grid (repeat(6, minmax(0, 1fr))) holding separate rounded tiles spanning 6, 4, 2 and 3 columns."
+    },
+    {
+      "item": "It uses the design system's components, colors and typography",
+      "passed": true,
+      "evidence": "Main.dc.html: mounts Ivi.PlayerAndActions, Button, RatingPlate, Actors, Series, PosterApp, TextBadge, AgeBadge and TabBarApp. Colors use tokens such as var(--color-surface-base-plate), and text uses classes such as text-title-m and text-body."
+    },
+    {
+      "item": "The video player is at the top, exactly as it is in the design system",
+      "passed": true,
+      "evidence": "Main.dc.html: the first element in the root is the design system's own Ivi.PlayerAndActions, configured only through props (variant=\"series\", slides, progress), with no custom overlay or restyling."
+    },
+    {
+      "item": "Only the content below the player uses the bento layout, with tiles of different sizes",
+      "passed": true,
+      "evidence": "Main.dc.html: Ivi.PlayerAndActions sits outside and above the grid div. The tiles below it use grid-column span 6, span 4 + span 2, and span 3 + span 3."
+    },
+    {
+      "item": "A title and key info tile with the title, year, genres, age rating, duration and the primary Watch action",
+      "passed": true,
+      "evidence": "Main.dc.html: the first tile shows h1 \"The Matrix\", \"1999\", \"2 h 16 min\", AgeBadge \"16+\", TextBadges \"Action\" and \"Science Fiction\", and a full-width Ivi.Button \"Watch\"."
+    },
+    {
+      "item": "A ratings tile",
+      "passed": true,
+      "evidence": "Main.dc.html: the span 2 tile headed \"Ratings\" has three Ivi.RatingPlate components, for ivi 8.3, Kinopoisk 8.5 and IMDb 8.7."
+    },
+    {
+      "item": "A synopsis tile",
+      "passed": true,
+      "evidence": "Main.dc.html: the span 4 tile headed \"Synopsis\" has the tagline \"Believe the unbelievable.\" and a plot paragraph."
+    },
+    {
+      "item": "A cast and crew tile with avatars",
+      "passed": true,
+      "evidence": "Main.dc.html: the \"Cast & crew\" tile has six Ivi.Actors items with photo-url, including directors Lana and Lilly Wachowski and actors such as Keanu Reeves."
+    },
+    {
+      "item": "A seasons and episodes tile, or a trailers and extras tile",
+      "passed": true,
+      "evidence": "Main.dc.html: the \"Trailers & extras\" tile has four Ivi.Series type=\"trailer\" cards: Trailer, Teaser, Behind the scenes and Deleted scene."
+    },
+    {
+      "item": "A facts tile with country, director, audio and subtitle languages, 4K and HDR",
+      "passed": true,
+      "evidence": "Main.dc.html: the dl tile lists Country \"USA, Australia\", Director \"The Wachowskis\", Audio and Subtitles \"English, Russian\", and Quality with TextBadges \"4K\" and \"HDR\"."
+    },
+    {
+      "item": "An actions tile with Add to list, Download, Share and Rate",
+      "passed": true,
+      "evidence": "Main.dc.html: a span 3 tile stacks four Ivi.Button components labelled \"Add to list\", \"Download\", \"Share\" and \"Rate\", each with an icon."
+    },
+    {
+      "item": "A Similar titles tile with posters",
+      "passed": true,
+      "evidence": "Main.dc.html: the \"Similar titles\" tile has a 3-column grid of six Ivi.PosterApp posters with image-src, including Inception, Interstellar and The Dark Knight."
+    },
+    {
+      "item": "Consistent gaps and corner radii across the grid",
+      "passed": true,
+      "evidence": "Main.dc.html: the grid uses a single gap of var(--spacing-2), and every tile has border-radius: var(--radius-lg)."
+    }
+  ]
+}

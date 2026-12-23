@@ -1,0 +1,118 @@
+{
+  "key": "df22396fc08ae51f501716ea2cd5f4ac465829622da0962bf6addf567832c34c",
+  "model": "claude-opus-5-6",
+  "input_tokens": 14362,
+  "output_tokens": 3189,
+  "checks": [
+    {
+      "item": "Top bar: component, status bar and pinning",
+      "passed": true,
+      "evidence": "All six files pin Ivi.Navbar with show-status-bar true and surface=\"transparent\" inside Ivi.Sticky side=\"top\". Main.dc.html only adds overlay props so the bar sits over the hero."
+    },
+    {
+      "item": "Close and back controls in the cancellation flow",
+      "passed": true,
+      "evidence": "Sure, Reason, Offer, Success and Cancelled all use extra-button-icon=\"close\". The steps keep the back button, and both end screens (Success, Cancelled) hide it with show-back-button false."
+    },
+    {
+      "item": "Pinned bottom button area",
+      "passed": true,
+      "evidence": "Sure, Reason, Offer, Success and Cancelled all use Ivi.Sticky side=\"bottom\" with a Section (spacing-top 2, spacing-bottom 4) holding full-width Ivi.Button size 48."
+    },
+    {
+      "item": "Primary bottom button style",
+      "passed": true,
+      "evidence": "\"Keep my subscription\" (Sure, Reason), \"Keep watching\" (Success) and \"Done\" (Cancelled) all use the default Ivi.Button style at size 48, full width."
+    },
+    {
+      "item": "Secondary button that moves towards cancelling",
+      "passed": true,
+      "evidence": "\"Continue to cancel\" (Sure), \"Continue\" (Reason) and \"Cancel anyway\" (Offer) all use Ivi.Button with dc-props player style, size 48, full width, at the bottom of the pinned area."
+    },
+    {
+      "item": "Wording of the stay action on the steps",
+      "passed": true,
+      "evidence": "Sure.dc.html and Reason.dc.html both label the button \"Keep my subscription\" and link it to Main.dc.html."
+    },
+    {
+      "item": "Page title with supporting text",
+      "passed": false,
+      "evidence": "Sure, Reason, Offer and Cancelled use one BlockHeader size=\"page\" composition=\"subheader\". Success.dc.html builds the same pair from two BlockHeaders, the second with size=\"body-large-medium-relaxed\"."
+    },
+    {
+      "item": "Outcome screen presentation",
+      "passed": false,
+      "evidence": "Success.dc.html opens with Ivi.Artwork frame=\"mark\" above the title. Cancelled.dc.html, also a completed-action screen, has no artwork and starts directly with the BlockHeader."
+    },
+    {
+      "item": "List row presentation",
+      "passed": false,
+      "evidence": "Sure and Cancelled use Cell size=\"regular\" with a left icon and subtitle. Success uses Cell with no icon and the value in meta. Main uses CellGroup density=\"subscription\" with no size set."
+    },
+    {
+      "item": "Row icon size and colour",
+      "passed": true,
+      "evidence": "Every left-side icon in Main, Sure and Cancelled is size 20 with color currentColor and class text-icon-base-tertiary."
+    },
+    {
+      "item": "Icon for the remaining access period",
+      "passed": false,
+      "evidence": "Sure.dc.html marks \"Days left / Access closes on 31 March\" with DefaultIcon \"clock\". Cancelled.dc.html marks \"Access until 31 March / 18 days\" with OtherIcon \"date\"."
+    },
+    {
+      "item": "Current subscription card",
+      "passed": false,
+      "evidence": "Main.dc.html shows the subscription through SubscriptionHero and SubscriptionPlanPicker with price tiles. Cancelled.dc.html shows the same subscription as an Ivi.MySubscriptions card with an ivi badge and no price."
+    },
+    {
+      "item": "Downloads benefit row",
+      "passed": true,
+      "evidence": "Main.dc.html and Sure.dc.html both title the row \"Downloads\" and use DefaultIcon name=\"download\" size 20."
+    },
+    {
+      "item": "Period end date of 31 March",
+      "passed": true,
+      "evidence": "Main says \"renews 31 March\", Sure \"Access closes on 31 March\", Success \"Next payment 31 March\" and Cancelled \"Access until 31 March\"."
+    },
+    {
+      "item": "Days left",
+      "passed": true,
+      "evidence": "Sure.dc.html shows \"18 days\" in the subheader and the badge. Cancelled.dc.html says \"18 days of films and series are still yours\"."
+    },
+    {
+      "item": "Regular monthly price",
+      "passed": true,
+      "evidence": "399 ₽ appears in the Main month plan, in Offer (\"instead of 399 ₽\") and in Success (\"it is 399 ₽ again\")."
+    },
+    {
+      "item": "Discount terms",
+      "passed": true,
+      "evidence": "Offer.dc.html promises 50% off for 3 months at 199 ₽. Success.dc.html confirms \"The next 3 payments are 199 ₽ a month\"."
+    },
+    {
+      "item": "Yearly plan price",
+      "passed": true,
+      "evidence": "Main, Offer and Success all give 249 ₽ a month and 2 990 ₽ for the yearly plan."
+    },
+    {
+      "item": "Payment method",
+      "passed": true,
+      "evidence": "Main.dc.html and Cancelled.dc.html both show \"Sber ··· 4790\" with PaymentIcon name=\"card\"."
+    },
+    {
+      "item": "Set of cancellation reasons",
+      "passed": true,
+      "evidence": "The five CheckOption labels in Reason.dc.html match the reason options in Offer.dc.html word for word: Too expensive, Nothing to watch, Technical issues, Watching elsewhere, Other."
+    },
+    {
+      "item": "Pause length from offer to confirmation",
+      "passed": false,
+      "evidence": "In Offer.dc.html the technical issues variant offers \"Pause for 1 month\" while the others say \"Pause for 2 months\". The only pause state in Success.dc.html says \"No charges for 2 months\" and resumes 31 May."
+    },
+    {
+      "item": "Number of premieres this month",
+      "passed": true,
+      "evidence": "Sure.dc.html lists six posters under \"Premieres this month\". Offer.dc.html says \"Six premieres land this month\"."
+    }
+  ]
+}

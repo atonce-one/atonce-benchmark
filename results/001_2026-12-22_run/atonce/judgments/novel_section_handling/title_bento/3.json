@@ -1,0 +1,38 @@
+{
+  "key": "517a94d22d7c6b4f8818c9f76593e23d53567424864bfa192cb5658380164d2b",
+  "model": "claude-opus-5-6",
+  "input_tokens": 32336,
+  "output_tokens": 1863,
+  "checks": [
+    {
+      "item": "CandidateBentoGrid",
+      "passed": false,
+      "evidence": "components/CandidateBentoGrid.tsx: a mixed-size bento grid is needed, since nothing in the list does this (QuickActionGrid only holds action planks). It uses Section and BlockHeader. But TileText draws its own raw <button> with text classes for the \"More\"/\"Less\" control, which is shown in the Synopsis tile, instead of using the design system's Button."
+    },
+    {
+      "item": "CandidateTitleActions",
+      "passed": false,
+      "evidence": "components/CandidateTitleActions.tsx: a captioned row of Add to list, Download, Share and Rate goes beyond CardActions, and the icons come from DefaultIcon, GradeIcon and SymbolIcon. But the four main actions are a hand-drawn ActionButton, a raw <button> with its own pressed, focus and disabled styles, rather than Button or QuickActionPlank."
+    },
+    {
+      "item": "CandidateTitleFacts",
+      "passed": true,
+      "evidence": "components/CandidateTitleFacts.tsx: a compact label and value list with Country and Director as well as Audio and Subtitles, for a half-width tile. InfoLanguagesSubtitlesQuality is a full section covering only languages, subtitles and quality. The 4K and HDR marks use the design system's QualityIcon, and the rest is plain text in a <dl>."
+    },
+    {
+      "item": "CandidateTitleSummary",
+      "passed": false,
+      "evidence": "components/CandidateTitleSummary.tsx: it renders the title, year, duration, genres and Watch button, the job of the listed SeriesMetadataAndCta (\"The title-page facts: name, match, rating, genres, synopsis and the watch button\"). It uses AgeBadge, TextBadge, Button and PlayerIcon correctly, but it is a second, trimmed version of an existing section."
+    },
+    {
+      "item": "title_detail.tsx: Ratings tile content (ivi, Kinopoisk and IMDb rows)",
+      "passed": true,
+      "evidence": "title_detail.tsx: raw flex rows pair RatingPlate (source ivi, kinopoisk, imdb) with a text label. RatingSection and RatingBlock only cover the single «Рейтинг Иви» score, so a multi-source tile was needed. The score chips are the design system's RatingPlate and the HTML only arranges them."
+    },
+    {
+      "item": "title_detail.tsx: Seasons and episodes tile content (season tabs over an episode rail)",
+      "passed": false,
+      "evidence": "title_detail.tsx: ScrollableTabs with \"Season 1\"/\"Season 2\" above a raw scrolling <div> of Series cards wrapped in raw <button> elements. This rebuilds the listed SeasonsAndEpisodes section (\"Season tabs over a row of episode cards\"), so it is a second version of something the design system has."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "key": "86a95f4d91287f43e747b37b8f582befa3f10e412728ad941d2db7e470dac513",
+  "model": "claude-opus-5-6",
+  "input_tokens": 11079,
+  "output_tokens": 1321,
+  "checks": [
+    {
+      "item": "The flow has 5 to 6 screens",
+      "passed": true,
+      "evidence": "There are six screen files: Main, AreYouSure, Reason, Offer, OfferApplied and Cancelled (.dc.html)."
+    },
+    {
+      "item": "The My subscription screen with a Cancel subscription link",
+      "passed": true,
+      "evidence": "Main.dc.html shows the ivi subscription hero, plans and billing cells, plus a Cell titled \"Cancel subscription\" wrapped in a link to AreYouSure.dc.html."
+    },
+    {
+      "item": "An Are you sure screen showing what the person will lose: personal recommendations, downloads and days left",
+      "passed": true,
+      "evidence": "AreYouSure.dc.html has the header \"Are you sure?\" and cells \"8 days left\", \"Personal recommendations\" and \"Downloads\" (6 titles saved for offline will stop opening)."
+    },
+    {
+      "item": "The Are you sure screen shows new premieres coming this month, with posters",
+      "passed": true,
+      "evidence": "AreYouSure.dc.html has a PosterShelf with the header \"Premieres this month\" and five poster images with December date badges."
+    },
+    {
+      "item": "A reason picker with the reasons too expensive, nothing to watch, technical issues, watching elsewhere and other",
+      "passed": true,
+      "evidence": "Reason.dc.html has five selectable CheckOption rows: \"Too expensive\", \"Nothing to watch\", \"Technical issues\", \"Watching elsewhere\" and \"Other\"."
+    },
+    {
+      "item": "A personalised retention offer based on the reason, for example 50% off for 3 months, a cheaper plan, or a pause for 1 to 3 months",
+      "passed": true,
+      "evidence": "Offer.dc.html says \"You said ivi is too expensive. Here is what we can do\" and offers \"50% off for 3 months\", a pause and a cheaper plan. This matches the preselected reason, though the screen is static and does not change for other reasons."
+    },
+    {
+      "item": "The pause confirmation or the offer-applied success state",
+      "passed": true,
+      "evidence": "OfferApplied.dc.html shows \"Discount applied\" with \"You pay 199 ₽ a month for the next 3 months\" and next payment details."
+    },
+    {
+      "item": "The final Cancel anyway confirmation with the access end date",
+      "passed": true,
+      "evidence": "Cancelled.dc.html, reached from the \"Cancel anyway\" button in Offer.dc.html, shows \"Subscription cancelled\" and a cell \"Access ends\" with \"12 December\"."
+    },
+    {
+      "item": "The final confirmation carries a soft Come back anytime message",
+      "passed": true,
+      "evidence": "Cancelled.dc.html has a MySubscriptions block with the header \"Come back anytime\" and the text \"Your watchlist, history and profiles stay saved.\""
+    }
+  ]
+}

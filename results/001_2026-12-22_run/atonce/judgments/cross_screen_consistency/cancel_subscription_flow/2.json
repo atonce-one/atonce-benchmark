@@ -1,0 +1,108 @@
+{
+  "key": "0ecde6d4920d3a01ef2c6d274100566a6d901559da42a5bc1f3a6f09e263d04e",
+  "model": "claude-opus-5-6",
+  "input_tokens": 25315,
+  "output_tokens": 3284,
+  "checks": [
+    {
+      "item": "Status bar and top bar pinned to the top of every screen",
+      "passed": true,
+      "evidence": "All six screens open with <Sticky side=\"top\"> holding the design system Navbar with showStatusBar. None of them builds its own header."
+    },
+    {
+      "item": "Navbar configuration (surface and hidden slots)",
+      "passed": false,
+      "evidence": "my_subscription.tsx uses surface=\"transparent\", while the other five use \"opaque\". cancel_final.tsx also omits the showTitle={false}, showExtraButton={false} and showCloseButton={false} set in retention_loss.tsx and cancel_reason.tsx, and retention_offer.tsx omits showCloseButton={false}."
+    },
+    {
+      "item": "Back control in the top bar",
+      "passed": true,
+      "evidence": "my_subscription, retention_loss, cancel_reason, retention_offer and the cancel_final question state all use showBackButton, backButtonStyle=\"default\" and backButtonText=\"Back\". Only the finished states (offer_applied, cancelled) drop it, and both do so with showNavigation={false}."
+    },
+    {
+      "item": "Page heading block",
+      "passed": true,
+      "evidence": "retention_loss, cancel_reason, retention_offer, offer_applied and cancel_final all use BlockHeader with size=\"page\", composition=\"subheader\" and arrowMode=\"none\"."
+    },
+    {
+      "item": "Primary and secondary button styling",
+      "passed": true,
+      "evidence": "Every flow screen uses Button style=\"primary\" size={48} fullWidth for the main action. The second action is always style=\"secondaryOverlay\" size={48} fullWidth, stacked beneath it."
+    },
+    {
+      "item": "Bottom action bar container and padding",
+      "passed": false,
+      "evidence": "retention_loss, cancel_reason, retention_offer and cancel_final use a sticky Section with spacingTop={2} spacingBottom={4}. offer_applied.tsx builds the same bar with spacingTop={4}."
+    },
+    {
+      "item": "Role of the \"Keep my subscription\" action",
+      "passed": false,
+      "evidence": "The label is identical, but it is the primary top button in retention_loss.tsx and cancel_final.tsx. In cancel_reason.tsx it becomes the secondaryOverlay lower button under a primary \"Continue\"."
+    },
+    {
+      "item": "\"Cancel anyway\" action wording and style",
+      "passed": true,
+      "evidence": "retention_offer.tsx and cancel_final.tsx both use label=\"Cancel anyway\" on a secondaryOverlay size 48 full-width button in the second position."
+    },
+    {
+      "item": "Days-left countdown component",
+      "passed": true,
+      "evidence": "retention_loss.tsx and cancel_final.tsx both import CandidateAccessCountdown with the same props: daysLeft={9}, \"Access until 18 November\", periodDays={31}, 18 October to 18 November, endingSoonDays={3}."
+    },
+    {
+      "item": "Information list with icon rows",
+      "passed": true,
+      "evidence": "my_subscription, retention_loss, offer_applied and cancel_final all use CellGroup appearance=\"plate\" with Cell size=\"regular\", 20px left icons, hasDivider between rows and actionType=\"empty\" for static rows."
+    },
+    {
+      "item": "Presentation of price and next-charge facts",
+      "passed": false,
+      "evidence": "my_subscription.tsx shows \"Next charge\" and \"Price\" as Cells with a meta value and no icon. offer_applied.tsx shows \"Next charge\" and \"New price\" as Cells with the value in the subtitle and a left PaymentIcon."
+    },
+    {
+      "item": "Completed-outcome state",
+      "passed": false,
+      "evidence": "offer_applied.tsx opens its result with a 56px SymbolIcon (success or pause) above the heading. The cancelled state in cancel_final.tsx, also a finished outcome, has only a BlockHeader and no symbol."
+    },
+    {
+      "item": "Poster shelf",
+      "passed": true,
+      "evidence": "my_subscription, retention_loss and offer_applied all use the design system PosterShelf with variant=\"default\", a header and showSeeAll={false}."
+    },
+    {
+      "item": "Premiere titles, posters and dates",
+      "passed": true,
+      "evidence": "retention_loss.tsx and the pause state of offer_applied.tsx list the same five titles with the same images and dark date badges, from Project Hail Mary 19 November to The Punisher: One Last Kill 28 November. retention_offer.tsx also says \"Five premieres\"."
+    },
+    {
+      "item": "Icon standing for each retention offer",
+      "passed": false,
+      "evidence": "Discount and pause keep their icons, but Ivi Light uses DefaultIcon \"serials\" on its card in retention_offer.tsx and PaymentIcon \"payment\" on its New price row in offer_applied.tsx."
+    },
+    {
+      "item": "Regular subscription price",
+      "passed": true,
+      "evidence": "399 ₽ appears in my_subscription (\"399 ₽ per month\"), retention_offer (oldPrice and terms), offer_applied (after the discount and after the pause) and cancel_final (\"399 ₽ won't be charged\")."
+    },
+    {
+      "item": "Offer names, prices and terms",
+      "passed": true,
+      "evidence": "retention_offer.tsx and offer_applied.tsx agree on 50% off at 199 ₽ for 3 months then 399 ₽ from 18 February 2027, and on Ivi Light at 149 ₽ with \"HD on one device, no downloads\"."
+    },
+    {
+      "item": "Billing and access end date",
+      "passed": true,
+      "evidence": "18 November is the next charge in my_subscription, the access end in retention_loss and cancel_final, and the start of the pause or new plan in retention_offer and offer_applied."
+    },
+    {
+      "item": "Pause lengths and resume dates",
+      "passed": true,
+      "evidence": "RESUME_DATE in retention_offer.tsx and PAUSES in offer_applied.tsx both map 1, 2 and 3 months to 18 December, 18 January 2027 and 18 February 2027."
+    },
+    {
+      "item": "Number of downloads",
+      "passed": true,
+      "evidence": "retention_loss.tsx says \"12 films and episodes, 8.4 GB\" under Downloads, and cancel_final.tsx says \"your 12 downloads\"."
+    }
+  ]
+}

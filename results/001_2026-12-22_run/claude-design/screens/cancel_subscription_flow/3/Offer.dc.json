@@ -1,0 +1,66 @@
+{
+  "screen": "cancel_subscription_flow/3/Offer.dc.html",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.967741935483871,
+      "details": [
+        "design system: 30",
+        "raw html: 1"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 0.8666666666666667,
+      "details": [
+        "<a> is a direct child of the page but is not a section",
+        "inline style on 3 element(s), first at L18"
+      ]
+    },
+    "design_tokens": {
+      "value": null,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": null,
+      "details": [
+        "a canvas artboard is markup, not TypeScript"
+      ]
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.7272727272727273,
+      "details": [
+        "not consistent: Page title with supporting text (Sure, Reason, Offer and Cancelled use one BlockHeader size=\"page\" composition=\"subheader\". Success.dc.html builds the same pair from two BlockHeaders, the second with size=\"body-large-medium-relaxed\".)",
+        "not consistent: Outcome screen presentation (Success.dc.html opens with Ivi.Artwork frame=\"mark\" above the title. Cancelled.dc.html, also a completed-action screen, has no artwork and starts directly with the BlockHeader.)",
+        "not consistent: List row presentation (Sure and Cancelled use Cell size=\"regular\" with a left icon and subtitle. Success uses Cell with no icon and the value in meta. Main uses CellGroup density=\"subscription\" with no size set.)",
+        "not consistent: Icon for the remaining access period (Sure.dc.html marks \"Days left / Access closes on 31 March\" with DefaultIcon \"clock\". Cancelled.dc.html marks \"Access until 31 March / 18 days\" with OtherIcon \"date\".)",
+        "not consistent: Current subscription card (Main.dc.html shows the subscription through SubscriptionHero and SubscriptionPlanPicker with price tiles. Cancelled.dc.html shows the same subscription as an Ivi.MySubscriptions card with an ivi badge and no price.)",
+        "not consistent: Pause length from offer to confirmation (In Offer.dc.html the technical issues variant offers \"Pause for 1 month\" while the others say \"Pause for 2 months\". The only pause state in Success.dc.html says \"No charges for 2 months\" and resumes 31 May.)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": null,
+      "details": [
+        "the judge found nothing to check"
+      ]
+    }
+  }
+}

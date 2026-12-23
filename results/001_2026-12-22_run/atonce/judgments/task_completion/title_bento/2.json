@@ -1,0 +1,73 @@
+{
+  "key": "0decfb49fc6663601d8d133fbfd5fa3799119266a7374baa505a65eb4dbc82c2",
+  "model": "claude-opus-5-6",
+  "input_tokens": 27936,
+  "output_tokens": 1829,
+  "checks": [
+    {
+      "item": "A mobile title detail page in a bento grid layout",
+      "passed": true,
+      "evidence": "title_detail_bento.tsx renders PlayerAndActions, then CandidateBentoGrid (a `grid grid-cols-2` of plate tiles with col-span-1 and col-span-2), then a mobile TabBarApp. The content is a title page for \"Severance\"."
+    },
+    {
+      "item": "It uses the design system's components, colors and typography",
+      "passed": true,
+      "evidence": "title_detail_bento.tsx imports PlayerAndActions, Actors, RatingPlate, QualityIcon, ScrollableTabs, Series, SlimPosterBlock and TabBarApp from @ds. The custom components use @ds Button, AgeBadge, TextBadge and BlockHeader, with token classes such as bg-surface-base-plate, text-text-base-primary, text-title-m and text-caption."
+    },
+    {
+      "item": "The video player is at the top, exactly as it is in the design system",
+      "passed": true,
+      "evidence": "title_detail_bento.tsx: the first element is the design system's own `<PlayerAndActions variant=\"series\" ...>`, set only through its props. `actions={[]}` empties the separate action row, and the player itself is not rebuilt or restyled."
+    },
+    {
+      "item": "Only the content below the player uses the bento layout, with tiles of different sizes",
+      "passed": true,
+      "evidence": "title_detail_bento.tsx: PlayerAndActions sits outside and above CandidateBentoGrid. The grid mixes `size: 'full'` tiles (overview, Synopsis, episodes, Similar titles) with `size: 'half'` tiles (Ratings, actions, Cast and crew, Facts)."
+    },
+    {
+      "item": "A title and key info tile with the title, year, genres, age rating, duration and the primary Watch action",
+      "passed": true,
+      "evidence": "title_detail_bento.tsx: the first tile's CandidateTitleOverview shows \"Severance\", \"2022, 2 seasons, 50 min\" (year and duration in the year prop), AgeBadge 18+, the genres Thriller, Sci-fi and Drama, and a primary Button \"Watch\"."
+    },
+    {
+      "item": "A ratings tile",
+      "passed": true,
+      "evidence": "title_detail_bento.tsx: the 'Ratings' tile has RatingPlate rows for ivi 8.6, IMDb 8.7 and Kinopoisk 8.1, each with a vote count."
+    },
+    {
+      "item": "A synopsis tile",
+      "passed": true,
+      "evidence": "title_detail_bento.tsx: the 'Synopsis' tile renders the SYNOPSIS text clamped to 3 lines, with a \"Read more\" toggle."
+    },
+    {
+      "item": "A cast and crew tile with avatars",
+      "passed": true,
+      "evidence": "title_detail_bento.tsx: the 'Cast and crew' tile has four Actors components. Adam Scott and Britt Lower have photoUrl avatars. Patricia Arquette and director Ben Stiller use photo={false}."
+    },
+    {
+      "item": "A seasons and episodes tile, or a trailers and extras tile",
+      "passed": true,
+      "evidence": "title_detail_bento.tsx: the 'Seasons and episodes' tile has ScrollableTabs for Season 1 and Season 2 that switch a rail of Series episode cards."
+    },
+    {
+      "item": "A facts tile with country, director, audio and subtitle languages, 4K and HDR",
+      "passed": true,
+      "evidence": "title_detail_bento.tsx: the 'Facts' tile lists Country USA, Director Ben Stiller, Audio English, Russian, Subtitles English, Russian, and Quality with QualityIcon 4k and hdr."
+    },
+    {
+      "item": "An actions tile with Add to list, Download, Share and Rate",
+      "passed": true,
+      "evidence": "title_detail_bento.tsx: a half tile holds CandidateTitleActions, whose four captioned icon buttons read \"Add to list\", \"Download\", \"Share\" and \"Rate\"."
+    },
+    {
+      "item": "A Similar titles tile with posters",
+      "passed": true,
+      "evidence": "title_detail_bento.tsx: the 'Similar titles' tile is a rail of six SlimPosterBlock type=\"poster\" items with posterImage asset URLs, including The Matrix, Squid Game and Parasite."
+    },
+    {
+      "item": "Consistent gaps and corner radii across the grid",
+      "passed": true,
+      "evidence": "components/CandidateBentoGrid.tsx: one grid container sets `gap-2` for all tiles, and every tile shares the same `rounded-lg ... p-3` classes."
+    }
+  ]
+}

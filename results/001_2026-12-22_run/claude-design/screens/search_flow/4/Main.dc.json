@@ -1,0 +1,62 @@
+{
+  "screen": "search_flow/4/Main.dc.html",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.8947368421052632,
+      "details": [
+        "design system: 17",
+        "raw html: 2"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 0.875,
+      "details": [
+        "inline style on 2 element(s), first at L26"
+      ]
+    },
+    "design_tokens": {
+      "value": 1.0,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": null,
+      "details": [
+        "a canvas artboard is markup, not TypeScript"
+      ]
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.6153846153846154,
+      "details": [
+        "not consistent: Status bar at the top of every screen (Main, Results and Voice each mount Ivi.StatusBar with layout=\"compact\" surface=\"transparent\". Filters.dc.html instead gets its status bar from Ivi.Navbar show-status-bar, with no compact layout set, so the same chrome is made two ways and a match cannot be confirmed.)",
+        "not consistent: Sheet presentation for overlay steps (Voice.dc.html uses Ivi.Sheet over the dimmed search start screen. Filters.dc.html, which the brief calls a sheet, is a full-height page with an Ivi.Navbar title and no Ivi.Sheet or backdrop.)",
+        "not consistent: Dismissing an overlay (Filters.dc.html closes with a Navbar close button on the right (show-close-button, close-button-position=\"right\"). Voice.dc.html closes with a tertiary text button labelled \"Cancel\" at the bottom and has no close icon.)",
+        "not consistent: Secondary button with icon and label (Both use style secondaryOverlay with a 16 px icon, but \"Search by voice\" in Main.dc.html sets rounding=\"pill\" while \"Filters\" in Results.dc.html sets no rounding, so the same button variant has two shape settings.)",
+        "not consistent: Low-emphasis clear, reset and cancel action (\"Clear\" in Main and \"Cancel\" in Voice use style tertiary, but \"Reset\" in Filters.dc.html uses style player at full width and size 48. Clearing content therefore has two treatments.)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 1.0,
+      "details": []
+    }
+  }
+}

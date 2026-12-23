@@ -1,0 +1,48 @@
+{
+  "key": "1b602ff0d4658bec36f2c7fea82b9bf2eabb3f89593d2ee09e567f1bef9ef0b3",
+  "model": "claude-opus-5-6",
+  "input_tokens": 14169,
+  "output_tokens": 1688,
+  "checks": [
+    {
+      "item": "Main.dc.html: Title and key info tile",
+      "passed": true,
+      "evidence": "Main.dc.html, section aria-label=\"Title and key info\": SeriesMetadataAndCta also bundles rating and synopsis, which the brief splits into separate tiles, so a dedicated tile was needed. It uses Ivi.AgeBadge for \"18+\", Ivi.TextBadge for the genres and Ivi.Button for \"Watch\"; the rest is plain text."
+    },
+    {
+      "item": "Main.dc.html: Ratings tile",
+      "passed": true,
+      "evidence": "Main.dc.html, section \"ratings-h\": a 5-column tile showing ivi, Kinopoisk and IMDb scores. RatingSection and RatingBlock only cover the single «Рейтинг Иви». Every score is a real Ivi.RatingPlate, with only text captions around it."
+    },
+    {
+      "item": "Main.dc.html: Synopsis tile",
+      "passed": true,
+      "evidence": "Main.dc.html, section \"synopsis-h\": a 7-column tile with a heading and one paragraph (\"Mark leads a team of office workers…\"). No listed component is a standalone synopsis block, and nothing in it is a redrawn design-system part."
+    },
+    {
+      "item": "Main.dc.html: Actions tile",
+      "passed": true,
+      "evidence": "Main.dc.html, section aria-label=\"Actions\": four labeled actions including \"Rate\", while CardActions covers only favorite, download and share on a poster. It is built from Ivi.Button with Ivi.DefaultIcon and Ivi.GradeIcon; raw HTML only arranges them and adds captions."
+    },
+    {
+      "item": "Main.dc.html: Seasons and episodes tile",
+      "passed": false,
+      "evidence": "Main.dc.html, section \"episodes-h\": a full-width (span 12) block with Ivi.ScrollableTabs for \"Season 1/Season 2\" over a sideways row of Ivi.Series cards. This rebuilds the existing SeasonsAndEpisodes section (\"Season tabs over a row of episode cards\") by hand."
+    },
+    {
+      "item": "Main.dc.html: Cast and crew tile",
+      "passed": true,
+      "evidence": "Main.dc.html, section \"cast-h\": a 7-column tile with a two-by-two grid of people. CastAndCrew is a full-width sideways shelf and does not fit this partial-width tile. Each person is a real Ivi.Actors card (Dan Erickson, Adam Scott, Britt Lower, Tramell Tillman)."
+    },
+    {
+      "item": "Main.dc.html: Facts tile",
+      "passed": false,
+      "evidence": "Main.dc.html, section \"facts-h\": the \"4K\" and \"HDR\" quality marks are made from generic Ivi.TextBadge pills, although the design system has QualityIcon for exactly these marks. The Audio, Subtitles and Quality rows also repeat InfoLanguagesSubtitlesQuality."
+    },
+    {
+      "item": "Main.dc.html: Similar titles tile",
+      "passed": false,
+      "evidence": "Main.dc.html, section \"similar-h\": a full-width (span 12) heading \"Similar titles\" over a three-column grid of Ivi.PosterApp posters. This is a second version of the existing SimilarContent section (\"a heading over a grid of posters\")."
+    }
+  ]
+}

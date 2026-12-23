@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Are you sure</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; transform: translateZ(0); display: flex; flex-direction: column; background: var(--color-surface-base-page); color: var(--color-text-base-primary); font-family: var(--font-sans)">
+<div data-sticky-side="top" style="flex: none">
+<x-import component-from-global-scope="Ivi.Navbar" show-status-bar="{{ true }}" surface="transparent"></x-import>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden">
+<x-import component-from-global-scope="Ivi.Section" gap="Small" spacing-top="{{ n2 }}" spacing-bottom="{{ n4 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Are you sure?" subheader="Here is what goes away on 12&nbsp;December" size="page" composition="subheader" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.CellGroup" density="subscription" spacing-bottom="{{ n0 }}">
+<x-import component-from-global-scope="Ivi.Cell" title="8&nbsp;days left" subtitle="Access is paid until 12&nbsp;December" action-type="empty" icon-size="{{ n20 }}" left-side="{{ iconClock }}" has-divider="{{ true }}"></x-import>
+<x-import component-from-global-scope="Ivi.Cell" title="Personal recommendations" subtitle="Picks based on what you watch" action-type="empty" icon-size="{{ n20 }}" left-side="{{ iconSimilar }}" has-divider="{{ true }}"></x-import>
+<x-import component-from-global-scope="Ivi.Cell" title="Downloads" subtitle="6&nbsp;titles saved for offline will stop opening" action-type="empty" icon-size="{{ n20 }}" left-side="{{ iconDownload }}"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.PosterShelf" header="Premieres this month" posters="{{ premieres }}" spacing-top="{{ n6 }}" spacing-bottom="{{ n6 }}"></x-import>
+</div>
+<x-import component-from-global-scope="Ivi.Section" gap="Tight" spacing-top="{{ n2 }}" spacing-bottom="{{ n4 }}">
+<x-import component-from-global-scope="Ivi.Button" label="Keep my subscription" size="48" full-width="{{ true }}" href="Main.dc.html"></x-import>
+<x-import component-from-global-scope="Ivi.Button" label="Continue to cancel" size="48" full-width="{{ true }}" href="Reason.dc.html" dc-props="{{ player }}"></x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const R = window.React;
+const I = window.Ivi || {};
+const icon = (C, name) => (R && C ? R.createElement(C, { name: name, size: 20, color: 'currentColor', className: 'text-icon-base-tertiary' }) : null);
+return {
+n0: 0, n2: 2, n4: 4, n6: 6, n20: 20,
+player: { style: 'player' },
+iconClock: icon(I.DefaultIcon, 'clock'),
+iconSimilar: icon(I.DefaultIcon, 'similar'),
+iconDownload: icon(I.DefaultIcon, 'download'),
+premieres: [
+{ imageSrc: '/_blob/71c2d098391f08f33497621f6bfbafcb', alt: 'Project Hail Mary', textBadgeText: '13\u00A0December', textBadgeVariant: 'brand' },
+{ imageSrc: '/_blob/06d486c8607cec9157f5a23986ff784d', alt: 'Michael', textBadgeText: '18\u00A0December', textBadgeVariant: 'brand' },
+{ imageSrc: '/_blob/6c04c8191066b188776db389b485e10c', alt: 'The Super Mario Galaxy Movie', textBadgeText: '20\u00A0December', textBadgeVariant: 'brand' },
+{ imageSrc: '/_blob/9fcdf37e8e1e6e8a28462230b5b0a8e8', alt: 'Remarkably Bright Creatures', textBadgeText: '25\u00A0December', textBadgeVariant: 'brand' },
+{ imageSrc: '/_blob/90514f646866de27f318eadba48dc863', alt: 'Swapped', textBadgeText: '31\u00A0December', textBadgeVariant: 'brand' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

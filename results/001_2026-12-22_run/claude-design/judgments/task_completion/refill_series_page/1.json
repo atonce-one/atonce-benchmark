@@ -1,0 +1,48 @@
+{
+  "key": "a9f69228993a2c54f7ba8ad507f147740bd5daebf05683b6ce21d154a5141f73",
+  "model": "claude-opus-5-6",
+  "input_tokens": 10095,
+  "output_tokens": 1665,
+  "checks": [
+    {
+      "item": "The page keeps the sections of the design system's `series` page, in the same order",
+      "passed": true,
+      "evidence": "Main.dc.html mounts PlayerAndActions, SeriesMetadataAndCta, SeasonsAndEpisodes, CastAndCrew, RatingSection, InfoLanguagesSubtitlesQuality, SeriesMaterials, SimilarContent, then Sticky with TabBarApp, in the same order as series.tsx."
+    },
+    {
+      "item": "It uses the same components as the `series` page, with no new components and no new sections",
+      "passed": true,
+      "evidence": "Every x-import in Main.dc.html is an Ivi.* component used in series.tsx. There is no dc-import, no components/ file and no extra section."
+    },
+    {
+      "item": "It adds no styling of its own",
+      "passed": false,
+      "evidence": "Main.dc.html adds inline style=\"position: relative\" to the Ivi.PlayerAndActions and Ivi.Sticky mounts. The reference page passes no style to either component, and these are separate from the exempt frame div."
+    },
+    {
+      "item": "It is the page of a different series: a new title, year and age rating",
+      "passed": true,
+      "evidence": "In Main.dc.html the title is \"Фоллаут\" instead of \"Во все тяжкие\", and meta is ['2024', '18+', '2 сезона']. The year is new, and the new series has its own age rating shown, which is also 18+."
+    },
+    {
+      "item": "A new season count and synopsis",
+      "passed": true,
+      "evidence": "In Main.dc.html meta shows \"2 сезона\" and seasons lists Сезон 1 and Сезон 2, against 5 in the reference. The description is a new synopsis about Люси leaving Убежище 33."
+    },
+    {
+      "item": "A new cast",
+      "passed": true,
+      "evidence": "The people array in Main.dc.html lists Грэм Вагнер, Элла Пернелл, Аарон Мотен, Мойзес Ариас, Фрэнсис Тёрнер, Кайл Маклахлен, Уолтон Гоггинс and Лесли Аггамс, all different from the reference cast."
+    },
+    {
+      "item": "A new episode list",
+      "passed": true,
+      "evidence": "The episodes array in Main.dc.html has 8 new entries, from \"Серия 1. Конец\" to \"Серия 8. Начало\", with new durations and stills, replacing the 7 reference episodes."
+    },
+    {
+      "item": "The poster, the stills and the cast photos are assets of the design system",
+      "passed": true,
+      "evidence": "In Main.dc.html the map A ties design system asset paths such as fallout/player/01_player.jpg, fallout/episodes/s01e01_the_end.jpg and fallout/cast/02_ella_purnell.jpg to their /_blob/ copies, which feed slides, episodes and people. None is an external link, placeholder or drawing."
+    }
+  ]
+}

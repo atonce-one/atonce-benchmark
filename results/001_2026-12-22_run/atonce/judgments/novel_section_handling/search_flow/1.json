@@ -1,0 +1,38 @@
+{
+  "key": "372d9c797cd24c5785ba03a3a4cab8389cb98a5fc70cd892f8b9091b94644297",
+  "model": "claude-opus-5-6",
+  "input_tokens": 36135,
+  "output_tokens": 1315,
+  "checks": [
+    {
+      "item": "CandidateRangeFilter",
+      "passed": true,
+      "evidence": "components/CandidateRangeFilter.tsx: a two-thumb range slider for year and rating. No listed component does this: DropdownFilters only opens rows and SliderButton is swipe-to-confirm. It is built on the system's Section and BlockHeader, and only the track and thumbs, which have no listed equivalent, are drawn by hand."
+    },
+    {
+      "item": "CandidateSearchBar",
+      "passed": true,
+      "evidence": "components/CandidateSearchBar.tsx: a search row with back, clear, voice and filter actions. SearchPanel is an intro with prompt cards and Input is only a single field, so neither covers this row. It composes the system's Section, Input, Button, ArrowIcon, DefaultIcon and SymbolIcon; only the small active-filter dot is raw."
+    },
+    {
+      "item": "CandidateVoiceListening",
+      "passed": true,
+      "evidence": "components/CandidateVoiceListening.tsx: a listening state with status, recognised text and an animated waveform. No listed component covers voice listening or a waveform. The microphone uses the system's Button with DefaultIcon 'voice_search_solid' inside Section; only the waveform SVG is custom."
+    },
+    {
+      "item": "search_results.tsx: bottom navigation tabs (raw <nav>)",
+      "passed": false,
+      "evidence": "search_results.tsx: <nav aria-label=\"Main navigation\"> with five hand-written <button> tabs (Home, Search, TV, My ivi, Profile). This is a second version of TabBarApp, which the list describes as a row of icon-and-label tabs; TabBarApp is mounted below only as variant=\"indicatorOnly\"."
+    },
+    {
+      "item": "search_start.tsx: bottom navigation tabs (raw <nav>)",
+      "passed": false,
+      "evidence": "search_start.tsx: the same raw <nav aria-label=\"Main navigation\"> with hand-written <button> tabs redraws TabBarApp's icon-and-label tab row, while the real TabBarApp is reduced to variant=\"indicatorOnly\"."
+    },
+    {
+      "item": "search_results.tsx: nothing-found message (raw <p>)",
+      "passed": false,
+      "evidence": "search_results.tsx: the nothingFound branch renders a raw <p role=\"status\"> reading 'Nothing found for “…”. Try another title or name.' EmptyState already does this job (a centred icon and one sentence for a screen with nothing to list) and is not used."
+    }
+  ]
+}

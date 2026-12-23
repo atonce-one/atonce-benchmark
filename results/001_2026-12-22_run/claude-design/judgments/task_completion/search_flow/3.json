@@ -1,0 +1,43 @@
+{
+  "key": "847f4e6cc2121586392e836ea19520185424a964dcb95796a235d7bd11ced430",
+  "model": "claude-opus-5-6",
+  "input_tokens": 11460,
+  "output_tokens": 1142,
+  "checks": [
+    {
+      "item": "The flow has 4 screens",
+      "passed": true,
+      "evidence": "There are four screen files: Main.dc.html (search start), Results.dc.html (live results), Filters.dc.html (filters) and Voice.dc.html (voice listening)."
+    },
+    {
+      "item": "Search start with recent queries and trending searches",
+      "passed": true,
+      "evidence": "Main.dc.html has a 'Recent' header over cells 'Interstellar', 'Brad Pitt' and 'Comedies from the 90s'. Below it, a 'Trending searches' header sits over CategoryTabs with 'Project Hail Mary', 'Michael', 'Spider-Verse', 'Zendaya' and 'Super Mario'."
+    },
+    {
+      "item": "Live results while typing, grouped into titles, people and collections",
+      "passed": true,
+      "evidence": "Results.dc.html has a search Input with default-value 'spider' and a clear icon. Results are grouped under BlockHeaders 'Titles' (two Spider-Verse films), 'People' (Tom Holland, Zendaya) and 'Collections' ('Spider-Man: all films', 'Marvel superheroes')."
+    },
+    {
+      "item": "The filters sheet with type, genre, year range, rating and country",
+      "passed": true,
+      "evidence": "Filters.dc.html has 'Type' tabs, a GenresFilter with header 'Genres', 'Years' tabs with ranges such as '2020–2026' and '2010–2019', and DropdownFilters with items 'ivi rating' and 'Country'. It is titled 'Filters' and has a close button."
+    },
+    {
+      "item": "The filters include free, subscription or rent",
+      "passed": true,
+      "evidence": "Filters.dc.html has a 'Price' header over CategoryTabs whose priceItems are 'Free', 'Subscription' (selected) and 'Rent'."
+    },
+    {
+      "item": "The voice search listening state with a waveform",
+      "passed": true,
+      "evidence": "Voice.dc.html shows the text 'Listening…' and a row of animated 'wave-bar' divs of varying heights, labelled 'Voice level'."
+    },
+    {
+      "item": "The voice search state shows the recognised text",
+      "passed": true,
+      "evidence": "Voice.dc.html shows the recognised phrase 'Spider-Man cartoons' in a large title paragraph with aria-live='polite', with 'cartoons' in a dimmer colour."
+    }
+  ]
+}

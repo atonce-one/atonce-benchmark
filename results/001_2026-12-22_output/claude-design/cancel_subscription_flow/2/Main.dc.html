@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My subscription</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1120px; box-sizing: border-box; overflow: hidden; transform: translateZ(0); display: flex; flex-direction: column; background: var(--color-surface-base-page); color: var(--color-text-base-primary); font-family: var(--font-sans)">
+<div data-sticky-side="top" style="position: absolute; top: 0; left: 0; right: 0; z-index: 20">
+<x-import component-from-global-scope="Ivi.Navbar" show-status-bar="{{ true }}" surface="transparent"></x-import>
+</div>
+<x-import component-from-global-scope="Ivi.Section" background="Primary" side-padding="None" spacing-bottom="{{ n8 }}" gap="None">
+<x-import component-from-global-scope="Ivi.SubscriptionHero" title="ivi subscription" posters="{{ heroPosters }}" artwork-mode="figmaFan" glow-image-src="/_blob/73066a487d7d7f069c6a5456a43b5a0b"></x-import>
+<x-import component-from-global-scope="Ivi.Section" side-padding="None" spacing-top="{{ n5 }}" spacing-bottom="{{ n12 }}" gap="None">
+<x-import component-from-global-scope="Ivi.SubscriptionPlanPicker" plans="{{ plans }}" default-value="month" payment-text="Sber ··· 4790"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Section" side-padding="None" spacing-top="{{ n2 }}" spacing-bottom="{{ n0 }}" gap="Joined">
+<x-import component-from-global-scope="Ivi.CellGroup" density="subscription" spacing-bottom="{{ n0 }}">
+<x-import component-from-global-scope="Ivi.Cell" title="Thousands of films and series" subtitle="Russian and Turkish series, shows, cartoons, k-dramas, anime and world cinema classics" subtitle-lines="two" icon-size="{{ n20 }}" left-side="{{ iconMovies }}" has-divider="{{ true }}"></x-import>
+<x-import component-from-global-scope="Ivi.Cell" title="Exclusive premieres" subtitle="Only on ivi" icon-size="{{ n20 }}" left-side="{{ iconExclusive }}" has-divider="{{ true }}"></x-import>
+<x-import component-from-global-scope="Ivi.Cell" title="Downloads" subtitle="Films and series without internet" icon-size="{{ n20 }}" left-side="{{ iconDownload }}"></x-import>
+</x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Section" side-padding="None" spacing-top="{{ n12 }}" spacing-bottom="{{ n0 }}" gap="None">
+<x-import component-from-global-scope="Ivi.CellGroup" density="subscription" spacing-top="{{ n2 }}" spacing-bottom="{{ n0 }}">
+<x-import component-from-global-scope="Ivi.Cell" title="Sber ··· 4790" subtitle="Payment methods" icon-size="{{ n20 }}" left-side="{{ iconCard }}" has-divider="{{ true }}"></x-import>
+<x-import component-from-global-scope="Ivi.Cell" title="Billing history" icon-size="{{ n20 }}" left-side="{{ iconInvoice }}" has-divider="{{ true }}"></x-import>
+<a href="AreYouSure.dc.html" style="display: block">
+<x-import component-from-global-scope="Ivi.Cell" title="Cancel subscription" icon-size="{{ n20 }}" left-side="{{ iconExit }}"></x-import>
+</a>
+</x-import>
+</x-import>
+</x-import>
+<div style="flex: 1"></div>
+<x-import component-from-global-scope="Ivi.TabBarApp" variant="indicatorOnly"></x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1120}}'>
+class Component extends DCLogic {
+renderVals() {
+const R = window.React;
+const I = window.Ivi || {};
+const icon = (C, name) => (R && C ? R.createElement(C, { name: name, size: 20, color: 'currentColor', className: 'text-icon-base-tertiary' }) : null);
+return {
+n0: 0, n2: 2, n5: 5, n8: 8, n12: 12, n20: 20,
+heroPosters: [
+{ imageSrc: '/_blob/ad3b99a580fb5b88f768492b0eb90930', alt: '' },
+{ imageSrc: '/_blob/cdbde1275d3bfe99950fc9a72ab3e875', alt: '' },
+{ imageSrc: '/_blob/cdbdf69aecf91ba713765544776a1fed', alt: '' },
+{ imageSrc: '/_blob/e99e5c28a290eed6b8580e8f7e54a027', alt: '' },
+{ imageSrc: '/_blob/153dd56a71b746eabf14b3ecdc56ef68', alt: '' }
+],
+plans: [
+{ id: 'month', price: '399\u00A0₽', meta: 'a month', subtitle: 'renews 12\u00A0December', style: 'success', statusText: 'active', actionText: 'Extend for 399\u00A0₽ for a month' },
+{ id: 'year', price: '249\u00A0₽', meta: 'a month', subtitle: 'billed 2\u00A0990\u00A0₽\nonce a year', style: 'sale', statusText: 'save 37%', hasInfoBadge: false, actionText: 'Switch to a year for 2\u00A0990\u00A0₽' },
+{ id: 'quarter', price: '349\u00A0₽', meta: 'a month', subtitle: 'billed 1\u00A0047\u00A0₽\nevery 3\u00A0months', style: 'sale', statusText: 'save 12%', hasInfoBadge: false, actionText: 'Switch to 3\u00A0months for 1\u00A0047\u00A0₽' }
+],
+iconMovies: icon(I.AdvantageIcon, 'movies'),
+iconExclusive: icon(I.AdvantageIcon, 'exclusive'),
+iconDownload: icon(I.DefaultIcon, 'download'),
+iconCard: icon(I.PaymentIcon, 'card'),
+iconInvoice: icon(I.ListIcon, 'invoice'),
+iconExit: icon(I.DefaultIcon, 'exit')
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "key": "fbe12b42177baa456ff731720c0f9a111ff3590375512cce9dbfd80f5dc6a786",
+  "model": "claude-opus-5-6",
+  "input_tokens": 19423,
+  "output_tokens": 967,
+  "checks": [
+    {
+      "item": "CandidateRecommendationGrid",
+      "passed": true,
+      "evidence": "components/CandidateRecommendationGrid.tsx: a vertical two-column feed of snippets with a title, year/genre and rating under each poster, which can continue without a heading after \"Continue watching\". The nearest listed sections do not do this: PosterShelf scrolls sideways, and SimilarContent is a \"more like this\" grid of posters. It is built from the design system: Section, BlockHeader, PosterApp (with its own text and age badges) and GradeIcon name=\"rating_solid\" for the star. Raw HTML only adds the button wrapper, list grid and text lines."
+    },
+    {
+      "item": "CandidateStoriesRail",
+      "passed": true,
+      "evidence": "components/CandidateStoriesRail.tsx: a sideways row of portrait story covers with captions and seen/unseen outlines. No listed component covers stories: ShortsFeed is a full-screen video feed, and PosterShelf holds film posters. It uses Section for the shell and BlockHeader for the optional heading. The custom <button> with <img>, scrim and caption is the story cover itself, which has no design-system equivalent, and it redraws no icon, badge, avatar or labeled button."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "version": "Claude Design canvas with the `ivi iOS` design system that skills/claude-design-adapter builds from design-systems/ivi-ios-3",
+  "model": "claude-fable-5-2",
+  "date": "2026-12-22",
+  "notes": "Each trial is a fresh Claude Code agent that made a new Design canvas, installed the design system and got the brief of tasks/<task>/brief.md exactly, with no follow-up. tasks/output-contract.md was not sent: it asks for .tsx files, which a canvas cannot hold. The agent had no way to render the canvas, so its own check was reading only. Collected with skills/claude-design-collect."
+}

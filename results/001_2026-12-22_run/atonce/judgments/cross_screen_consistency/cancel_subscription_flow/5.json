@@ -1,0 +1,98 @@
+{
+  "key": "d8d27191268ab81ec5e989874a20bff6755992b117ec48ccdbd92557eaa9ab11",
+  "model": "claude-opus-5-6",
+  "input_tokens": 18512,
+  "output_tokens": 3530,
+  "checks": [
+    {
+      "item": "Status bar and top bar pinning",
+      "passed": true,
+      "evidence": "All six screens open with <Sticky side=\"top\"><Navbar showStatusBar surface=\"opaque\" size=\"small\">. Navigation is hidden only on the outcome states, in offer_applied.tsx and in cancel_final.tsx after confirmation."
+    },
+    {
+      "item": "Top bar navigation controls (back, extra, close)",
+      "passed": false,
+      "evidence": "my_subscription.tsx, reason_picker.tsx and cancel_final.tsx set showExtraButton={false} and showCloseButton={false}. confirm_loss.tsx omits showCloseButton, and retention_offer.tsx omits both. The bar is configured differently within one flow, and the code does not show that the right side matches."
+    },
+    {
+      "item": "Home indicator at the bottom",
+      "passed": true,
+      "evidence": "Every screen ends its bottom Sticky with <TabBarApp variant=\"indicatorOnly\" />, including my_subscription.tsx, which has no pinned buttons."
+    },
+    {
+      "item": "Pinned bottom action panel spacing",
+      "passed": false,
+      "evidence": "confirm_loss.tsx, reason_picker.tsx, offer_applied.tsx and cancel_final.tsx use Section background=\"Primary\" gap=\"Small\" spacingTop={3} spacingBottom={2}. retention_offer.tsx uses spacingTop={2} for the same panel."
+    },
+    {
+      "item": "Pinned button component and size",
+      "passed": true,
+      "evidence": "The pinned actions in confirm_loss.tsx, reason_picker.tsx, retention_offer.tsx, offer_applied.tsx and cancel_final.tsx are all the design system Button with size={48} and fullWidth, in style primary or secondaryOverlay."
+    },
+    {
+      "item": "Hierarchy of Keep subscription versus moving on with cancelling",
+      "passed": false,
+      "evidence": "In confirm_loss.tsx and cancel_final.tsx \"Keep subscription\" is the primary button on top and the cancelling action is secondaryOverlay below. reason_picker.tsx reverses this: \"Continue\" is primary on top and \"Keep subscription\" is secondaryOverlay below."
+    },
+    {
+      "item": "Page heading with supporting line on flow steps",
+      "passed": true,
+      "evidence": "confirm_loss.tsx (\"Are you sure you want to leave?\"), reason_picker.tsx (\"Why are you leaving?\") and retention_offer.tsx (reason.headline) all use BlockHeader size=\"page\" composition=\"subheader\" under the bar."
+    },
+    {
+      "item": "Subscription fact lists",
+      "passed": true,
+      "evidence": "my_subscription.tsx, confirm_loss.tsx, offer_applied.tsx and cancel_final.tsx all use CellGroup appearance=\"plate\" sidePadding=\"Default\" with Cell rows that have a 20px left icon, actionType=\"empty\" and dividers."
+    },
+    {
+      "item": "Poster shelf presentation",
+      "passed": false,
+      "evidence": "PosterShelf in offer_applied.tsx (\"Watch next\") gives every poster a title and sets showSeeAll={false}. The shelves in my_subscription.tsx (\"New in your subscription\") and confirm_loss.tsx (\"Picked for you\") pass only image and alt and leave showSeeAll unset, so the same shelf is configured two ways."
+    },
+    {
+      "item": "Outcome hero for success, pause and farewell",
+      "passed": true,
+      "evidence": "The tool's own CandidateOutcomeHero is imported in both offer_applied.tsx (tone success/paused) and cancel_final.tsx (tone farewell), with title, text and dateText. It is not rebuilt on either screen."
+    },
+    {
+      "item": "Row stating the remaining access period",
+      "passed": false,
+      "evidence": "confirm_loss.tsx titles the clock row \"Paid days left\" with \"Access until 14 June\" as its subtitle. cancel_final.tsx titles the same clock row \"Access until 14 June\" with a different subtitle, so the same fact is labelled two ways."
+    },
+    {
+      "item": "Renewal and access end date, with days left",
+      "passed": true,
+      "evidence": "14 June is the renewal and next charge date in my_subscription.tsx, the access end in confirm_loss.tsx and cancel_final.tsx, and the change date in offer_applied.tsx. Both screens that show days left say \"9 days\"."
+    },
+    {
+      "item": "Regular subscription price",
+      "passed": true,
+      "evidence": "399 ₽ appears as the next charge in my_subscription.tsx, the comparison price in retention_offer.tsx and offer_applied.tsx, and \"399 ₽ will not be charged on 14 June\" in cancel_final.tsx."
+    },
+    {
+      "item": "Discount offer terms",
+      "passed": true,
+      "evidence": "retention_offer.tsx offers 50% off for 3 months at 199 ₽, back to 399 ₽ from 14 September. offer_applied.tsx confirms 199 ₽ for 3 months, then 399 ₽ \"From 14 September\"."
+    },
+    {
+      "item": "Cheaper plan name and terms",
+      "passed": true,
+      "evidence": "retention_offer.tsx offers \"ivi Light\" at 249 ₽ a month with 1 device instead of 5. offer_applied.tsx repeats the same name, price and device limit, and my_subscription.tsx states 5 devices for the current plan."
+    },
+    {
+      "item": "Pause lengths and resume dates",
+      "passed": true,
+      "evidence": "PAUSE_LENGTHS in retention_offer.tsx and PAUSE_TERMS in offer_applied.tsx both map 1, 2 and 3 months to 14 July, 14 August and 14 September, with a 399 ₽ charge on resuming."
+    },
+    {
+      "item": "Next charge label and payment card",
+      "passed": true,
+      "evidence": "my_subscription.tsx and offer_applied.tsx both use a \"Next charge\" row with the payment icon, the date in the subtitle and the amount in meta. The card is \"Card ··· 4790\" on both."
+    },
+    {
+      "item": "Saved watch history and watchlist promise",
+      "passed": true,
+      "evidence": "offer_applied.tsx (\"Watch history and watchlist stay saved\") and cancel_final.tsx (\"Watch history and watchlist\", \"Saved for when you return\") make the same promise with the same favorite icon in a Cell row."
+    }
+  ]
+}

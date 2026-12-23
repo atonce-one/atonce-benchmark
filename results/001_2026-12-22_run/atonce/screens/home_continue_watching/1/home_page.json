@@ -1,0 +1,80 @@
+{
+  "screen": "home_continue_watching/1/home_page.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.88,
+      "details": [
+        "custom component: 1",
+        "design system: 22",
+        "raw html: 2"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": 1.0,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": 0.0,
+      "details": [
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_206c91afe07c4cd7b4ed239401988476/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_2b2844bc8a8342748bcee32767afedd4/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_312fd29ec9b44446896b09da5f393655/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_3b999699843c4939ab1f5772ef1878a7/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_3be22fd75c8b476e8bb878b5532d4ac5/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_3ce1795ece414b678935669f2249998d/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4255812127674e7388f4d8c394a307e6/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4e28644fcf2f4ab4b4fde38302c8639d/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4fd839b533e549ad802355078c9c8b70/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_52733d8dc7294d739315fcf6c912fa7b/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_5574519641b9469db1f8ac480ebac934/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_680b47003b9b46c1a373a9f6dcd831fe/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_76a5ee6cfe50402fa0231a327022bcce/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_7750f28884e548e18baa511f480dba59/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_936d97b1c6af4aedb46d75593ec957a3/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_a412d446779e42a6836e1f622a9df121/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_a53b86adf274497c92031debfd868b97/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_bd26da1dadd545d48c04a648c70091ea/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_bf67a249c2244930b454266537f49253/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_bf6ac4ea76bc4bb18af3e35e262b50a4/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d10c175f73114dc6a8a843d2a7728761/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d22c5b48013d4a18a9caabd75ea576c5/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_eac0345c6f2548f59f7c3b22734029ec/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_f9ebe0d17a0c4ca283d3ab4ff2ea0a46/content"
+      ]
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": null,
+      "details": [
+        "a trial with one screen has nothing to be consistent with"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 1.0,
+      "details": []
+    }
+  }
+}

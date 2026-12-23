@@ -1,0 +1,80 @@
+{
+  "screen": "home_continue_watching/3/home_feed.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.7,
+      "details": [
+        "custom component: 3",
+        "design system: 7"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": null,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": 0.0,
+      "details": [
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_1386d69dfcc9412b9adb83934db4a2a1/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_23b8bfac1e9248478c3d69c946cb8f39/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_2c76f61fad224736b5a4d96b9c999fbf/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_41a48446df7f43e2a68b00d75d570a72/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4255812127674e7388f4d8c394a307e6/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4462633ce4d04309ad582648abc3dd66/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_49b434bf98cd4e80910871fac0648adb/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4b3efec047df45e5bc4b7970011fb3fb/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4cae6747828f40bbbfa5b477edabe8df/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_52733d8dc7294d739315fcf6c912fa7b/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_5574519641b9469db1f8ac480ebac934/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_576a27f9d0f041a88d71a9749c86317f/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_5eb9a322931d4fccaf4ef060eaa00c7b/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_748c6a6a9352488b80cde44ac0bcef2f/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_76a5ee6cfe50402fa0231a327022bcce/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_911a9bf932084f38b0976a46dc4f0581/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_936d97b1c6af4aedb46d75593ec957a3/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_939fdf4f1e4a4a1a883bf9d1044b5313/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_a412d446779e42a6836e1f622a9df121/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_ae06941fb19545cca1efbacf7d8a911f/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_cc6a4acebe834eec8aaa2a27e8ab33cc/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d22c5b48013d4a18a9caabd75ea576c5/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d4540dfb9fe041f3ac82945589900d24/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d72ba8c38ef94b62ba4dad24fcac134c/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_eac0345c6f2548f59f7c3b22734029ec/content"
+      ]
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": null,
+      "details": [
+        "a trial with one screen has nothing to be consistent with"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 1.0,
+      "details": []
+    }
+  }
+}

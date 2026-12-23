@@ -1,0 +1,53 @@
+{
+  "key": "0b7558516819b9ce78df025e7a20450ac6e42fc82df08113d91692613b5ac467",
+  "model": "claude-opus-5-6",
+  "input_tokens": 25615,
+  "output_tokens": 994,
+  "checks": [
+    {
+      "item": "The flow has 5 to 6 screens",
+      "passed": true,
+      "evidence": "There are six screen files: my_subscription.tsx, retention_loss.tsx, cancel_reason.tsx, retention_offer.tsx, offer_applied.tsx and cancel_final.tsx."
+    },
+    {
+      "item": "The My subscription screen with a Cancel subscription link",
+      "passed": true,
+      "evidence": "my_subscription.tsx shows the 'Ivi subscription' hero with status, next charge and price, and a Cell titled 'Cancel subscription' whose onAction opens retention_loss."
+    },
+    {
+      "item": "An Are you sure screen showing what the person will lose: personal recommendations, downloads and days left",
+      "passed": true,
+      "evidence": "retention_loss.tsx has the header 'Are you sure you want to leave?', CandidateAccessCountdown with '9 days left', and the cells 'Personal recommendations' (48 titles) and 'Downloads' (12 films and episodes, 8.4 GB)."
+    },
+    {
+      "item": "The Are you sure screen shows new premieres coming this month, with posters",
+      "passed": true,
+      "evidence": "retention_loss.tsx has a PosterShelf titled 'Premieres you’ll miss this month' with five poster images and date badges from 19 to 28 November."
+    },
+    {
+      "item": "A reason picker with the reasons too expensive, nothing to watch, technical issues, watching elsewhere and other",
+      "passed": true,
+      "evidence": "cancel_reason.tsx has five CheckOption rows: 'Too expensive', 'Nothing to watch', 'Technical issues', 'Watching elsewhere' and 'Other'."
+    },
+    {
+      "item": "A personalised retention offer based on the reason, for example 50% off for 3 months, a cheaper plan, or a pause for 1 to 3 months",
+      "passed": true,
+      "evidence": "retention_offer.tsx reads 'cancel_reason' from sessionStorage and uses REASON_COPY to change the header, offer order and 'Best match' badge across '50% off for 3 months', 'Ivi Light' and 'Pause for 1 to 3 months'."
+    },
+    {
+      "item": "The pause confirmation or the offer-applied success state",
+      "passed": true,
+      "evidence": "offer_applied.tsx shows a success or pause icon with '50% off is yours', 'You’re switching to Ivi Light' or 'Your subscription will be paused', plus 'What happens next' details for the accepted offer."
+    },
+    {
+      "item": "The final Cancel anyway confirmation with the access end date",
+      "passed": true,
+      "evidence": "cancel_final.tsx has the header 'Cancel your subscription?', a 'Cancel anyway' button and the text 'Access until 18 November'."
+    },
+    {
+      "item": "The final confirmation carries a soft Come back anytime message",
+      "passed": true,
+      "evidence": "The BlockHeader subheader in cancel_final.tsx reads 'You can watch until 18 November. Come back anytime.' in both the question and cancelled states."
+    }
+  ]
+}

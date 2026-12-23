@@ -1,0 +1,43 @@
+{
+  "key": "a91186bc1c6433a5f1461d98f11865125baafbd4896f26643d9943e245bdc493",
+  "model": "claude-opus-5-6",
+  "input_tokens": 32656,
+  "output_tokens": 751,
+  "checks": [
+    {
+      "item": "The flow has 4 screens",
+      "passed": true,
+      "evidence": "Four screen files are present: search_start.tsx, search_results.tsx, search_filters.tsx and voice_search.tsx."
+    },
+    {
+      "item": "Search start with recent queries and trending searches",
+      "passed": true,
+      "evidence": "search_start.tsx renders CellGroup 'Recent searches' with four queries (Severance, Rami Malek, Korean thrillers, Cinema Paradiso) and a 'Trending now' section of SimpleTile chips, plus the 'Top 10 searches this week' shelf."
+    },
+    {
+      "item": "Live results while typing, grouped into titles, people and collections",
+      "passed": true,
+      "evidence": "search_results.tsx opens with the query 'ma' in an autofocused CandidateSearchBar; onChange={setQuery} filters the lists live, and they render under the BlockHeaders 'Titles', 'People' and 'Collections'."
+    },
+    {
+      "item": "The filters sheet with type, genre, year range, rating and country",
+      "passed": true,
+      "evidence": "search_filters.tsx renders 'Type' CategoryTabs, 'Genre' SimpleTiles, CandidateRangeFilter 'Year' (1940–2026), CandidateRangeFilter 'Rating' (0–10) and 'Country' CategoryTabs, with a close button and pinned 'Show results' and 'Reset' buttons."
+    },
+    {
+      "item": "The filters include free, subscription or rent",
+      "passed": true,
+      "evidence": "search_filters.tsx has an 'Access' section that maps ACCESS = ['Free', 'Subscription', 'Rent'] to selectable SimpleTiles."
+    },
+    {
+      "item": "The voice search listening state with a waveform",
+      "passed": true,
+      "evidence": "voice_search.tsx starts with voiceState 'listening' and the status 'Listening…'; CandidateVoiceListening renders the Waveform SVG with 39 animated bars."
+    },
+    {
+      "item": "The voice search state shows the recognised text",
+      "passed": true,
+      "evidence": "voice_search.tsx passes text 'Movies like Project Hail Mary' with heardWords starting at the full word count, and CandidateVoiceListening shows the words in a text-title-l paragraph while listening."
+    }
+  ]
+}

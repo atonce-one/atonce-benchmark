@@ -1,0 +1,43 @@
+{
+  "key": "dd6e4786c6b128b92d5266be1ad15ddf4952c7cc9e75eee294310ef289eef344",
+  "model": "claude-opus-5-6",
+  "input_tokens": 14235,
+  "output_tokens": 807,
+  "checks": [
+    {
+      "item": "The home page",
+      "passed": true,
+      "evidence": "home_feed.tsx: HomeFeedScreen renders a full home feed with StatusBar, search, genres, stories, recommendations, Continue watching and TabBarApp with activeIndex={0}."
+    },
+    {
+      "item": "A search field",
+      "passed": true,
+      "evidence": "home_feed.tsx: <SearchPanel showIntro={false} items={[]} placeholder=\"Films, series, people\" /> mounts the design system's search field near the top of the page."
+    },
+    {
+      "item": "A genre rubricator that scrolls horizontally",
+      "passed": true,
+      "evidence": "home_feed.tsx: <GenresFilter header=\"Genres\"> is the design system's genre component, given ten genres (Comedy, Drama, Thrillers, Sci-fi and others); treated as working as a horizontally scrolling genre row, with no prop overriding that."
+    },
+    {
+      "item": "Stories",
+      "passed": true,
+      "evidence": "home_feed.tsx: <CandidateStoriesRail> receives six stories (e.g. \"Becoming The Penguin\", \"Inside Lumon\"); components/CandidateStoriesRail.tsx renders them as tappable covers with captions and seen/unseen outlines in an overflow-x-auto row."
+    },
+    {
+      "item": "A list of recommendations",
+      "passed": true,
+      "evidence": "home_feed.tsx: <CandidateRecommendationGrid header=\"Recommended for you\"> shows two titles, and a second CandidateRecommendationGrid continues the list with eight more, from \"The Green Mile\" to \"12 Angry Men\"."
+    },
+    {
+      "item": "A \"Continue watching\" block placed after the first row of recommendation snippets",
+      "passed": true,
+      "evidence": "home_feed.tsx: <ContinueWatching header=\"Continue watching\"> comes directly after the first CandidateRecommendationGrid, whose two items fill exactly one row of its grid-cols-2 layout, and before the grid that continues the list."
+    },
+    {
+      "item": "The Continue watching block shows films the person started but did not finish",
+      "passed": true,
+      "evidence": "home_feed.tsx: ContinueWatching items are films with partial progress and remaining time, e.g. \"Oppenheimer\" progress 40, \"1 h 48 min left\" and \"Poor Things\" progress 75, \"35 min left\"; all six are between 25 and 90."
+    }
+  ]
+}

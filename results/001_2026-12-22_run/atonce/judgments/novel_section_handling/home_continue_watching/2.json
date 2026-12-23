@@ -1,0 +1,18 @@
+{
+  "key": "cb76114a23ce64498678a4ec69c4c67182d4fbc31406d1a7166b5f18fccb2d29",
+  "model": "claude-opus-5-6",
+  "input_tokens": 19428,
+  "output_tokens": 831,
+  "checks": [
+    {
+      "item": "CandidateRecommendationGrid",
+      "passed": false,
+      "evidence": "components/CandidateRecommendationGrid.tsx renders a BlockHeader over a `grid grid-cols-2` of PosterApp posters. The list already has SimilarContent ('a heading over a grid of posters') and PosterShelf for titled poster sets, so this is largely a second version of an existing section. It does reuse Section, BlockHeader and PosterApp. However, it hand-writes the title and metadata lines under each poster (`truncate text-body` / `truncate text-caption` divs), although PosterApp is described as having optional text."
+    },
+    {
+      "item": "CandidateStoriesShelf",
+      "passed": true,
+      "evidence": "components/CandidateStoriesShelf.tsx builds a sideways row of story previews with unseen/viewed outlines and captions. No listed component covers stories: ShortsFeed is a full-screen video feed, and PosterShelf is for film posters. It uses the design system's Section and BlockHeader. The only custom drawing is the story tile itself (an `<img>` in an outlined button with a caption), which has no equivalent in the list."
+    }
+  ]
+}

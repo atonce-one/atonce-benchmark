@@ -1,0 +1,23 @@
+{
+  "key": "2731e8b42e84a3064ec8c53a568dd7bc98d22972f268edb65190ecd6bd4def33",
+  "model": "claude-opus-5-6",
+  "input_tokens": 35446,
+  "output_tokens": 1125,
+  "checks": [
+    {
+      "item": "CandidateOutcomeHero",
+      "passed": true,
+      "evidence": "components/CandidateOutcomeHero.tsx: a centred outcome message with a status icon, title, key date or price and supporting line, used on offer_applied, retention_offer and cancel_confirm. Nothing in the list does this job: EmptyState is an icon and one sentence for a screen with nothing to list, and Widget is a plate with an action button. It is built from Section, BlockHeader, SymbolIcon, DefaultIcon and TextBadge; the raw HTML only adds the round icon plate and text lines."
+    },
+    {
+      "item": "CandidateRetentionOfferPicker",
+      "passed": false,
+      "evidence": "components/CandidateRetentionOfferPicker.tsx: a vertical list mixing a discount, a cheaper plan and a pause with durations is a fair gap, since SubscriptionPlanPicker is only a rail of tariffs. But the '1 month / 2 months / 3 months' chips are hand-drawn raw <button> elements with their own 'rounded-md bg-surface-base-elevated' styling, although the system has SimpleTile (compact chip with a label) and Button. Only Section, SymbolIcon and TextBadge are reused."
+    },
+    {
+      "item": "CandidateTitledPosterShelf",
+      "passed": false,
+      "evidence": "components/CandidateTitledPosterShelf.tsx: a heading over a sideways row of posters, used for 'Premieres this month' and 'Picked for you'. The system already has PosterShelf, 'a titled edge-to-edge shelf of posters'. This rebuilds that shelf with its own scroller to add a title and date under each PosterApp, so it is a second version of an existing section, even though it uses BlockHeader and PosterApp inside."
+    }
+  ]
+}

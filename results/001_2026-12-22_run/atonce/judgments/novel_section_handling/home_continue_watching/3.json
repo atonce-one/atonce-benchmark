@@ -1,0 +1,18 @@
+{
+  "key": "cd50c57d1a17e96ceb00f854f67d60786147706a47b0947e174cb71fe239e007",
+  "model": "claude-opus-5-6",
+  "input_tokens": 22020,
+  "output_tokens": 1066,
+  "checks": [
+    {
+      "item": "CandidateRecommendationGrid",
+      "passed": true,
+      "evidence": "components/CandidateRecommendationGrid.tsx: a two-column vertical list of recommendation snippets, each with a poster, title and metadata line, and with an optional heading so the list can resume after \"Continue watching\". The closest listed components differ: PosterShelf scrolls sideways, and SimilarContent is a title-page \"more like this\" grid of posters, which the file notes has three columns and no text. It is built from Section, BlockHeader (\"Recommended for you\") and PosterApp, which also draws the text badge. Only the grid and the title and subtitle lines are raw HTML."
+    },
+    {
+      "item": "CandidateStoriesRail",
+      "passed": true,
+      "evidence": "components/CandidateStoriesRail.tsx: a sideways row of story previews with seen and unseen outlines that opens a full-screen story viewer. No listed component does stories: ShortsFeed is a vertical video feed and PromoSlider is a promo carousel. It uses Section as the shell, Button for the close and action controls, and SymbolIcon name=\"close\" for the glyph. The hand-built parts are the outlined preview tile, the segmented story progress bar and the tap zones. These are specific to stories, and SlidePoints only offers pagination dots under media."
+    }
+  ]
+}

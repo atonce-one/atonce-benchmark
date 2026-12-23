@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Retention offer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; transform: translateZ(0); background: var(--color-surface-base-page); color: var(--color-text-base-primary); font-family: var(--font-sans)">
+<x-import component-from-global-scope="Ivi.Sticky" side="top" style="position: relative; width: 100%">
+<x-import component-from-global-scope="Ivi.Navbar" show-status-bar="{{ true }}" surface="transparent"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="Small" spacing-top="{{ 2 }}" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.BlockHeader" header="Stay for half the price" subheader="You said ivi costs too much. Here is an offer just for you" size="page" composition="subheader" arrow-mode="none"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Section" side-padding="None" gap="None" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.SubscriptionPlanPicker" plans="{{ plans }}" value="offer" show-action="{{ false }}"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Section" gap="Tight" spacing-bottom="{{ 6 }}">
+<div class="flex items-center gap-3">
+<span class="shrink-0 text-text-base-primary" aria-hidden="true"><x-import component-from-global-scope="Ivi.DefaultIcon" name="certificate" size="{{ 20 }}" color="currentColor"></x-import></span>
+<x-import component-from-global-scope="Ivi.BlockHeader" header="3 months of ivi for 199&nbsp;₽ a month instead of 399&nbsp;₽" size="body-large-medium-relaxed" arrow-mode="none"></x-import>
+</div>
+<div class="flex items-center gap-3">
+<span class="shrink-0 text-text-base-primary" aria-hidden="true"><x-import component-from-global-scope="Ivi.DefaultIcon" name="clock" size="{{ 20 }}" color="currentColor"></x-import></span>
+<x-import component-from-global-scope="Ivi.BlockHeader" header="From 17 March it is 399&nbsp;₽ a month again. Cancel anytime" size="body-large-medium-relaxed" arrow-mode="none"></x-import>
+</div>
+</x-import>
+<x-import component-from-global-scope="Ivi.CellGroup" title="Other ways to stay" side-padding="Default" spacing-bottom="{{ 4 }}">
+<x-import component-from-global-scope="Ivi.Cell" title="Switch to ivi Light" subtitle="149&nbsp;₽ a month, 1 screen, HD quality" icon-size="{{ 20 }}" has-divider="{{ true }}">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.PaymentIcon" name="sale" size="{{ 20 }}" color="currentColor" class="text-icon-base-tertiary"></x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Cell" title="Pause for 1 to 3 months" subtitle="No charges, your downloads stay" icon-size="{{ 20 }}">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.SymbolIcon" name="pause" size="{{ 20 }}" color="currentColor" class="text-icon-base-tertiary"></x-import>
+</x-import>
+</x-import>
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom" style="position: relative; width: 100%">
+<x-import component-from-global-scope="Ivi.Section" gap="Tight" spacing-top="{{ 2 }}" spacing-bottom="{{ 4 }}" background="Primary">
+<x-import component-from-global-scope="Ivi.Button" size="{{ 48 }}" full-width="{{ true }}" label="Stay for 199&nbsp;₽ a month" href="OfferApplied.dc.html"></x-import>
+<x-import component-from-global-scope="Ivi.Button" dc-props="{{ player }}" size="{{ 48 }}" full-width="{{ true }}" label="Cancel anyway" href="Cancelled.dc.html"></x-import>
+</x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+player: { style: 'player' },
+plans: [
+{ id: 'now', price: '399\u00A0₽', meta: 'a month', subtitle: 'your plan now', style: 'base', hasInfoBadge: false },
+{ id: 'offer', price: '199\u00A0₽', meta: 'a month', subtitle: 'for 3 months,\nthen 399\u00A0₽', style: 'sale', statusText: '50% off', hasInfoBadge: false }
+]
+};
+}
+}
+</script>
+</body>
+</html>

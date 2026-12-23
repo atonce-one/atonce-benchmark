@@ -1,0 +1,43 @@
+{
+  "key": "7a474dcace891aa5d6930b1b2d9190599745847e6fb814f9d01c1414b92c9fb7",
+  "model": "claude-opus-5-6",
+  "input_tokens": 4796,
+  "output_tokens": 693,
+  "checks": [
+    {
+      "item": "The home page",
+      "passed": true,
+      "evidence": "Main.dc.html is a single home screen (title \"Home\") with StatusBar, SearchPanel, GenresFilter, Stories, poster shelves and TabBarApp."
+    },
+    {
+      "item": "A search field",
+      "passed": true,
+      "evidence": "Main.dc.html mounts Ivi.SearchPanel with placeholder \"Films, series and people\" near the top of the page."
+    },
+    {
+      "item": "A genre rubricator that scrolls horizontally",
+      "passed": true,
+      "evidence": "Main.dc.html mounts the design system's Ivi.GenresFilter with header \"Genres\" and nine genres (Comedy to Anime) in a 390px-wide screen; this is the system's genre rail, treated as working."
+    },
+    {
+      "item": "Stories",
+      "passed": true,
+      "evidence": "Main.dc.html has a section with BlockHeader \"Stories\" and a horizontally scrolling row of seven circular Ivi.AvatarPillar items (Barbie, Fallout, Anora and others) with fresh/seen states."
+    },
+    {
+      "item": "A list of recommendations",
+      "passed": true,
+      "evidence": "Main.dc.html has Ivi.PosterShelf \"Recommended for you\" with six posters, plus the shelves \"Because you watched Inception\" and \"Animation you might like\"."
+    },
+    {
+      "item": "A \"Continue watching\" block placed after the first row of recommendation snippets",
+      "passed": true,
+      "evidence": "In Main.dc.html, Ivi.ContinueWatching with header \"Continue watching\" comes directly after the first PosterShelf \"Recommended for you\" and before the shelf \"Because you watched Inception\"."
+    },
+    {
+      "item": "The Continue watching block shows films the person started but did not finish",
+      "passed": true,
+      "evidence": "The `unfinished` items in Main.dc.html are films with partial progress and time left: Oppenheimer (60, \"1 h 12 min left\"), Dune: Part Two (71, \"48 min left\"), Poor Things (33) and The Matrix (84)."
+    }
+  ]
+}

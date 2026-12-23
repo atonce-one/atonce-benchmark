@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Уэнсдэй — страница сериала</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 393px; min-height: 2700px; display: flex; flex-direction: column; background: var(--color-surface-base-page); color: var(--color-text-base-primary)">
+<x-import component-from-global-scope="Ivi.PlayerAndActions" pinned="{{ no }}" status-bar-layout="compact" variant="series" is-favorite="{{ favorite }}" on-favorite-click="{{ toggleFavorite }}" on-back="{{ stay }}" slides="{{ slides }}" poster-src="/_blob/a271dbe374edcb174f197788417cb41e" progress="{{ progress }}"></x-import>
+<x-import component-from-global-scope="Ivi.SeriesMetadataAndCta" layout="detail" match-percent="{{ matchPercent }}" title="Уэнсдэй" overline="Сериал" rating="8,1" meta="{{ meta }}" genres="{{ genres }}" description="Уэнсдэй Аддамс отправляют в академию «Невермор» — школу для изгоев с необычными способностями. Она учится управлять даром ясновидения, расследует серию убийств в округе и распутывает тайну, в которую когда-то были втянуты её родители." cta-title="Смотреть" cta-subtitle="Сезон 1, серия 1"></x-import>
+<x-import component-from-global-scope="Ivi.SeasonsAndEpisodes" notification-text="{{ notificationText }}" on-notify="{{ toggleNotifications }}" layout="detail" seasons="{{ seasons }}" active-index="{{ zero }}" episodes="{{ episodes }}"></x-import>
+<x-import component-from-global-scope="Ivi.CastAndCrew" layout="detail" header="Актёры и создатели" people="{{ people }}"></x-import>
+<x-import component-from-global-scope="Ivi.RatingSection" layout="detail" rating="{{ rating }}" spectacularity="{{ spectacularity }}"></x-import>
+<x-import component-from-global-scope="Ivi.InfoLanguagesSubtitlesQuality" layout="detail" languages="Русский, английский" subtitles="Русский, английский" qualities="{{ qualities }}"></x-import>
+<x-import component-from-global-scope="Ivi.SeriesMaterials" layout="detail" header="Трейлеры и материалы" materials="{{ materials }}"></x-import>
+<x-import component-from-global-scope="Ivi.SimilarContent" layout="detail" header="Похожие" posters="{{ posters }}"></x-import>
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom"><x-import component-from-global-scope="Ivi.TabBarApp" active-index="{{ zero }}" show-gradient="{{ yes }}"></x-import></x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":2700}}'>
+class Component extends DCLogic {
+renderVals() {
+const state = this.state || {};
+const favorite = !!state.favorite;
+const notifications = !!state.notifications;
+return {
+yes: true,
+no: false,
+zero: 0,
+progress: 30,
+matchPercent: 91,
+rating: 8.1,
+spectacularity: 8.6,
+favorite: favorite,
+toggleFavorite: () => this.setState({ favorite: !favorite }),
+notificationText: notifications ? 'Уведомления включены' : 'Сообщить о новых сериях',
+toggleNotifications: () => this.setState({ notifications: !notifications }),
+// the component's own default is history.back(), which would leave the canvas
+stay: () => {},
+slides: [
+{ posterSrc: '/_blob/a271dbe374edcb174f197788417cb41e' },
+{ posterSrc: '/_blob/63ce08782db84151ee9a04facbc2ece9' },
+{ posterSrc: '/_blob/cb254b1e3ab3335bb12569292a4625fb' },
+{ posterSrc: '/_blob/c73568d98baa831a0b5439eef34226f0' },
+{ posterSrc: '/_blob/7085c21d84ad93a0dd9f14ebd3ddfadd' }
+],
+meta: ['2022', '16+', '2\u00A0сезона'],
+genres: ['Фэнтези', 'Детектив', 'Комедия'],
+seasons: [
+{ id: 's1', title: 'Сезон 1' },
+{ id: 's2', title: 'Сезон 2' }
+],
+episodes: [
+{ posterUrl: '/_blob/63ce08782db84151ee9a04facbc2ece9', title: 'Серия 1', duration: '59\u00A0мин', isCurrent: true },
+{ posterUrl: '/_blob/cb254b1e3ab3335bb12569292a4625fb', title: 'Серия 2', duration: '48\u00A0мин' },
+{ posterUrl: '/_blob/c73568d98baa831a0b5439eef34226f0', title: 'Серия 3', duration: '48\u00A0мин' },
+{ posterUrl: '/_blob/7085c21d84ad93a0dd9f14ebd3ddfadd', title: 'Серия 4', duration: '49\u00A0мин' },
+{ posterUrl: '/_blob/cb043bf0e5ecfa13ed8f5b9aa233d52a', title: 'Серия 5', duration: '52\u00A0мин' },
+{ posterUrl: '/_blob/b59e13bb0e5dd61588f62b9ed72721f3', title: 'Серия 6', duration: '51\u00A0мин' },
+{ posterUrl: '/_blob/23bda7279e7f5d80938936de71bd16c2', title: 'Серия 7', duration: '47\u00A0мин' },
+{ posterUrl: '/_blob/ab00685b4c5d62d339d110098c91d6f8', title: 'Серия 8', duration: '52\u00A0мин' }
+],
+people: [
+{ name: 'Майлз', surname: 'Миллар', quantity: 'Создатель', photoUrl: '/_blob/e6d1d2666a81788092425e845660d849' },
+{ name: 'Дженна', surname: 'Ортега', quantity: 'Актриса', photoUrl: '/_blob/bbe018c29439c232a781a36d996f8fac' },
+{ name: 'Эмма', surname: 'Майерс', quantity: 'Актриса', photoUrl: '/_blob/7559dbb839ae532efbc975f05f52c722' },
+{ name: 'Хантер', surname: 'Дуэн', quantity: 'Актёр', photoUrl: '/_blob/a6c8035dc94f107555e649c5480189ae' },
+{ name: 'Джой', surname: 'Сандей', quantity: 'Актриса', photoUrl: '/_blob/6a186fb995c08d5a9a734b65b8ebaa1a' },
+{ name: 'Рики', surname: 'Линдхоум', quantity: 'Актриса', photoUrl: '/_blob/f10a982f20bcb71c6e779f8d08b286d2' },
+{ name: 'Муса', surname: 'Мостафа', quantity: 'Актёр', photoUrl: '/_blob/7449b81a932c56eb804e373f6157d73c' },
+{ name: 'Стив', surname: 'Бушеми', quantity: 'Актёр', photoUrl: '/_blob/ef02261c35a83aa29a8b25177ec705d9' }
+],
+qualities: ['4K', 'HDR', '5.1'],
+materials: [
+{ posterUrl: '/_blob/f0f759ff99e822d292b9062ea232a29b', title: 'Трейлер', duration: '2\u00A0мин' },
+{ posterUrl: '/_blob/1f8967b91bf1eb9200e61d05021fd0eb', title: 'Тизер', duration: '1\u00A0мин' },
+{ posterUrl: '/_blob/93bce9f05ebfec3a7c59d087f28c5a22', title: 'Со съёмок', duration: '6\u00A0мин' },
+{ posterUrl: '/_blob/9b961244e1a08fb380fcc35e0ba5edfd', title: 'Удалённая сцена', duration: '2\u00A0мин' }
+],
+posters: [
+{ imageSrc: '/_blob/72c591d111e54490167618e03f7570f8', textBadgeText: 'Оригинал', textBadgeVariant: 'error' },
+{ imageSrc: '/_blob/13757aa4beae1755f92ac9cdad107219', textBadgeText: 'Хит', textBadgeVariant: 'brand' },
+{ imageSrc: '/_blob/b35aaf68adb7a8c0676605fbdbbbcb50' },
+{ imageSrc: '/_blob/54df10636c159cf77b02f90f136d52c1' },
+{ imageSrc: '/_blob/f4bcbae4ccf27add2bb2740318783e86' },
+{ imageSrc: '/_blob/09b2e82dc742a0894e97a7e7878b2110' },
+{ imageSrc: '/_blob/37f440301dc5920b8ff8726ec93c195c' },
+{ imageSrc: '/_blob/987ff69623cdee3cc074c46dee432630' },
+{ imageSrc: '/_blob/64e7ce0503aa39509232492c18f4c49d' },
+{ imageSrc: '/_blob/60a95e5d03e7d56d41ef2a593e3a2a2d' },
+{ imageSrc: '/_blob/d4a47b1462d3b16fa0286f85888bf3cc' },
+{ imageSrc: '/_blob/af9f8c24127d0b05df0dee6205d13e21' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "key": "a3967bc53969671235807908afc310325c9a73fc861e126f287b4c64b3750bff",
+  "model": "claude-opus-5-6",
+  "input_tokens": 4760,
+  "output_tokens": 740,
+  "checks": [
+    {
+      "item": "The home page",
+      "passed": true,
+      "evidence": "Main.dc.html is titled \"Home\" and composes StatusBar, SearchPanel, GenresFilter, Stories, poster shelves and TabBarApp with active-index 0 into a full home screen."
+    },
+    {
+      "item": "A search field",
+      "passed": true,
+      "evidence": "Main.dc.html mounts Ivi.SearchPanel with placeholder \"Films, series and people\"."
+    },
+    {
+      "item": "A genre rubricator that scrolls horizontally",
+      "passed": true,
+      "evidence": "Main.dc.html mounts the design system's Ivi.GenresFilter with header \"Genres\" and 12 genres (Comedy to Documentary) in a 390px wide screen; the component is treated as working as a horizontal genre strip."
+    },
+    {
+      "item": "Stories",
+      "passed": true,
+      "evidence": "Main.dc.html has a Section with BlockHeader \"Stories\" and a row of six circular Ivi.AvatarPillar items (Fallout, Shōgun, The Bear and others) in an overflow-x: auto container."
+    },
+    {
+      "item": "A list of recommendations",
+      "passed": true,
+      "evidence": "Main.dc.html renders Ivi.PosterShelf \"Recommended for you\" with five posters, plus the shelves \"Because you watched Oppenheimer\", \"Animation you might like\" and \"Crime thrillers for tonight\"."
+    },
+    {
+      "item": "A \"Continue watching\" block placed after the first row of recommendation snippets",
+      "passed": true,
+      "evidence": "In Main.dc.html, Ivi.ContinueWatching with header \"Continue watching\" comes directly after the first PosterShelf \"Recommended for you\" and before the shelf \"Because you watched Oppenheimer\"."
+    },
+    {
+      "item": "The Continue watching block shows films the person started but did not finish",
+      "passed": true,
+      "evidence": "The continueWatching items in Main.dc.html are films with partial progress and time left: Oppenheimer (60, \"1 h 12 min left\"), Dune: Part Two (71, \"48 min left\"), Poor Things (32, \"1 h 36 min left\") and The Substance (82, \"25 min left\")."
+    }
+  ]
+}

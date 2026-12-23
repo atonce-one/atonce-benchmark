@@ -1,0 +1,74 @@
+{
+  "screen": "search_flow/1/search_start.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.6153846153846154,
+      "details": [
+        "custom component: 1",
+        "design system: 24",
+        "raw html: 14"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": 1.0,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": 0.0,
+      "details": [
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_182e4876147d4be189580fc0bfcb2a47/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_387df4747c5e40989a9f67323c015109/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4255812127674e7388f4d8c394a307e6/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_4462633ce4d04309ad582648abc3dd66/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_576a27f9d0f041a88d71a9749c86317f/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_6bd942e5fff0424a9fb20989b25b1ae8/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_bc00ea1647634fa79bccbabcbeaa11b6/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_c9b1c0f6167e42fea51c37e119ea2d94/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_cc6a4acebe834eec8aaa2a27e8ab33cc/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d6395cbc7e9c4bd79ee612d85a4b06b7/content"
+      ]
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.5833333333333334,
+      "details": [
+        "not consistent: Status bar (search_start.tsx and search_results.tsx mount <StatusBar layout=\"compact\" />. search_filters.tsx and voice_search.tsx get theirs from <Navbar showStatusBar> with no compact layout set, so the same element comes from two sources and a match cannot be confirmed.)",
+        "not consistent: Close control on the overlay screens (search_filters.tsx uses Navbar showCloseButton with closeButtonPosition=\"right\" and size=\"large\". voice_search.tsx leaves that out and builds its close from showExtraButton with extraButtonIcon=\"close\", so the same Navbar action is made two ways.)",
+        "not consistent: Bottom tab bar (search_start.tsx and search_results.tsx show the same five tabs (Home, Search, TV, My ivi, Profile), but each file hand-builds the whole <nav aria-label=\"Main navigation\"> inline. It is built a second time instead of being one shared component under components/.)",
+        "not consistent: Home indicator at the bottom edge (search_start.tsx and search_results.tsx end the bottom Sticky with <TabBarApp variant=\"indicatorOnly\" />. The bottom Sticky in search_filters.tsx and voice_search.tsx holds only a Section with buttons and no indicator.)",
+        "not consistent: Applied filter state between results and the filters sheet (search_filters.tsx opens with Movies, Action, Sci-Fi, 1995–2026, rating 7+, USA and Subscription already selected. search_results.tsx, which opens it, never passes hasActiveFilters and lists \"Masha and the Bear\" (Family, Russia, Free) and rental titles.)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.5,
+      "details": [
+        "not built from the design system: search_results.tsx: bottom navigation tabs (raw <nav>) (search_results.tsx: <nav aria-label=\"Main navigation\"> with five hand-written <button> tabs (Home, Search, TV, My ivi, Profile). This is a second version of TabBarApp, which the list describes as a row of icon-and-label tabs; TabBarApp is mounted below only as variant=\"indicatorOnly\".)",
+        "not built from the design system: search_start.tsx: bottom navigation tabs (raw <nav>) (search_start.tsx: the same raw <nav aria-label=\"Main navigation\"> with hand-written <button> tabs redraws TabBarApp's icon-and-label tab row, while the real TabBarApp is reduced to variant=\"indicatorOnly\".)",
+        "not built from the design system: search_results.tsx: nothing-found message (raw <p>) (search_results.tsx: the nothingFound branch renders a raw <p role=\"status\"> reading 'Nothing found for “…”. Try another title or name.' EmptyState already does this job (a centred icon and one sentence for a screen with nothing to list) and is not used.)"
+      ]
+    }
+  }
+}

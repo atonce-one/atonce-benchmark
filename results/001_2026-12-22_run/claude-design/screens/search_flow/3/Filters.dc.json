@@ -1,0 +1,57 @@
+{
+  "screen": "search_flow/3/Filters.dc.html",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 1.0,
+      "details": [
+        "design system: 16"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": null,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": null,
+      "details": [
+        "a canvas artboard is markup, not TypeScript"
+      ]
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.8,
+      "details": [
+        "not consistent: Top bar with close control on the modal screens (Filters.dc.html closes with Ivi.Navbar show-close-button=true close-button-position=\"right\", style 'trugu', size large; Voice.dc.html builds the same close action with show-extra-button=true extra-button-icon=\"close\" and no style or size.)",
+        "not consistent: Voice search entry point next to the search field (Main.dc.html has the voice_search button beside the field, but Results.dc.html replaces it in the same slot with the filter button, so the same search bar loses voice search.)",
+        "not consistent: Search query carried from voice to results (Voice.dc.html recognises \"Spider-Man cartoons\" and its button links to Results.dc.html, where the field holds default-value=\"spider\".)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 1.0,
+      "details": []
+    }
+  }
+}

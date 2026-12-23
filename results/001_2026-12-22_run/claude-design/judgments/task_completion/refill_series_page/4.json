@@ -1,0 +1,48 @@
+{
+  "key": "c614a2ddbce88b603dd57ee4ec71b98fb37b8673c77c32e28f525eb5ba096d9a",
+  "model": "claude-opus-5-6",
+  "input_tokens": 8758,
+  "output_tokens": 1469,
+  "checks": [
+    {
+      "item": "The page keeps the sections of the design system's `series` page, in the same order",
+      "passed": true,
+      "evidence": "Main.dc.html mounts PlayerAndActions, SeriesMetadataAndCta, SeasonsAndEpisodes, CastAndCrew, RatingSection, InfoLanguagesSubtitlesQuality, SeriesMaterials, SimilarContent, then Sticky with TabBarApp. This is the same order as series.tsx."
+    },
+    {
+      "item": "It uses the same components as the `series` page, with no new components and no new sections",
+      "passed": true,
+      "evidence": "Every x-import in Main.dc.html is an Ivi.* component that series.tsx also uses. There is no dc-import, no components/ file and no extra section."
+    },
+    {
+      "item": "It adds no styling of its own",
+      "passed": true,
+      "evidence": "Main.dc.html has only the sized canvas frame div, a body reset using the design system token var(--color-surface-base-page), and width: 100% on the PlayerAndActions and Sticky mounts. No custom visual styling is applied to the sections."
+    },
+    {
+      "item": "It is the page of a different series: a new title, year and age rating",
+      "passed": false,
+      "evidence": "In Main.dc.html the title 'Фоллаут' and year '2024' are new, but meta is ['2024', '18+', '2 сезона']. The age rating '18+' is the same value as on the reference series page, so it is not new."
+    },
+    {
+      "item": "A new season count and synopsis",
+      "passed": true,
+      "evidence": "Main.dc.html meta shows '2 сезона' with two season tabs, against 5 in the reference. The description is a new synopsis about Люси leaving убежище 33."
+    },
+    {
+      "item": "A new cast",
+      "passed": true,
+      "evidence": "The people array in Main.dc.html lists Грэм Вагнер, Элла Пернелл, Аарон Мотен, Уолтон Гоггинс, Кайл Маклахлен and others, replacing the whole reference cast."
+    },
+    {
+      "item": "A new episode list",
+      "passed": true,
+      "evidence": "The episodes array in Main.dc.html has 8 episodes with new titles, such as 'Серия 1. Конец' and 'Серия 2. Цель', and new durations and stills. The reference had 7 episodes."
+    },
+    {
+      "item": "The poster, the stills and the cast photos are assets of the design system",
+      "passed": true,
+      "evidence": "In Main.dc.html poster-src, slides, episodes posterUrl and people photoUrl all use hosted asset paths of the form '/_blob/<hash>', for example '/_blob/5bd41920a339a8ea640b4e2598ce4d3f' for the poster. None is an external link, a placeholder or a drawing."
+    }
+  ]
+}

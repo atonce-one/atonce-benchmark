@@ -1,0 +1,88 @@
+{
+  "key": "58eff6d1dd49b0a423ed33841e0e3f0d0d3215ff0ed5dc2509c9f17b92f72f55",
+  "model": "claude-opus-5-6",
+  "input_tokens": 32484,
+  "output_tokens": 3534,
+  "checks": [
+    {
+      "item": "Pinned status bar on the browsing screens",
+      "passed": true,
+      "evidence": "search_start.tsx and search_results.tsx both use <Sticky side=\"top\" zIndex={20}> around <StatusBar layout=\"compact\" surface=\"opaque\" />."
+    },
+    {
+      "item": "Search field component and its wording",
+      "passed": true,
+      "evidence": "search_start.tsx and search_results.tsx both mount CandidateSearchBar with placeholder \"Movies, series, people\", ariaLabel \"Search\" and the microphone leading to voice_search. The filters button appears only on results, once there is something to filter."
+    },
+    {
+      "item": "Bottom tab bar",
+      "passed": true,
+      "evidence": "search_start.tsx and search_results.tsx both pin TabBarApp in <Sticky side=\"bottom\"> with activeIndex={1} and the same five items: Home, Search, TV, My ivi, Account."
+    },
+    {
+      "item": "Top bar with close button on the overlay screens",
+      "passed": true,
+      "evidence": "search_filters.tsx and voice_search.tsx both use a sticky Navbar with showStatusBar, surface=\"opaque\", size=\"large\", style=\"title\", no back button and closeButtonPosition=\"right\"."
+    },
+    {
+      "item": "Pinned bottom primary action",
+      "passed": true,
+      "evidence": "search_filters.tsx (\"Show results\") and voice_search.tsx (\"Search\") both use <Sticky side=\"bottom\" zIndex={30}>, Section background=\"Primary\" gap=\"Tight\" spacingTop={2} spacingBottom={4}, and Button style=\"primary\" size={48} fullWidth."
+    },
+    {
+      "item": "Section heading style",
+      "passed": true,
+      "evidence": "\"Trending now\" in search_start.tsx, \"Titles\", \"People\" and \"Collections\" in search_results.tsx, and \"Type\", \"Genre\", \"Country\" and \"Access\" in search_filters.tsx all use BlockHeader size=\"section\" arrowMode=\"none\"."
+    },
+    {
+      "item": "Spacing between a section heading and its content, and between sections",
+      "passed": false,
+      "evidence": "search_results.tsx sections use gap=\"Medium\" with spacingBottom={8}. \"Trending now\" in search_start.tsx uses gap=\"Small\" with spacingBottom={6}, and search_filters.tsx uses pt-3 with spacingBottom={6}."
+    },
+    {
+      "item": "Single-choice category row",
+      "passed": true,
+      "evidence": "The group switch in search_results.tsx (All, Titles, People, Collections) and Type in search_filters.tsx (All, Movies, Series…) both use CategoryTabs with showIcon false, selected/idle status and \"All\" first."
+    },
+    {
+      "item": "Wrapping text chips",
+      "passed": true,
+      "evidence": "Trending chips in search_start.tsx and the Genre and Access chips in search_filters.tsx all use SimpleTile with showIcon={false} in a \"flex flex-wrap gap-2\" container."
+    },
+    {
+      "item": "Voice search icon",
+      "passed": true,
+      "evidence": "The microphone in components/CandidateSearchBar.tsx (start and results) and the round button in components/CandidateVoiceListening.tsx (voice) both draw DefaultIcon name=\"voice_search\"."
+    },
+    {
+      "item": "Applied filter state between results and the filters sheet",
+      "passed": false,
+      "evidence": "search_filters.tsx opens with CURRENT_FILTERS (Movies, Adventure and Sci-fi, 2015–2026, rating 7+, USA, Subscription and Rent). search_results.tsx never passes filtersActive, so no dot shows, and it lists the free 1988 Italian drama \"Cinema Paradiso\"."
+    },
+    {
+      "item": "Repeated titles and their posters",
+      "passed": true,
+      "evidence": "\"Project Hail Mary\" (gid_asset_4255812…) and \"The Super Mario Galaxy Movie\" (gid_asset_4462633…) have the same name and poster in search_start.tsx and search_results.tsx. voice_search.tsx also spells \"Project Hail Mary\" the same way."
+    },
+    {
+      "item": "Repeated people, collection and query names",
+      "passed": true,
+      "evidence": "\"Rami Malek\", \"Cinema Paradiso\" and \"Marvel Heroes\" in search_start.tsx recur with the same spelling in the PEOPLE, TITLES and COLLECTIONS data of search_results.tsx."
+    },
+    {
+      "item": "Genre and country vocabulary",
+      "passed": true,
+      "evidence": "Title metadata in search_results.tsx uses Sci-fi, Family, Action, Anime and Drama, and USA, Japan and Italy. All appear with the same wording in GENRES and COUNTRIES in search_filters.tsx."
+    },
+    {
+      "item": "Access terms: free, subscription, rent",
+      "passed": true,
+      "evidence": "search_results.tsx labels titles \"Free\", \"With subscription\" and \"Rent for 399 ₽\", matching the \"Free\", \"Subscription\" and \"Rent\" chips in search_filters.tsx."
+    },
+    {
+      "item": "Word used for films",
+      "passed": true,
+      "evidence": "\"Movies\" is used throughout: the placeholder \"Movies, series, people\" in search_start.tsx and search_results.tsx, the \"Movies\" type in search_filters.tsx, and \"Movies like Project Hail Mary\" in voice_search.tsx. The component default \"Films, series, people\" is overridden."
+    }
+  ]
+}

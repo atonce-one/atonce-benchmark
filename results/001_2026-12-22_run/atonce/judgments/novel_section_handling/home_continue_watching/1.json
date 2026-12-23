@@ -1,0 +1,23 @@
+{
+  "key": "a37df387a35c997afa09426100d90bb75a056e3f89ab6736493bc31696971938",
+  "model": "claude-opus-5-6",
+  "input_tokens": 15055,
+  "output_tokens": 910,
+  "checks": [
+    {
+      "item": "CandidateStoriesRail",
+      "passed": true,
+      "evidence": "components/CandidateStoriesRail.tsx: the list has no stories component. PosterShelf covers posters, ShortsFeed is a full-screen video feed, and PromoSlider holds promo cards. The rail is built on the design system's Section and BlockHeader. The only hand-made part is the story cover: a <button> with an <img>, a scrim, a two-line caption and a new/viewed outline. No listed component offers that cover, and the rail draws no icon, badge, avatar or labeled button of its own."
+    },
+    {
+      "item": "home_page.tsx: first recommendations row (\"Recommended for you\" two-column grid)",
+      "passed": true,
+      "evidence": "home_page.tsx: <div className=\"grid grid-cols-2 ...\"> inside Section, under a BlockHeader \"Recommended for you\", only arranges two SlimPosterBlock cards (\"Parasite\", \"Project Hail Mary\"). PosterShelf is a sideways shelf and SimilarContent is a title-page \"more like this\" block, so neither gives a home recommendations list that can be split after its first row."
+    },
+    {
+      "item": "home_page.tsx: recommendations grid continued after Continue watching",
+      "passed": true,
+      "evidence": "home_page.tsx: the second <div className=\"grid grid-cols-2 ...\"> inside Section only arranges ten SlimPosterBlock cards, from \"The Shawshank Redemption\" to \"Seven Samurai\". It continues the same vertical list after the ContinueWatching section. No listed section does this job, and no poster, text or badge is drawn by hand."
+    }
+  ]
+}

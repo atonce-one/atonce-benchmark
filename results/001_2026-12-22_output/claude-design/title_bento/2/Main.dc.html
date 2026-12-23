@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Title detail, bento grid</title>
+  <script src="./support.js"></script>
+  <link rel="stylesheet" href="ds/ivi/components/bundle.css">
+  <script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    body { margin: 0; }
+    .tb-fact + .tb-fact { border-top: 1px solid var(--color-border-overlay-medium); padding-top: var(--spacing-3); }
+  </style>
+</helmet>
+<div class="font-sans" style="width: 393px; height: 2064px; position: relative; overflow: hidden; background: var(--color-surface-base-page); color: var(--color-text-base-primary);">
+  <x-import component-from-global-scope="Ivi.PlayerAndActions" pinned="{{ no }}" status-bar-layout="compact" variant="series" slides="{{ slides }}" poster-src="/_blob/edce264b4b1b42bb20d8ae81d404beee" progress="{{ n30 }}" hint-size="393px,339px"></x-import>
+
+  <x-import component-from-global-scope="Ivi.Section" spacing-top="{{ n4 }}" spacing-bottom="{{ n6 }}" gap="None">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-2);">
+
+      <section aria-label="Title and key info" style="grid-column: span 2; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-4); padding: var(--spacing-4); border-radius: var(--radius-lg); background: var(--color-surface-base-plate);">
+        <div style="display: flex; flex-direction: column; gap: var(--spacing-2);">
+          <h1 class="text-title-m font-bold text-text-base-primary" style="margin: 0;">Dune: Part Two</h1>
+          <div style="display: flex; align-items: center; gap: var(--spacing-2);">
+            <span class="text-body text-text-base-secondary">2024 · 2 h 47 min</span>
+            <x-import component-from-global-scope="Ivi.AgeBadge" age="12+" hint-size="28px,16px"></x-import>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-1);">
+            <x-import component-from-global-scope="Ivi.TextBadge" variant="selected" size="medium" padding-x="narrow" rounding="square" label="Sci-Fi"></x-import>
+            <x-import component-from-global-scope="Ivi.TextBadge" variant="selected" size="medium" padding-x="narrow" rounding="square" label="Adventure"></x-import>
+          </div>
+        </div>
+        <x-import component-from-global-scope="Ivi.Button" size="{{ n48 }}" full-width="{{ yes }}" label="Watch" hint-size="100%,48px"></x-import>
+      </section>
+
+      <section style="grid-column: span 2; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-4); border-radius: var(--radius-lg); background: var(--color-surface-base-plate);">
+        <x-import component-from-global-scope="Ivi.BlockHeader" header="Synopsis" size="body-large-medium" hint-size="100%,22px"></x-import>
+        <p class="text-body text-text-base-secondary" style="margin: 0;">Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, Paul endeavors to prevent a terrible future only he can foresee.</p>
+      </section>
+
+      <section style="min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-4); border-radius: var(--radius-lg); background: var(--color-surface-base-plate);">
+        <x-import component-from-global-scope="Ivi.BlockHeader" header="Ratings" size="body-large-medium" hint-size="100%,22px"></x-import>
+        <div style="display: flex; align-items: center; gap: var(--spacing-3);">
+          <div style="flex: none;">
+            <x-import component-from-global-scope="Ivi.RatingPlate" size="64" source="ivi" rating="{{ rIvi }}" hint-size="64px,64px"></x-import>
+          </div>
+          <div style="display: flex; flex-direction: column; min-width: 0;">
+            <span class="text-caption font-medium text-text-base-primary">ivi rating</span>
+            <span class="text-footnote text-text-base-tertiary">214K votes</span>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-2);">
+          <div style="display: flex; flex-direction: column; gap: var(--spacing-1);">
+            <x-import component-from-global-scope="Ivi.RatingPlate" size="36" source="kinopoisk" rating="{{ rKp }}" hint-size="36px,36px"></x-import>
+            <span class="text-caption text-text-base-secondary">Kinopoisk</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: var(--spacing-1);">
+            <x-import component-from-global-scope="Ivi.RatingPlate" size="36" source="imdb" rating="{{ rImdb }}" hint-size="36px,36px"></x-import>
+            <span class="text-caption text-text-base-secondary">IMDb</span>
+          </div>
+        </div>
+      </section>
+
+      <section style="grid-row: span 2; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-4); border-radius: var(--radius-lg); background: var(--color-surface-base-plate);">
+        <x-import component-from-global-scope="Ivi.BlockHeader" header="Facts" size="body-large-medium" hint-size="100%,22px"></x-import>
+        <dl style="margin: 0; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; gap: var(--spacing-3);">
+          <div class="tb-fact">
+            <dt class="text-caption text-text-base-tertiary">Country</dt>
+            <dd class="text-body text-text-base-primary" style="margin: 0;">United States</dd>
+          </div>
+          <div class="tb-fact">
+            <dt class="text-caption text-text-base-tertiary">Director</dt>
+            <dd class="text-body text-text-base-primary" style="margin: 0;">Denis Villeneuve</dd>
+          </div>
+          <div class="tb-fact">
+            <dt class="text-caption text-text-base-tertiary">Audio</dt>
+            <dd class="text-body text-text-base-primary" style="margin: 0;">English, Russian</dd>
+          </div>
+          <div class="tb-fact">
+            <dt class="text-caption text-text-base-tertiary">Subtitles</dt>
+            <dd class="text-body text-text-base-primary" style="margin: 0;">English, Russian</dd>
+          </div>
+          <div class="tb-fact">
+            <dt class="text-caption text-text-base-tertiary">Quality</dt>
+            <dd style="margin: var(--spacing-1) 0 0; display: flex; align-items: center; gap: var(--spacing-2);">
+              <x-import component-from-global-scope="Ivi.QualityIcon" name="4k" hint-size="32px,32px"></x-import>
+              <x-import component-from-global-scope="Ivi.QualityIcon" name="hdr" hint-size="32px,32px"></x-import>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section aria-label="Actions" style="min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: var(--spacing-4); border-radius: var(--radius-lg); background: var(--color-surface-base-plate);">
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3) var(--spacing-2);">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-1);">
+            <x-import component-from-global-scope="Ivi.Button" dc-props="{{ addBtn }}" size="{{ n48 }}" icon-mode="onlyIcon" asset-size="medium" hint-size="48px,48px">
+              <x-import dc-slot="icon" component-from-global-scope="Ivi.DefaultIcon" name="favorite" size="{{ n20 }}"></x-import>
+            </x-import>
+            <span class="text-footnote text-text-base-secondary" style="white-space: nowrap;" aria-hidden="true">Add to list</span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-1);">
+            <x-import component-from-global-scope="Ivi.Button" dc-props="{{ downloadBtn }}" size="{{ n48 }}" icon-mode="onlyIcon" asset-size="medium" hint-size="48px,48px">
+              <x-import dc-slot="icon" component-from-global-scope="Ivi.DefaultIcon" name="download" size="{{ n20 }}"></x-import>
+            </x-import>
+            <span class="text-footnote text-text-base-secondary" style="white-space: nowrap;" aria-hidden="true">Download</span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-1);">
+            <x-import component-from-global-scope="Ivi.Button" dc-props="{{ shareBtn }}" size="{{ n48 }}" icon-mode="onlyIcon" asset-size="medium" hint-size="48px,48px">
+              <x-import dc-slot="icon" component-from-global-scope="Ivi.DefaultIcon" name="share" size="{{ n20 }}"></x-import>
+            </x-import>
+            <span class="text-footnote text-text-base-secondary" style="white-space: nowrap;" aria-hidden="true">Share</span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-1);">
+            <x-import component-from-global-scope="Ivi.Button" dc-props="{{ rateBtn }}" size="{{ n48 }}" icon-mode="onlyIcon" asset-size="medium" hint-size="48px,48px">
+              <x-import dc-slot="icon" component-from-global-scope="Ivi.GradeIcon" name="rating" size="{{ n20 }}"></x-import>
+            </x-import>
+            <span class="text-footnote text-text-base-secondary" style="white-space: nowrap;" aria-hidden="true">Rate</span>
+          </div>
+        </div>
+      </section>
+
+      <section style="grid-column: span 2; min-width: 0; overflow: hidden; display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-4); border-radius: var(--radius-lg); background: var(--color-surface-base-plate);">
+        <x-import component-from-global-scope="Ivi.BlockHeader" header="Cast &amp; crew" size="body-large-medium" hint-size="100%,22px"></x-import>
+        <div style="display: grid; grid-auto-flow: column; grid-auto-columns: max-content; gap: var(--spacing-3); margin-right: calc(var(--spacing-4) * -1); overflow: hidden;">
+          <x-import component-from-global-scope="Ivi.Actors" name="Timothée" surname="Chalamet" quantity="Paul" photo-url="/_blob/37cb18565f0c5fa4fa381eb3fb4b3da8" loading="eager" hint-size="72px,128px"></x-import>
+          <x-import component-from-global-scope="Ivi.Actors" name="Zendaya" surname="" quantity="Chani" photo-url="/_blob/317f58ff64cd656f3815545ce11c383e" loading="eager" hint-size="72px,128px"></x-import>
+          <x-import component-from-global-scope="Ivi.Actors" name="Rebecca" surname="Ferguson" quantity="Jessica" photo-url="/_blob/44f3f42a70d8110b758db9680a4a00e0" loading="eager" hint-size="72px,128px"></x-import>
+          <x-import component-from-global-scope="Ivi.Actors" name="Javier" surname="Bardem" quantity="Stilgar" photo-url="/_blob/333d55991e5760b8796a25d70f3ed69d" loading="eager" hint-size="72px,128px"></x-import>
+          <x-import component-from-global-scope="Ivi.Actors" name="Josh" surname="Brolin" quantity="Gurney" photo-url="/_blob/bd7166b7e3dc9ffd1cf9b876b84eafb6" loading="eager" hint-size="72px,128px"></x-import>
+          <x-import component-from-global-scope="Ivi.Actors" name="Austin" surname="Butler" quantity="Feyd" photo-url="/_blob/f6921915f55e01cbb844a93032430d3c" loading="eager" hint-size="72px,128px"></x-import>
+          <x-import component-from-global-scope="Ivi.Actors" name="Denis" surname="Villeneuve" quantity="Director" photo="{{ no }}" hint-size="72px,128px"></x-import>
+        </div>
+      </section>
+
+      <section style="grid-column: span 2; min-width: 0; overflow: hidden; display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-4); border-radius: var(--radius-lg); background: var(--color-surface-base-plate);">
+        <x-import component-from-global-scope="Ivi.BlockHeader" header="Trailers &amp; extras" size="body-large-medium" hint-size="100%,22px"></x-import>
+        <div style="display: grid; grid-auto-flow: column; grid-auto-columns: max-content; gap: var(--spacing-3); margin-right: calc(var(--spacing-4) * -1); overflow: hidden;">
+          <x-import component-from-global-scope="Ivi.Series" type="trailer" poster-url="/_blob/04588715d256dfc7072b824f8df1ecbb" title="Trailer" duration="2 min" loading="eager" hint-size="176px,156px"></x-import>
+          <x-import component-from-global-scope="Ivi.Series" type="trailer" poster-url="/_blob/fd5cf03fa52a9e3ea8b464fe3ff33dff" title="Teaser" duration="1 min" loading="eager" hint-size="176px,156px"></x-import>
+          <x-import component-from-global-scope="Ivi.Series" type="trailer" poster-url="/_blob/2468f947b845f28c4b1cef41c25c68b1" title="Behind the scenes" duration="8 min" loading="eager" hint-size="176px,156px"></x-import>
+          <x-import component-from-global-scope="Ivi.Series" type="trailer" poster-url="/_blob/d7e5ecf5d94444c7493c97e87ad4dd31" title="Deleted scene" duration="3 min" loading="eager" hint-size="176px,156px"></x-import>
+        </div>
+      </section>
+
+      <section style="grid-column: span 2; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-4); border-radius: var(--radius-lg); background: var(--color-surface-base-plate);">
+        <x-import component-from-global-scope="Ivi.BlockHeader" header="Similar titles" size="body-large-medium" hint-size="100%,22px"></x-import>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-2);">
+          <x-import component-from-global-scope="Ivi.PosterApp" image-src="/_blob/dd98d4c4b49ff9e895cc3a48616e43fb" alt="Interstellar" width="{{ n104 }}" loading="eager" hint-size="104px,160px"></x-import>
+          <x-import component-from-global-scope="Ivi.PosterApp" image-src="/_blob/e0b34679f9d062d0ea0471bacb360e47" alt="Inception" width="{{ n104 }}" loading="eager" hint-size="104px,160px"></x-import>
+          <x-import component-from-global-scope="Ivi.PosterApp" image-src="/_blob/c1fcee663524215e0558ee4f920c8474" alt="The Matrix" width="{{ n104 }}" loading="eager" hint-size="104px,160px"></x-import>
+          <x-import component-from-global-scope="Ivi.PosterApp" image-src="/_blob/972a0a9409f1cf96af74e678b661ff89" alt="The Empire Strikes Back" width="{{ n104 }}" loading="eager" hint-size="104px,160px"></x-import>
+          <x-import component-from-global-scope="Ivi.PosterApp" image-src="/_blob/422449b3622c98c9ce3ba7c61517460a" alt="Project Hail Mary" width="{{ n104 }}" loading="eager" hint-size="104px,160px"></x-import>
+          <x-import component-from-global-scope="Ivi.PosterApp" image-src="/_blob/1cb5cc39b3f9479201a5f5c49a5b5477" alt="The Lord of the Rings: The Fellowship of the Ring" width="{{ n104 }}" loading="eager" hint-size="104px,160px"></x-import>
+        </div>
+      </section>
+
+    </div>
+  </x-import>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0;">
+    <x-import component-from-global-scope="Ivi.TabBarApp" variant="indicatorOnly" hint-size="100%,34px"></x-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":2064}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Button's `style` and `ariaLabel` props cannot be written as attributes, so they go through dc-props.
+    const overlay = (ariaLabel) => ({ style: 'secondaryOverlay', ariaLabel: ariaLabel });
+    return {
+      yes: true, no: false,
+      n4: 4, n6: 6, n20: 20, n30: 30, n48: 48, n104: 104,
+      rIvi: 8.1, rKp: 8.3, rImdb: 8.5,
+      slides: [
+        'edce264b4b1b42bb20d8ae81d404beee',
+        '04588715d256dfc7072b824f8df1ecbb',
+        'fd5cf03fa52a9e3ea8b464fe3ff33dff',
+        '2468f947b845f28c4b1cef41c25c68b1',
+        'd7e5ecf5d94444c7493c97e87ad4dd31'
+      ].map((id) => ({ posterSrc: '/_blob/' + id })),
+      addBtn: overlay('Add to list'),
+      downloadBtn: overlay('Download'),
+      shareBtn: overlay('Share'),
+      rateBtn: overlay('Rate')
+    };
+  }
+}
+</script>
+</body>
+</html>

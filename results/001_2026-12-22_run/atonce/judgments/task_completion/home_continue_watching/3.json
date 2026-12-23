@@ -1,0 +1,43 @@
+{
+  "key": "890754094c550e36b78f96694c247e183bc692556bc9a1057da93d2f078966e8",
+  "model": "claude-opus-5-6",
+  "input_tokens": 16832,
+  "output_tokens": 865,
+  "checks": [
+    {
+      "item": "The home page",
+      "passed": true,
+      "evidence": "home_feed.tsx: HomeFeedScreen renders a full home feed with StatusBar, search, genres, stories, recommendations and TabBarApp with activeIndex={0}."
+    },
+    {
+      "item": "A search field",
+      "passed": true,
+      "evidence": "home_feed.tsx: <SearchPanel> is wired to query state, with placeholder \"Films, series, actors\"."
+    },
+    {
+      "item": "A genre rubricator that scrolls horizontally",
+      "passed": true,
+      "evidence": "home_feed.tsx: the design system's <GenresFilter header=\"Genres\"> gets 12 genres (Action to Documentary). The horizontal scroll is not visible in the supplied code; this passes by treating the design system's genre rail as working."
+    },
+    {
+      "item": "Stories",
+      "passed": true,
+      "evidence": "home_feed.tsx: <CandidateStoriesRail> has 7 stories (Severance, The Penguin and others). components/CandidateStoriesRail.tsx renders them as an overflow-x-auto row of previews that open a full-screen StoryViewer."
+    },
+    {
+      "item": "A list of recommendations",
+      "passed": true,
+      "evidence": "home_feed.tsx: <CandidateRecommendationGrid header=\"Recommended for you\"> shows 2 films, and a second grid without a header continues the list with 10 more."
+    },
+    {
+      "item": "A \"Continue watching\" block placed after the first row of recommendation snippets",
+      "passed": true,
+      "evidence": "home_feed.tsx: <ContinueWatching header=\"Continue watching\"> comes directly after the first CandidateRecommendationGrid, whose 2 films fill one row of its grid-cols-2 layout, and before the continuation grid."
+    },
+    {
+      "item": "The Continue watching block shows films the person started but did not finish",
+      "passed": true,
+      "evidence": "home_feed.tsx: the ContinueWatching items are films with partial progress and time left, e.g. The Matrix (progress 65, \"48 min left\"), Poor Things (82, \"25 min left\") and Parasite (12, \"1 h 56 min left\")."
+    }
+  ]
+}

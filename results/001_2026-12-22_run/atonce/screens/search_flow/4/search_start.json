@@ -1,0 +1,69 @@
+{
+  "screen": "search_flow/4/search_start.tsx",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.6,
+      "details": [
+        "custom component: 7",
+        "design system: 18",
+        "raw html: 5"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 1.0,
+      "details": []
+    },
+    "design_tokens": {
+      "value": 1.0,
+      "details": []
+    },
+    "asset_correctness": {
+      "value": 0.0,
+      "details": [
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_125df0cc7eba45079944b9306a52d8e5/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_49b434bf98cd4e80910871fac0648adb/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_576a27f9d0f041a88d71a9749c86317f/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_70a41a05c4764c87a242411b5ec54971/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_cc6a4acebe834eec8aaa2a27e8ab33cc/content",
+        "not in the design system's asset list: /api/v0/assets/by-global-id/gid_asset_d6395cbc7e9c4bd79ee612d85a4b06b7/content"
+      ]
+    },
+    "compile_rate": {
+      "value": 1.0,
+      "details": []
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.75,
+      "details": [
+        "not consistent: Status bar treatment and pinning (search_start.tsx pins <StatusBar layout=\"compact\" /> with no surface set, while search_results.tsx pins the same bar with surface=\"opaque\". filters.tsx and voice_search.tsx draw it through Navbar showStatusBar, with surface \"opaque\" on one and \"transparent\" on the other.)",
+        "not consistent: Primary action button (filters.tsx uses Button style=\"primary\" size={48} for \"Show results\" inside a Sticky bottom bar. The \"Search\" button on voice_search.tsx (CandidateVoiceListening) is style=\"white\" size={56} and sits in the section flow, not pinned.)",
+        "not consistent: Section headings (search_start.tsx, search_results.tsx and part of filters.tsx use BlockHeader size=\"section\" arrowMode=\"none\". In filters.tsx the sibling groups \"Year\" and \"Rating\" are headed by CandidateRangeSlider's own text-body font-medium label, and \"Access\" by the CellGroup title.)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.6,
+      "details": [
+        "not built from the design system: CandidateSearchQueryRow (components/CandidateSearchQueryRow.tsx: the remove control is a hand-styled raw <button> around SymbolIcon 'close', not the design system's Button, which supports assetOnly and is used that way in CandidateSearchBar. The recent row (clock icon, title, subtitle, trailing action) also largely repeats Cell, a full-width list row with an icon, subtitle and button.)",
+        "not built from the design system: filters.tsx: Genre chip group (filters.tsx: <div role=\"group\" aria-label=\"Genre\"> wraps SimpleTile chips under a BlockHeader. The design system already has GenresFilter, a headed row of genre tiles with an icon and a name, so this is a second version of an existing section.)",
+        "not built from the design system: search_results.tsx: empty and no-results message (search_results.tsx: a raw <p role=\"status\"> shows 'Nothing found for…' and 'Start typing a title…'. The design system has EmptyState, a centred icon and one sentence for a screen with nothing to list, and it is not used.)",
+        "not built from the design system: search_start.tsx: 'Popular in search now' poster shelf (search_start.tsx: a hand-built <div className=\"flex gap-2 overflow-x-auto px-4 pb-6\"> of SlimPosterBlock type=\"poster\" under BlockHeader 'Popular in search now'. This repeats PosterShelf, a titled edge-to-edge shelf of posters.)"
+      ]
+    }
+  }
+}

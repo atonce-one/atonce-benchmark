@@ -1,0 +1,43 @@
+{
+  "key": "d872f293d60a612d3e26b20c5c55db8face81e62f6867a4b59b5f0a50ed425fa",
+  "model": "claude-opus-5-6",
+  "input_tokens": 10907,
+  "output_tokens": 965,
+  "checks": [
+    {
+      "item": "The flow has 4 screens",
+      "passed": true,
+      "evidence": "There are four screen files: Main.dc.html (search start), Results.dc.html (live results), Filters.dc.html (filters sheet) and Voice.dc.html (voice listening)."
+    },
+    {
+      "item": "Search start with recent queries and trending searches",
+      "passed": true,
+      "evidence": "Main.dc.html has a 'Recent queries' header over four Cells (Interstellar, Ryan Gosling, Animated films for the family, Inception). Below it, a 'Trending searches' header sits over CategoryTabs with items such as Project Hail Mary and The Wild Robot."
+    },
+    {
+      "item": "Live results while typing, grouped into titles, people and collections",
+      "passed": true,
+      "evidence": "Results.dc.html shows a search Input with the partial query default-value=\"in\" and a clear button. Results follow in a PosterShelf 'Titles', a CastAndCrew 'People' and a 'Collections' section with two SlimPosterBlock plates."
+    },
+    {
+      "item": "The filters sheet with type, genre, year range, rating and country",
+      "passed": true,
+      "evidence": "Filters.dc.html has 'Type' tabs, a GenresFilter 'Genre', 'Year range' tabs (e.g. 2020–2026), 'Rating' tabs (e.g. From 7.0) and a DropdownFilters item with the header 'Country'."
+    },
+    {
+      "item": "The filters include free, subscription or rent",
+      "passed": true,
+      "evidence": "Filters.dc.html has a 'Free, subscription or rent' BlockHeader followed by CategoryTabs with Free, Subscription (selected) and Rent."
+    },
+    {
+      "item": "The voice search listening state with a waveform",
+      "passed": true,
+      "evidence": "Voice.dc.html shows the text 'Listening…' and a 'Voice waveform' element that renders 33 animated .wave-bar spans from the bars list."
+    },
+    {
+      "item": "The voice search state shows the recognised text",
+      "passed": true,
+      "evidence": "Voice.dc.html shows the recognised phrase 'Sci-fi films about space travel' in a large title paragraph under 'Listening…'."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "key": "0500cb01438fb3c9c1a6f4f093dc889ac97909bda863742b9268c084ca39a2b3",
+  "model": "claude-opus-5-6",
+  "input_tokens": 30969,
+  "output_tokens": 702,
+  "checks": [
+    {
+      "item": "The flow has 4 screens",
+      "passed": true,
+      "evidence": "Four screen files are present: search_start.tsx, search_results.tsx, search_filters.tsx and voice_search.tsx, each exporting one screen."
+    },
+    {
+      "item": "Search start with recent queries and trending searches",
+      "passed": true,
+      "evidence": "search_start.tsx renders a \"Recent\" header with a CellGroup of 5 queries (Interstellar, Matt Damon, etc.) and a \"Trending searches\" section with 8 SimpleTile chips."
+    },
+    {
+      "item": "Live results while typing, grouped into titles, people and collections",
+      "passed": true,
+      "evidence": "search_results.tsx starts with the partial query 'ma' in CandidateSearchBar, filters on each onChange through matches(), and renders groups headed \"Titles\", \"People\" and \"Collections\", all with matches for 'ma'."
+    },
+    {
+      "item": "The filters sheet with type, genre, year range, rating and country",
+      "passed": true,
+      "evidence": "search_filters.tsx, titled \"Filters\" with a close button, renders \"Type\", \"Genre\" and \"Country\" chip groups plus CandidateRangeFilter blocks for \"Year\" (1950–2026) and \"Rating\" (0–10)."
+    },
+    {
+      "item": "The filters include free, subscription or rent",
+      "passed": true,
+      "evidence": "search_filters.tsx has an \"Access\" section that renders SimpleTile chips from ACCESS = ['Free', 'Subscription', 'Rent']."
+    },
+    {
+      "item": "The voice search listening state with a waveform",
+      "passed": true,
+      "evidence": "voice_search.tsx mounts CandidateVoiceListening with listening=true and status \"Listening\"; the component's Waveform draws 45 animated SVG bars."
+    },
+    {
+      "item": "The voice search state shows the recognised text",
+      "passed": true,
+      "evidence": "voice_search.tsx passes text=\"Movies like\" and uncertainText=\"The Matrix\", which CandidateVoiceListening renders as a large title-l paragraph above the waveform."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "key": "91e25f2128476276b2cbc7cdd383bb4151d2aa923c720e866c43b38eb79bdfe9",
+  "model": "claude-opus-5-6",
+  "input_tokens": 13286,
+  "output_tokens": 1724,
+  "checks": [
+    {
+      "item": "Main.dc.html: Title and key info tile",
+      "passed": false,
+      "evidence": "Main.dc.html, <section aria-label=\"Title and key info\"> hand-builds the h1 \"Severance\", the year/age/duration row, genre badges and the Watch button. SeriesMetadataAndCta already covers title-page name, genres and watch button, so this is a second version of it, even though it uses AgeBadge, TextBadge and Button inside."
+    },
+    {
+      "item": "Main.dc.html: Ratings tile",
+      "passed": true,
+      "evidence": "Main.dc.html, <section aria-label=\"Ratings\"> lists three sources (ivi, Kinopoisk, IMDb) in a half-width tile. RatingSection and RatingBlock only cover the single «Рейтинг Иви» pair. Scores use Ivi.RatingPlate and the heading uses Ivi.BlockHeader."
+    },
+    {
+      "item": "Main.dc.html: Details (facts) tile",
+      "passed": true,
+      "evidence": "Main.dc.html, <section aria-label=\"Details\"> combines Country \"USA\" and Director \"Ben Stiller\" with audio, subtitles and quality. InfoLanguagesSubtitlesQuality covers only languages, subtitles and quality, so no listed component does the whole job. The 4K and HDR marks use Ivi.QualityIcon and the heading uses Ivi.BlockHeader."
+    },
+    {
+      "item": "Main.dc.html: Actions tile",
+      "passed": true,
+      "evidence": "Main.dc.html, <section aria-label=\"Actions\"> is a 2×2 grid of labeled Add to list, Download, Share and Rate. CardActions is a favorite/download/share bar on a poster with no Rate. Every control is an Ivi.Button with an Ivi.DefaultIcon or Ivi.GradeIcon; only the captions are raw text."
+    },
+    {
+      "item": "Main.dc.html: Synopsis tile",
+      "passed": true,
+      "evidence": "Main.dc.html, <section aria-label=\"Synopsis\"> is a standalone text tile with the tagline \"There's more to work than life.\" and a paragraph. No listed component is a synopsis-only block. The heading uses Ivi.BlockHeader and nothing in it redraws a system component."
+    },
+    {
+      "item": "Main.dc.html: Seasons and episodes tile",
+      "passed": false,
+      "evidence": "Main.dc.html, <section aria-label=\"Seasons and episodes\"> assembles BlockHeader, ScrollableTabs (\"Season 1\", \"Season 2\") and a scrolling row of Ivi.Series cards. This rebuilds the SeasonsAndEpisodes section, described as season tabs over a row of episode cards."
+    },
+    {
+      "item": "Main.dc.html: Cast and crew tile",
+      "passed": false,
+      "evidence": "Main.dc.html, <section aria-label=\"Cast and crew\"> puts a BlockHeader \"Cast & crew\" over a sideways scroll of Ivi.Actors cards. This duplicates the CastAndCrew section, described as a heading over a sideways scroll of Actors cards."
+    },
+    {
+      "item": "Main.dc.html: Similar titles tile",
+      "passed": false,
+      "evidence": "Main.dc.html, <section aria-label=\"Similar titles\"> puts a BlockHeader over a three-column grid of Ivi.PosterApp. This duplicates the SimilarContent section, described as a heading over a grid of posters."
+    }
+  ]
+}

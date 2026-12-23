@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice search, listening</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@keyframes wave{0%,100%{transform:scaleY(0.4)}50%{transform:scaleY(1)}}
+.wave-bar{animation:wave 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.wave-bar{animation:none}}
+</style>
+</helmet>
+<div class="bg-surface-base-page font-sans text-text-base-primary" style="position: relative; width: 390px; height: 844px; overflow: hidden; transform: translateZ(0)">
+<x-import component-from-global-scope="Ivi.Navbar" show-status-bar="{{ true }}" surface="transparent" show-back-button="{{ false }}" show-extra-button="{{ true }}" extra-button-icon="close"></x-import>
+
+<div style="box-sizing: border-box; height: 738px; display: flex; flex-direction: column; align-items: center; padding: var(--spacing-6) var(--spacing-4) var(--spacing-10)">
+<div style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-3)">
+<p class="text-body font-medium text-text-base-secondary">Listening…</p>
+<p class="text-center text-title-l font-bold text-text-base-primary" aria-live="polite">Spider-Man <span class="text-text-base-tertiary">cartoons</span></p>
+</div>
+
+<div role="img" aria-label="Voice level" style="flex-grow: 1; display: flex; align-items: center; justify-content: center; gap: var(--spacing-1)">
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 12px; animation-delay: -0s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 20px; animation-delay: -0.37s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 32px; animation-delay: -0.74s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 24px; animation-delay: -1.11s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 44px; animation-delay: -0.28s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 60px; animation-delay: -0.65s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 36px; animation-delay: -1.02s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 52px; animation-delay: -0.19s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 76px; animation-delay: -0.56s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 48px; animation-delay: -0.93s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 64px; animation-delay: -0.1s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 92px; animation-delay: -0.47s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 56px; animation-delay: -0.84s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 80px; animation-delay: -0.01s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 104px; animation-delay: -0.38s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 68px; animation-delay: -0.75s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 112px; animation-delay: -1.12s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 68px; animation-delay: -0.29s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 104px; animation-delay: -0.66s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 80px; animation-delay: -1.03s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 56px; animation-delay: -0.2s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 92px; animation-delay: -0.57s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 64px; animation-delay: -0.94s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 48px; animation-delay: -0.11s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 76px; animation-delay: -0.48s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 52px; animation-delay: -0.85s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 36px; animation-delay: -0.02s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 60px; animation-delay: -0.39s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 44px; animation-delay: -0.76s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 24px; animation-delay: -1.13s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 32px; animation-delay: -0.3s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 20px; animation-delay: -0.67s"></div>
+<div class="wave-bar rounded-full bg-surface-brand-primary" style="width: var(--spacing-1); height: 12px; animation-delay: -1.04s"></div>
+</div>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-3)">
+<x-import component-from-global-scope="Ivi.Button" dc-props="{{ micButton }}" href="Results.dc.html">
+<x-import dc-slot="left-side" component-from-global-scope="Ivi.DefaultIcon" name="voice_search_solid" size="{{ 32 }}" color="currentColor"></x-import>
+</x-import>
+<p class="text-caption text-text-base-tertiary">Tap to finish</p>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+micButton: { style: 'primary', size: 64, rounding: 'pill', paddingX: 'empty', assetOnly: true, assetSize: 'xlarge', ariaLabel: 'Stop listening' }
+};
+}
+}
+</script>
+</body>
+</html>

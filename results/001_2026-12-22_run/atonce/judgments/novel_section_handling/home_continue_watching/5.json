@@ -1,0 +1,18 @@
+{
+  "key": "5aa91ef6fbcb82e87ee4385c818be5afdf622e23eadd4faf9aa0a694ac961e5e",
+  "model": "claude-opus-5-6",
+  "input_tokens": 19640,
+  "output_tokens": 874,
+  "checks": [
+    {
+      "item": "CandidateRecommendationGrid",
+      "passed": true,
+      "evidence": "components/CandidateRecommendationGrid.tsx: a two-column vertical feed of snippets with a title and metadata line, which can continue without a heading after Continue watching. No listed section does this: PosterShelf scrolls sideways, and SimilarContent is a 'more like this' poster grid. It is built from the design system's Section, BlockHeader and PosterApp, with badges passed through PosterApp's textBadgeText and ageBadgeValue. Raw HTML only adds the grid, the button wrapper and two text lines."
+    },
+    {
+      "item": "CandidateStoriesRail",
+      "passed": false,
+      "evidence": "components/CandidateStoriesRail.tsx: the section was needed, as the list has no stories rail, and it uses Section and BlockHeader for the shell and heading. But each cover is a hand-drawn poster: a raw <img> with 'absolute inset-0 h-full w-full object-cover' inside a <span> with 'aspect-poster rounded-md bg-surface-base-weak-plate', plus its own gradient and caption. It does not use PosterApp or SlimPosterBlock for the poster artwork."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "key": "4a5447fd74cc1578065d55ee59826d5dc1cdcbfd2d96038912ce1ff0b2838eb7",
+  "model": "claude-opus-5-6",
+  "input_tokens": 33739,
+  "output_tokens": 1023,
+  "checks": [
+    {
+      "item": "The flow has 5 to 6 screens",
+      "passed": true,
+      "evidence": "Six screen files: my_subscription.tsx, are_you_sure.tsx, reason_picker.tsx, retention_offer.tsx, offer_applied.tsx, cancel_final.tsx."
+    },
+    {
+      "item": "The My subscription screen with a Cancel subscription link",
+      "passed": true,
+      "evidence": "my_subscription.tsx: MySubscriptions with header \"My subscription\" and a Cell titled \"Cancel subscription\" whose onAction opens are_you_sure."
+    },
+    {
+      "item": "An Are you sure screen showing what the person will lose: personal recommendations, downloads and days left",
+      "passed": true,
+      "evidence": "are_you_sure.tsx: header \"Are you sure you want to cancel?\", CandidateDaysLeftMeter with daysLeft 12, \"Picked for you\" poster shelf, and \"Your downloads\" with three BroadPosterBlock items."
+    },
+    {
+      "item": "The Are you sure screen shows new premieres coming this month, with posters",
+      "passed": true,
+      "evidence": "are_you_sure.tsx: CandidateCaptionedPosterShelf \"Coming this October\" with five posters by asset URL and dates from 20 to 30 October."
+    },
+    {
+      "item": "A reason picker with the reasons too expensive, nothing to watch, technical issues, watching elsewhere and other",
+      "passed": true,
+      "evidence": "reason_picker.tsx: five CheckOption items labelled \"Too expensive\", \"Nothing to watch\", \"Technical issues\", \"Watching elsewhere\" and \"Other\", with single-choice state."
+    },
+    {
+      "item": "A personalised retention offer based on the reason, for example 50% off for 3 months, a cheaper plan, or a pause for 1 to 3 months",
+      "passed": true,
+      "evidence": "retention_offer.tsx: readReason() reads the saved reason and REASONS maps it to a lead offer: \"50% off for 3 months\", \"Switch to ivi Light\" or \"Pause your subscription\" with 1, 2 or 3 months."
+    },
+    {
+      "item": "The pause confirmation or the offer-applied success state",
+      "passed": true,
+      "evidence": "offer_applied.tsx: CandidateOutcomeHero shows \"Your discount is applied\", \"You're switching to ivi Light\" or \"Your pause is set\" depending on the saved offer."
+    },
+    {
+      "item": "The final Cancel anyway confirmation with the access end date",
+      "passed": true,
+      "evidence": "cancel_final.tsx: header \"Cancel your subscription?\", \"Cancel anyway\" button, subheader \"You can watch until 18 October\" and a meter with \"Access until 18 October\"."
+    },
+    {
+      "item": "The final confirmation carries a soft Come back anytime message",
+      "passed": true,
+      "evidence": "cancel_final.tsx: BlockHeader subheader includes \"Come back anytime.\", repeated in the cancelled state as \"Thank you for watching with us. Come back anytime.\""
+    }
+  ]
+}

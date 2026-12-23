@@ -1,0 +1,43 @@
+{
+  "key": "bef3e2c92ac4b7246a938febd1fb571563c6758d0056ceeedce868f837e7f25c",
+  "model": "claude-opus-5-6",
+  "input_tokens": 31185,
+  "output_tokens": 789,
+  "checks": [
+    {
+      "item": "The flow has 4 screens",
+      "passed": true,
+      "evidence": "Four screen files are present: search_start.tsx, live_results.tsx, filters.tsx and voice_search.tsx, each exporting one screen."
+    },
+    {
+      "item": "Search start with recent queries and trending searches",
+      "passed": true,
+      "evidence": "search_start.tsx: CellGroup with BlockHeader \"Recent\" and cells such as \"The Godfather\" and \"Matt Damon\" (hasRecent defaults to true), plus a \"Trending searches\" section with SimpleTile items such as \"Squid Game\"."
+    },
+    {
+      "item": "Live results while typing, grouped into titles, people and collections",
+      "passed": true,
+      "evidence": "live_results.tsx: query starts as 'ma' and onChange={setQuery} refilters the lists on each keystroke; results render under the headers \"Titles\", \"People\" (CastAndCrew) and \"Collections\", each with matches for 'ma'."
+    },
+    {
+      "item": "The filters sheet with type, genre, year range, rating and country",
+      "passed": true,
+      "evidence": "filters.tsx: Navbar \"Filters\" with a close button, \"Type\" CategoryTabs, \"Genre\" SimpleTile chips, CandidateRangeFilter \"Release year\" (1920–2026), CandidateRangeFilter \"Rating\" (1–10) and \"Country\" CategoryTabs."
+    },
+    {
+      "item": "The filters include free, subscription or rent",
+      "passed": true,
+      "evidence": "filters.tsx: the \"Access\" CellGroup has switcher cells \"Free\", \"By subscription\" and \"To rent\"."
+    },
+    {
+      "item": "The voice search listening state with a waveform",
+      "passed": true,
+      "evidence": "voice_search.tsx mounts CandidateVoiceListening with defaultState=\"listening\" and status \"Listening\"; components/CandidateVoiceListening.tsx renders VoiceWaveform, an SVG of 49 animated bars."
+    },
+    {
+      "item": "The voice search state shows the recognised text",
+      "passed": true,
+      "evidence": "voice_search.tsx passes phrase=\"Space movies with Matt Damon\" with defaultWordCount={4}; renderText() in CandidateVoiceListening.tsx shows the heard words \"Space movies with Matt\" in large type."
+    }
+  ]
+}

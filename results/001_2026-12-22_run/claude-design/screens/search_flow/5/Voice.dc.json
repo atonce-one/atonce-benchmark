@@ -1,0 +1,66 @@
+{
+  "screen": "search_flow/5/Voice.dc.html",
+  "scores": {
+    "trial_success": {
+      "value": 1.0,
+      "details": []
+    },
+    "component_reuse": {
+      "value": 0.2857142857142857,
+      "details": [
+        "design system: 4",
+        "raw html: 10"
+      ]
+    },
+    "import_resolution": {
+      "value": 1.0,
+      "details": []
+    },
+    "custom_components": {
+      "value": 1.0,
+      "details": []
+    },
+    "page_contract": {
+      "value": 0.6,
+      "details": [
+        "<div> is a direct child of the page but is not a section",
+        "inline style on 7 element(s), first at L26"
+      ]
+    },
+    "design_tokens": {
+      "value": 0.8181818181818182,
+      "details": [
+        "not in the compiled design system CSS: wave-bar",
+        "not in the compiled design system CSS: wave-dot"
+      ]
+    },
+    "asset_correctness": {
+      "value": null,
+      "details": []
+    },
+    "compile_rate": {
+      "value": null,
+      "details": [
+        "a canvas artboard is markup, not TypeScript"
+      ]
+    },
+    "task_completion": {
+      "value": 1.0,
+      "details": []
+    },
+    "cross_screen_consistency": {
+      "value": 0.7692307692307693,
+      "details": [
+        "not consistent: Bottom tab bar (Main.dc.html and Results.dc.html both pin Ivi.TabBarApp in Ivi.Sticky with active-index 1. Results.dc.html sets show-gradient=\"{{ false }}\" and Main.dc.html leaves it at the default, so the same bar is configured two ways.)",
+        "not consistent: Section heading style (Main.dc.html (\"Recent\", \"Trending searches\") and Filters.dc.html (\"Type\", \"Year\") use Ivi.BlockHeader size=\"body-large-medium-relaxed\". Results.dc.html (\"Titles\", \"People\", \"Collections\") uses size=\"section\".)",
+        "not consistent: Selected filters carried between the filters sheet and the results (Filters.dc.html selects Subscription and 2020–2026, and \"Show results\" links to Results.dc.html. That screen lists \"Michael\" as \"Rent or buy\" and \"Miracle in Cell No. 7\" from 2019, and its filter button shows no active state.)"
+      ]
+    },
+    "novel_section_handling": {
+      "value": 0.875,
+      "details": [
+        "not built from the design system: Results.dc.html: \"People\" row (Results.dc.html: a raw flex div lays out four `Ivi.Actors` cards (Millie Bobby Brown, Milly Alcock, Michael Byrne, Min Do-yoon) under `Ivi.BlockHeader` \"People\". This rebuilds CastAndCrew, which is already a heading over a sideways scroll of Actors cards, and the hand-made row has no scrolling.)"
+      ]
+    }
+  }
+}

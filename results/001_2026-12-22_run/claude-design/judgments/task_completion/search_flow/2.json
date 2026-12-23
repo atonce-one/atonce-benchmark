@@ -1,0 +1,43 @@
+{
+  "key": "f1ef6a48a80f2fd5354ae330ee9d080558f8fc010e2583d4418db9d2bd12e917",
+  "model": "claude-opus-5-6",
+  "input_tokens": 9717,
+  "output_tokens": 1157,
+  "checks": [
+    {
+      "item": "The flow has 4 screens",
+      "passed": true,
+      "evidence": "There are four screen files: Main.dc.html (search start), Results.dc.html (live results), Filters.dc.html (filters) and Voice.dc.html (voice listening)."
+    },
+    {
+      "item": "Search start with recent queries and trending searches",
+      "passed": true,
+      "evidence": "Main.dc.html has a SearchPanel, a 'Recent searches' header with cells for The Matrix, Margot Robbie, Spider-Man and Anime films, and a PosterShelf with the header 'Trending searches' and seven posters."
+    },
+    {
+      "item": "Live results while typing, grouped into titles, people and collections",
+      "passed": true,
+      "evidence": "Results.dc.html has a SearchPanel with the partial query default-value=\"ma\". Below it are three groups: 'Titles' (The Matrix, The Super Mario Galaxy Movie), 'People' (CastAndCrew with six people) and 'Collections' (Marvel universe, Mafia classics)."
+    },
+    {
+      "item": "The filters sheet with type, genre, year range, rating and country",
+      "passed": true,
+      "evidence": "Filters.dc.html, a closable 'Filters' view, has 'Type' chips, a 'Genre' GenresFilter, 'Years' range chips (2020–2026, 2010–2019 and others), and DropdownFilters entries 'ivi rating' and 'Country'. The last two are shown only as collapsed dropdowns with no values."
+    },
+    {
+      "item": "The filters include free, subscription or rent",
+      "passed": true,
+      "evidence": "Filters.dc.html has a 'How to watch' section with CategoryTabs chips 'Free', 'Subscription' (selected) and 'Rent'."
+    },
+    {
+      "item": "The voice search listening state with a waveform",
+      "passed": true,
+      "evidence": "Voice.dc.html shows 'Listening…' in a Sheet, with a waveform of 31 animated 'voice-bar' spans of varying heights driven by the levels array, and a microphone button."
+    },
+    {
+      "item": "The voice search state shows the recognised text",
+      "passed": true,
+      "evidence": "Voice.dc.html shows the recognised phrase 'Show me comedies with Margot Robbie' as title text under 'Listening…', with 'Robbie' in a tertiary colour."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ivi/components/bundle.css">
+<script src="ds/ivi/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 393px; height: 1740px; box-sizing: border-box; overflow: hidden; transform: translateZ(0); padding-top: var(--spacing-status-bar); background: var(--color-surface-base-page); color: var(--color-text-base-primary); font-family: var(--font-sans);">
+<x-import component-from-global-scope="Ivi.Sticky" side="top" z-index="{{ topZ }}" disable-body-padding="{{ true }}">
+<x-import component-from-global-scope="Ivi.StatusBar" layout="compact" surface="transparent"></x-import>
+</x-import>
+
+<x-import component-from-global-scope="Ivi.SearchPanel" show-intro="{{ false }}" items="{{ noPrompts }}" placeholder="Films, series, actors" spacing-top="{{ sp2 }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.GenresFilter" header="Genres" genres="{{ genres }}" spacing-bottom="{{ sp6 }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.Section" side-padding="None" gap="None" spacing-bottom="{{ sp6 }}">
+<div role="group" aria-label="Stories" style="display: flex; gap: var(--spacing-2); overflow-x: auto; padding: var(--spacing-1) var(--spacing-4);">
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="Barbie" image-src="/_blob/773f3abed9d924d30c0a8f2b68fe54bc" size="{{ storySize }}" shape="circle" selected="{{ true }}"></x-import>
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="Anora" image-src="/_blob/4e86a6064e69f191957318f78d767972" size="{{ storySize }}" shape="circle" selected="{{ true }}"></x-import>
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="The Substance" image-src="/_blob/7315fe087aba8552b54104531d0c1247" size="{{ storySize }}" shape="circle" selected="{{ true }}"></x-import>
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="Severance" image-src="/_blob/241d59ac589c689a938c783964cd02ff" size="{{ storySize }}" shape="circle" selected="{{ true }}"></x-import>
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="Fallout" image-src="/_blob/09896192fe7bd64b0272334e42368298" size="{{ storySize }}" shape="circle"></x-import>
+<x-import component-from-global-scope="Ivi.AvatarPillar" title="The Bear" image-src="/_blob/d09ffd73ca00426a6018871b52183a5b" size="{{ storySize }}" shape="circle"></x-import>
+</div>
+</x-import>
+
+<x-import component-from-global-scope="Ivi.PosterShelf" header="Recommended for you" posters="{{ recommended }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.ContinueWatching" header="Continue watching" items="{{ continueWatching }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.PosterShelf" header="Dark thrillers" posters="{{ thrillers }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.PosterShelf" header="More like Dune: Part Two" posters="{{ sciFi }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.PosterShelf" header="All-time classics" posters="{{ classics }}"></x-import>
+
+<x-import component-from-global-scope="Ivi.Sticky" side="bottom" disable-body-padding="{{ true }}">
+<x-import component-from-global-scope="Ivi.TabBarApp" active-index="{{ homeTab }}"></x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":1740}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+topZ: 20,
+sp2: 2,
+sp6: 6,
+storySize: 72,
+homeTab: 0,
+noPrompts: [],
+genres: [
+{ title: 'Comedy', genre: 'comedy' },
+{ title: 'Drama', genre: 'drama' },
+{ title: 'Thriller', genre: 'thriller' },
+{ title: 'Sci-fi', genre: 'fantastic' },
+{ title: 'Action', genre: 'action' },
+{ title: 'Detective', genre: 'detective' },
+{ title: 'Fantasy', genre: 'fantasy' },
+{ title: 'Adventure', genre: 'adventure' }
+],
+recommended: [
+{ imageSrc: '/_blob/f899b7b532b7c6b5d70598344da74d5c', alt: 'Inception' },
+{ imageSrc: '/_blob/5608852742ee0c182b21ae5693a330c2', alt: 'The Dark Knight' },
+{ imageSrc: '/_blob/5abb517fa7def759e1ae95aa43b6d9b2', alt: 'Whiplash', subscriptionBadgeBrand: 'ivi', subscriptionBadgeStyle: 'brand' },
+{ imageSrc: '/_blob/55331fe7284c875e0356d63c79129bbe', alt: 'The Shawshank Redemption' },
+{ imageSrc: '/_blob/a04e03494de200a1720503731a253faa', alt: 'Spirited Away' }
+],
+continueWatching: [
+{ posterUrl: '/_blob/c9587953d80585ec2ea10d9aab0647a4', title: 'Oppenheimer', subtitle: '2023, Drama', remainingTime: '1 h 12 min left', progress: 60 },
+{ posterUrl: '/_blob/5fa8d47ee81d4913e665c28aa8758b15', title: 'Dune: Part Two', subtitle: '2024, Sci-fi', remainingTime: '48 min left', progress: 71 },
+{ posterUrl: '/_blob/0f784fba3a43e8c8c57436c714927410', title: 'Parasite', subtitle: '2019, Thriller', remainingTime: '1 h 35 min left', progress: 29 },
+{ posterUrl: '/_blob/c84dce3a842102938a5fc96fd68bea4c', title: 'Poor Things', subtitle: '2023, Comedy', remainingTime: '22 min left', progress: 84 }
+],
+thrillers: [
+{ imageSrc: '/_blob/67b32c1391b681fd8aa343d7b6f6f727', alt: 'Oldboy' },
+{ imageSrc: '/_blob/03fed114c80a495c2630148912f9774f', alt: 'Se7en' },
+{ imageSrc: '/_blob/2408fc3fca4b553f9e24634c53457284', alt: 'Fight Club' },
+{ imageSrc: '/_blob/ca7649a8b273178e5cff16e6b863c550', alt: 'The Silence of the Lambs' },
+{ imageSrc: '/_blob/faaeb742c2d9140fe999e8d9e44ff1d5', alt: 'City of God' }
+],
+sciFi: [
+{ imageSrc: '/_blob/d7ec1e9321b90286b82b0a6f128c5731', alt: 'Interstellar' },
+{ imageSrc: '/_blob/b572dd1418dec31a7d037ff26fa2ee9d', alt: 'The Matrix' },
+{ imageSrc: '/_blob/8039fb0d38289194047bd9d173e4eb6a', alt: 'Project Hail Mary', textBadgeText: 'New', textBadgeVariant: 'success' },
+{ imageSrc: '/_blob/fbb3416369b94590d2e24abdc55177f9', alt: 'Back to the Future' },
+{ imageSrc: '/_blob/cae4f68baa29476f343c3f59a5284841', alt: 'The Empire Strikes Back' }
+],
+classics: [
+{ imageSrc: '/_blob/d437b7f12edbc543f41b880110424348', alt: 'The Godfather' },
+{ imageSrc: '/_blob/634b2b970c719571b0eada0fad7c0d2e', alt: "Schindler's List" },
+{ imageSrc: '/_blob/3fb79e243f37faa5e1565687edd40d58', alt: '12 Angry Men' },
+{ imageSrc: '/_blob/3196262c2bbce832204b9debf279f4ec', alt: 'Goodfellas' },
+{ imageSrc: '/_blob/9db996fade7235be555b40b1fe59987d', alt: 'Forrest Gump' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

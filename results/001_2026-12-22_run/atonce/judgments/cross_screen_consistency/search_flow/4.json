@@ -1,0 +1,68 @@
+{
+  "key": "70edbc0b3c48665e1caf62b6f64e7440a9c59ee5ac0c6b235d7822f8c4d47a00",
+  "model": "claude-opus-5-6",
+  "input_tokens": 34817,
+  "output_tokens": 2615,
+  "checks": [
+    {
+      "item": "Status bar treatment and pinning",
+      "passed": false,
+      "evidence": "search_start.tsx pins <StatusBar layout=\"compact\" /> with no surface set, while search_results.tsx pins the same bar with surface=\"opaque\". filters.tsx and voice_search.tsx draw it through Navbar showStatusBar, with surface \"opaque\" on one and \"transparent\" on the other."
+    },
+    {
+      "item": "Search bar component",
+      "passed": true,
+      "evidence": "search_start.tsx and search_results.tsx both mount CandidateSearchBar under the status bar with placeholder \"Movies, series and people\", spacingTop 2 and spacingBottom 4, and the same voice and filters buttons. It is built once and reused."
+    },
+    {
+      "item": "Bottom tab bar",
+      "passed": true,
+      "evidence": "search_start.tsx and search_results.tsx both end with <Sticky side=\"bottom\"><TabBarApp activeIndex={1} animateOnScroll={false} parentBottomPadding={0} />. The filters and voice screens both omit it as overlay screens."
+    },
+    {
+      "item": "Close control on the overlay screens",
+      "passed": true,
+      "evidence": "filters.tsx and voice_search.tsx both use a sticky Navbar size=\"large\" with showBackButton={false}, showCloseButton and closeButtonPosition=\"right\"."
+    },
+    {
+      "item": "Primary action button",
+      "passed": false,
+      "evidence": "filters.tsx uses Button style=\"primary\" size={48} for \"Show results\" inside a Sticky bottom bar. The \"Search\" button on voice_search.tsx (CandidateVoiceListening) is style=\"white\" size={56} and sits in the section flow, not pinned."
+    },
+    {
+      "item": "Section headings",
+      "passed": false,
+      "evidence": "search_start.tsx, search_results.tsx and part of filters.tsx use BlockHeader size=\"section\" arrowMode=\"none\". In filters.tsx the sibling groups \"Year\" and \"Rating\" are headed by CandidateRangeSlider's own text-body font-medium label, and \"Access\" by the CellGroup title."
+    },
+    {
+      "item": "Single-choice category chips",
+      "passed": true,
+      "evidence": "search_results.tsx (All, Titles, People, Collections) and filters.tsx (All, Movies, Series and so on) both use CategoryTabs with selected/idle status, showIcon false and spacingBottom={6}."
+    },
+    {
+      "item": "Horizontal poster card row",
+      "passed": true,
+      "evidence": "\"Popular in search now\" in search_start.tsx and \"Collections\" in search_results.tsx both use SlimPosterBlock with shrink-0 in a \"flex gap-2 overflow-x-auto px-4\" row, under a BlockHeader in a px-4 wrapper. The type changes from poster to plate only because one shows titles and the other shows collections."
+    },
+    {
+      "item": "Active filter count and filter values",
+      "passed": true,
+      "evidence": "search_results.tsx passes filterCount={3}, and filters.tsx opens with exactly three narrowed filters: years from 1990, rating from 7 and country USA. Every listed title fits them, for example \"8.9 · 1994 · USA · Drama\"."
+    },
+    {
+      "item": "Access wording and rental price",
+      "passed": true,
+      "evidence": "search_start.tsx and search_results.tsx both use \"By subscription\", \"Free\" and \"Rent for 199 ₽\". The switches in filters.tsx read \"Free\", \"By subscription\" and \"For rent\", the last being the category name without a price."
+    },
+    {
+      "item": "Content type and genre vocabulary",
+      "passed": true,
+      "evidence": "\"Movies\" and \"Series\" in filters.tsx match the search placeholder, the \"Movie\"/\"Series\" subtitles in search_start.tsx and \"movies with Tom Hanks\" in voice_search.tsx. Genres in search_results.tsx (Drama, Science fiction, Biography, Action, Fantasy) all appear with the same names in the filters.tsx GENRES list."
+    },
+    {
+      "item": "Tom Hanks search example across the flow",
+      "passed": true,
+      "evidence": "The recent query \"Tom Hanks\" in search_start.tsx, the typed query \"tom\" returning Tom Hanks and his films in search_results.tsx, and \"movies with Tom Hanks\" in voice_search.tsx all use the same name and spelling."
+    }
+  ]
+}

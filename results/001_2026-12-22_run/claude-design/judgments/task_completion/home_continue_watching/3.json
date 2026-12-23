@@ -1,0 +1,43 @@
+{
+  "key": "d77bb85534a349fc60dca50e074b97776c94de1c3813a69bb32afc786d884ca8",
+  "model": "claude-opus-5-6",
+  "input_tokens": 4490,
+  "output_tokens": 756,
+  "checks": [
+    {
+      "item": "The home page",
+      "passed": true,
+      "evidence": "Main.dc.html is titled \"Home\" and renders a full mobile home screen with search, genres, stories, recommendation shelves and Ivi.TabBarApp with active-index 0."
+    },
+    {
+      "item": "A search field",
+      "passed": true,
+      "evidence": "Main.dc.html mounts Ivi.SearchPanel with placeholder \"Films, series, actors\" near the top of the screen."
+    },
+    {
+      "item": "A genre rubricator that scrolls horizontally",
+      "passed": true,
+      "evidence": "Main.dc.html mounts Ivi.GenresFilter with header \"Genres\" and eight genres (Comedy, Drama, Action, Thriller, Sci-fi, Horror, Mystery, Family), the design system's genre rail, taken as working; eight items exceed the 393px width."
+    },
+    {
+      "item": "Stories",
+      "passed": true,
+      "evidence": "Main.dc.html has a div with role=\"group\" aria-label=\"Stories\" and overflow-x: auto, holding six circular Ivi.AvatarPillar items (Michael, The Wild Robot, Barbie, Anora, The Substance, Poor Things), four of them marked selected."
+    },
+    {
+      "item": "A list of recommendations",
+      "passed": true,
+      "evidence": "Main.dc.html mounts Ivi.PosterShelf \"Recommended for you\" with six posters, followed later by the shelves \"Animation you might like\" and \"Classics picked for you\"."
+    },
+    {
+      "item": "A \"Continue watching\" block placed after the first row of recommendation snippets",
+      "passed": true,
+      "evidence": "In Main.dc.html, Ivi.ContinueWatching with header \"Continue watching\" comes directly after the first PosterShelf \"Recommended for you\" and before the \"Animation you might like\" shelf."
+    },
+    {
+      "item": "The Continue watching block shows films the person started but did not finish",
+      "passed": true,
+      "evidence": "In Main.dc.html the \"unfinished\" items passed to Ivi.ContinueWatching are films with partial progress and time left: Dune: Part Two 58% \"1 h 10 min left\", Oppenheimer 25%, The Matrix 80%, The Wolf of Wall Street 45%."
+    }
+  ]
+}
