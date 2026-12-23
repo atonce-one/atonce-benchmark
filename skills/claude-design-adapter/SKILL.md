@@ -33,7 +33,8 @@ adapted rules and the cover.
 - `styles/theme.css` with a Tailwind v4 `@theme` block, the compiled `styles/build.css`, and
   `styles.css` with the `@font-face` rules.
 - `assets.tsv`, one asset per line: its URL, a tab, its path below the asset root.
-- `package.json` with `esbuild`, `typescript`, `react` and `react-dom`. The build installs them
+- `package.json` whose install brings `esbuild` (its own entry, or through `vite`), `typescript`,
+  `react` and `react-dom`. The build installs them
   itself on a fresh checkout; that writes only `node_modules/`, which git ignores.
 - `AGENTS.md` and `rules/*.md`.
 

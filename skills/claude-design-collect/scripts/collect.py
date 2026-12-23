@@ -1,6 +1,6 @@
 """Lay the files of one Claude Design canvas out as one trial folder of the benchmark.
 
-    python collect.py <saved project folder> <runs/<system>/<task>/<trial>>
+    python collect.py <saved project folder> <runs/<run>/<system>/<task>/<trial>>
 
 The saved folder holds `canvas.json` and the `.dc.html` files as the canvas keeps them under `project/`.
 An artboard that `canvas.json` lists is a screen. Any other `.dc.html` is a component the designer made
@@ -22,6 +22,7 @@ def collect(project: Path, trial: Path) -> list[str]:
     if missing:
         raise SystemExit(f"the canvas lists artboards that were not saved: {', '.join(missing)}")
     trial.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(project / "canvas.json", trial / "canvas.json")
     placed = []
     for file in sorted(project.rglob(f"*{DC_SUFFIX}")):
         name = file.relative_to(project).as_posix()

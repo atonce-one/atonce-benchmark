@@ -6,6 +6,7 @@ from pathlib import Path
 from anthropic import Anthropic, AnthropicError
 
 from benchmark.catalog import COMPONENTS_DIR, DesignSystem, screen_paths
+from benchmark.gallery import write_gallery
 from benchmark.markup import parse_screen
 from benchmark.report import (
     ScreenReport,
@@ -28,6 +29,7 @@ from benchmark.screen import ScreenParser
 from benchmark.tasks import Manifest, Task, load_manifest, load_tasks, trial_dirs
 
 COMMAND_SCORE = "score"
+COMMAND_GALLERY = "gallery"
 REPORT_JSON = "report.json"
 REPORT_MD = "report.md"
 SCREENS_DIR = "screens"
@@ -42,17 +44,21 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
     score = commands.add_parser(COMMAND_SCORE, help="score every screen under a directory against a design system")
     score.add_argument("--ds", type=Path, required=True, help="design system root (components/, styles/build.css)")
-    score.add_argument("--screens", type=Path, required=True, help="directory whose *.tsx files are the screens")
+    score.add_argument(
+        "--screens", type=Path, required=True, help="directory whose *.tsx and *.dc.html files are the screens"
+    )
     score.add_argument("--system", required=True, help="the system under test that generated the screens, e.g. atonce")
     score.add_argument(
         "--out", type=Path, required=True, help="directory that receives <system>/report.json and report.md"
     )
     score.add_argument(
-        "--tasks", type=Path, help="task set; the screens directory is then read as <task>/<trial>/*.tsx"
+        "--tasks", type=Path, help="task set; the screens directory is then read as <task>/<trial>/ folders of screens"
     )
     score.add_argument(
         "--judge", action="store_true", help="also score the metrics of judge.yaml; needs --tasks and an API key"
     )
+    gallery = commands.add_parser(COMMAND_GALLERY, help="write one page with every screenshot of a run")
+    gallery.add_argument("run", type=Path, help="run folder, read as <system>/<task>/<trial>/")
     return parser
 
 
@@ -152,9 +158,12 @@ def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
     try:
-        config = load_judge_config() if args.judge else None
-        client = None if config is None else judge_client(config.model)
-        text = run_score(args.ds, args.screens, args.system, args.out, args.tasks, client, config)
+        if args.command == COMMAND_GALLERY:
+            text = write_gallery(args.run)
+        else:
+            config = load_judge_config() if args.judge else None
+            client = None if config is None else judge_client(config.model)
+            text = run_score(args.ds, args.screens, args.system, args.out, args.tasks, client, config)
     except (ValueError, AnthropicError) as error:
         parser.error(str(error))
     print(text, end="")

@@ -69,7 +69,7 @@ async function build(base, target) {
     ts = require('typescript');
     require.resolve('react');
   } catch {
-    fail(`${base}/package.json must list esbuild, typescript, react and react-dom; run "npm install" there after adding them`);
+    fail(`${base}/package.json must install esbuild (directly or through vite), typescript, react and react-dom; run "npm install" there after adding them`);
   }
   const out = path.join(target, 'project');
   const notes = [];

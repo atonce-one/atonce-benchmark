@@ -65,14 +65,14 @@ def _requirements(folder: Path) -> tuple[str, ...]:
 def trial_dirs(runs_dir: Path, tasks: dict[str, Task]) -> list[tuple[str, str]]:
     """Every <task>/<trial>/ folder of a run, whether or not it holds a screen."""
     trials: list[tuple[str, str]] = []
-    for task in _folders(runs_dir):
+    for task in folders(runs_dir):
         if task.name not in tasks:
             raise ValueError(f"{task.name} is not a task in the task set")
-        trials.extend((task.name, trial.name) for trial in _folders(task))
+        trials.extend((task.name, trial.name) for trial in folders(task))
     return trials
 
 
-def _folders(parent: Path) -> list[Path]:
+def folders(parent: Path) -> list[Path]:
     return sorted(path for path in parent.iterdir() if path.is_dir() and not path.name.startswith(HIDDEN))
 
 
